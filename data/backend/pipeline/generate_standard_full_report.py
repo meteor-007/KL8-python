@@ -400,6 +400,13 @@ class StandardDailyReportEngine:
             "tri_high_raw": load_tri_high_entry(target),
         }
 
+        # 2026-11-29 补挂: 5期点位周期遗留追踪 (观察级·只记账不投票, 与日报 4.9 节同源)
+        try:
+            from backend.modules.point_cycle5.cycle5_engine import get_point_cycle5_summary
+            bundle["point_cycle5"] = get_point_cycle5_summary(recent_cycles=10)
+        except Exception:
+            bundle["point_cycle5"] = {}
+
         # 1. 16期中热与微信分桶
         sixteen_json = os.path.join(self.proj_dir, "storage", "cache", "sixteen_period", "excel_window_latest.json")
         if os.path.exists(sixteen_json):
@@ -1308,6 +1315,56 @@ class StandardDailyReportEngine:
 全系统前瞻账池化实测约 0.98x，与随机基线无统计差异，且没有任何模块通过 BH-FDR 多重检验。
 请把它当作选号参考与历史档案，而不是下注依据。"""
 
+        # 2026-11-29 补挂: 5期点位周期遗留追踪 (观察级·只记账不投票, 与日报 4.9 节同源)
+        pc5 = b.get("point_cycle5") or {}
+        _pc5_lines = ["### 17. 🔁 5期点位周期遗留追踪与滚动验证 (point_cycle5) —— 【观察级 · 只记账不投票】", ""]
+        if pc5.get("status") == "success":
+            _lc = pc5["latest_cycle"]
+            _s5 = _lc["steps"][-1]
+            _noa = pc5.get("non_overlapping_audit", {})
+            _rla = pc5.get("rolling_audit", {})
+            _pos5 = _noa.get("step5_residual_pos", {})
+            _bal5 = _noa.get("step5_residual_balls", {})
+            _rpos5 = _rla.get("step5_residual_pos", {})
+            _mc = pc5.get("mc_significance", {})
+            _pc5_lines.append(f"> **操盘手大白话提示**：{pc5.get('verdict', '')}")
+            _pc5_lines.append("")
+            _drawn_tag = "已开奖" if _s5.get("is_drawn") else "待开奖"
+            _pc5_lines.append(f"- **当前活跃 5 期周期**：`{_lc.get('cycle_range', '')}`（第5期 `{_s5.get('period', '')}` {_drawn_tag}）")
+            if not _s5.get("is_drawn"):
+                _res_str = " ".join(
+                    f"第{r.get('origin_step')}期位{r.get('pos_idx')}·{int(r.get('point', 0)):02d}"
+                    for r in _s5.get("incoming_residuals", [])
+                )
+                _pool_str = " ".join(f"{x:02d}" for x in _s5.get("incoming_unique_balls", []))
+                _pc5_lines.append(f"- **⏳ 进入第5期未开出遗留位置 ({_s5.get('incoming_residual_count', 0)}个)**：`{_res_str or '已清零'}`")
+                _pc5_lines.append(f"- **📦 遗留展开去重号码池 ({_s5.get('incoming_unique_balls_count', 0)}码)**：`{_pool_str or '无'}`")
+            _pc5_lines.append(
+                f"- **📊 {_noa.get('cycles_count', 0)}个完整周期第5期收官**：点位级(三中一) `{_pos5.get('hits', 0)}/{_pos5.get('total', 0)}` (`{_pos5.get('hit_rate', 0) * 100:.1f}%`, Lift=`{_pos5.get('lift', 0):.3f}x`) "
+                f"｜ 单码 `{_bal5.get('hits', 0)}/{_bal5.get('total', 0)}` (`{_bal5.get('hit_rate', 0) * 100:.1f}%`, Lift=`{_bal5.get('lift', 0):.3f}x`) "
+                f"｜ {_rla.get('cycles_count', 0)}个滚动窗Lift=`{_rpos5.get('lift', 0):.3f}x`"
+            )
+            if _mc.get("status") == "success":
+                _pc5_lines.append(
+                    f"- **🧪 MC置换检验(近{_mc.get('cycles', 0)}块, 固定遗留池×随机开奖{_mc.get('n_sim', 0)}次)**：实测 `{_mc.get('real_hits', 0)}/{_mc.get('monitored_positions', 0)}` vs null `{_mc.get('null_mean', 0)}±{_mc.get('null_std', 0)}` "
+                    f"｜ z=`{_mc.get('z', 0)}` 双尾p=`{_mc.get('p_two_sided', 1)}` → **{_mc.get('verdict', '')}**"
+                )
+            _tk = pc5.get("topk_ladder", {})
+            if _tk.get("status") == "success" and _tk.get("ladder"):
+                _lad = " ｜ ".join(
+                    f"Top{x['k']}:`{x['hit_balls']}/{x['stake']}`(Lift=`{x['lift']}x`,≥1中`{x['any_hit_block_rate'] * 100:.0f}%`)"
+                    for x in _tk["ladder"]
+                )
+                _pc5_lines.append(f"- **💰 Top-k 成本召回阶梯(近{_tk.get('cycles', 0)}块s5遗留池,按遗留频次排序)**：{_lad}")
+            _pc5_lines.append("")
+            _pc5_lines.append("> ⚠️ 本模块为**观察级账本**（前瞻账实测与随机基线无统计差异）：只记账、不投票、不产号码，"
+                              "因此不进模块票数汇总、不进收割前瞻账、不参与选1~选10。")
+            _pc5_lines.append("")
+        else:
+            _pc5_lines.append(f"{MISSING}(5期点位周期引擎本次输出异常/缺失)")
+            _pc5_lines.append("")
+        pc5_block = "\n".join(_pc5_lines)
+
         doc = f"""# 快乐8 全模块独立预测明细 + 全系统汇总标准研报 (目标期 {target})
 
 > 📅 **生成时间**：{now_str} ｜ **开奖基准**：第 `{l_issue}` 期 ｜ **执行引擎**：标准全模块推演引擎 v1.0
@@ -1500,6 +1557,9 @@ class StandardDailyReportEngine:
 - 🛡️ **Top 5 精选**：`{_covers(po_top5, po_note or "无")}`
 - 🤝 **5+2 组合**：`{_covers(po_pairs, po_note or "无")}`
 
+---
+
+{pc5_block}
 ---
 
 ## 二、research 研究舱 · 各前沿模型独立预测明细
