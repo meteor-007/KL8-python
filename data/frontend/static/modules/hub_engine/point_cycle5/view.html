@@ -1,0 +1,218 @@
+<div v-show="activeTab === 'point_cycle5_cockpit'" class="space-y-6">
+  <!-- 头部概览 -->
+  <div class="glass-panel p-5">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xl">🔁</span>
+          <h2 class="text-lg font-bold text-cyan-300">5期点位周期遗留追踪驾驶舱</h2>
+          <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono border border-amber-500/30">
+            观察期 · 只记账不投票
+          </span>
+          <span v-if="pointCycle5Summary && pointCycle5Summary.latest_cycle" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">
+            当前周期: {{ pointCycle5Summary.latest_cycle.cycle_range }}
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+          💡 大白话规则：每 5 期点位打成一轮周期（1→2→3→4→5）。点位 `07` 覆盖邻域 `{06, 07, 08}`，当晚开出任一码即算该位置点位「已开出」；未开出位置滚入下一期核验销账，重点检验前几期遗留到第 5 期开出的真实胜率。
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button @click="fetchPointCycle5Summary()" :disabled="pointCycle5Loading" class="cyber-btn cyber-btn-cyan text-xs !py-1.5">
+          🔄 刷新周期滚动验证
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心实测统计卡片 -->
+  <div v-if="pointCycle5Summary && pointCycle5Summary.non_overlapping_audit" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="glass-panel p-4 border-l-4 border-l-cyan-400">
+      <div class="text-xs text-slate-400">全量验证周期 / 滚动窗口</div>
+      <div class="text-2xl font-black text-cyan-300 mt-1">
+        {{ pointCycle5Summary.non_overlapping_audit.cycles_count }} <span class="text-xs font-normal text-slate-400">周期</span>
+        <span class="text-sm font-semibold text-emerald-300 ml-1">/ {{ pointCycle5Summary.rolling_audit?.cycles_count || 0 }} 滚动</span>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-1">{{ pointCycle5Summary.non_overlapping_audit.period_range }}</div>
+    </div>
+
+    <div class="glass-panel p-4 border-l-4 border-l-amber-400">
+      <div class="text-xs text-slate-400">遗留点位进入第5期 · 点位命中率(三中一)</div>
+      <div class="text-2xl font-black text-amber-300 mt-1">
+        {{ ((pointCycle5Summary.non_overlapping_audit.step5_residual_pos?.hit_rate || 0) * 100).toFixed(1) }}%
+        <span class="text-xs font-mono text-cyan-300 ml-1">Lift {{ (pointCycle5Summary.non_overlapping_audit.step5_residual_pos?.lift || 0).toFixed(2) }}x</span>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-1">
+        命中 {{ pointCycle5Summary.non_overlapping_audit.step5_residual_pos?.hits || 0 }}/{{ pointCycle5Summary.non_overlapping_audit.step5_residual_pos?.total || 0 }} 位 (理论基线 58.4%)
+      </div>
+    </div>
+
+    <div class="glass-panel p-4 border-l-4 border-l-rose-400">
+      <div class="text-xs text-slate-400">第5期遗留展开单码 · 命中率</div>
+      <div class="text-2xl font-black text-rose-300 mt-1">
+        {{ ((pointCycle5Summary.non_overlapping_audit.step5_residual_balls?.hit_rate || 0) * 100).toFixed(1) }}%
+        <span class="text-xs font-mono text-amber-300 ml-1">Lift {{ (pointCycle5Summary.non_overlapping_audit.step5_residual_balls?.lift || 0).toFixed(2) }}x</span>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-1">
+        {{ pointCycle5Summary.non_overlapping_audit.step5_residual_balls?.hits || 0 }}/{{ pointCycle5Summary.non_overlapping_audit.step5_residual_balls?.total || 0 }} 码 (随机基线 25.0%)
+      </div>
+    </div>
+
+    <div class="glass-panel p-4 border-l-4 border-l-emerald-400">
+      <div class="text-xs text-slate-400">滚动窗口第5期点位命中率</div>
+      <div class="text-2xl font-black text-emerald-300 mt-1">
+        {{ ((pointCycle5Summary.rolling_audit?.step5_residual_pos?.hit_rate || 0) * 100).toFixed(1) }}%
+        <span class="text-xs font-mono text-cyan-300 ml-1">Lift {{ (pointCycle5Summary.rolling_audit?.step5_residual_pos?.lift || 0).toFixed(2) }}x</span>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-1">{{ pointCycle5Summary.rolling_audit?.cycles_count || 0 }} 个滑窗均值校验</div>
+    </div>
+  </div>
+
+  <!-- 量化结论横幅 -->
+  <div v-if="pointCycle5Summary && pointCycle5Summary.verdict" class="glass-panel p-4 border border-cyan-500/30 text-xs text-slate-200 leading-relaxed">
+    📊 <span class="font-bold text-cyan-300">滚动验证实测结论：</span>{{ pointCycle5Summary.verdict }}
+  </div>
+
+  <!-- 当前5期周期逐期销账追踪 -->
+  <div v-if="pointCycle5Summary && pointCycle5Summary.latest_cycle" class="glass-panel p-5 space-y-4">
+    <div class="flex items-center justify-between">
+      <h3 class="text-sm font-bold text-slate-100">🔎 当前 5 期周期逐期复盘与遗留追踪（{{ pointCycle5Summary.latest_cycle.cycle_range }}）</h3>
+      <span class="text-xs text-slate-400">第 1→2→3→4→5 期级联销账</span>
+    </div>
+
+    <div class="space-y-3">
+      <div v-for="st in pointCycle5Summary.latest_cycle.steps" :key="'cyc-st-'+st.step"
+           class="bg-slate-900/60 border border-slate-700/60 rounded-lg p-3.5 text-xs space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">第 {{ st.step }} 期</span>
+            <span class="font-mono font-bold text-slate-100">{{ st.period }}</span>
+            <span class="text-slate-400">{{ st.date }}</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px]"
+                  :class="st.is_drawn ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'">
+              {{ st.is_drawn ? '已开奖' : '待开奖' }}
+            </span>
+          </div>
+          <div v-if="st.is_drawn" class="font-mono text-slate-300">
+            本期点位开出 <span class="text-emerald-300 font-bold">{{ st.own_opened_count }}/{{ st.own_total }}</span> 个
+            <span v-if="st.incoming_residual_count > 0" class="ml-2">
+              ｜ 前序遗留开出 <span class="text-amber-300 font-bold">{{ st.incoming_residual_opened_count }}/{{ st.incoming_residual_count }}</span> 个
+            </span>
+          </div>
+          <div v-else class="font-mono text-amber-300 font-bold">
+            等待核验前4期遗留：{{ st.incoming_residual_count }} 个点位位置（{{ st.incoming_unique_balls_count }} 个独立号码）
+          </div>
+        </div>
+
+        <div v-if="st.is_drawn" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div class="bg-slate-950/50 rounded p-2.5">
+            <div class="text-rose-300 font-semibold mb-1">⏳ 本期未开出点位 ({{ st.own_unopened_count }})</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span v-for="u in st.own_unopened" :key="'u-'+st.step+'-'+u.pos_idx"
+                    class="px-1.5 py-0.5 rounded font-mono bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                位{{ u.pos_idx }}·{{ String(u.point).padStart(2,'0') }}({{ u.balls.map(b=>String(b).padStart(2,'0')).join('/') }})
+              </span>
+              <span v-if="!st.own_unopened.length" class="text-slate-500">全部开出</span>
+            </div>
+          </div>
+          <div class="bg-slate-950/50 rounded p-2.5" v-if="st.step > 1">
+            <div class="text-emerald-300 font-semibold mb-1">✅ 前序遗留在第{{ st.step }}期开出 ({{ st.incoming_residual_opened_count }}/{{ st.incoming_residual_count }})</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span v-for="op in st.incoming_opened" :key="'op-'+st.step+'-'+op.origin_period+'-'+op.pos_idx"
+                    class="px-1.5 py-0.5 rounded font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                第{{ op.origin_step }}期位{{ op.pos_idx }}·{{ String(op.point).padStart(2,'0') }}→中{{ op.hit_balls.map(b=>String(b).padStart(2,'0')).join(',') }}
+              </span>
+              <span v-if="!st.incoming_opened.length" class="text-slate-500">本期未开出前序遗留</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 待开奖第5期的遗留点位清单 -->
+        <div v-else class="space-y-2">
+          <div class="bg-slate-950/60 rounded p-2.5">
+            <div class="text-amber-300 font-semibold mb-1.5">🎯 待开奖（第5期）重点关注遗留点位位置 ({{ st.incoming_residual_count }} 个)：</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span v-for="r in st.incoming_residuals" :key="'pend-'+r.origin_period+'-'+r.pos_idx"
+                    class="px-2 py-0.5 rounded font-mono bg-amber-500/15 text-amber-200 border border-amber-500/40">
+                第{{ r.origin_step }}期({{ r.origin_period }})位{{ r.pos_idx }}·{{ String(r.point).padStart(2,'0') }} → [{{ r.balls.map(b=>String(b).padStart(2,'0')).join(' ') }}]
+              </span>
+              <span v-if="!st.incoming_residuals.length" class="text-slate-500">前4期遗留已全部清零</span>
+            </div>
+          </div>
+          <div class="bg-slate-950/60 rounded p-2.5" v-if="st.incoming_unique_balls.length">
+            <div class="text-cyan-300 font-semibold mb-1">📦 遗留点位展开去重号码池 ({{ st.incoming_unique_balls_count }} 码)：</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span v-for="b in st.incoming_ball_priority" :key="'pb-'+b.ball"
+                    class="px-2 py-0.5 rounded font-mono font-bold border"
+                    :class="b.residual_hits >= 2 ? 'bg-rose-500/25 text-rose-300 border-rose-400' : 'bg-slate-800 text-slate-200 border-slate-600'">
+                {{ String(b.ball).padStart(2,'0') }}<span v-if="b.residual_hits >= 2" class="text-[10px] text-amber-300 ml-0.5">×{{ b.residual_hits }}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 跨期递推转移矩阵 + 最近10个周期明细 -->
+  <div v-if="pointCycle5Summary && pointCycle5Summary.non_overlapping_audit" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="glass-panel p-5">
+      <h3 class="text-sm font-bold text-slate-100 mb-3">🔀 跨期递推销账率矩阵（{{ pointCycle5Summary.non_overlapping_audit.cycles_count }} 周期实测）</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="py-1.5 px-2">遗留来源 → 核验期</th>
+              <th class="py-1.5 px-2 text-center">命中 / 总遗留</th>
+              <th class="py-1.5 px-2 text-center">命中率</th>
+              <th class="py-1.5 px-2 text-center">Lift (vs 58.4%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="t in pointCycle5Summary.non_overlapping_audit.transitions" :key="'tr-'+t.from_step+'-'+t.to_step"
+                class="border-b border-slate-800/70">
+              <td class="py-1.5 px-2 font-mono text-cyan-300">第{{ t.from_step }}期 → 第{{ t.to_step }}期</td>
+              <td class="py-1.5 px-2 text-center font-mono text-slate-300">{{ t.hits }} / {{ t.total }}</td>
+              <td class="py-1.5 px-2 text-center font-mono font-bold" :class="t.lift >= 1.05 ? 'text-emerald-300' : 'text-slate-300'">
+                {{ (t.hit_rate * 100).toFixed(1) }}%
+              </td>
+              <td class="py-1.5 px-2 text-center font-mono" :class="t.lift >= 1.05 ? 'text-amber-300 font-bold' : 'text-slate-400'">
+                {{ t.lift.toFixed(3) }}x
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="glass-panel p-5">
+      <h3 class="text-sm font-bold text-slate-100 mb-3">📒 最近 10 个完整周期第5期收官表现</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="py-1.5 px-2">周期区间</th>
+              <th class="py-1.5 px-2 text-center">进第5期遗留</th>
+              <th class="py-1.5 px-2 text-center">第5期开出</th>
+              <th class="py-1.5 px-2 text-center">单码命中</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="c in pointCycle5Summary.recent_cycles" :key="'rc-'+c.cycle_range" class="border-b border-slate-800/70">
+              <td class="py-1.5 px-2 font-mono text-cyan-300">{{ c.cycle_range }}</td>
+              <td class="py-1.5 px-2 text-center font-mono text-slate-300">{{ c.step5_entering_residuals }}</td>
+              <td class="py-1.5 px-2 text-center font-mono text-emerald-300 font-bold">
+                {{ c.step5_residual_hits }}/{{ c.step5_entering_residuals }}
+                <span v-if="c.step5_residual_hit_rate !== null">({{ (c.step5_residual_hit_rate*100).toFixed(0) }}%)</span>
+              </td>
+              <td class="py-1.5 px-2 text-center font-mono text-amber-300">
+                {{ c.step5_ball_hits }}/{{ c.step5_ball_total }}
+                <span v-if="c.step5_ball_hit_rate !== null">({{ (c.step5_ball_hit_rate*100).toFixed(1) }}%)</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

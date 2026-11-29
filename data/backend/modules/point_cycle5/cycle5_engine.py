@@ -1,0 +1,601 @@
+# -*- coding: utf-8 -*-
+"""
+5期点位周期遗留追踪与滚动验证引擎 (5-Period Point Cycle Residual Tracker)
+
+业务口径：
+1. 每 5 期点位构成一个观察周期（第1期 ~ 第5期）：
+   - 每个点位 P 的有效邻域号码为 {P-1, P, P+1} ∩ [1, 80]（如点位 07 对应 06/07/08）；
+   - 当晚开出邻域中任意 1 个号码，即算该点位位置「已开出」，否则标记为「未开出遗留点位」。
+2. 逐期级联复盘：
+   - 第 1 期开奖后：标记第 1 期已开出与剩下未开出的点位位置及对应号码；
+   - 第 2 期开奖后：先核验第 1 期遗留点位在第 2 期开出多少（已开出的销账，未开出的继续留存），再复盘第 2 期自身 20 个点位；
+   - 第 3、4、5 期依次类推，重点统计前 1~4 期累计遗留未开出的点位在第 5 期开出的真实命中率与 Lift。
+"""
+from __future__ import annotations
+
+import math
+import os
+import random
+import re
+from collections import Counter, defaultdict
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+from backend.utils.paths import data_path
+
+
+HISTORY_REL_PATH = os.path.join("storage", "raw", "kl8_history_final.txt")
+POINTS_REL_PATH = os.path.join("storage", "raw", "daily_points.txt")
+POS_3_BASE = 1.0 - math.comb(77, 20) / math.comb(80, 20)  # ≈0.5835
+BALL_1_BASE = 0.25
+
+# ---- 借鉴 3D分析-gemini 的审计参数 (permutation_test_engine / auto_tune / 成本召回阶梯) ----
+RECENT_WINDOW_DAYS = 24          # 最近24天窗口审计
+MC_SIMULATIONS = 20000           # 蒙特卡洛置换检验次数(3D项目同款「打乱对照」思想)
+MC_SEED = 42                     # 固定种子保证可复现
+TOPK_LADDER = (5, 8, 10, 12, 15, 20)  # s5遗留池 Top-k 成本-召回阶梯
+TOPK_RECENT_CYCLES = 12          # 阶梯统计的最近非重叠周期数
+
+
+def point_neighborhood(p: int) -> List[int]:
+    """点位邻域三码：{p-1, p, p+1} ∩ [1, 80]。"""
+    return [x for x in (p - 1, p, p + 1) if 1 <= x <= 80]
+
+
+def _load_draws_dict(history_path: Optional[str] = None) -> Dict[int, Set[int]]:
+    """加载 {完整期号: 20码集合}。"""
+    path = history_path or data_path(HISTORY_REL_PATH)
+    draws: Dict[int, Set[int]] = {}
+    if not os.path.exists(path):
+        return draws
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            m = re.search(r"period:(\d+),numbers:([\d-]+)", line)
+            if not m:
+                continue
+            issue = int(m.group(1))
+            nums = {int(x) for x in m.group(2).split("-") if x.isdigit() and 1 <= int(x) <= 80}
+            if len(nums) == 20:
+                draws[issue] = nums
+    return draws
+
+
+def _load_ordered_points(points_path: Optional[str] = None) -> List[Tuple[int, str, List[int]]]:
+    """按期号升序加载每日点位列表 [(period, date, [pt1, pt2, ...]), ...]。"""
+    path = points_path or data_path(POINTS_REL_PATH)
+    rows: List[Tuple[int, str, List[int]]] = []
+    if not os.path.exists(path):
+        return rows
+    seen: Set[int] = set()
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            m_p = re.search(r"period:(\d+)", line)
+            m_d = re.search(r"date:([\d-]+)", line)
+            m_pts = re.search(r"points:([\d\s]+)", line)
+            if not (m_p and m_pts):
+                continue
+            issue = int(m_p.group(1))
+            if issue in seen:
+                continue
+            seen.add(issue)
+            dt = m_d.group(1) if m_d else ""
+            pts = [int(x) for x in m_pts.group(1).split() if x.isdigit() and 1 <= int(x) <= 80]
+            if pts:
+                rows.append((issue, dt, pts))
+    rows.sort(key=lambda x: x[0])
+    return rows
+
+
+def evaluate_cycle(
+    cycle_items: List[Tuple[int, str, List[int]]],
+    draws: Dict[int, Set[int]],
+) -> Dict[str, Any]:
+    """评估单个 5 期点位周期（支持第 5 期为待开奖状态）。"""
+    residuals: List[Dict[str, Any]] = []
+    steps_detail: List[Dict[str, Any]] = []
+    transitions: Dict[Tuple[int, int], Tuple[int, int]] = {}  # (origin_step, check_step) -> (hits, total)
+
+    for k_idx, (period, dt, pts) in enumerate(cycle_items, 1):
+        draw_set = draws.get(period)
+        is_drawn = draw_set is not None and len(draw_set) == 20
+
+        incoming_count = len(residuals)
+        incoming_balls = sorted({b for r in residuals for b in r["balls"]})
+        ball_freq = Counter(b for r in residuals for b in r["balls"])
+
+        if is_drawn:
+            opened_res: List[Dict[str, Any]] = []
+            still_res: List[Dict[str, Any]] = []
+            by_origin_tot: Counter = Counter()
+            by_origin_hit: Counter = Counter()
+
+            for r in residuals:
+                by_origin_tot[r["origin_step"]] += 1
+                hits = sorted(set(r["balls"]) & draw_set)
+                item_copy = dict(r)
+                if hits:
+                    by_origin_hit[r["origin_step"]] += 1
+                    item_copy["hit_balls"] = hits
+                    item_copy["cleared_step"] = k_idx
+                    opened_res.append(item_copy)
+                else:
+                    still_res.append(item_copy)
+
+            for ost, tot in by_origin_tot.items():
+                transitions[(ost, k_idx)] = (by_origin_hit[ost], tot)
+
+            incoming_ball_hits = sorted(set(incoming_balls) & draw_set)
+
+            own_opened: List[Dict[str, Any]] = []
+            own_unopened: List[Dict[str, Any]] = []
+            for pos_idx, pt in enumerate(pts, 1):
+                nb = point_neighborhood(pt)
+                hits = sorted(set(nb) & draw_set)
+                entry = {
+                    "origin_step": k_idx,
+                    "origin_period": period,
+                    "pos_idx": pos_idx,
+                    "point": pt,
+                    "balls": nb,
+                    "hit_balls": hits,
+                }
+                if hits:
+                    own_opened.append(entry)
+                else:
+                    own_unopened.append(entry)
+
+            residuals = still_res + own_unopened
+            steps_detail.append({
+                "step": k_idx,
+                "period": period,
+                "date": dt,
+                "is_drawn": True,
+                "draw_numbers": sorted(draw_set),
+                "own_total": len(pts),
+                "own_opened_count": len(own_opened),
+                "own_unopened_count": len(own_unopened),
+                "own_hit_rate": round(len(own_opened) / len(pts), 4) if pts else 0.0,
+                "own_opened": own_opened,
+                "own_unopened": own_unopened,
+                "incoming_residual_count": incoming_count,
+                "incoming_residual_opened_count": len(opened_res),
+                "incoming_residual_still_count": len(still_res),
+                "incoming_residual_hit_rate": round(len(opened_res) / incoming_count, 4) if incoming_count else None,
+                "incoming_opened": opened_res,
+                "incoming_still_unopened": still_res,
+                "incoming_unique_balls_count": len(incoming_balls),
+                "incoming_unique_ball_hits": incoming_ball_hits,
+                "incoming_unique_ball_hit_rate": round(len(incoming_ball_hits) / len(incoming_balls), 4) if incoming_balls else None,
+                "carrying_residual_count": len(residuals),
+            })
+        else:
+            # 待开奖期：展示等待本期开奖核验的遗留点位与展平号码池
+            ranked_balls = sorted(
+                [{"ball": b, "residual_hits": cnt} for b, cnt in ball_freq.items()],
+                key=lambda x: (-x["residual_hits"], x["ball"]),
+            )
+            steps_detail.append({
+                "step": k_idx,
+                "period": period,
+                "date": dt,
+                "is_drawn": False,
+                "draw_numbers": [],
+                "own_total": len(pts),
+                "own_points": [{"pos_idx": idx, "point": pt, "balls": point_neighborhood(pt)} for idx, pt in enumerate(pts, 1)],
+                "incoming_residual_count": incoming_count,
+                "incoming_residuals": [dict(r) for r in residuals],
+                "incoming_unique_balls": incoming_balls,
+                "incoming_unique_balls_count": len(incoming_balls),
+                "incoming_ball_priority": ranked_balls,
+            })
+
+    return {
+        "cycle_range": f"{cycle_items[0][0]}..{cycle_items[-1][0]}",
+        "start_period": cycle_items[0][0],
+        "end_period": cycle_items[-1][0],
+        "is_complete_drawn": all(s["is_drawn"] for s in steps_detail),
+        "steps": steps_detail,
+        "transitions": transitions,
+        "unopened_after_cycle": len(residuals),
+    }
+
+
+def _aggregate_cycles(
+    cycles_items: List[List[Tuple[int, str, List[int]]]],
+    draws: Dict[int, Set[int]],
+) -> Dict[str, Any]:
+    """汇总一组完整已开奖 5 期周期的统计指标。"""
+    own_stats = defaultdict(lambda: [0, 0])
+    trans_stats = defaultdict(lambda: [0, 0])
+    step5_pos = [0, 0]
+    step5_balls = [0, 0]
+    step5_any_hit_cycles = 0
+    evaluated: List[Dict[str, Any]] = []
+
+    for cyc in cycles_items:
+        ev = evaluate_cycle(cyc, draws)
+        evaluated.append(ev)
+        for st in ev["steps"]:
+            k = st["step"]
+            own_stats[k][0] += st["own_opened_count"]
+            own_stats[k][1] += st["own_total"]
+        for key, (h, t) in ev["transitions"].items():
+            trans_stats[key][0] += h
+            trans_stats[key][1] += t
+        s5 = ev["steps"][4]
+        inc_cnt = s5["incoming_residual_count"]
+        inc_open = s5["incoming_residual_opened_count"]
+        step5_pos[0] += inc_open
+        step5_pos[1] += inc_cnt
+        if inc_open > 0:
+            step5_any_hit_cycles += 1
+        b_tot = s5["incoming_unique_balls_count"]
+        b_hit = len(s5["incoming_unique_ball_hits"])
+        step5_balls[0] += b_hit
+        step5_balls[1] += b_tot
+
+    def _fmt_rate(h: int, t: int, base: float) -> Dict[str, Any]:
+        rate = round(h / t, 4) if t else 0.0
+        lift = round(rate / base, 3) if (t and base) else 0.0
+        return {"hits": h, "total": t, "hit_rate": rate, "baseline": round(base, 4), "lift": lift}
+
+    own_by_step = {
+        str(k): _fmt_rate(own_stats[k][0], own_stats[k][1], POS_3_BASE)
+        for k in range(1, 6)
+    }
+    transitions_summary = [
+        {
+            "from_step": o,
+            "to_step": c,
+            **_fmt_rate(h, t, POS_3_BASE),
+        }
+        for (o, c), (h, t) in sorted(trans_stats.items())
+    ]
+
+    return {
+        "cycles_count": len(cycles_items),
+        "period_range": f"{cycles_items[0][0][0]}..{cycles_items[-1][-1][0]}" if cycles_items else "",
+        "own_by_step": own_by_step,
+        "transitions": transitions_summary,
+        "step5_residual_pos": _fmt_rate(step5_pos[0], step5_pos[1], POS_3_BASE),
+        "step5_residual_balls": _fmt_rate(step5_balls[0], step5_balls[1], BALL_1_BASE),
+        "step5_any_hit_cycles": step5_any_hit_cycles,
+        "evaluated": evaluated,
+    }
+
+
+def _s5_residue_pool(ev: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Set[int], Counter]:
+    """提取某完整周期第5期进入的遗留点位、其展开号码命中集合与频次表。"""
+    s5 = ev["steps"][4]
+    residues = list(s5.get("incoming_opened", [])) + list(s5.get("incoming_still_unopened", []))
+    caught = set(s5.get("incoming_unique_ball_hits", []))
+    freq = Counter()
+    for r in residues:
+        for b in r.get("balls", []):
+            freq[b] += 1
+    return residues, caught, freq
+
+
+def _recent_window_audit(
+    pts_list: List[Tuple[int, str, List[int]]],
+    draws: Dict[int, Set[int]],
+    window_days: int = RECENT_WINDOW_DAYS,
+) -> Dict[str, Any]:
+    """最近 N 天(期)窗口审计：以最新已开奖期为块尾做 5 期块对齐，逐期记账 + 块级聚合。
+
+    口径与 latest_cycle 一致（块内第1期重置遗留池），窗口头部可能含一个边界块（其更早期在窗外）。
+    """
+    drawn_pts = [item for item in pts_list if item[0] in draws]
+    if not drawn_pts:
+        return {"status": "empty"}
+    last_period = drawn_pts[-1][0]
+    window = [item for item in drawn_pts if item[0] >= last_period - (window_days - 1)]
+    if not window:
+        return {"status": "empty"}
+
+    # 块对齐：最新期为第5期，向前每5期一块
+    blocks: Dict[int, List[Tuple[int, str, List[int]]]] = {}
+    for item in window:
+        block_id = (last_period - item[0]) // 5
+        blocks.setdefault(block_id, []).append(item)
+
+    day_rows: List[Dict[str, Any]] = []
+    own_hits = own_total = inc_hits = inc_total = 0
+    pool_hits = pool_total = 0
+    s5_pos = [0, 0]
+    s5_ball = [0, 0]
+    s5_any = 0
+    complete_blocks = 0
+
+    for block_id in sorted(blocks, reverse=True):
+        items = sorted(blocks[block_id], key=lambda x: x[0])
+        is_complete = len(items) == 5
+        residuals: List[Dict[str, Any]] = []
+        for k_idx, (period, dt, pts) in enumerate(items, 1):
+            draw_set = draws[period]
+            incoming = len(residuals)
+            inc_open = 0
+            pool = sorted({b for r in residuals for b in r["balls"]})
+            pool_hit = sorted(set(pool) & draw_set)
+            still: List[Dict[str, Any]] = []
+            for r in residuals:
+                if set(r["balls"]) & draw_set:
+                    inc_open += 1
+                else:
+                    still.append(r)
+            own_open = sum(1 for pt in pts if set(point_neighborhood(pt)) & draw_set)
+            residuals = still
+            for pos_idx, pt in enumerate(pts, 1):
+                nb = point_neighborhood(pt)
+                if not (set(nb) & draw_set):
+                    residuals.append({"origin_step": k_idx, "pos_idx": pos_idx, "point": pt, "balls": nb})
+            own_hits += own_open
+            own_total += len(pts)
+            inc_hits += inc_open
+            inc_total += incoming
+            pool_hits += len(pool_hit)
+            pool_total += len(pool)
+            day_rows.append({
+                "period": period,
+                "date": dt,
+                "step": k_idx,
+                "own_opened": own_open,
+                "own_total": len(pts),
+                "own_hit_rate": round(own_open / len(pts), 4) if pts else 0.0,
+                "incoming_residual_opened": inc_open,
+                "incoming_residual_count": incoming,
+                "incoming_residual_hit_rate": round(inc_open / incoming, 4) if incoming else None,
+                "pool_hit": len(pool_hit),
+                "pool_total": len(pool),
+                "pool_hit_rate": round(len(pool_hit) / len(pool), 4) if pool else None,
+                "carrying_residual_count": len(residuals),
+                "block_complete": is_complete,
+                "is_boundary_block": not is_complete,
+            })
+        if is_complete:
+            complete_blocks += 1
+            ev = evaluate_cycle(items, draws)
+            s5 = ev["steps"][4]
+            s5_pos[0] += s5["incoming_residual_opened_count"]
+            s5_pos[1] += s5["incoming_residual_count"]
+            s5_ball[0] += len(s5["incoming_unique_ball_hits"])
+            s5_ball[1] += s5["incoming_unique_balls_count"]
+            if s5["incoming_residual_opened_count"] > 0:
+                s5_any += 1
+
+    def _rate(h: int, t: int, base: float) -> Dict[str, Any]:
+        rate = round(h / t, 4) if t else 0.0
+        lift = round(rate / base, 3) if (t and base) else 0.0
+        return {"hits": h, "total": t, "hit_rate": rate, "baseline": round(base, 4), "lift": lift}
+
+    return {
+        "status": "success",
+        "window_days": window_days,
+        "period_range": f"{window[0][0]}..{window[-1][0]}",
+        "days": len(window),
+        "complete_blocks": complete_blocks,
+        "own_daily": _rate(own_hits, own_total, POS_3_BASE),
+        "incoming_daily": _rate(inc_hits, inc_total, POS_3_BASE),
+        "pool_daily": _rate(pool_hits, pool_total, BALL_1_BASE),
+        "step5_pos": _rate(s5_pos[0], s5_pos[1], POS_3_BASE),
+        "step5_balls": _rate(s5_ball[0], s5_ball[1], BALL_1_BASE),
+        "step5_any_hit_blocks": s5_any,
+        "days_detail": day_rows,
+    }
+
+
+def _mc_step5_significance(
+    pts_list: List[Tuple[int, str, List[int]]],
+    draws: Dict[int, Set[int]],
+    recent_cycles: int = TOPK_RECENT_CYCLES,
+    n_sim: int = MC_SIMULATIONS,
+    seed: int = MC_SEED,
+) -> Dict[str, Any]:
+    """借鉴 3D 置换检验思想：固定真实遗留池、随机重摇开奖，检验近窗 s5 销账命中是否显著偏离随机。
+
+    null = 每次模拟摇出 20 个均匀随机号，统计全部监控三码的命中点位总数；
+    p 值为经验双尾 p = (1 + #{|null-mean| >= |real-mean|}) / (n_sim + 1)。
+    只做客观审计，不参与投票。
+    """
+    drawn_pts = [item for item in pts_list if item[0] in draws]
+    n_no = len(drawn_pts) // 5
+    if n_no < 1:
+        return {"status": "empty"}
+    start = max(0, n_no - max(1, recent_cycles))
+    cycles = [
+        drawn_pts[len(drawn_pts) - (n_no - i) * 5: len(drawn_pts) - (n_no - i - 1) * 5]
+        for i in range(start, n_no)
+    ]
+    all_masks: List[int] = []
+    real_hits = 0
+    n_pos = 0
+    for items in cycles:
+        ev = evaluate_cycle(items, draws)
+        residues, _caught, _freq = _s5_residue_pool(ev)
+        for r in residues:
+            m = 0
+            for b in r.get("balls", []):
+                m |= 1 << (b - 1)
+            all_masks.append(m)
+        real_hits += ev["steps"][4]["incoming_residual_opened_count"]
+        n_pos += len(residues)
+    if not all_masks or n_sim <= 0:
+        return {"status": "empty"}
+
+    rng = random.Random(seed)
+    null_totals: List[int] = []
+    for _ in range(n_sim):
+        drawn_mask = 0
+        for x in rng.sample(range(80), 20):
+            drawn_mask |= 1 << x
+        null_totals.append(sum(1 for m in all_masks if m & drawn_mask))
+    nm = sum(null_totals) / n_sim
+    nvar = sum((x - nm) ** 2 for x in null_totals) / n_sim
+    nsd = math.sqrt(nvar)
+    z = (real_hits - nm) / nsd if nsd > 1e-12 else 0.0
+    dev = abs(real_hits - nm)
+    exceed = sum(1 for x in null_totals if abs(x - nm) >= dev)
+    p_two = (1 + exceed) / (n_sim + 1)
+    if p_two < 0.05 and z > 2:
+        verdict = "显著偏热"
+    elif p_two < 0.10 and z > 1:
+        verdict = "弱显著偏热"
+    elif p_two < 0.05 and z < -2:
+        verdict = "显著偏冷"
+    else:
+        verdict = "≈随机"
+    return {
+        "status": "success",
+        "cycles": len(cycles),
+        "period_range": f"{cycles[0][0][0]}..{cycles[-1][-1][0]}" if cycles else "",
+        "monitored_positions": n_pos,
+        "real_hits": real_hits,
+        "real_rate": round(real_hits / n_pos, 4) if n_pos else 0.0,
+        "null_mean": round(nm, 2),
+        "null_std": round(nsd, 2),
+        "z": round(z, 3),
+        "p_two_sided": round(p_two, 4),
+        "n_sim": n_sim,
+        "seed": seed,
+        "verdict": verdict,
+        "note": "借鉴3D项目置换检验：固定遗留池、随机重摇开奖作 null 分布；只审计不投票。",
+    }
+
+
+def _topk_ladder(
+    pts_list: List[Tuple[int, str, List[int]]],
+    draws: Dict[int, Set[int]],
+    recent_cycles: int = TOPK_RECENT_CYCLES,
+    ks: Tuple[int, ...] = TOPK_LADDER,
+) -> Dict[str, Any]:
+    """借鉴 3D「成本-召回阶梯」：s5 遗留展开号码按遗留频次降序取 Top-k，实测单码精度与≥1中占比。"""
+    drawn_pts = [item for item in pts_list if item[0] in draws]
+    n_no = len(drawn_pts) // 5
+    if n_no < 1:
+        return {"status": "empty"}
+    start = max(0, n_no - max(1, recent_cycles))
+    cycles = [
+        drawn_pts[len(drawn_pts) - (n_no - i) * 5: len(drawn_pts) - (n_no - i - 1) * 5]
+        for i in range(start, n_no)
+    ]
+    agg = {k: [0, 0, 0] for k in ks}  # hits_k, stake_k(=k*周期数), any_hit_blocks
+    pool_caught_total = 0
+    for items in cycles:
+        ev = evaluate_cycle(items, draws)
+        _res, caught, freq = _s5_residue_pool(ev)
+        ranked = [b for b, _c in sorted(freq.items(), key=lambda x: (-x[1], x[0]))]
+        draw_set = set(ev["steps"][4]["draw_numbers"])
+        pool_caught_total += len(caught)
+        for k in ks:
+            topk = set(ranked[:k])
+            hk = len(topk & draw_set)
+            agg[k][0] += hk
+            agg[k][1] += k
+            agg[k][2] += 1 if hk > 0 else 0
+    n_cyc = len(cycles)
+    ladder = []
+    for k in ks:
+        hk, stake, anyc = agg[k]
+        prec = hk / stake if stake else 0.0
+        ladder.append({
+            "k": k,
+            "hit_balls": hk,
+            "stake": stake,
+            "precision": round(prec, 4),
+            "baseline": round(BALL_1_BASE, 4),
+            "lift": round(prec / BALL_1_BASE, 3) if prec else 0.0,
+            "any_hit_block_rate": round(anyc / n_cyc, 4) if n_cyc else 0.0,
+        })
+    return {
+        "status": "success",
+        "cycles": n_cyc,
+        "period_range": f"{cycles[0][0][0]}..{cycles[-1][-1][0]}" if cycles else "",
+        "ladder": ladder,
+        "avg_pool_caught_balls": round(pool_caught_total / n_cyc, 1) if n_cyc else 0.0,
+        "note": "借鉴3D成本-召回阶梯：Top-k 按遗留频次降序，k 越大覆盖越高但单码精度被稀释；只审计不投票。",
+    }
+
+
+def get_point_cycle5_summary(
+    recent_cycles: int = 10,
+    history_path: Optional[str] = None,
+    points_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """获取当前 5 期周期复盘追踪及多周期滚动验证总览。"""
+    draws = _load_draws_dict(history_path)
+    pts_list = _load_ordered_points(points_path)
+    if len(pts_list) < 5:
+        return {"status": "empty", "message": "daily_points 点位数据不足 5 期"}
+
+    # 最新活跃 5 期周期（以 daily_points 最新期为第 5 期，向前取连续 5 期）
+    latest_5 = pts_list[-5:]
+    latest_cycle = evaluate_cycle(latest_5, draws)
+
+    # 全部已开奖周期用于客观回测
+    drawn_pts = [item for item in pts_list if item[0] in draws]
+    n_non_overlap = len(drawn_pts) // 5
+    non_overlap_groups = [
+        drawn_pts[len(drawn_pts) - (n_non_overlap - i) * 5 : len(drawn_pts) - (n_non_overlap - i - 1) * 5]
+        for i in range(n_non_overlap)
+    ]
+    rolling_groups = [
+        drawn_pts[i : i + 5]
+        for i in range(max(0, len(drawn_pts) - 4))
+    ]
+
+    non_overlap_audit = _aggregate_cycles(non_overlap_groups, draws) if non_overlap_groups else {}
+    rolling_audit = _aggregate_cycles(rolling_groups, draws) if rolling_groups else {}
+
+    recent_list = []
+    for ev in reversed(non_overlap_audit.get("evaluated", [])[-recent_cycles:]):
+        s5 = ev["steps"][4]
+        recent_list.append({
+            "cycle_range": ev["cycle_range"],
+            "step1_unopened": ev["steps"][0]["own_unopened_count"],
+            "step2_cleared_s1": ev["steps"][1]["incoming_residual_opened_count"],
+            "step3_cleared_prev": ev["steps"][2]["incoming_residual_opened_count"],
+            "step4_cleared_prev": ev["steps"][3]["incoming_residual_opened_count"],
+            "step5_entering_residuals": s5["incoming_residual_count"],
+            "step5_residual_hits": s5["incoming_residual_opened_count"],
+            "step5_residual_hit_rate": s5["incoming_residual_hit_rate"],
+            "step5_ball_hits": len(s5["incoming_unique_ball_hits"]),
+            "step5_ball_total": s5["incoming_unique_balls_count"],
+            "step5_ball_hit_rate": s5["incoming_unique_ball_hit_rate"],
+            "unopened_after_step5": ev["unopened_after_cycle"],
+        })
+
+    # 精简返回值（不把 349 个 rolling 原始对象全传给前端）
+    non_overlap_summary = {k: v for k, v in non_overlap_audit.items() if k != "evaluated"}
+    rolling_summary = {k: v for k, v in rolling_audit.items() if k != "evaluated"}
+
+    pos_lift = non_overlap_summary.get("step5_residual_pos", {}).get("lift", 0.0)
+    ball_lift = non_overlap_summary.get("step5_residual_balls", {}).get("lift", 0.0)
+    verdict = (
+        f"经 {non_overlap_summary.get('cycles_count', 0)} 个不重叠周期与 {rolling_summary.get('cycles_count', 0)} 个滚动窗口实测："
+        f"第1~4期遗留未开出点位在第5期的点位级(三中一)命中率 Lift={pos_lift:.3f}x (基线58.35%)，"
+        f"展开单码命中率 Lift={ball_lift:.3f}x (基线25.00%)。"
+        + ("显著跑赢基线，可重点追踪第5期回补。" if pos_lift >= 1.08 else "接近随机理论基线，建议作为周期遗漏账本配合其他共振过滤使用，不宜盲目孤注一掷。")
+    )
+
+    # ---- 借鉴 3D分析-gemini 的三项只读审计（近窗热况 / MC置换检验 / Top-k 成本召回阶梯）----
+    recent24_audit = _recent_window_audit(pts_list, draws, RECENT_WINDOW_DAYS)
+    mc_audit = _mc_step5_significance(pts_list, draws, TOPK_RECENT_CYCLES, MC_SIMULATIONS, MC_SEED)
+    topk_audit = _topk_ladder(pts_list, draws, TOPK_RECENT_CYCLES, TOPK_LADDER)
+    if mc_audit.get("status") == "success":
+        verdict += (
+            f" 近24天窗口Lift={recent24_audit.get('incoming_daily', {}).get('lift', 0.0)}x；"
+            f"MC置换检验 z={mc_audit.get('z')} p={mc_audit.get('p_two_sided')}（{mc_audit.get('verdict')}）。"
+        )
+
+    return {
+        "status": "success",
+        "module_status": "observation",
+        "rule_note": "点位 P 邻域={P-1, P, P+1}∩[1,80]，开出任意1码即算该位置点位开出；只记账不投票。",
+        "latest_cycle": {k: v for k, v in latest_cycle.items() if k != "transitions"},
+        "non_overlapping_audit": non_overlap_summary,
+        "rolling_audit": rolling_summary,
+        "recent_cycles": recent_list,
+        "recent24_audit": recent24_audit,
+        "mc_significance": mc_audit,
+        "topk_ladder": topk_audit,
+        "verdict": verdict,
+    }

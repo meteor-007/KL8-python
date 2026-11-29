@@ -10,16 +10,16 @@
             观察期 · 只记账不投票
           </span>
           <span v-if="table10ShadowSummary && table10ShadowSummary.latest" class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">
-            最新期号: {{ table10ShadowSummary.latest.period }} ({{ table10ShadowSummary.latest.status }})
+            最新台账: {{ table10ShadowSummary.latest.period }} ({{ table10ShadowSummary.latest.status }})
           </span>
         </div>
         <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-          💡 大白话规则：记录表10（前三排行）里同一遗漏层中指标并列打平的「红字同数值」及左右交叉信号，自动对接开奖历史算胜率。严格只记账不投票，攒够 {{ table10ShadowSummary?.metrics?.graduation_target_periods || 15 }} 期纯净样本且 Lift ≥ {{ table10ShadowSummary?.metrics?.graduation_target_lift || 1.12 }}x 再评估转正。
+          💡 大白话规则：除了识别 Excel/App 台账，系统现在会自动按历史数据计算双口径「同数值(并列)」：① 口径A（图表10·总次数，对应 App 表10）；② 口径B（图表3·当前遗漏层命中次数，对应 309~317 复盘图）。严格只记账不投票。
         </p>
       </div>
       <div class="flex items-center gap-3">
         <button @click="fetchTable10ShadowSummary()" :disabled="table10ShadowLoading" class="cyber-btn cyber-btn-cyan text-xs !py-1.5">
-          🔄 刷新台账数据
+          🔄 刷新台账与重算
         </button>
       </div>
     </div>
@@ -28,43 +28,112 @@
   <!-- 4大核心指标卡片 -->
   <div v-if="table10ShadowSummary && table10ShadowSummary.metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
     <div class="glass-panel p-4 border-l-4 border-l-cyan-400">
-      <div class="text-xs text-slate-400">已收录 / 纯净对照期数</div>
+      <div class="text-xs text-slate-400">台账收录 / 纯净对照期数</div>
       <div class="text-2xl font-black text-cyan-300 mt-1">
         {{ table10ShadowSummary.metrics.total_periods }} <span class="text-xs font-normal text-slate-400">期</span>
         <span class="text-sm font-semibold text-emerald-300 ml-1">/ 纯净 {{ table10ShadowSummary.metrics.clean_periods }} 期</span>
       </div>
-      <div class="text-[11px] text-slate-500 mt-1">开奖前未涂红底的纯净样本才计入胜率</div>
+      <div class="text-[11px] text-slate-500 mt-1">开奖前未涂红底的纯净样本计入台账转正账</div>
     </div>
 
     <div class="glass-panel p-4 border-l-4 border-l-rose-400">
-      <div class="text-xs text-slate-400">纯净期红字(同数值)胜率</div>
+      <div class="text-xs text-slate-400">自动计算 · 近60期样本外(图表3同数值)</div>
       <div class="text-2xl font-black text-rose-300 mt-1">
-        {{ ((table10ShadowSummary.metrics.clean_rf_hit_rate || 0) * 100).toFixed(1) }}%
-        <span class="text-xs font-mono text-amber-300 ml-1">Lift {{ (table10ShadowSummary.metrics.clean_rf_lift || 0).toFixed(2) }}x</span>
+        {{ ((table10ShadowSummary.oos_audit?.windows?.['60']?.chart3_rf?.hit_rate || 0) * 100).toFixed(1) }}%
+        <span class="text-xs font-mono text-amber-300 ml-1">Lift {{ (table10ShadowSummary.oos_audit?.windows?.['60']?.chart3_rf?.lift || 0).toFixed(2) }}x</span>
       </div>
       <div class="text-[11px] text-slate-500 mt-1">
-        红字 {{ table10ShadowSummary.metrics.clean_rf_hits }}/{{ table10ShadowSummary.metrics.clean_rf_total }} vs 黑字 {{ table10ShadowSummary.metrics.clean_blk_hits }}/{{ table10ShadowSummary.metrics.clean_blk_total }} ({{ ((table10ShadowSummary.metrics.clean_blk_hit_rate || 0) * 100).toFixed(1) }}%)
+        同数值 {{ table10ShadowSummary.oos_audit?.windows?.['60']?.chart3_rf?.hits || 0 }}/{{ table10ShadowSummary.oos_audit?.windows?.['60']?.chart3_rf?.total || 0 }} vs 非同数值 {{ ((table10ShadowSummary.oos_audit?.windows?.['60']?.chart3_blk?.hit_rate || 0) * 100).toFixed(1) }}%
       </div>
     </div>
 
     <div class="glass-panel p-4 border-l-4 border-l-amber-400">
-      <div class="text-xs text-slate-400">转正门槛进度</div>
+      <div class="text-xs text-slate-400">手工台账转正进度</div>
       <div class="text-2xl font-black text-amber-300 mt-1">
         {{ table10ShadowSummary.metrics.clean_periods }} / {{ table10ShadowSummary.metrics.graduation_target_periods }}
         <span class="text-xs font-normal text-slate-400">期</span>
       </div>
       <div class="text-[11px] text-slate-500 mt-1">
-        {{ table10ShadowSummary.metrics.ready_to_graduate ? '✅ 已达转正门槛，可评估开通投票权' : '⏳ 观察攒样本中（暂不参与主系统投票）' }}
+        {{ table10ShadowSummary.metrics.ready_to_graduate ? '✅ 已达转正门槛' : '⏳ 观察期记账中（不参与主系统投票）' }}
       </div>
     </div>
 
     <div class="glass-panel p-4 border-l-4 border-l-emerald-400">
-      <div class="text-xs text-slate-400">最新期左右交叉 / 点位共振</div>
+      <div class="text-xs text-slate-400">最新目标期 · 双口径自动同数值</div>
       <div class="text-2xl font-black text-emerald-300 mt-1">
-        {{ table10ShadowSummary.latest?.cross_overlap?.length || 0 }} <span class="text-xs font-normal text-slate-400">交叉</span>
-        <span class="text-sm font-semibold text-cyan-300 ml-1">/ {{ table10ShadowSummary.latest?.double_resonance?.length || 0 }} 共振</span>
+        {{ table10ShadowSummary.computed_target?.chart10?.rf_count || 0 }} <span class="text-xs font-normal text-slate-400">表10</span>
+        <span class="text-sm font-semibold text-rose-300 ml-1">/ {{ table10ShadowSummary.computed_target?.chart3?.rf_count || 0 }} 图表3</span>
       </div>
-      <div class="text-[11px] text-slate-500 mt-1">左右榜单同时上榜 + 点位图匹配</div>
+      <div class="text-[11px] text-slate-500 mt-1">目标期 {{ table10ShadowSummary.computed_target?.full_period || '--' }} 自动算出</div>
+    </div>
+  </div>
+
+  <!-- 自动计算目标期双口径同数值 + 30/60/120 OOS 回测 -->
+  <div v-if="table10ShadowSummary && table10ShadowSummary.computed_target" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="glass-panel p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-100">🧮 自动计算当期同数值（{{ table10ShadowSummary.computed_target.full_period }}）</h3>
+        <span class="text-[11px] font-mono text-slate-400">基于 {{ table10ShadowSummary.computed_target.base_draws_count }} 期历史</span>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="bg-slate-900/60 border border-slate-700/60 rounded-lg p-3">
+          <div class="text-amber-300 font-bold mb-1">📌 口径A：App表10（按历史总出号次数 Hits 并列）</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span v-for="n in (table10ShadowSummary.computed_target.chart10?.rf_numbers || [])" :key="'c10rf-'+n"
+                  class="px-2 py-0.5 rounded font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              {{ String(n).padStart(2, '0') }}
+            </span>
+            <span v-if="!(table10ShadowSummary.computed_target.chart10?.rf_numbers || []).length" class="text-slate-500">本期无并列</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-700/60 rounded-lg p-3">
+          <div class="text-rose-300 font-bold mb-1">🔥 口径B：图表3（同遗漏层历史出号次数并列 · 同309~317）</div>
+          <div class="flex flex-wrap gap-1.5 mb-2">
+            <span v-for="n in (table10ShadowSummary.computed_target.chart3?.rf_numbers || [])" :key="'c3rf-'+n"
+                  class="px-2 py-0.5 rounded font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+              {{ String(n).padStart(2, '0') }}
+            </span>
+          </div>
+          <div class="text-[11px] text-slate-400">
+            ∩ 今日点位共振：<span class="font-mono text-emerald-300 font-bold">{{ (table10ShadowSummary.computed_target.chart3?.rf_point_resonance || []).map(x => String(x).padStart(2, '0')).join(' ') || '无' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-panel p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-100">📊 历史无泄露样本外滚动实测 (OOS Audit)</h3>
+        <span class="text-[11px] text-slate-400">随机基线 25.0%</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="py-1.5 px-2">窗口</th>
+              <th class="py-1.5 px-2">图表3 同数值</th>
+              <th class="py-1.5 px-2">图表3 黑字</th>
+              <th class="py-1.5 px-2">图表10 同数值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="w in ['30', '60', '120']" :key="'oos-'+w" class="border-b border-slate-800/70">
+              <td class="py-2 px-2 font-mono text-cyan-300">近{{ w }}期</td>
+              <td class="py-2 px-2 font-mono text-rose-300 font-bold" v-if="table10ShadowSummary.oos_audit?.windows?.[w]">
+                {{ (table10ShadowSummary.oos_audit.windows[w].chart3_rf.hit_rate * 100).toFixed(1) }}%
+                <span class="text-amber-300">({{ table10ShadowSummary.oos_audit.windows[w].chart3_rf.lift.toFixed(2) }}x)</span>
+              </td>
+              <td class="py-2 px-2 font-mono text-slate-400" v-if="table10ShadowSummary.oos_audit?.windows?.[w]">
+                {{ (table10ShadowSummary.oos_audit.windows[w].chart3_blk.hit_rate * 100).toFixed(1) }}%
+              </td>
+              <td class="py-2 px-2 font-mono text-slate-300" v-if="table10ShadowSummary.oos_audit?.windows?.[w]">
+                {{ (table10ShadowSummary.oos_audit.windows[w].chart10_rf.hit_rate * 100).toFixed(1) }}%
+                <span class="text-slate-400">({{ table10ShadowSummary.oos_audit.windows[w].chart10_rf.lift.toFixed(2) }}x)</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -73,7 +142,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         <span class="text-lg">🔍</span>
-        <h3 class="text-sm font-bold text-slate-100">逐期表10矩阵明细与同数值标红对照</h3>
+        <h3 class="text-sm font-bold text-slate-100">逐期表10矩阵明细与自动补算同数值对照</h3>
       </div>
       <div class="flex items-center gap-2">
         <span class="text-xs text-slate-400">切换期号：</span>
@@ -90,14 +159,16 @@
     <div v-if="table10ShadowDetail && table10ShadowDetail.status === 'success'" class="space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
         <div class="bg-slate-900/60 border border-slate-700/60 rounded-lg p-3">
-          <div class="text-rose-300 font-bold mb-1.5">🔴 红字(同数值)池</div>
+          <div class="text-rose-300 font-bold mb-1.5">🔴 红字 / 计算同数值池</div>
           <div class="flex flex-wrap gap-1.5">
-            <span v-for="n in (selectedTable10PeriodSummary?.rf_numbers || [])" :key="'rf-'+n"
+            <span v-for="n in (selectedTable10PeriodSummary?.rf_numbers?.length ? selectedTable10PeriodSummary.rf_numbers : (selectedTable10PeriodSummary?.computed_chart10_rf || []))" :key="'rf-'+n"
                   class="px-2 py-0.5 rounded font-mono font-bold border"
                   :class="(selectedTable10PeriodSummary?.rf_hit_numbers || []).includes(n) ? 'bg-red-600/80 text-white border-red-400' : 'bg-rose-500/15 text-rose-300 border-rose-500/40'">
               {{ String(n).padStart(2, '0') }}
             </span>
-            <span v-if="!(selectedTable10PeriodSummary?.rf_numbers || []).length" class="text-slate-500">本期为App点位图或未标红字</span>
+          </div>
+          <div v-if="selectedTable10PeriodSummary?.computed_chart3_rf?.length" class="text-[11px] text-slate-400 mt-1.5">
+            图表3同数值：<span class="font-mono text-rose-300">{{ selectedTable10PeriodSummary.computed_chart3_rf.map(x => String(x).padStart(2, '0')).join(' ') }}</span>
           </div>
         </div>
 
@@ -143,11 +214,11 @@
                         class="px-2 py-0.5 rounded font-mono border text-[11px]"
                         :class="{
                           'bg-red-600 text-white border-red-400 font-bold': it.is_hit || it.mark_bg === '开奖红底',
-                          'bg-pink-500/25 text-pink-200 border-pink-400/50': !(it.is_hit || it.mark_bg === '开奖红底') && it.mark_bg === '点位',
-                          'bg-rose-500/15 text-rose-400 border-rose-500/50 font-bold': !(it.is_hit || it.mark_bg === '开奖红底') && it.is_red_font,
-                          'bg-slate-800/80 text-slate-300 border-slate-700': !(it.is_hit || it.mark_bg === '开奖红底') && !it.is_red_font && it.mark_bg !== '点位'
+                          'bg-rose-500/20 text-rose-300 border-rose-400 font-bold': !(it.is_hit || it.mark_bg === '开奖红底') && (it.is_red_font || it.is_computed_c10_tie),
+                          'bg-pink-500/25 text-pink-200 border-pink-400/50': !(it.is_hit || it.mark_bg === '开奖红底') && !(it.is_red_font || it.is_computed_c10_tie) && it.mark_bg === '点位',
+                          'bg-slate-800/80 text-slate-300 border-slate-700': !(it.is_hit || it.mark_bg === '开奖红底') && !(it.is_red_font || it.is_computed_c10_tie) && it.mark_bg !== '点位'
                         }">
-                    {{ it.raw_text }}<span v-if="it.is_hit" class="ml-0.5 text-[10px]">✓</span>
+                    {{ it.raw_text }}<span v-if="it.is_computed_c10_tie && !it.is_red_font" class="ml-0.5 text-[9px] text-amber-300">≡</span><span v-if="it.is_hit" class="ml-0.5 text-[10px]">✓</span>
                   </span>
                 </div>
               </td>
@@ -157,11 +228,11 @@
                         class="px-2 py-0.5 rounded font-mono border text-[11px]"
                         :class="{
                           'bg-red-600 text-white border-red-400 font-bold': it.is_hit || it.mark_bg === '开奖红底',
-                          'bg-pink-500/25 text-pink-200 border-pink-400/50': !(it.is_hit || it.mark_bg === '开奖红底') && it.mark_bg === '点位',
-                          'bg-rose-500/15 text-rose-400 border-rose-500/50 font-bold': !(it.is_hit || it.mark_bg === '开奖红底') && it.is_red_font,
-                          'bg-slate-800/80 text-slate-300 border-slate-700': !(it.is_hit || it.mark_bg === '开奖红底') && !it.is_red_font && it.mark_bg !== '点位'
+                          'bg-rose-500/20 text-rose-300 border-rose-400 font-bold': !(it.is_hit || it.mark_bg === '开奖红底') && (it.is_red_font || it.is_computed_c10_tie),
+                          'bg-pink-500/25 text-pink-200 border-pink-400/50': !(it.is_hit || it.mark_bg === '开奖红底') && !(it.is_red_font || it.is_computed_c10_tie) && it.mark_bg === '点位',
+                          'bg-slate-800/80 text-slate-300 border-slate-700': !(it.is_hit || it.mark_bg === '开奖红底') && !(it.is_red_font || it.is_computed_c10_tie) && it.mark_bg !== '点位'
                         }">
-                    {{ it.raw_text }}<span v-if="it.is_hit" class="ml-0.5 text-[10px]">✓</span>
+                    {{ it.raw_text }}<span v-if="it.is_computed_c10_tie && !it.is_red_font" class="ml-0.5 text-[9px] text-amber-300">≡</span><span v-if="it.is_hit" class="ml-0.5 text-[10px]">✓</span>
                   </span>
                 </div>
               </td>
@@ -185,10 +256,9 @@
             <th class="py-2 px-2">期号</th>
             <th class="py-2 px-2">状态</th>
             <th class="py-2 px-2">数据源</th>
-            <th class="py-2 px-2 text-center">可见红字(同数值)</th>
-            <th class="py-2 px-2 text-center">红字命中</th>
-            <th class="py-2 px-2 text-center">可见黑字</th>
-            <th class="py-2 px-2 text-center">黑字命中</th>
+            <th class="py-2 px-2 text-center">台账红字</th>
+            <th class="py-2 px-2 text-center">计算表10/图表3同数值</th>
+            <th class="py-2 px-2 text-center">纯净红字命中</th>
             <th class="py-2 px-2 text-center">表10总命中</th>
             <th class="py-2 px-2">操作</th>
           </tr>
@@ -204,17 +274,12 @@
             </td>
             <td class="py-2 px-2 text-slate-400">{{ p.source }}</td>
             <td class="py-2 px-2 text-center font-mono text-rose-300">{{ p.rf_count }}</td>
+            <td class="py-2 px-2 text-center font-mono text-amber-300">
+              {{ (p.computed_chart10_rf || []).length }} / {{ (p.computed_chart3_rf || []).length }}
+            </td>
             <td class="py-2 px-2 text-center font-mono">
               <span v-if="p.is_clean_pre_draw && p.rf_count > 0" class="text-rose-300 font-bold">
                 {{ p.rf_hits }}/{{ p.rf_count }} ({{ (p.rf_hit_rate*100).toFixed(1) }}%)
-              </span>
-              <span v-else-if="p.has_red_bg_mask" class="text-slate-500">红底遮盖</span>
-              <span v-else class="text-slate-500">--</span>
-            </td>
-            <td class="py-2 px-2 text-center font-mono text-slate-300">{{ p.blk_count }}</td>
-            <td class="py-2 px-2 text-center font-mono">
-              <span v-if="p.is_clean_pre_draw && p.blk_count > 0" class="text-slate-300">
-                {{ p.blk_hits }}/{{ p.blk_count }} ({{ (p.blk_hit_rate*100).toFixed(1) }}%)
               </span>
               <span v-else-if="p.has_red_bg_mask" class="text-slate-500">红底遮盖</span>
               <span v-else class="text-slate-500">--</span>

@@ -167,6 +167,11 @@ MODULE_SEED: Dict[str, Dict[str, Any]] = {
         "decree": {"status": "observation", "date": "2026-11-28",
                    "reason": "K线5期蜡烛形态+反向毒药信号排雷辅助PairSelector"},
     },
+    "point_cycle5": {
+        "name": "5期点位周期遗留追踪", "cohort": "registered", "lane": "daily",
+        "decree": {"status": "observation", "date": "2026-11-28",
+                   "reason": "按每5期点位周期追踪±1邻域未开出遗留位置与第5期回补滚动验证，只记账不投票"},
+    },
     "aggregation": {
         "name": "子系统汇总陈列", "cohort": "legacy", "lane": "daily",
         "decree": {"status": "votable", "date": "2026-09-15",

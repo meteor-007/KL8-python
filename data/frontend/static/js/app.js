@@ -333,6 +333,8 @@ const App = {
         fetchJingleReview(jingleReviewPeriods.value);
       } else if (key === 'table10_shadow_cockpit') {
         fetchTable10ShadowSummary();
+      } else if (key === 'point_cycle5_cockpit') {
+        fetchPointCycle5Summary();
       } else if (key === 'kline_pick2_cockpit') {
         fetchKlinePick2Summary();
       } else if (key === 'follow_cockpit') {
@@ -3963,6 +3965,23 @@ const App = {
       }
     };
 
+    // 5期点位周期遗留追踪
+    const pointCycle5Summary = ref(null);
+    const pointCycle5Loading = ref(false);
+    const fetchPointCycle5Summary = async (cycles = 10) => {
+      pointCycle5Loading.value = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/point-cycle5/summary?cycles=${cycles}`);
+        if (res.ok) {
+          pointCycle5Summary.value = await res.json();
+        }
+      } catch (e) {
+        console.error('获取5期点位周期数据失败', e);
+      } finally {
+        pointCycle5Loading.value = false;
+      }
+    };
+
     // 选二 K 线形态与反向排雷引擎
     const klinePick2Summary = ref(null);
     const klinePick2Chart = ref(null);
@@ -4659,6 +4678,10 @@ const App = {
       selectedTable10PeriodSummary,
       fetchTable10ShadowSummary,
       fetchTable10ShadowDetail,
+      // 5期点位周期遗留追踪
+      pointCycle5Summary,
+      pointCycle5Loading,
+      fetchPointCycle5Summary,
       // 选二 K 线形态与反向排雷
       klinePick2Summary,
       klinePick2Chart,

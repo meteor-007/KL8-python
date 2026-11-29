@@ -826,19 +826,33 @@ class FullReportEngine:
                     if t10.get("status") == "success" and t10.get("latest"):
                         lat = t10["latest"]
                         met = t10["metrics"]
+                        ct = t10.get("computed_target") or {}
+                        oos_t10 = t10.get("oos_audit", {}).get("windows", {})
                         f.write("### 4.7. 🔭 表10「同数值」影子观察台账 (只记账不投票)\n\n")
-                        f.write("> **老派操盘手大白话提示**：记录表10（前三排行）里并列同数值（红字）与左右交叉信号，严格只记账不投票，攒够样本再决定是否转正。\n\n")
+                        f.write("> **老派操盘手大白话提示**：自动基于开奖历史计算双口径「同数值(并列)」——口径A（图表10·总次数，对应App表10）与口径B（图表3·当前遗漏层命中次数，对应309~317复盘图），严格只记账不投票。\n\n")
                         f.write(f"- **当前台账期号**：`{lat['period']}` ({lat['status']} · {lat['source']})\n")
                         if lat.get("rf_numbers"):
-                            f.write(f"- **🔴 同数值(红字)池**：`{' '.join(f'{x:02d}' for x in lat['rf_numbers'])}`\n")
+                            f.write(f"- **🔴 台账红字(同数值)池**：`{' '.join(f'{x:02d}' for x in lat['rf_numbers'])}`\n")
+                        if ct.get("chart10", {}).get("rf_numbers"):
+                            c10_str = " ".join(f"{x:02d}" for x in ct["chart10"]["rf_numbers"])
+                            f.write(f"- **📌 自动计算·口径A(图表10表10同数值)**：`{c10_str}`\n")
+                        if ct.get("chart3", {}).get("rf_numbers"):
+                            c3_str = " ".join(f"{x:02d}" for x in ct["chart3"]["rf_numbers"])
+                            c3_pt = " ".join(f"{x:02d}" for x in ct["chart3"].get("rf_point_resonance", [])) or "无"
+                            f.write(f"- **🔥 自动计算·口径B(图表3遗漏层同数值)**：`{c3_str}`（∩ 今日点位：`{c3_pt}`）\n")
                         if lat.get("cross_overlap"):
                             f.write(f"- **🔀 左右榜单交叉号**：`{' '.join(f'{x:02d}' for x in lat['cross_overlap'])}`\n")
                         if lat.get("double_resonance"):
                             f.write(f"- **⚡ 交叉/同数值 × 点位共振**：`{' '.join(f'{x:02d}' for x in lat['double_resonance'])}`\n")
+                        if oos_t10.get("60"):
+                            w60 = oos_t10["60"]["chart3_rf"]
+                            b60 = oos_t10["60"]["chart3_blk"]
+                            f.write(
+                                f"- **📊 近60期自动样本外回测(图表3)**：同数值 `{w60['hits']}/{w60['total']}` (`{w60['hit_rate']*100:.1f}%`, Lift=`{w60['lift']:.2f}x`) "
+                                f"vs 黑字 `{b60['hits']}/{b60['total']}` (`{b60['hit_rate']*100:.1f}%`)\n"
+                            )
                         f.write(
-                            f"- **📊 累计纯净期胜率**：已收录 `{met['total_periods']}` 期（纯净开奖前 `{met['clean_periods']}/{met['graduation_target_periods']}` 期）"
-                            f"｜红字同数值 `{met['clean_rf_hits']}/{met['clean_rf_total']}` (`{met['clean_rf_hit_rate']*100:.1f}%`, Lift=`{met['clean_rf_lift']:.2f}x`) "
-                            f"vs 黑字 `{met['clean_blk_hits']}/{met['clean_blk_total']}` (`{met['clean_blk_hit_rate']*100:.1f}%`)\n\n"
+                            f"- **📒 手工台账纯净期累计**：已收录 `{met['total_periods']}` 期（纯净开奖前 `{met['clean_periods']}/{met['graduation_target_periods']}` 期）\n\n"
                         )
                 except Exception as t10e:
                     logger.warning(f"表10同数值影子观察模块报告输出异常: {t10e}")
@@ -867,6 +881,61 @@ class FullReportEngine:
                         )
                 except Exception as kle:
                     logger.warning(f"选二K线形态模块报告输出异常: {kle}")
+
+                # 4.9 5期点位周期遗留追踪与滚动验证
+                try:
+                    from backend.modules.point_cycle5.cycle5_engine import get_point_cycle5_summary as _get_pc5
+                    pc5 = _get_pc5(recent_cycles=10)
+                    if pc5.get("status") == "success":
+                        lc = pc5["latest_cycle"]
+                        s5 = lc["steps"][-1]
+                        noa = pc5["non_overlapping_audit"]
+                        rla = pc5["rolling_audit"]
+                        f.write("### 4.9. 🔁 5期点位周期遗留追踪与滚动验证 (Point Cycle-5)\n\n")
+                        f.write(f"> **老派操盘手大白话提示**：{pc5['verdict']}\n\n")
+                        f.write(f"- **当前活跃 5 期周期**：`{lc['cycle_range']}`（第5期 `{s5['period']}` {'已开奖' if s5['is_drawn'] else '待开奖'}）\n")
+                        if not s5["is_drawn"]:
+                            res_str = " ".join(f"第{r['origin_step']}期位{r['pos_idx']}·{r['point']:02d}" for r in s5.get("incoming_residuals", []))
+                            pool_str = " ".join(f"{x:02d}" for x in s5.get("incoming_unique_balls", []))
+                            f.write(f"- **⏳ 进入第5期未开出遗留位置 ({s5['incoming_residual_count']}个)**：`{res_str or '已清零'}`\n")
+                            f.write(f"- **📦 遗留展开去重号码池 ({s5['incoming_unique_balls_count']}码)**：`{pool_str or '无'}`\n")
+                        pos5 = noa.get("step5_residual_pos", {})
+                        bal5 = noa.get("step5_residual_balls", {})
+                        rpos5 = rla.get("step5_residual_pos", {})
+                        f.write(
+                            f"- **📊 {noa.get('cycles_count', 0)}个完整周期第5期收官**：点位级(三中一) `{pos5.get('hits',0)}/{pos5.get('total',0)}` (`{pos5.get('hit_rate',0)*100:.1f}%`, Lift=`{pos5.get('lift',0):.3f}x`) "
+                            f"｜ 单码 `{bal5.get('hits',0)}/{bal5.get('total',0)}` (`{bal5.get('hit_rate',0)*100:.1f}%`, Lift=`{bal5.get('lift',0):.3f}x`) "
+                            f"｜ {rla.get('cycles_count',0)}个滚动窗Lift=`{rpos5.get('lift',0):.3f}x`\n\n"
+                        )
+                        # 借鉴3D分析-gemini：近24天窗口审计 + MC置换检验 + Top-k 成本召回阶梯
+                        r24 = pc5.get("recent24_audit", {})
+                        mc = pc5.get("mc_significance", {})
+                        tk = pc5.get("topk_ladder", {})
+                        if r24.get("status") == "success" and r24.get("days"):
+                            inc24 = r24.get("incoming_daily", {})
+                            own24 = r24.get("own_daily", {})
+                            f.write(
+                                f"- **🪟 近{r24.get('window_days', 24)}天窗口(`{r24.get('period_range','')}`)审计**：当日点位 `{own24.get('hits',0)}/{own24.get('total',0)}` (Lift=`{own24.get('lift',0)}x`) "
+                                f"｜ 遗留销账 `{inc24.get('hits',0)}/{inc24.get('total',0)}` (Lift=`{inc24.get('lift',0)}x`) "
+                                f"｜ 号码池 `{r24.get('pool_daily',{}).get('hits',0)}/{r24.get('pool_daily',{}).get('total',0)}` (Lift=`{r24.get('pool_daily',{}).get('lift',0)}x`) "
+                                f"｜ {r24.get('complete_blocks',0)}个完整块s5销账 `{r24.get('step5_pos',{}).get('hits',0)}/{r24.get('step5_pos',{}).get('total',0)}`\n"
+                            )
+                        if mc.get("status") == "success":
+                            f.write(
+                                f"- **🧪 MC置换检验(近{mc.get('cycles',0)}块, 固定遗留池×随机开奖{mc.get('n_sim',0)}次)**：实测 `{mc.get('real_hits',0)}/{mc.get('monitored_positions',0)}` vs null `{mc.get('null_mean',0)}±{mc.get('null_std',0)}` "
+                                f"｜ z=`{mc.get('z',0)}` 双尾p=`{mc.get('p_two_sided',1)}` → **{mc.get('verdict','')}**\n"
+                            )
+                        if tk.get("status") == "success" and tk.get("ladder"):
+                            lad = " ｜ ".join(
+                                f"Top{x['k']}:`{x['hit_balls']}/{x['stake']}`(Lift=`{x['lift']}x`,≥1中`{x['any_hit_block_rate']*100:.0f}%`)"
+                                for x in tk["ladder"]
+                            )
+                            f.write(
+                                f"- **💰 Top-k 成本召回阶梯(近{tk.get('cycles',0)}块s5遗留池,按遗留频次排序)**：{lad} "
+                                f"｜ 全池平均被命中 `{tk.get('avg_pool_caught_balls',0)}`码/块\n\n"
+                            )
+                except Exception as pc5e:
+                    logger.warning(f"5期点位周期模块报告输出异常: {pc5e}")
 
                 f.write(f"### 5. 首席战略官特供 · Hidden Energy 5\n")
                 f.write(f"- **共振逻辑**：`{b3_info['logic']}`\n")
