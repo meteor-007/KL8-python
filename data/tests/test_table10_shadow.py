@@ -43,8 +43,13 @@ class TestTable10Shadow(unittest.TestCase):
 
         detail_318 = get_period_detail(318)
         self.assertEqual(detail_318["status"], "success")
-        self.assertFalse(detail_318["is_drawn"])
+        self.assertTrue(detail_318["is_drawn"])
         self.assertTrue(len(detail_318["matrix"]) > 0)
+
+        detail_320 = get_period_detail(320)
+        self.assertEqual(detail_320["status"], "success")
+        self.assertFalse(detail_320["is_drawn"])
+        self.assertTrue(len(detail_320["matrix"]) > 0)
 
         detail_317 = get_period_detail(317)
         self.assertEqual(detail_317["status"], "success")
