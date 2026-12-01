@@ -783,6 +783,34 @@ def task398_tri_high():
         warn(f"三高×点位推演异常: {e}")
 
 # ══════════════════════════════════════════════════════════
+# SECTION 3.985: 统一决策脑 (研究舱旁证)
+# ══════════════════════════════════════════════════════════
+def task3985_unified_brain():
+    """统一决策脑每日推演 (研究舱旁证, 只出参考号, 不参与投票汇总)。
+
+    2026-12-01 补挂: 这个模块此前完全没进主流水线, 产物长期停在旧期,
+    研报研究舱表和缺口清单天天报「产物目标期=缺失」。这里按注册表判决决定
+    跑不跑; 失败只告警不阻断 —— 它是旁证模块, 不值得拖垮主流程。
+    """
+    banner('任务3.985：🧠 统一决策脑 (研究舱旁证 · 80维物理势能)', 'cyan')
+    if not module_active('unified_brain'):
+        info('统一决策脑 已退役，跳过推演')
+        return False
+    script = os.path.join(_BACKEND_DIR, 'modules', 'legacy', 'unified_brain', 'run_daily.py')
+    try:
+        if not os.path.exists(script):
+            warn(f'统一决策脑 脚本缺失: {script}')
+            return False
+        if not run_py(script):
+            warn('统一决策脑 推演返回非零退出 (不阻断主流程)')
+            return False
+        ok('统一决策脑 推演完成 (研究舱旁证, 不入票数汇总)')
+        return True
+    except Exception as e:
+        warn(f'统一决策脑 推演异常: {e}')
+        return False
+
+# ══════════════════════════════════════════════════════════
 # SECTION 3.991: 三维交集共识 / 一胆拖三盾 (此前无人调用, 产物长期缺当期)
 # ══════════════════════════════════════════════════════════
 def task3991_straddle_spear():
@@ -1146,6 +1174,7 @@ if __name__ == '__main__':
         task396_prime_tail()
         task397_psychological_game()
         task398_tri_high()
+        task3985_unified_brain()
         if module_active('error_correction'):
             task399_error_correction()
         task3991_straddle_spear()
