@@ -210,7 +210,17 @@
   · 报告位置：storage/reports/（**data/ 根目录不再存放日报**）
   · 运行日志：storage/logs/（根目录 logs/ 会被自动归位到这里）
   · 提交推送：流水线结尾「任务7」自动把当日变更提交并推到 origin
-        git push 不通时（github.com:443 被墙）自动改走 api.github.com 兜底
+        推送走 **SSH（Deploy Key）**，不走 HTTPS —— github.com:443 被墙时 SSH 22 端口照样能推。
+        本次配置（2026-12-03）：
+          · remote: git@github.com:meteor-007/KL8-python.git
+          · 私钥  : C:/Users/Administrator/.ssh/id_ed25519_kl8（无口令，仅本仓库可用）
+          · 生效方式: git config core.sshCommand "ssh -i C:/Users/Administrator/.ssh/id_ed25519_kl8 -o IdentitiesOnly=yes"
+          · 验证  : ssh -i .../id_ed25519_kl8 -T git@github.com → Hi meteor-007/KL8-python!
+        撤销/换机：
+          · GitHub → 仓库 Settings → Deploy keys → 删除 kl8-python-windows-deploy
+          · 本机 → 删除 ~/.ssh/id_ed25519_kl8 与 .pub，然后把 core.sshCommand 取消
+        注意: auto_git_sync 里的 api.github.com 兜底依赖 `gh` CLI，本机没装 = 该兜底无效，
+        所以**不要再依赖它**；SSH 才是主通道。
         关闭方式：AUTO_GIT_SYNC=0（全跳过） / AUTO_GIT_PUSH=0（只提交不推）
         默认是**开**（不设环境变量就是提交+推送），日志里会打 commit sha；
         如果看到「跳过: AUTO_GIT_SYNC=0」，说明是别的入口（Web/看板）带了这个变量，
