@@ -1,50 +1,50 @@
 {
-  "target_period": "2026322",
-  "based_on_period": "2026321",
-  "total_draws": 2142,
-  "date": "2026-12-01",
+  "target_period": "2026323",
+  "based_on_period": "2026322",
+  "total_draws": 2143,
+  "date": "2026-12-02",
   "top3_gold": [
-    2,
     29,
-    41
+    41,
+    67
   ],
   "tail_entropy_analysis": {
-    "period": "2026321",
-    "date": "2026-12-01",
-    "shannon_entropy": 3.3172,
+    "period": "2026322",
+    "date": "2026-12-02",
+    "shannon_entropy": 3.3161,
     "max_entropy": 3.3219,
-    "entropy_ratio_pct": 99.9,
+    "entropy_ratio_pct": 99.8,
     "entropy_state": "极度发散 (大白话：大盘均衡分布，各尾数雨露均沾)",
-    "prime_tail_count": 7,
+    "prime_tail_count": 8,
     "composite_tail_count": 9,
-    "mixed_tail_count": 4,
+    "mixed_tail_count": 3,
     "tail_details": [
       {
         "tail": 0,
-        "current_count": 4,
-        "period_n_freq": 86,
+        "current_count": 1,
+        "period_n_freq": 84,
         "omission": 0,
         "attribute": "合数专属尾 (0/4/6/8)",
         "badge": "COMPOSITE",
-        "status": "当期过热 (防高位回调)"
+        "status": "偏冷待命"
       },
       {
         "tail": 1,
-        "current_count": 5,
-        "period_n_freq": 97,
+        "current_count": 2,
+        "period_n_freq": 96,
         "omission": 0,
         "attribute": "质数专属尾 (1/3/7/9)",
         "badge": "PRIME",
-        "status": "当期过热 (防高位回调)"
+        "status": "温热活跃"
       },
       {
         "tail": 2,
-        "current_count": 1,
+        "current_count": 2,
         "period_n_freq": 90,
         "omission": 0,
         "attribute": "双属性尾 (含质数02)",
         "badge": "MIXED_02",
-        "status": "偏冷待命"
+        "status": "温热活跃"
       },
       {
         "tail": 3,
@@ -57,71 +57,71 @@
       },
       {
         "tail": 4,
-        "current_count": 2,
-        "period_n_freq": 95,
-        "omission": 0,
-        "attribute": "合数专属尾 (0/4/6/8)",
-        "badge": "COMPOSITE",
-        "status": "温热活跃"
-      },
-      {
-        "tail": 5,
-        "current_count": 3,
-        "period_n_freq": 112,
-        "omission": 0,
-        "attribute": "双属性尾 (含质数05)",
-        "badge": "MIXED_05",
-        "status": "温热活跃"
-      },
-      {
-        "tail": 6,
-        "current_count": 0,
-        "period_n_freq": 97,
-        "omission": 1,
-        "attribute": "合数专属尾 (0/4/6/8)",
-        "badge": "COMPOSITE",
-        "status": "当期全灭 (防强反弹)"
-      },
-      {
-        "tail": 7,
         "current_count": 1,
-        "period_n_freq": 106,
+        "period_n_freq": 94,
         "omission": 0,
-        "attribute": "质数专属尾 (1/3/7/9)",
-        "badge": "PRIME",
+        "attribute": "合数专属尾 (0/4/6/8)",
+        "badge": "COMPOSITE",
         "status": "偏冷待命"
       },
       {
-        "tail": 8,
+        "tail": 5,
+        "current_count": 1,
+        "period_n_freq": 113,
+        "omission": 0,
+        "attribute": "双属性尾 (含质数05)",
+        "badge": "MIXED_05",
+        "status": "偏冷待命"
+      },
+      {
+        "tail": 6,
         "current_count": 3,
-        "period_n_freq": 110,
+        "period_n_freq": 98,
         "omission": 0,
         "attribute": "合数专属尾 (0/4/6/8)",
         "badge": "COMPOSITE",
         "status": "温热活跃"
       },
       {
-        "tail": 9,
-        "current_count": 0,
-        "period_n_freq": 102,
-        "omission": 2,
+        "tail": 7,
+        "current_count": 2,
+        "period_n_freq": 104,
+        "omission": 0,
         "attribute": "质数专属尾 (1/3/7/9)",
         "badge": "PRIME",
-        "status": "当期全灭 (防强反弹)"
+        "status": "温热活跃"
+      },
+      {
+        "tail": 8,
+        "current_count": 4,
+        "period_n_freq": 113,
+        "omission": 0,
+        "attribute": "合数专属尾 (0/4/6/8)",
+        "badge": "COMPOSITE",
+        "status": "当期过热 (防高位回调)"
+      },
+      {
+        "tail": 9,
+        "current_count": 3,
+        "period_n_freq": 103,
+        "omission": 0,
+        "attribute": "质数专属尾 (1/3/7/9)",
+        "badge": "PRIME",
+        "status": "温热活跃"
       }
     ]
   },
   "prime_attendance_analysis": {
     "total_evaluated": 22,
     "top5_prime_recommend": [
-      2,
       29,
-      41
+      41,
+      67
     ],
     "top3_prime_core": [
-      2,
       29,
-      41
+      41,
+      67
     ],
     "model_workers": [
       "02",
@@ -139,44 +139,28 @@
     ],
     "prime_cards": [
       {
-        "number": 2,
-        "display": "02",
-        "tail": 2,
-        "global_count": 575,
-        "global_rate_pct": 26.84,
-        "recent_count": 6,
-        "current_omission": 12,
-        "avg_interval": 3.7,
-        "max_omission": 19,
-        "tags": [
-          "全勤劳模",
-          "紧绷弹簧(抓回补)"
-        ],
-        "momentum_score": 49.25
-      },
-      {
         "number": 29,
         "display": "29",
         "tail": 9,
         "global_count": 508,
-        "global_rate_pct": 23.72,
+        "global_rate_pct": 23.71,
         "recent_count": 5,
-        "current_omission": 10,
+        "current_omission": 11,
         "avg_interval": 4.2,
         "max_omission": 25,
         "tags": [
           "紧绷弹簧(抓回补)"
         ],
-        "momentum_score": 45.02
+        "momentum_score": 46.45
       },
       {
         "number": 41,
         "display": "41",
         "tail": 1,
         "global_count": 543,
-        "global_rate_pct": 25.35,
+        "global_rate_pct": 25.34,
         "recent_count": 3,
-        "current_omission": 11,
+        "current_omission": 12,
         "avg_interval": 3.9,
         "max_omission": 29,
         "tags": [
@@ -189,275 +173,293 @@
         "display": "67",
         "tail": 7,
         "global_count": 517,
-        "global_rate_pct": 24.14,
+        "global_rate_pct": 24.13,
         "recent_count": 5,
-        "current_omission": 8,
+        "current_omission": 9,
         "avg_interval": 4.1,
         "max_omission": 25,
         "tags": [
           "紧绷弹簧(抓回补)"
         ],
-        "momentum_score": 39.99
+        "momentum_score": 42.91
       },
       {
         "number": 37,
         "display": "37",
         "tail": 7,
         "global_count": 530,
-        "global_rate_pct": 24.74,
+        "global_rate_pct": 24.73,
         "recent_count": 4,
-        "current_omission": 7,
+        "current_omission": 8,
         "avg_interval": 4.0,
         "max_omission": 28,
-        "tags": [],
-        "momentum_score": 35.89
-      },
-      {
-        "number": 43,
-        "display": "43",
-        "tail": 3,
-        "global_count": 533,
-        "global_rate_pct": 24.88,
-        "recent_count": 9,
-        "current_omission": 3,
-        "avg_interval": 4.0,
-        "max_omission": 41,
-        "tags": [],
-        "momentum_score": 33.26
+        "tags": [
+          "紧绷弹簧(抓回补)"
+        ],
+        "momentum_score": 38.89
       },
       {
         "number": 23,
         "display": "23",
         "tail": 3,
         "global_count": 530,
-        "global_rate_pct": 24.74,
+        "global_rate_pct": 24.73,
         "recent_count": 9,
-        "current_omission": 3,
+        "current_omission": 4,
         "avg_interval": 4.0,
         "max_omission": 25,
         "tags": [],
-        "momentum_score": 33.22
+        "momentum_score": 36.22
       },
       {
-        "number": 17,
-        "display": "17",
-        "tail": 7,
-        "global_count": 519,
-        "global_rate_pct": 24.23,
-        "recent_count": 13,
-        "current_omission": 0,
-        "avg_interval": 4.1,
-        "max_omission": 25,
-        "tags": [
-          "炽热连开"
-        ],
-        "momentum_score": 31.54
+        "number": 43,
+        "display": "43",
+        "tail": 3,
+        "global_count": 533,
+        "global_rate_pct": 24.87,
+        "recent_count": 8,
+        "current_omission": 4,
+        "avg_interval": 4.0,
+        "max_omission": 41,
+        "tags": [],
+        "momentum_score": 34.39
       },
       {
         "number": 7,
         "display": "07",
         "tail": 7,
         "global_count": 557,
-        "global_rate_pct": 26.0,
+        "global_rate_pct": 25.99,
         "recent_count": 9,
-        "current_omission": 2,
+        "current_omission": 3,
         "avg_interval": 3.8,
         "max_omission": 17,
         "tags": [
           "全勤劳模"
         ],
-        "momentum_score": 30.92
+        "momentum_score": 34.07
       },
       {
         "number": 53,
         "display": "53",
         "tail": 3,
         "global_count": 575,
-        "global_rate_pct": 26.84,
+        "global_rate_pct": 26.83,
         "recent_count": 10,
-        "current_omission": 1,
+        "current_omission": 2,
         "avg_interval": 3.7,
         "max_omission": 25,
         "tags": [
-          "全勤劳模",
-          "炽热连开"
+          "全勤劳模"
         ],
-        "momentum_score": 29.96
+        "momentum_score": 33.2
       },
       {
-        "number": 19,
-        "display": "19",
-        "tail": 9,
-        "global_count": 529,
-        "global_rate_pct": 24.7,
-        "recent_count": 7,
-        "current_omission": 3,
-        "avg_interval": 4.0,
-        "max_omission": 20,
-        "tags": [],
-        "momentum_score": 29.48
+        "number": 17,
+        "display": "17",
+        "tail": 7,
+        "global_count": 519,
+        "global_rate_pct": 24.22,
+        "recent_count": 12,
+        "current_omission": 1,
+        "avg_interval": 4.1,
+        "max_omission": 25,
+        "tags": [
+          "炽热连开"
+        ],
+        "momentum_score": 32.59
       },
       {
         "number": 73,
         "display": "73",
         "tail": 3,
         "global_count": 558,
-        "global_rate_pct": 26.05,
+        "global_rate_pct": 26.04,
         "recent_count": 6,
-        "current_omission": 3,
+        "current_omission": 4,
         "avg_interval": 3.8,
         "max_omission": 21,
         "tags": [
           "全勤劳模"
         ],
-        "momentum_score": 28.49
+        "momentum_score": 31.64
       },
       {
         "number": 13,
         "display": "13",
         "tail": 3,
         "global_count": 539,
-        "global_rate_pct": 25.16,
+        "global_rate_pct": 25.15,
         "recent_count": 8,
-        "current_omission": 2,
+        "current_omission": 3,
         "avg_interval": 4.0,
         "max_omission": 20,
         "tags": [],
-        "momentum_score": 28.48
+        "momentum_score": 31.48
       },
       {
         "number": 5,
         "display": "05",
         "tail": 5,
         "global_count": 546,
-        "global_rate_pct": 25.49,
-        "recent_count": 11,
-        "current_omission": 0,
+        "global_rate_pct": 25.48,
+        "recent_count": 10,
+        "current_omission": 1,
         "avg_interval": 3.9,
         "max_omission": 21,
         "tags": [
           "炽热连开"
         ],
-        "momentum_score": 28.18
-      },
-      {
-        "number": 79,
-        "display": "79",
-        "tail": 9,
-        "global_count": 518,
-        "global_rate_pct": 24.18,
-        "recent_count": 7,
-        "current_omission": 2,
-        "avg_interval": 4.1,
-        "max_omission": 27,
-        "tags": [],
-        "momentum_score": 26.17
+        "momentum_score": 29.39
       },
       {
         "number": 59,
         "display": "59",
         "tail": 9,
         "global_count": 545,
-        "global_rate_pct": 25.44,
+        "global_rate_pct": 25.43,
         "recent_count": 6,
-        "current_omission": 2,
+        "current_omission": 3,
         "avg_interval": 3.9,
         "max_omission": 21,
         "tags": [],
-        "momentum_score": 24.99
+        "momentum_score": 28.06
       },
       {
         "number": 31,
         "display": "31",
         "tail": 1,
         "global_count": 480,
-        "global_rate_pct": 22.41,
+        "global_rate_pct": 22.4,
         "recent_count": 8,
-        "current_omission": 1,
+        "current_omission": 2,
         "avg_interval": 4.5,
         "max_omission": 21,
         "tags": [
-          "出勤偏低",
-          "炽热连开"
+          "出勤偏低"
         ],
-        "momentum_score": 24.32
+        "momentum_score": 26.99
       },
       {
         "number": 47,
         "display": "47",
         "tail": 7,
         "global_count": 522,
-        "global_rate_pct": 24.37,
+        "global_rate_pct": 24.36,
         "recent_count": 7,
-        "current_omission": 1,
+        "current_omission": 2,
         "avg_interval": 4.1,
         "max_omission": 20,
-        "tags": [
-          "炽热连开"
-        ],
-        "momentum_score": 23.3
-      },
-      {
-        "number": 71,
-        "display": "71",
-        "tail": 1,
-        "global_count": 563,
-        "global_rate_pct": 26.28,
-        "recent_count": 8,
-        "current_omission": 0,
-        "avg_interval": 3.8,
-        "max_omission": 22,
-        "tags": [
-          "全勤劳模",
-          "炽热连开"
-        ],
-        "momentum_score": 22.82
+        "tags": [],
+        "momentum_score": 26.23
       },
       {
         "number": 61,
         "display": "61",
         "tail": 1,
         "global_count": 543,
-        "global_rate_pct": 25.35,
+        "global_rate_pct": 25.34,
         "recent_count": 8,
-        "current_omission": 0,
+        "current_omission": 1,
         "avg_interval": 3.9,
         "max_omission": 24,
         "tags": [
           "炽热连开"
         ],
-        "momentum_score": 22.54
+        "momentum_score": 25.61
+      },
+      {
+        "number": 71,
+        "display": "71",
+        "tail": 1,
+        "global_count": 563,
+        "global_rate_pct": 26.27,
+        "recent_count": 7,
+        "current_omission": 1,
+        "avg_interval": 3.8,
+        "max_omission": 22,
+        "tags": [
+          "全勤劳模",
+          "炽热连开"
+        ],
+        "momentum_score": 24.11
       },
       {
         "number": 11,
         "display": "11",
         "tail": 1,
         "global_count": 554,
-        "global_rate_pct": 25.86,
+        "global_rate_pct": 25.85,
         "recent_count": 7,
-        "current_omission": 0,
+        "current_omission": 1,
         "avg_interval": 3.9,
         "max_omission": 24,
         "tags": [
           "全勤劳模",
           "炽热连开"
         ],
-        "momentum_score": 20.82
+        "momentum_score": 23.9
+      },
+      {
+        "number": 19,
+        "display": "19",
+        "tail": 9,
+        "global_count": 530,
+        "global_rate_pct": 24.73,
+        "recent_count": 8,
+        "current_omission": 0,
+        "avg_interval": 4.0,
+        "max_omission": 20,
+        "tags": [
+          "炽热连开"
+        ],
+        "momentum_score": 22.35
+      },
+      {
+        "number": 79,
+        "display": "79",
+        "tail": 9,
+        "global_count": 519,
+        "global_rate_pct": 24.22,
+        "recent_count": 8,
+        "current_omission": 0,
+        "avg_interval": 4.1,
+        "max_omission": 27,
+        "tags": [
+          "炽热连开"
+        ],
+        "momentum_score": 22.2
       },
       {
         "number": 3,
         "display": "03",
         "tail": 3,
         "global_count": 539,
-        "global_rate_pct": 25.16,
+        "global_rate_pct": 25.15,
         "recent_count": 6,
-        "current_omission": 0,
+        "current_omission": 1,
         "avg_interval": 4.0,
         "max_omission": 29,
         "tags": [
           "炽热连开"
         ],
-        "momentum_score": 18.75
+        "momentum_score": 21.74
+      },
+      {
+        "number": 2,
+        "display": "02",
+        "tail": 2,
+        "global_count": 576,
+        "global_rate_pct": 26.88,
+        "recent_count": 6,
+        "current_omission": 0,
+        "avg_interval": 3.7,
+        "max_omission": 19,
+        "tags": [
+          "全勤劳模",
+          "炽热连开"
+        ],
+        "momentum_score": 19.26
       }
     ]
   },
@@ -467,81 +469,81 @@
     "recommended_twins": [
       {
         "pair": [
+          71,
+          73
+        ],
+        "pair_label": "71-73",
+        "cooc_count": 156,
+        "cooc_rate_pct": 7.28,
+        "current_omission": 26,
+        "avg_interval": 13.5,
+        "max_omission": 57,
+        "tension_index": 1.93,
+        "status": "临界紧绷 (形态无阻碍，弹簧憋到极限，防双飞回补)",
+        "urgency": "HIGH",
+        "tactical_action": "形态健康，重点防双飞回补",
+        "is_healthy": true,
+        "has_adjacency_truncation": false,
+        "pair_score": 152.77
+      },
+      {
+        "pair": [
           41,
           43
         ],
         "pair_label": "41-43",
         "cooc_count": 128,
-        "cooc_rate_pct": 5.98,
-        "current_omission": 24,
+        "cooc_rate_pct": 5.97,
+        "current_omission": 25,
         "avg_interval": 16.6,
         "max_omission": 111,
-        "tension_index": 1.45,
-        "status": "达到平均周期 (进入回补观察区)",
-        "urgency": "MEDIUM",
-        "tactical_action": "常态观察",
+        "tension_index": 1.51,
+        "status": "临界紧绷 (形态无阻碍，弹簧憋到极限，防双飞回补)",
+        "urgency": "HIGH",
+        "tactical_action": "形态健康，重点防双飞回补",
         "is_healthy": true,
         "has_adjacency_truncation": false,
-        "pair_score": 102.35
-      },
-      {
-        "pair": [
-          29,
-          31
-        ],
-        "pair_label": "29-31",
-        "cooc_count": 114,
-        "cooc_rate_pct": 5.32,
-        "current_omission": 23,
-        "avg_interval": 18.7,
-        "max_omission": 105,
-        "tension_index": 1.23,
-        "status": "达到平均周期 (进入回补观察区)",
-        "urgency": "MEDIUM",
-        "tactical_action": "常态观察",
-        "is_healthy": true,
-        "has_adjacency_truncation": false,
-        "pair_score": 88.06
+        "pair_score": 121.1
       }
     ],
     "all_twin_stats": [
       {
         "pair": [
+          71,
+          73
+        ],
+        "pair_label": "71-73",
+        "cooc_count": 156,
+        "cooc_rate_pct": 7.28,
+        "current_omission": 26,
+        "avg_interval": 13.5,
+        "max_omission": 57,
+        "tension_index": 1.93,
+        "status": "临界紧绷 (形态无阻碍，弹簧憋到极限，防双飞回补)",
+        "urgency": "HIGH",
+        "tactical_action": "形态健康，重点防双飞回补",
+        "is_healthy": true,
+        "has_adjacency_truncation": false,
+        "pair_score": 152.77
+      },
+      {
+        "pair": [
           41,
           43
         ],
         "pair_label": "41-43",
         "cooc_count": 128,
-        "cooc_rate_pct": 5.98,
-        "current_omission": 24,
+        "cooc_rate_pct": 5.97,
+        "current_omission": 25,
         "avg_interval": 16.6,
         "max_omission": 111,
-        "tension_index": 1.45,
-        "status": "达到平均周期 (进入回补观察区)",
-        "urgency": "MEDIUM",
-        "tactical_action": "常态观察",
+        "tension_index": 1.51,
+        "status": "临界紧绷 (形态无阻碍，弹簧憋到极限，防双飞回补)",
+        "urgency": "HIGH",
+        "tactical_action": "形态健康，重点防双飞回补",
         "is_healthy": true,
         "has_adjacency_truncation": false,
-        "pair_score": 102.35
-      },
-      {
-        "pair": [
-          29,
-          31
-        ],
-        "pair_label": "29-31",
-        "cooc_count": 114,
-        "cooc_rate_pct": 5.32,
-        "current_omission": 23,
-        "avg_interval": 18.7,
-        "max_omission": 105,
-        "tension_index": 1.23,
-        "status": "达到平均周期 (进入回补观察区)",
-        "urgency": "MEDIUM",
-        "tactical_action": "常态观察",
-        "is_healthy": true,
-        "has_adjacency_truncation": false,
-        "pair_score": 88.06
+        "pair_score": 121.1
       },
       {
         "pair": [
@@ -551,16 +553,54 @@
         "pair_label": "59-61",
         "cooc_count": 148,
         "cooc_rate_pct": 6.91,
-        "current_omission": 18,
+        "current_omission": 19,
         "avg_interval": 14.3,
         "max_omission": 64,
-        "tension_index": 1.26,
-        "status": "单码消化中 (上期已出61，防回调，重点看好59反弹)",
+        "tension_index": 1.33,
+        "status": "达到平均周期 (进入回补观察区)",
         "urgency": "MEDIUM",
-        "tactical_action": "主防 59 单飞，谨慎合体",
+        "tactical_action": "常态观察",
         "is_healthy": true,
         "has_adjacency_truncation": false,
-        "pair_score": 63.37
+        "pair_score": 100.99
+      },
+      {
+        "pair": [
+          29,
+          31
+        ],
+        "pair_label": "29-31",
+        "cooc_count": 114,
+        "cooc_rate_pct": 5.32,
+        "current_omission": 24,
+        "avg_interval": 18.7,
+        "max_omission": 105,
+        "tension_index": 1.28,
+        "status": "达到平均周期 (进入回补观察区)",
+        "urgency": "MEDIUM",
+        "tactical_action": "常态观察",
+        "is_healthy": true,
+        "has_adjacency_truncation": false,
+        "pair_score": 90.56
+      },
+      {
+        "pair": [
+          11,
+          13
+        ],
+        "pair_label": "11-13",
+        "cooc_count": 146,
+        "cooc_rate_pct": 6.81,
+        "current_omission": 5,
+        "avg_interval": 14.7,
+        "max_omission": 60,
+        "tension_index": 0.34,
+        "status": "常态蓄力",
+        "urgency": "NORMAL",
+        "tactical_action": "蓄力观察",
+        "is_healthy": true,
+        "has_adjacency_truncation": false,
+        "pair_score": 50.99
       },
       {
         "pair": [
@@ -570,35 +610,16 @@
         "pair_label": "05-07",
         "cooc_count": 144,
         "cooc_rate_pct": 6.72,
-        "current_omission": 4,
+        "current_omission": 5,
         "avg_interval": 14.9,
         "max_omission": 103,
-        "tension_index": 0.27,
-        "status": "单码消化中 (上期已出05，防回调，重点看好07反弹)",
-        "urgency": "MEDIUM",
-        "tactical_action": "主防 07 单飞，谨慎合体",
+        "tension_index": 0.34,
+        "status": "常态蓄力",
+        "urgency": "NORMAL",
+        "tactical_action": "蓄力观察",
         "is_healthy": true,
         "has_adjacency_truncation": false,
-        "pair_score": 30.58
-      },
-      {
-        "pair": [
-          71,
-          73
-        ],
-        "pair_label": "71-73",
-        "cooc_count": 156,
-        "cooc_rate_pct": 7.28,
-        "current_omission": 25,
-        "avg_interval": 13.5,
-        "max_omission": 57,
-        "tension_index": 1.85,
-        "status": "形态阻断 (上期开出71伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防73)",
-        "urgency": "BLOCKED",
-        "tactical_action": "严禁买选2组合！建议拆分单抓 73 补位",
-        "is_healthy": false,
-        "has_adjacency_truncation": true,
-        "pair_score": 19.33
+        "pair_score": 50.54
       },
       {
         "pair": [
@@ -608,16 +629,16 @@
         "pair_label": "03-05",
         "cooc_count": 121,
         "cooc_rate_pct": 5.65,
-        "current_omission": 0,
+        "current_omission": 1,
         "avg_interval": 17.7,
         "max_omission": 93,
-        "tension_index": 0.0,
-        "status": "单码消化中 (上期已出03，防回调，重点看好05反弹)",
-        "urgency": "MEDIUM",
-        "tactical_action": "主防 05 单飞，谨慎合体",
+        "tension_index": 0.06,
+        "status": "近期刚同出 (温态消化中)",
+        "urgency": "LOW",
+        "tactical_action": "暂不建议跟进",
         "is_healthy": true,
         "has_adjacency_truncation": false,
-        "pair_score": 18.33
+        "pair_score": 24.96
       },
       {
         "pair": [
@@ -627,35 +648,16 @@
         "pair_label": "17-19",
         "cooc_count": 126,
         "cooc_rate_pct": 5.88,
-        "current_omission": 9,
+        "current_omission": 10,
         "avg_interval": 16.9,
         "max_omission": 83,
-        "tension_index": 0.53,
-        "status": "形态阻断 (上期开出17伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防19)",
+        "tension_index": 0.59,
+        "status": "形态阻断 (上期开出19伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防17)",
         "urgency": "BLOCKED",
-        "tactical_action": "严禁买选2组合！建议拆分单抓 19 补位",
+        "tactical_action": "严禁买选2组合！建议拆分单抓 17 补位",
         "is_healthy": false,
         "has_adjacency_truncation": true,
-        "pair_score": 8.38
-      },
-      {
-        "pair": [
-          11,
-          13
-        ],
-        "pair_label": "11-13",
-        "cooc_count": 146,
-        "cooc_rate_pct": 6.82,
-        "current_omission": 4,
-        "avg_interval": 14.7,
-        "max_omission": 60,
-        "tension_index": 0.27,
-        "status": "形态阻断 (上期开出11伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防13)",
-        "urgency": "BLOCKED",
-        "tactical_action": "严禁买选2组合！建议拆分单抓 13 补位",
-        "is_healthy": false,
-        "has_adjacency_truncation": true,
-        "pair_score": 7.13
+        "pair_score": 8.83
       }
     ]
   },
@@ -665,30 +667,30 @@
     "count_r1": 6,
     "count_r2": 6,
     "numbers_r0": [
-      3,
-      12,
+      9,
       18,
-      30,
+      21,
+      27,
+      33,
+      42,
       48,
-      51,
-      54,
-      78
+      51
     ],
     "numbers_r1": [
-      1,
+      16,
+      19,
       25,
-      40,
-      55,
-      61,
-      70
+      46,
+      58,
+      79
     ],
     "numbers_r2": [
-      5,
-      11,
-      17,
-      44,
-      50,
-      71
+      2,
+      8,
+      26,
+      74,
+      77,
+      80
     ],
     "regime": "balanced",
     "regime_alert": "012路常态波动（上期 8:6:6）",
@@ -712,101 +714,30 @@
     },
     "good_numbers_r0": [
       {
-        "number": 6,
-        "display": "06",
-        "tail": 6,
+        "number": 3,
+        "display": "03",
+        "tail": 3,
         "road": 0,
         "omission": 1,
         "freq30": 6,
-        "freq16": 5,
-        "score": 57.5,
-        "is_prime": false,
+        "freq16": 4,
+        "score": 22.5,
+        "is_prime": true,
         "is_neighbor": true,
         "is_repeat": false,
         "tags": [
-          "合数",
-          "HiddenEnergy金牌",
+          "0路唯一质数",
           "隔期跳开",
           "斜连邻号"
         ]
       },
       {
-        "number": 54,
-        "display": "54",
-        "tail": 4,
-        "road": 0,
-        "omission": 0,
-        "freq30": 7,
-        "freq16": 4,
-        "score": 46.5,
-        "is_prime": false,
-        "is_neighbor": true,
-        "is_repeat": true,
-        "tags": [
-          "合数",
-          "AI三维金胆",
-          "强势重号",
-          "斜连邻号"
-        ]
-      },
-      {
-        "number": 30,
-        "display": "30",
-        "tail": 0,
-        "road": 0,
-        "omission": 0,
-        "freq30": 8,
-        "freq16": 5,
-        "score": 30.0,
-        "is_prime": false,
-        "is_neighbor": false,
-        "is_repeat": true,
-        "tags": [
-          "合数",
-          "强势重号"
-        ]
-      },
-      {
-        "number": 78,
-        "display": "78",
+        "number": 18,
+        "display": "18",
         "tail": 8,
         "road": 0,
         "omission": 0,
-        "freq30": 10,
-        "freq16": 6,
-        "score": 30.0,
-        "is_prime": false,
-        "is_neighbor": false,
-        "is_repeat": true,
-        "tags": [
-          "合数",
-          "强势重号"
-        ]
-      },
-      {
-        "number": 21,
-        "display": "21",
-        "tail": 1,
-        "road": 0,
-        "omission": 2,
-        "freq30": 6,
-        "freq16": 4,
-        "score": 24.5,
-        "is_prime": false,
-        "is_neighbor": false,
-        "is_repeat": false,
-        "tags": [
-          "合数",
-          "黄金温态"
-        ]
-      },
-      {
-        "number": 12,
-        "display": "12",
-        "tail": 2,
-        "road": 0,
-        "omission": 0,
-        "freq30": 8,
+        "freq30": 9,
         "freq16": 5,
         "score": 22.5,
         "is_prime": false,
@@ -817,44 +748,131 @@
           "强势重号",
           "斜连邻号"
         ]
-      }
-    ],
-    "good_numbers_r1": [
+      },
       {
-        "number": 4,
-        "display": "04",
-        "tail": 4,
-        "road": 1,
+        "number": 78,
+        "display": "78",
+        "tail": 8,
+        "road": 0,
         "omission": 1,
-        "freq30": 4,
-        "freq16": 2,
-        "score": 41.5,
+        "freq30": 10,
+        "freq16": 5,
+        "score": 22.5,
         "is_prime": false,
         "is_neighbor": true,
         "is_repeat": false,
         "tags": [
           "合数",
-          "HiddenEnergy金牌",
           "隔期跳开",
           "斜连邻号"
         ]
       },
       {
-        "number": 7,
-        "display": "07",
-        "tail": 7,
-        "road": 1,
-        "omission": 2,
-        "freq30": 9,
-        "freq16": 4,
-        "score": 36.5,
-        "is_prime": true,
+        "number": 9,
+        "display": "09",
+        "tail": 9,
+        "road": 0,
+        "omission": 0,
+        "freq30": 10,
+        "freq16": 9,
+        "score": 20.0,
+        "is_prime": false,
+        "is_neighbor": true,
+        "is_repeat": true,
+        "tags": [
+          "合数",
+          "强势重号",
+          "斜连邻号"
+        ]
+      },
+      {
+        "number": 12,
+        "display": "12",
+        "tail": 2,
+        "road": 0,
+        "omission": 1,
+        "freq30": 8,
+        "freq16": 5,
+        "score": 18.0,
+        "is_prime": false,
         "is_neighbor": false,
         "is_repeat": false,
         "tags": [
+          "合数",
+          "隔期跳开"
+        ]
+      },
+      {
+        "number": 21,
+        "display": "21",
+        "tail": 1,
+        "road": 0,
+        "omission": 0,
+        "freq30": 7,
+        "freq16": 5,
+        "score": 18.0,
+        "is_prime": false,
+        "is_neighbor": false,
+        "is_repeat": true,
+        "tags": [
+          "合数",
+          "强势重号"
+        ]
+      }
+    ],
+    "good_numbers_r1": [
+      {
+        "number": 19,
+        "display": "19",
+        "tail": 9,
+        "road": 1,
+        "omission": 0,
+        "freq30": 8,
+        "freq16": 6,
+        "score": 22.5,
+        "is_prime": true,
+        "is_neighbor": true,
+        "is_repeat": true,
+        "tags": [
           "质数",
-          "AI三维金胆",
-          "黄金温态"
+          "强势重号",
+          "斜连邻号"
+        ]
+      },
+      {
+        "number": 79,
+        "display": "79",
+        "tail": 9,
+        "road": 1,
+        "omission": 0,
+        "freq30": 8,
+        "freq16": 4,
+        "score": 22.5,
+        "is_prime": true,
+        "is_neighbor": true,
+        "is_repeat": true,
+        "tags": [
+          "质数",
+          "强势重号",
+          "斜连邻号"
+        ]
+      },
+      {
+        "number": 25,
+        "display": "25",
+        "tail": 5,
+        "road": 1,
+        "omission": 0,
+        "freq30": 15,
+        "freq16": 9,
+        "score": 20.0,
+        "is_prime": false,
+        "is_neighbor": true,
+        "is_repeat": true,
+        "tags": [
+          "合数",
+          "强势重号",
+          "斜连邻号"
         ]
       },
       {
@@ -862,157 +880,237 @@
         "display": "16",
         "tail": 6,
         "road": 1,
-        "omission": 5,
-        "freq30": 9,
-        "freq16": 4,
-        "score": 36.5,
-        "is_prime": false,
-        "is_neighbor": true,
-        "is_repeat": false,
-        "tags": [
-          "合数",
-          "AI三维金胆",
-          "斜连邻号"
-        ]
-      },
-      {
-        "number": 40,
-        "display": "40",
-        "tail": 0,
-        "road": 1,
         "omission": 0,
-        "freq30": 6,
+        "freq30": 10,
         "freq16": 5,
-        "score": 26.0,
+        "score": 18.0,
         "is_prime": false,
         "is_neighbor": false,
         "is_repeat": true,
         "tags": [
           "合数",
-          "共识精选",
           "强势重号"
         ]
       }
     ],
     "good_numbers_r2": [
       {
-        "number": 53,
-        "display": "53",
-        "tail": 3,
+        "number": 8,
+        "display": "08",
+        "tail": 8,
         "road": 2,
-        "omission": 1,
-        "freq30": 10,
-        "freq16": 6,
-        "score": 30.5,
-        "is_prime": true,
+        "omission": 0,
+        "freq30": 9,
+        "freq16": 5,
+        "score": 22.5,
+        "is_prime": false,
         "is_neighbor": true,
-        "is_repeat": false,
+        "is_repeat": true,
         "tags": [
-          "质数",
-          "共识精选",
-          "隔期跳开",
+          "合数",
+          "强势重号",
           "斜连邻号"
         ]
       },
       {
-        "number": 56,
-        "display": "56",
+        "number": 26,
+        "display": "26",
         "tail": 6,
         "road": 2,
+        "omission": 0,
+        "freq30": 7,
+        "freq16": 4,
+        "score": 22.5,
+        "is_prime": false,
+        "is_neighbor": true,
+        "is_repeat": true,
+        "tags": [
+          "合数",
+          "强势重号",
+          "斜连邻号"
+        ]
+      },
+      {
+        "number": 50,
+        "display": "50",
+        "tail": 0,
+        "road": 2,
         "omission": 1,
-        "freq30": 10,
-        "freq16": 7,
-        "score": 30.5,
+        "freq30": 8,
+        "freq16": 5,
+        "score": 22.5,
         "is_prime": false,
         "is_neighbor": true,
         "is_repeat": false,
         "tags": [
           "合数",
-          "共识精选",
           "隔期跳开",
           "斜连邻号"
         ]
       },
       {
-        "number": 77,
-        "display": "77",
+        "number": 80,
+        "display": "80",
+        "tail": 0,
+        "road": 2,
+        "omission": 0,
+        "freq30": 7,
+        "freq16": 4,
+        "score": 22.5,
+        "is_prime": false,
+        "is_neighbor": true,
+        "is_repeat": true,
+        "tags": [
+          "合数",
+          "强势重号",
+          "斜连邻号"
+        ]
+      },
+      {
+        "number": 17,
+        "display": "17",
         "tail": 7,
         "road": 2,
         "omission": 1,
         "freq30": 12,
         "freq16": 8,
-        "score": 28.0,
-        "is_prime": false,
+        "score": 20.0,
+        "is_prime": true,
         "is_neighbor": true,
         "is_repeat": false,
         "tags": [
-          "合数",
-          "共识精选",
+          "质数",
           "隔期跳开",
           "斜连邻号"
-        ]
-      },
-      {
-        "number": 14,
-        "display": "14",
-        "tail": 4,
-        "road": 2,
-        "omission": 1,
-        "freq30": 11,
-        "freq16": 8,
-        "score": 23.5,
-        "is_prime": false,
-        "is_neighbor": false,
-        "is_repeat": false,
-        "tags": [
-          "合数",
-          "共识精选",
-          "隔期跳开"
-        ]
-      },
-      {
-        "number": 44,
-        "display": "44",
-        "tail": 4,
-        "road": 2,
-        "omission": 0,
-        "freq30": 13,
-        "freq16": 9,
-        "score": 23.5,
-        "is_prime": false,
-        "is_neighbor": false,
-        "is_repeat": true,
-        "tags": [
-          "合数",
-          "共识精选",
-          "强势重号"
         ]
       }
     ],
     "cross_road_pairs": [
       {
         "pair": [
-          6,
-          53
+          3,
+          8
         ],
-        "pair_label": "06 (0路) + 53 (2路)",
+        "pair_label": "03 (0路) + 08 (2路)",
         "strategy": "跨路温热双子星 (0路金胆 + 2路金胆)",
-        "reason": "0路最高分好码 06 搭配 2路最高分好码 53，均为低遗漏高频温热形态，避开同路挤压"
+        "reason": "0路最高分好码 03 搭配 2路最高分好码 08，均为低遗漏高频温热形态，避开同路挤压"
       },
       {
         "pair": [
-          6,
-          4
+          3,
+          19
         ],
-        "pair_label": "06 (0路) + 04 (1路)",
+        "pair_label": "03 (0路) + 19 (1路)",
         "strategy": "动能攻守搭档 (0路反弹头牌 + 1路严选头牌)",
-        "reason": "号码 06 与 04 形成跨路温热共振反弹"
+        "reason": "号码 03 与 19 形成跨路温热共振反弹"
       }
     ]
   },
   "road_012_review_ledger": {
     "n_periods": 10,
     "records": [
+      {
+        "period": "2026322",
+        "actual_numbers": [
+          2,
+          8,
+          9,
+          16,
+          18,
+          19,
+          21,
+          25,
+          26,
+          27,
+          33,
+          42,
+          46,
+          48,
+          51,
+          58,
+          74,
+          77,
+          79,
+          80
+        ],
+        "r0": {
+          "picks": [
+            6,
+            12,
+            18,
+            54,
+            3,
+            24
+          ],
+          "hit_balls": [
+            18
+          ],
+          "hits": 1,
+          "total": 6,
+          "lift": 0.67
+        },
+        "r1": {
+          "picks": [
+            31,
+            55,
+            70,
+            40
+          ],
+          "hit_balls": [],
+          "hits": 0,
+          "total": 4,
+          "lift": 0.0
+        },
+        "r2": {
+          "picks": [
+            11,
+            50,
+            53,
+            56,
+            71
+          ],
+          "hit_balls": [],
+          "hits": 0,
+          "total": 5,
+          "lift": 0.0
+        },
+        "total_15": {
+          "picks": [
+            6,
+            12,
+            18,
+            54,
+            3,
+            24,
+            31,
+            55,
+            70,
+            40,
+            11,
+            50,
+            53,
+            56,
+            71
+          ],
+          "hit_balls": [
+            18
+          ],
+          "hits": 1,
+          "total": 15,
+          "lift": 0.27
+        },
+        "cross_pair": {
+          "pair": [
+            6,
+            11
+          ],
+          "pair_label": "06 (0路) + 11 (2路)",
+          "hit_balls": [],
+          "hits": 0,
+          "is_both": false,
+          "data_missing": false
+        }
+      },
       {
         "period": "2026321",
         "actual_numbers": [
@@ -2018,172 +2116,53 @@
           "is_both": false,
           "data_missing": false
         }
-      },
-      {
-        "period": "2026312",
-        "actual_numbers": [
-          6,
-          7,
-          9,
-          11,
-          15,
-          17,
-          19,
-          28,
-          30,
-          31,
-          33,
-          36,
-          42,
-          43,
-          44,
-          51,
-          59,
-          62,
-          63,
-          79
-        ],
-        "r0": {
-          "picks": [
-            9,
-            57,
-            54,
-            18,
-            66,
-            21
-          ],
-          "hit_balls": [
-            9
-          ],
-          "hits": 1,
-          "total": 6,
-          "lift": 0.67
-        },
-        "r1": {
-          "picks": [
-            28,
-            64,
-            52,
-            19
-          ],
-          "hit_balls": [
-            28,
-            19
-          ],
-          "hits": 2,
-          "total": 4,
-          "lift": 2.0
-        },
-        "r2": {
-          "picks": [
-            17,
-            59,
-            65,
-            62,
-            5
-          ],
-          "hit_balls": [
-            17,
-            59,
-            62
-          ],
-          "hits": 3,
-          "total": 5,
-          "lift": 2.4
-        },
-        "total_15": {
-          "picks": [
-            9,
-            57,
-            54,
-            18,
-            66,
-            21,
-            28,
-            64,
-            52,
-            19,
-            17,
-            59,
-            65,
-            62,
-            5
-          ],
-          "hit_balls": [
-            9,
-            28,
-            19,
-            17,
-            59,
-            62
-          ],
-          "hits": 6,
-          "total": 15,
-          "lift": 1.6
-        },
-        "cross_pair": {
-          "pair": [
-            9,
-            17
-          ],
-          "pair_label": "09 (0路) + 17 (2路)",
-          "hit_balls": [
-            9,
-            17
-          ],
-          "hits": 2,
-          "is_both": true,
-          "data_missing": false
-        }
       }
     ],
     "metrics": {
       "avg_hits_r0": 1.3,
-      "avg_hits_r1": 1.2,
-      "avg_hits_r2": 1.9,
-      "avg_total_15": 4.4,
-      "avg_lift_15": 1.17,
-      "pair_both_count": 3,
+      "avg_hits_r1": 1.0,
+      "avg_hits_r2": 1.6,
+      "avg_total_15": 3.9,
+      "avg_lift_15": 1.04,
+      "pair_both_count": 2,
       "pair_one_count": 5,
-      "both_win_rate": 30.0,
+      "both_win_rate": 20.0,
       "pair_eval_periods": 10,
       "pair_missing_periods": 0
     }
   },
   "last_period_audit": {
-    "audited_period": "2026321",
-    "based_on_period": "2026320",
-    "twin_pair_recommended": "71-73",
-    "twin_pair_hits": [
-      71
-    ],
+    "audited_period": "2026322",
+    "based_on_period": "2026321",
+    "twin_pair_recommended": "41-43",
+    "twin_pair_hits": [],
     "twin_double_hit": false,
-    "twin_verdict": "单中 71",
+    "twin_verdict": "未中",
     "prime_top5_recommended": [
       2,
       29,
       41
     ],
-    "prime_top5_hits": [],
-    "prime_top5_hit_count": 0,
-    "prime_verdict": "命中 0 / 5 码",
-    "tail5_burst_count": 3,
+    "prime_top5_hits": [
+      2
+    ],
+    "prime_top5_hit_count": 1,
+    "prime_verdict": "命中 1 / 5 码",
+    "tail5_burst_count": 1,
     "tail5_burst_numbers": [
-      5,
-      25,
-      55
+      25
     ],
     "zone4_numbers": [
-      44,
-      48,
-      50
+      42,
+      46,
+      48
     ],
-    "root_cause_analysis": "第 2026321 期实战对账：方案三质数金胆命中 0/5 码 (0中)；方案四孪生搭档【71-73】实开命中 1/2 码。"
+    "root_cause_analysis": "第 2026322 期实战对账：方案三质数金胆命中 1/5 码 (02)；方案四孪生搭档【41-43】实开命中 0/2 码。"
   },
   "multi_resonance_consensus": {
-    "target_period": "2026322",
-    "based_on_period": "2026321",
-    "date": "2026-12-01",
+    "target_period": "2026323",
+    "based_on_period": "2026322",
+    "date": "2026-12-02",
     "experts_meta_weights": {
       "ef": 0.25,
       "road": 0.22,
@@ -2194,34 +2173,34 @@
     "summary_takeaways": {
       "golden_core_5": [
         43,
-        10,
-        19,
-        23,
-        3
+        73,
+        17,
+        59,
+        7
       ],
-      "golden_core_5_str": "03-10-19-23-43",
+      "golden_core_5_str": "07-17-43-59-73",
       "resonance_12": [
         43,
-        10,
-        19,
-        23,
-        3,
-        5,
-        2,
-        71,
-        31,
-        6,
+        73,
         17,
-        16
+        59,
+        7,
+        23,
+        37,
+        25,
+        49,
+        20,
+        26,
+        34
       ],
-      "resonance_12_str": "02-03-05-06-10-16-17-19-23-31-43-71",
-      "best_resonance_pair": "06 (0路合数) + 23 (2路质数)"
+      "resonance_12_str": "07-17-20-23-25-26-34-37-43-49-59-73",
+      "best_resonance_pair": "43 (0路合数) + 17 (2路质数)"
     },
     "golden_core_details": [
       {
         "number": 43,
         "display": "43",
-        "score": 61.45,
+        "score": 61.14,
         "vote_count": 3,
         "endorsing_experts": [
           "012路潮汐反弹",
@@ -2233,67 +2212,9 @@
         "tail": 3
       },
       {
-        "number": 10,
-        "display": "10",
-        "score": 54.89,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "012路潮汐反弹",
-          "高压反弹影子",
-          "空间平衡防守"
-        ],
-        "road": 1,
-        "is_prime": false,
-        "tail": 0
-      },
-      {
-        "number": 19,
-        "display": "19",
-        "score": 52.09,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "012路潮汐反弹",
-          "高压反弹影子",
-          "孪生质数跟随"
-        ],
-        "road": 1,
-        "is_prime": true,
-        "tail": 9
-      },
-      {
-        "number": 23,
-        "display": "23",
-        "score": 47.72,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "高压反弹影子",
-          "孪生质数跟随",
-          "空间平衡防守"
-        ],
-        "road": 2,
-        "is_prime": true,
-        "tail": 3
-      },
-      {
-        "number": 3,
-        "display": "03",
-        "score": 46.91,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "隐能量场EF",
-          "孪生质数跟随",
-          "空间平衡防守"
-        ],
-        "road": 0,
-        "is_prime": true,
-        "tail": 3
-      }
-    ],
-    "resonance_12_details": [
-      {
-        "number": 43,
-        "display": "43",
-        "score": 61.45,
+        "number": 73,
+        "display": "73",
+        "score": 60.83,
         "vote_count": 3,
         "endorsing_experts": [
           "012路潮汐反弹",
@@ -2303,137 +2224,15 @@
         "road": 1,
         "is_prime": true,
         "tail": 3
-      },
-      {
-        "number": 10,
-        "display": "10",
-        "score": 54.89,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "012路潮汐反弹",
-          "高压反弹影子",
-          "空间平衡防守"
-        ],
-        "road": 1,
-        "is_prime": false,
-        "tail": 0
-      },
-      {
-        "number": 19,
-        "display": "19",
-        "score": 52.09,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "012路潮汐反弹",
-          "高压反弹影子",
-          "孪生质数跟随"
-        ],
-        "road": 1,
-        "is_prime": true,
-        "tail": 9
-      },
-      {
-        "number": 23,
-        "display": "23",
-        "score": 47.72,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "高压反弹影子",
-          "孪生质数跟随",
-          "空间平衡防守"
-        ],
-        "road": 2,
-        "is_prime": true,
-        "tail": 3
-      },
-      {
-        "number": 3,
-        "display": "03",
-        "score": 46.91,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "隐能量场EF",
-          "孪生质数跟随",
-          "空间平衡防守"
-        ],
-        "road": 0,
-        "is_prime": true,
-        "tail": 3
-      },
-      {
-        "number": 5,
-        "display": "05",
-        "score": 46.49,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "隐能量场EF",
-          "孪生质数跟随",
-          "空间平衡防守"
-        ],
-        "road": 2,
-        "is_prime": true,
-        "tail": 5
-      },
-      {
-        "number": 2,
-        "display": "02",
-        "score": 38.21,
-        "vote_count": 3,
-        "endorsing_experts": [
-          "012路潮汐反弹",
-          "孪生质数跟随",
-          "空间平衡防守"
-        ],
-        "road": 2,
-        "is_prime": true,
-        "tail": 2
-      },
-      {
-        "number": 71,
-        "display": "71",
-        "score": 63.12,
-        "vote_count": 2,
-        "endorsing_experts": [
-          "隐能量场EF",
-          "孪生质数跟随"
-        ],
-        "road": 2,
-        "is_prime": true,
-        "tail": 1
-      },
-      {
-        "number": 31,
-        "display": "31",
-        "score": 61.82,
-        "vote_count": 2,
-        "endorsing_experts": [
-          "高压反弹影子",
-          "孪生质数跟随"
-        ],
-        "road": 1,
-        "is_prime": true,
-        "tail": 1
-      },
-      {
-        "number": 6,
-        "display": "06",
-        "score": 58.32,
-        "vote_count": 2,
-        "endorsing_experts": [
-          "隐能量场EF",
-          "空间平衡防守"
-        ],
-        "road": 0,
-        "is_prime": false,
-        "tail": 6
       },
       {
         "number": 17,
         "display": "17",
-        "score": 55.04,
-        "vote_count": 2,
+        "score": 57.63,
+        "vote_count": 3,
         "endorsing_experts": [
           "隐能量场EF",
+          "高压反弹影子",
           "孪生质数跟随"
         ],
         "road": 2,
@@ -2441,9 +2240,150 @@
         "tail": 7
       },
       {
-        "number": 16,
-        "display": "16",
-        "score": 54.9,
+        "number": 59,
+        "display": "59",
+        "score": 55.21,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "高压反弹影子",
+          "孪生质数跟随"
+        ],
+        "road": 2,
+        "is_prime": true,
+        "tail": 9
+      },
+      {
+        "number": 7,
+        "display": "07",
+        "score": 53.95,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "高压反弹影子",
+          "孪生质数跟随"
+        ],
+        "road": 1,
+        "is_prime": true,
+        "tail": 7
+      }
+    ],
+    "resonance_12_details": [
+      {
+        "number": 43,
+        "display": "43",
+        "score": 61.14,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "高压反弹影子",
+          "孪生质数跟随"
+        ],
+        "road": 1,
+        "is_prime": true,
+        "tail": 3
+      },
+      {
+        "number": 73,
+        "display": "73",
+        "score": 60.83,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "高压反弹影子",
+          "孪生质数跟随"
+        ],
+        "road": 1,
+        "is_prime": true,
+        "tail": 3
+      },
+      {
+        "number": 17,
+        "display": "17",
+        "score": 57.63,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "隐能量场EF",
+          "高压反弹影子",
+          "孪生质数跟随"
+        ],
+        "road": 2,
+        "is_prime": true,
+        "tail": 7
+      },
+      {
+        "number": 59,
+        "display": "59",
+        "score": 55.21,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "高压反弹影子",
+          "孪生质数跟随"
+        ],
+        "road": 2,
+        "is_prime": true,
+        "tail": 9
+      },
+      {
+        "number": 7,
+        "display": "07",
+        "score": 53.95,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "高压反弹影子",
+          "孪生质数跟随"
+        ],
+        "road": 1,
+        "is_prime": true,
+        "tail": 7
+      },
+      {
+        "number": 23,
+        "display": "23",
+        "score": 47.02,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "高压反弹影子",
+          "孪生质数跟随",
+          "空间平衡防守"
+        ],
+        "road": 2,
+        "is_prime": true,
+        "tail": 3
+      },
+      {
+        "number": 37,
+        "display": "37",
+        "score": 38.68,
+        "vote_count": 3,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "孪生质数跟随",
+          "空间平衡防守"
+        ],
+        "road": 1,
+        "is_prime": true,
+        "tail": 7
+      },
+      {
+        "number": 25,
+        "display": "25",
+        "score": 59.65,
+        "vote_count": 2,
+        "endorsing_experts": [
+          "隐能量场EF",
+          "空间平衡防守"
+        ],
+        "road": 1,
+        "is_prime": false,
+        "tail": 5
+      },
+      {
+        "number": 49,
+        "display": "49",
+        "score": 56.04,
         "vote_count": 2,
         "endorsing_experts": [
           "012路潮汐反弹",
@@ -2451,151 +2391,180 @@
         ],
         "road": 1,
         "is_prime": false,
+        "tail": 9
+      },
+      {
+        "number": 20,
+        "display": "20",
+        "score": 54.68,
+        "vote_count": 2,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "高压反弹影子"
+        ],
+        "road": 2,
+        "is_prime": false,
+        "tail": 0
+      },
+      {
+        "number": 26,
+        "display": "26",
+        "score": 53.4,
+        "vote_count": 2,
+        "endorsing_experts": [
+          "隐能量场EF",
+          "空间平衡防守"
+        ],
+        "road": 2,
+        "is_prime": false,
         "tail": 6
+      },
+      {
+        "number": 34,
+        "display": "34",
+        "score": 52.81,
+        "vote_count": 2,
+        "endorsing_experts": [
+          "012路潮汐反弹",
+          "空间平衡防守"
+        ],
+        "road": 1,
+        "is_prime": false,
+        "tail": 4
       }
     ],
     "best_resonance_pairs": [
       {
         "pair": [
-          6,
-          23
+          43,
+          17
         ],
-        "pair_label": "06 (0路合数) + 23 (2路质数)",
+        "pair_label": "43 (0路合数) + 17 (2路质数)",
         "strategy": "跨路攻守对冲搭档 (0路反弹合数 + 2路核心质数)",
         "reason": "多维会诊共识打分首推，避开同路与同质合挤压"
       },
       {
         "pair": [
           43,
-          10
+          73
         ],
-        "pair_label": "43 + 10",
+        "pair_label": "43 + 73",
         "strategy": "共振双子金胆星 (全专家举手表决最高票)",
         "reason": "同时获得 LSTM、能量场与 012路潮汐三重认可"
       }
     ],
     "all_80_scores": {
-      "1": 39.71,
-      "2": 38.21,
-      "3": 46.91,
-      "4": 52.59,
-      "5": 46.49,
-      "6": 58.32,
-      "7": 46.14,
-      "8": 44.35,
-      "9": 41.0,
-      "10": 54.89,
-      "11": 49.27,
-      "12": 49.86,
-      "13": 51.5,
-      "14": 42.08,
-      "15": 42.26,
-      "16": 54.9,
-      "17": 55.04,
-      "18": 47.61,
-      "19": 52.09,
-      "20": 42.38,
-      "21": 41.35,
-      "22": 40.4,
-      "23": 47.72,
-      "24": 49.49,
-      "25": 46.18,
-      "26": 47.62,
-      "27": 39.75,
-      "28": 41.38,
-      "29": 48.27,
-      "30": 41.68,
-      "31": 61.82,
-      "32": 46.12,
-      "33": 34.37,
-      "34": 43.3,
-      "35": 36.35,
-      "36": 43.37,
-      "37": 45.11,
-      "38": 33.48,
-      "39": 35.43,
-      "40": 42.45,
-      "41": 48.46,
-      "42": 37.33,
-      "43": 61.45,
-      "44": 36.04,
-      "45": 55.26,
-      "46": 47.08,
-      "47": 50.09,
-      "48": 48.36,
-      "49": 49.79,
-      "50": 50.09,
-      "51": 46.85,
-      "52": 49.93,
-      "53": 54.4,
-      "54": 48.92,
-      "55": 44.2,
-      "56": 49.53,
-      "57": 40.64,
-      "58": 41.71,
-      "59": 42.0,
-      "60": 43.74,
-      "61": 43.45,
-      "62": 45.99,
-      "63": 43.11,
-      "64": 36.8,
-      "65": 38.82,
-      "66": 37.38,
-      "67": 37.14,
-      "68": 40.59,
-      "69": 52.45,
-      "70": 50.76,
-      "71": 63.12,
-      "72": 49.5,
-      "73": 53.97,
-      "74": 44.77,
-      "75": 40.74,
-      "76": 38.58,
-      "77": 56.03,
-      "78": 46.68,
-      "79": 51.29,
-      "80": 44.94
+      "1": 43.8,
+      "2": 38.81,
+      "3": 49.31,
+      "4": 37.8,
+      "5": 46.78,
+      "6": 42.53,
+      "7": 53.95,
+      "8": 50.84,
+      "9": 51.13,
+      "10": 52.5,
+      "11": 41.28,
+      "12": 40.94,
+      "13": 44.09,
+      "14": 42.12,
+      "15": 51.99,
+      "16": 41.42,
+      "17": 57.63,
+      "18": 54.99,
+      "19": 51.16,
+      "20": 54.68,
+      "21": 44.39,
+      "22": 47.13,
+      "23": 47.02,
+      "24": 48.81,
+      "25": 59.65,
+      "26": 53.4,
+      "27": 48.83,
+      "28": 44.41,
+      "29": 39.46,
+      "30": 41.43,
+      "31": 50.05,
+      "32": 49.87,
+      "33": 40.16,
+      "34": 52.81,
+      "35": 36.9,
+      "36": 43.82,
+      "37": 38.68,
+      "38": 33.51,
+      "39": 25.45,
+      "40": 41.97,
+      "41": 42.07,
+      "42": 39.45,
+      "43": 61.14,
+      "44": 41.63,
+      "45": 50.4,
+      "46": 46.36,
+      "47": 49.39,
+      "48": 41.07,
+      "49": 56.04,
+      "50": 50.53,
+      "51": 45.33,
+      "52": 41.34,
+      "53": 42.65,
+      "54": 38.77,
+      "55": 41.08,
+      "56": 42.86,
+      "57": 41.63,
+      "58": 37.21,
+      "59": 55.21,
+      "60": 34.95,
+      "61": 45.55,
+      "62": 42.98,
+      "63": 44.9,
+      "64": 32.44,
+      "65": 41.47,
+      "66": 42.2,
+      "67": 32.46,
+      "68": 42.38,
+      "69": 45.22,
+      "70": 43.37,
+      "71": 51.99,
+      "72": 36.85,
+      "73": 60.83,
+      "74": 36.94,
+      "75": 45.01,
+      "76": 46.59,
+      "77": 37.11,
+      "78": 50.54,
+      "79": 51.26,
+      "80": 47.42
     }
   },
   "summary_takeaways": {
     "top3_gold": [
-      2,
       29,
-      41
+      41,
+      67
     ],
     "top5_prime_gold": [
-      2,
       29,
-      41
+      41,
+      67
     ],
     "recommended_twin_pair": [
-      41,
-      43
+      71,
+      73
     ],
-    "recommended_twin_label": "41-43",
-    "recommended_twin_tactics": "常态观察",
-    "recommended_twin_status": "达到平均周期 (进入回补观察区)",
+    "recommended_twin_label": "71-73",
+    "recommended_twin_tactics": "形态健康，重点防双飞回补",
+    "recommended_twin_status": "临界紧绷 (形态无阻碍，弹簧憋到极限，防双飞回补)",
     "blocked_twins_alert": [
       {
-        "pair_label": "71-73",
-        "status": "形态阻断 (上期开出71伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防73)",
-        "tactical_action": "严禁买选2组合！建议拆分单抓 73 补位"
-      },
-      {
         "pair_label": "17-19",
-        "status": "形态阻断 (上期开出17伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防19)",
-        "tactical_action": "严禁买选2组合！建议拆分单抓 19 补位"
-      },
-      {
-        "pair_label": "11-13",
-        "status": "形态阻断 (上期开出11伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防13)",
-        "tactical_action": "严禁买选2组合！建议拆分单抓 13 补位"
+        "status": "形态阻断 (上期开出19伴随连号截断，连庄阻力极大，严禁盲目追双飞！建议拆分单防17)",
+        "tactical_action": "严禁买选2组合！建议拆分单抓 17 补位"
       }
     ],
     "entropy_status_desc": "极度发散 (大白话：大盘均衡分布，各尾数雨露均沾)",
-    "shannon_entropy": 3.3172,
+    "shannon_entropy": 3.3161,
     "road_012_ratio": "8:6:6",
     "road_tactical_bias": "三路均衡轮动，勿押单一路别",
-    "best_cross_pair": "06 (0路) + 53 (2路)"
+    "best_cross_pair": "03 (0路) + 08 (2路)"
   }
 }
