@@ -229,6 +229,19 @@ def task115_points_import():
     else:
         warn(f'点位/三高导入失败 (exit={rc})，本次不写入台账；'
              f'研报会显式标注输入缺口，点位类模块的降级情况见引擎日志')
+
+    # 1.15-B 兜底：用入库的抽取件（points_from_sources.csv）补齐台账缺口。
+    # 换机/无原始 xls 时，台账靠这一步保持与抽取件一致；有 xls 时它是幂等的 no-op。
+    try:
+        from backend.utils.paths import get_project_root
+        backfill = os.path.join(get_project_root(), 'scripts', 'ops', 'backfill_ledgers_from_sources.py')
+        if os.path.exists(backfill):
+            step('1.15-B', '抽取件补齐台账 (无原始 xls 时的兜底)')
+            run_py(backfill)
+        else:
+            info('未找到 backfill_ledgers_from_sources.py，跳过抽取件兜底')
+    except Exception as e:
+        warn(f'抽取件兜底补录异常（不影响台账现状）: {e}')
     return rc
 
 
