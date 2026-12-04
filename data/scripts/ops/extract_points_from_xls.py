@@ -97,11 +97,8 @@ def extract(path: str) -> dict:
     if period_row < 0:
         return {"sheet": sh.name, "note": "A 列无 7 位期号"}
 
-    # 块首行才是目标期
-    if period_row > 0:
-        prev = cell_text(sh, period_row - 1, 0)
-        if PERIOD_RE.match(prev) and int(prev) < int(found):
-            found = prev
+    # 期号最终以「点位与 daily_points 台账唯一匹配」为准（见文件末尾校准），
+    # A 列最新期号仅作为兜底与冲突时的就近参照。
 
     # K 列（第 11 列，0-based 10）连续 19~20 码段
     runs, cur = [], []
@@ -152,8 +149,18 @@ def extract(path: str) -> dict:
                                 if cell_text(sh, r, c).isdigit()]
 
     m = PERIOD_FROM_NAME.search(os.path.basename(path))
+    # 期号校准：A 列期号偶有「比实际内容早一期」的情况，用 20 码反查台账更可靠
+    resolved = found
+    if len(pts) == 20:
+        hits = _index().get(tuple(sorted(pts)), [])
+        if len(hits) == 1:
+            resolved = hits[0]
+        elif len(hits) > 1:
+            resolved = min(hits, key=lambda p: abs(int(p) - int(found)))
+        if resolved != found:
+            note = (note + "; " if note else "") + f"期号按点位校准 {found}->{resolved}"
     return {
-        "period": found,
+        "period": resolved,
         "name_period": m.group(1) if m else "",
         "filename": os.path.basename(path),
         "bytes": os.path.getsize(path),
@@ -178,6 +185,21 @@ def load_daily_points() -> dict[str, str]:
         if m:
             out[m.group(1)] = m.group(2).strip()
     return out
+
+
+_IDX: dict[tuple, list[str]] | None = None
+
+
+def _index() -> dict[tuple, list[str]]:
+    """20 码（升序 tuple）-> 期号列表，用于按点位反查期号。"""
+    global _IDX
+    if _IDX is None:
+        _IDX = {}
+        for period, pts in load_daily_points().items():
+            nums = [int(x) for x in pts.split() if x.isdigit()]
+            if len(nums) == 20:
+                _IDX.setdefault(tuple(sorted(nums)), []).append(period)
+    return _IDX
 
 
 def main() -> int:

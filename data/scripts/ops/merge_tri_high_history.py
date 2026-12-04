@@ -74,6 +74,7 @@ def main() -> int:
     args = ap.parse_args()
 
     rows = list(csv.DictReader(open(CSV_IN, encoding="utf-8-sig")))
+    daily = load_daily_points()
     extracted: dict[str, dict] = {}
     for r in rows:
         p = (r.get("period") or "").strip()
@@ -84,16 +85,18 @@ def main() -> int:
             continue  # 该期源文件没带三高
         tri["_points"] = norm(r.get("points", ""))
         prev = extracted.get(p)
-        # 同期多份文件时，取特征更全的那份
-        if prev is None or sum(len(v) for v in tri.values() if isinstance(v, list)) > sum(
-            len(v) for v in prev.values() if isinstance(v, list)
+        # 同期多份文件时：先取「点位能对上台账」的那份，再取特征更全的那份
+        tri["_ok"] = norm(tri["_points"]) == daily.get(p)
+        if (
+            prev is None
+            or (tri["_ok"], sum(len(v) for v in tri.values() if isinstance(v, list)))
+            > (prev.get("_ok", False), sum(len(v) for v in prev.values() if isinstance(v, list)))
         ):
             extracted[p] = tri
 
     data = json.load(open(TRI_JSON, encoding="utf-8"))
     existing = {str(r["period"]): r for r in data.get("records", [])}
     dates = load_dates()
-    daily = load_daily_points()
 
     conflict = []
     added = 0
@@ -124,7 +127,7 @@ def main() -> int:
     if args.dry_run:
         return 0
 
-    records = [existing[p] for p in sorted(existing, key=lambda x: int(x))]
+    records = [existing[p] for p in sorted(existing, key=lambda x: int(x), reverse=True)]  # 与 tri_high_engine 一致：新→旧
     # 自校验：字段齐全、无重复期
     periods = [r["period"] for r in records]
     assert len(periods) == len(set(periods)), "合并后出现重复期号"
@@ -149,7 +152,7 @@ def main() -> int:
     # 落地复核
     check = json.load(open(TRI_JSON, encoding="utf-8"))["records"]
     ok = len(check) == len(records) and [r["period"] for r in check] == periods
-    print(f"写回 {len(records)} 期（{periods[0]} -> {periods[-1]}），自校验 {'通过' if ok else '失败'}")
+    print(f"写回 {len(records)} 期（{periods[-1]} -> {periods[0]}，新在前），自校验 {'通过' if ok else '失败'}")
     print(f"备份: {os.path.relpath(backup, ROOT)}")
     if not ok:
         shutil.copy2(backup, TRI_JSON)
