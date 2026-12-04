@@ -51,31 +51,35 @@ nul
 .codegraph/
 
 # ================================
-# 运行期数据（storage 每日重写，体积随期数无限增长，不入库）
-# 例外：两个"真相源"与三高录入台账属于不可再生的输入，单独放行
+# 运行期数据（2026-12-04：除日志外全部入库，换机零手工拷贝）
+# 说明：data/storage/* 只匹配一级子项，写 !目录/ 即放行整棵子树；
+#       日志、锁、临时副本仍排除（见下）
 # ================================
 data/storage/*
-# 例外之例外：自学习状态与前瞻账（复盘/水位依赖，约0.4MB，随机器延续）
+!data/storage/raw/
+!data/storage/points/
+!data/storage/reports/
+!data/storage/outputs/
 !data/storage/cache/
-data/storage/cache/*
-!data/storage/cache/self_learning_state.json
-!data/storage/cache/paper_trading_modules.jsonl
-
-# 运行状态目录整体入库：复盘存档 / 统计 AUC 与窗口 / 进化账本（约4MB，换机零拷贝）
-# 注：data/storage/* 只匹配一级子项，放行目录本身即放行整棵子树
 !data/storage/reviews/
 !data/storage/stats/
 !data/storage/evolution/
-!data/storage/raw/
-!data/storage/points/
+!data/storage/memory/
+!data/storage/point_omission/
+!data/storage/alerts/
+!data/storage/backup/
+!data/storage/chaos_tensors/
+!data/storage/expert_records.json
+# 真相源之外，raw/points 里的临时件仍不单独放行整目录
 data/storage/raw/*
-data/storage/points/*
 !data/storage/raw/daily_points.txt
 !data/storage/raw/kl8_history_final.txt
+data/storage/points/*
 !data/storage/points/tri_high_points.json
 !data/storage/points/points_from_sources.csv
 !data/storage/points/README.md
 !data/storage/points/sources_reconcile.csv
+!data/storage/points/tri_high_analysis.json
 !data/storage/表10_前三排行_识别台账.xlsx
 
 # ================================
@@ -104,3 +108,4 @@ data/validation/file/*.xlsm
 # 台账补录/回滚副本（脚本自动生成，不入库）
 *.bak
 *.bak.json
+*.bak_*

@@ -1,0 +1,939 @@
+{
+  "n_periods": 30,
+  "period_range": "2026252 ~ 2026281",
+  "top3_metrics": {
+    "avg_hits": 0.733,
+    "theory_random_baseline": 0.75,
+    "hit_rate": "24.44%",
+    "lift": 0.978
+  },
+  "top5_metrics": {
+    "avg_hits": 1.233,
+    "theory_random_baseline": 1.25,
+    "hit_rate": "24.67%",
+    "lift": 0.987
+  },
+  "top20_core_metrics": {
+    "avg_hits": 4.967,
+    "theory_random_baseline": 5.0,
+    "hit_rate": "24.83%",
+    "lift": 0.993,
+    "max_hit": 9,
+    "min_hit": 1,
+    "rate_ge6_hits": "40.0%",
+    "hit_distribution": {
+      "1码": 3,
+      "2码": 1,
+      "3码": 1,
+      "4码": 7,
+      "5码": 6,
+      "6码": 6,
+      "7码": 2,
+      "8码": 3,
+      "9码": 1
+    }
+  },
+  "top25_mid_metrics": {
+    "avg_hits": 6.333,
+    "theory_random_baseline": 6.25,
+    "hit_rate": "25.33%",
+    "lift": 1.013,
+    "max_hit": 10,
+    "min_hit": 2,
+    "rate_ge7_hits": "43.33%",
+    "hit_distribution": {
+      "2码": 1,
+      "3码": 2,
+      "4码": 1,
+      "5码": 4,
+      "6码": 9,
+      "7码": 7,
+      "8码": 1,
+      "9码": 3,
+      "10码": 2
+    }
+  },
+  "top30_large_base_metrics": {
+    "avg_hits": 7.367,
+    "theory_random_baseline": 7.5,
+    "hit_rate": "24.56%",
+    "lift": 0.982,
+    "max_hit": 13,
+    "min_hit": 3,
+    "rate_ge8_hits": "36.67%",
+    "hit_distribution": {
+      "3码": 2,
+      "4码": 1,
+      "5码": 1,
+      "6码": 6,
+      "7码": 9,
+      "8码": 4,
+      "9码": 1,
+      "10码": 3,
+      "11码": 1,
+      "12码": 1,
+      "13码": 1
+    }
+  },
+  "pick2_metrics": {
+    "total_pair_evals": 90,
+    "double_hits_count": 9,
+    "double_hit_rate": "10.0%",
+    "theory_random_baseline": "6.01%",
+    "lift": 1.664
+  },
+  "results_recent_10": [
+    {
+      "period": "2026272",
+      "actual_draw": [
+        11,
+        14,
+        19,
+        20,
+        39,
+        40,
+        41,
+        43,
+        47,
+        51,
+        57,
+        62,
+        64,
+        66,
+        67,
+        68,
+        72,
+        76,
+        77,
+        80
+      ],
+      "hit_top3": 0,
+      "hit_top3_nums": [],
+      "hit_top5": 0,
+      "hit_top5_nums": [],
+      "hit_top20": 3,
+      "hit_top20_nums": [
+        19,
+        51,
+        62
+      ],
+      "hit_top25": 5,
+      "hit_top25_nums": [
+        19,
+        51,
+        62,
+        67,
+        80
+      ],
+      "hit_top30": 6,
+      "hit_top30_nums": [
+        19,
+        51,
+        62,
+        67,
+        77,
+        80
+      ],
+      "pairs": [
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [
+            51
+          ],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            44,
+            55
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [
+            51
+          ],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026273",
+      "actual_draw": [
+        9,
+        10,
+        12,
+        14,
+        23,
+        24,
+        27,
+        31,
+        35,
+        38,
+        49,
+        51,
+        52,
+        54,
+        55,
+        58,
+        61,
+        63,
+        65,
+        76
+      ],
+      "hit_top3": 1,
+      "hit_top3_nums": [
+        35
+      ],
+      "hit_top5": 2,
+      "hit_top5_nums": [
+        35,
+        51
+      ],
+      "hit_top20": 5,
+      "hit_top20_nums": [
+        10,
+        12,
+        35,
+        51,
+        55
+      ],
+      "hit_top25": 6,
+      "hit_top25_nums": [
+        10,
+        12,
+        35,
+        51,
+        55,
+        65
+      ],
+      "hit_top30": 6,
+      "hit_top30_nums": [
+        10,
+        12,
+        35,
+        51,
+        52,
+        55
+      ],
+      "pairs": [
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [
+            51
+          ],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            2,
+            73
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [
+            51
+          ],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026274",
+      "actual_draw": [
+        8,
+        9,
+        15,
+        17,
+        27,
+        29,
+        35,
+        38,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        54,
+        56,
+        63,
+        64,
+        70,
+        78
+      ],
+      "hit_top3": 1,
+      "hit_top3_nums": [
+        35
+      ],
+      "hit_top5": 1,
+      "hit_top5_nums": [
+        35
+      ],
+      "hit_top20": 4,
+      "hit_top20_nums": [
+        35,
+        45,
+        46,
+        78
+      ],
+      "hit_top25": 5,
+      "hit_top25_nums": [
+        15,
+        35,
+        45,
+        46,
+        78
+      ],
+      "hit_top30": 7,
+      "hit_top30_nums": [
+        15,
+        35,
+        45,
+        46,
+        48,
+        63,
+        78
+      ],
+      "pairs": [
+        {
+          "pair": [
+            35,
+            51
+          ],
+          "hits": [
+            35
+          ],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            32,
+            73
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            42,
+            73
+          ],
+          "hits": [],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026275",
+      "actual_draw": [
+        11,
+        31,
+        32,
+        33,
+        37,
+        38,
+        39,
+        48,
+        51,
+        55,
+        56,
+        60,
+        63,
+        64,
+        65,
+        67,
+        68,
+        72,
+        73,
+        78
+      ],
+      "hit_top3": 1,
+      "hit_top3_nums": [
+        73
+      ],
+      "hit_top5": 2,
+      "hit_top5_nums": [
+        73,
+        51
+      ],
+      "hit_top20": 6,
+      "hit_top20_nums": [
+        32,
+        39,
+        51,
+        55,
+        73,
+        78
+      ],
+      "hit_top25": 6,
+      "hit_top25_nums": [
+        32,
+        39,
+        51,
+        55,
+        73,
+        78
+      ],
+      "hit_top30": 11,
+      "hit_top30_nums": [
+        32,
+        37,
+        39,
+        48,
+        51,
+        55,
+        63,
+        65,
+        67,
+        73,
+        78
+      ],
+      "pairs": [
+        {
+          "pair": [
+            35,
+            51
+          ],
+          "hits": [
+            51
+          ],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            32,
+            73
+          ],
+          "hits": [
+            32,
+            73
+          ],
+          "double_hit": true
+        },
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [
+            51
+          ],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026276",
+      "actual_draw": [
+        2,
+        6,
+        7,
+        11,
+        15,
+        18,
+        22,
+        27,
+        30,
+        32,
+        37,
+        38,
+        42,
+        45,
+        51,
+        62,
+        65,
+        66,
+        67,
+        73
+      ],
+      "hit_top3": 2,
+      "hit_top3_nums": [
+        73,
+        51
+      ],
+      "hit_top5": 3,
+      "hit_top5_nums": [
+        73,
+        51,
+        2
+      ],
+      "hit_top20": 7,
+      "hit_top20_nums": [
+        2,
+        15,
+        37,
+        42,
+        51,
+        65,
+        73
+      ],
+      "hit_top25": 7,
+      "hit_top25_nums": [
+        2,
+        15,
+        37,
+        42,
+        51,
+        65,
+        73
+      ],
+      "hit_top30": 8,
+      "hit_top30_nums": [
+        2,
+        15,
+        32,
+        37,
+        42,
+        51,
+        65,
+        73
+      ],
+      "pairs": [
+        {
+          "pair": [
+            35,
+            51
+          ],
+          "hits": [
+            51
+          ],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            2,
+            73
+          ],
+          "hits": [
+            2,
+            73
+          ],
+          "double_hit": true
+        },
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [
+            2,
+            51
+          ],
+          "double_hit": true
+        }
+      ]
+    },
+    {
+      "period": "2026277",
+      "actual_draw": [
+        1,
+        9,
+        11,
+        16,
+        17,
+        23,
+        25,
+        30,
+        32,
+        37,
+        39,
+        48,
+        49,
+        53,
+        55,
+        60,
+        66,
+        67,
+        70,
+        74
+      ],
+      "hit_top3": 0,
+      "hit_top3_nums": [],
+      "hit_top5": 0,
+      "hit_top5_nums": [],
+      "hit_top20": 6,
+      "hit_top20_nums": [
+        9,
+        23,
+        32,
+        37,
+        53,
+        55
+      ],
+      "hit_top25": 7,
+      "hit_top25_nums": [
+        9,
+        23,
+        32,
+        37,
+        48,
+        53,
+        55
+      ],
+      "hit_top30": 7,
+      "hit_top30_nums": [
+        9,
+        23,
+        32,
+        37,
+        48,
+        53,
+        55
+      ],
+      "pairs": [
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            32,
+            73
+          ],
+          "hits": [
+            32
+          ],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026278",
+      "actual_draw": [
+        1,
+        6,
+        8,
+        15,
+        17,
+        21,
+        22,
+        24,
+        29,
+        31,
+        33,
+        39,
+        41,
+        47,
+        48,
+        49,
+        60,
+        71,
+        72,
+        76
+      ],
+      "hit_top3": 0,
+      "hit_top3_nums": [],
+      "hit_top5": 0,
+      "hit_top5_nums": [],
+      "hit_top20": 1,
+      "hit_top20_nums": [
+        15
+      ],
+      "hit_top25": 3,
+      "hit_top25_nums": [
+        15,
+        21,
+        47
+      ],
+      "hit_top30": 4,
+      "hit_top30_nums": [
+        6,
+        15,
+        21,
+        47
+      ],
+      "pairs": [
+        {
+          "pair": [
+            35,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            44,
+            55
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            42,
+            73
+          ],
+          "hits": [],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026279",
+      "actual_draw": [
+        1,
+        8,
+        9,
+        11,
+        15,
+        19,
+        23,
+        27,
+        30,
+        36,
+        38,
+        40,
+        43,
+        44,
+        52,
+        58,
+        59,
+        61,
+        70,
+        79
+      ],
+      "hit_top3": 1,
+      "hit_top3_nums": [
+        44
+      ],
+      "hit_top5": 1,
+      "hit_top5_nums": [
+        44
+      ],
+      "hit_top20": 5,
+      "hit_top20_nums": [
+        9,
+        15,
+        44,
+        59,
+        61
+      ],
+      "hit_top25": 6,
+      "hit_top25_nums": [
+        9,
+        15,
+        30,
+        44,
+        59,
+        61
+      ],
+      "hit_top30": 7,
+      "hit_top30_nums": [
+        9,
+        15,
+        30,
+        44,
+        59,
+        61,
+        79
+      ],
+      "pairs": [
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            32,
+            73
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026280",
+      "actual_draw": [
+        4,
+        5,
+        7,
+        9,
+        12,
+        17,
+        26,
+        27,
+        30,
+        34,
+        43,
+        53,
+        66,
+        69,
+        70,
+        71,
+        72,
+        74,
+        75,
+        80
+      ],
+      "hit_top3": 0,
+      "hit_top3_nums": [],
+      "hit_top5": 0,
+      "hit_top5_nums": [],
+      "hit_top20": 2,
+      "hit_top20_nums": [
+        12,
+        34
+      ],
+      "hit_top25": 6,
+      "hit_top25_nums": [
+        5,
+        9,
+        12,
+        34,
+        66,
+        74
+      ],
+      "hit_top30": 8,
+      "hit_top30_nums": [
+        5,
+        9,
+        12,
+        30,
+        34,
+        53,
+        66,
+        74
+      ],
+      "pairs": [
+        {
+          "pair": [
+            35,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            44,
+            55
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            42,
+            73
+          ],
+          "hits": [],
+          "double_hit": false
+        }
+      ]
+    },
+    {
+      "period": "2026281",
+      "actual_draw": [
+        1,
+        5,
+        8,
+        11,
+        13,
+        19,
+        22,
+        26,
+        34,
+        52,
+        53,
+        55,
+        56,
+        58,
+        63,
+        66,
+        69,
+        71,
+        72,
+        75
+      ],
+      "hit_top3": 0,
+      "hit_top3_nums": [],
+      "hit_top5": 0,
+      "hit_top5_nums": [],
+      "hit_top20": 1,
+      "hit_top20_nums": [
+        55
+      ],
+      "hit_top25": 2,
+      "hit_top25_nums": [
+        8,
+        55
+      ],
+      "hit_top30": 3,
+      "hit_top30_nums": [
+        1,
+        8,
+        55
+      ],
+      "pairs": [
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            44,
+            61
+          ],
+          "hits": [],
+          "double_hit": false
+        },
+        {
+          "pair": [
+            2,
+            51
+          ],
+          "hits": [],
+          "double_hit": false
+        }
+      ]
+    }
+  ]
+}

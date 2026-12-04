@@ -1,0 +1,1581 @@
+{
+  "status": "ok",
+  "target_period": "2026292",
+  "target_date": "2026-11-02",
+  "input_points_count": 20,
+  "input_points": [
+    4,
+    9,
+    12,
+    19,
+    24,
+    25,
+    27,
+    32,
+    37,
+    39,
+    44,
+    45,
+    49,
+    50,
+    57,
+    60,
+    64,
+    65,
+    69,
+    72
+  ],
+  "top3_gold": [
+    50,
+    59,
+    44
+  ],
+  "top5_picks": [
+    50,
+    59,
+    44,
+    65,
+    38
+  ],
+  "top10_defense": [
+    50,
+    59,
+    44,
+    65,
+    38,
+    26,
+    32,
+    27,
+    20,
+    11
+  ],
+  "gold_pairs": [
+    [
+      27,
+      50
+    ],
+    [
+      27,
+      59
+    ],
+    [
+      27,
+      44
+    ]
+  ],
+  "pruned_candidates_count": 19,
+  "pruned_candidates": [
+    {
+      "number": 34,
+      "road": 1,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 2,
+      "anchors": [
+        32
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": -25.0,
+      "tri_bonus": 8.0,
+      "final_score": -23.0,
+      "tags": [
+        "冷高回补"
+      ],
+      "prune_reason": "四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守"
+    },
+    {
+      "number": 31,
+      "road": 1,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 1,
+      "anchors": [
+        32
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": -25.0,
+      "tri_bonus": 0.0,
+      "final_score": -21.0,
+      "tags": [],
+      "prune_reason": "四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守"
+    },
+    {
+      "number": 40,
+      "road": 1,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 1,
+      "anchors": [
+        39
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": -25.0,
+      "tri_bonus": 0.0,
+      "final_score": -21.0,
+      "tags": [],
+      "prune_reason": "四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守"
+    },
+    {
+      "number": 7,
+      "road": 1,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 2,
+      "anchors": [
+        9
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": -6.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分)"
+    },
+    {
+      "number": 22,
+      "road": 1,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 2,
+      "anchors": [
+        24
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": -6.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分)"
+    },
+    {
+      "number": 52,
+      "road": 1,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 2,
+      "anchors": [
+        50
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": -6.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分)"
+    },
+    {
+      "number": 55,
+      "road": 1,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 2,
+      "anchors": [
+        57
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": -6.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分)"
+    },
+    {
+      "number": 37,
+      "road": 1,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 0,
+      "anchors": [
+        37,
+        39
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": -25.0,
+      "tri_bonus": 0.0,
+      "final_score": -2.5,
+      "tags": [],
+      "prune_reason": "四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守"
+    },
+    {
+      "number": 67,
+      "road": 1,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 2,
+      "anchors": [
+        65,
+        69
+      ],
+      "coverage_count": 2,
+      "base_score": 14.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 1.5,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(1.5分)"
+    },
+    {
+      "number": 13,
+      "road": 1,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 1,
+      "anchors": [
+        12
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 4.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(4.0分)"
+    },
+    {
+      "number": 28,
+      "road": 1,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 1,
+      "anchors": [
+        27
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 4.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(4.0分)"
+    },
+    {
+      "number": 73,
+      "road": 1,
+      "zone_index": 7,
+      "zone_name": "八区(71-80)",
+      "min_delta": 1,
+      "anchors": [
+        72
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 4.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(4.0分)"
+    },
+    {
+      "number": 43,
+      "road": 1,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 1,
+      "anchors": [
+        44,
+        45
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 11.5,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(11.5分)"
+    },
+    {
+      "number": 46,
+      "road": 1,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 1,
+      "anchors": [
+        44,
+        45
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 11.5,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(11.5分)"
+    },
+    {
+      "number": 58,
+      "road": 1,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 1,
+      "anchors": [
+        57,
+        60
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 11.5,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(11.5分)"
+    },
+    {
+      "number": 70,
+      "road": 1,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 1,
+      "anchors": [
+        69,
+        72
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 11.5,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(11.5分)"
+    },
+    {
+      "number": 6,
+      "road": 0,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 2,
+      "anchors": [
+        4
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 14.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(14.0分)"
+    },
+    {
+      "number": 30,
+      "road": 0,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 2,
+      "anchors": [
+        32
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 14.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(14.0分)"
+    },
+    {
+      "number": 42,
+      "road": 0,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 2,
+      "anchors": [
+        44
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 14.0,
+      "tags": [],
+      "prune_reason": "012路过热叠加距离衰减，综合得分低于防线阈值(14.0分)"
+    }
+  ],
+  "retained_candidates_count": 50,
+  "retained_candidates": [
+    {
+      "number": 50,
+      "road": 2,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 0,
+      "anchors": [
+        49,
+        50
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 12.0,
+      "final_score": 72.5,
+      "tags": [
+        "重复高连庄"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 59,
+      "road": 2,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 1,
+      "anchors": [
+        57,
+        60
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 22.0,
+      "final_score": 71.5,
+      "tags": [
+        "重复高连庄",
+        "边码邻近"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 44,
+      "road": 2,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 0,
+      "anchors": [
+        44,
+        45
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 8.0,
+      "final_score": 68.5,
+      "tags": [
+        "冷高回补"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 65,
+      "road": 2,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 0,
+      "anchors": [
+        64,
+        65
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 60.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 38,
+      "road": 2,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 1,
+      "anchors": [
+        37,
+        39
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 8.0,
+      "final_score": 57.5,
+      "tags": [
+        "冷高回补"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 26,
+      "road": 2,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 1,
+      "anchors": [
+        24,
+        25,
+        27
+      ],
+      "coverage_count": 3,
+      "base_score": 24.0,
+      "overlap_bonus": 15.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 57.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 32,
+      "road": 2,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 0,
+      "anchors": [
+        32
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 53.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 27,
+      "road": 0,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 0,
+      "anchors": [
+        25,
+        27
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 10.0,
+      "final_score": 52.5,
+      "tags": [
+        "边码邻近"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 20,
+      "road": 2,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 1,
+      "anchors": [
+        19
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 8.0,
+      "final_score": 50.0,
+      "tags": [
+        "冷高回补"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 11,
+      "road": 2,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 1,
+      "anchors": [
+        9,
+        12
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 49.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 23,
+      "road": 2,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 1,
+      "anchors": [
+        24,
+        25
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 49.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 71,
+      "road": 2,
+      "zone_index": 7,
+      "zone_name": "八区(71-80)",
+      "min_delta": 1,
+      "anchors": [
+        69,
+        72
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 49.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 60,
+      "road": 0,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 0,
+      "anchors": [
+        60
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 12.0,
+      "final_score": 47.0,
+      "tags": [
+        "重复高连庄"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 12,
+      "road": 0,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 0,
+      "anchors": [
+        12
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 10.0,
+      "final_score": 45.0,
+      "tags": [
+        "边码邻近"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 29,
+      "road": 2,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 2,
+      "anchors": [
+        27
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 12.0,
+      "final_score": 44.0,
+      "tags": [
+        "重复高连庄"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 66,
+      "road": 0,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 1,
+      "anchors": [
+        64,
+        65
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 12.0,
+      "final_score": 43.5,
+      "tags": [
+        "重复高连庄"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 57,
+      "road": 0,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 0,
+      "anchors": [
+        57
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 8.0,
+      "final_score": 43.0,
+      "tags": [
+        "冷高回补"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 24,
+      "road": 0,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 0,
+      "anchors": [
+        24,
+        25
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 42.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 39,
+      "road": 0,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 0,
+      "anchors": [
+        37,
+        39
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 42.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 45,
+      "road": 0,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 0,
+      "anchors": [
+        44,
+        45
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 42.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 5,
+      "road": 2,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 1,
+      "anchors": [
+        4
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 42.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 8,
+      "road": 2,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 1,
+      "anchors": [
+        9
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 42.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 35,
+      "road": 2,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 2,
+      "anchors": [
+        37
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 10.0,
+      "final_score": 42.0,
+      "tags": [
+        "边码邻近"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 56,
+      "road": 2,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 1,
+      "anchors": [
+        57
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 42.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 68,
+      "road": 2,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 1,
+      "anchors": [
+        69
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 42.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 63,
+      "road": 0,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 1,
+      "anchors": [
+        64,
+        65
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 10.0,
+      "final_score": 41.5,
+      "tags": [
+        "边码邻近"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 47,
+      "road": 2,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 2,
+      "anchors": [
+        45,
+        49
+      ],
+      "coverage_count": 2,
+      "base_score": 14.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 39.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 62,
+      "road": 2,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 2,
+      "anchors": [
+        60,
+        64
+      ],
+      "coverage_count": 2,
+      "base_score": 14.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 39.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 9,
+      "road": 0,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 0,
+      "anchors": [
+        9
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 35.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 69,
+      "road": 0,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 0,
+      "anchors": [
+        69
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 35.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 72,
+      "road": 0,
+      "zone_index": 7,
+      "zone_name": "八区(71-80)",
+      "min_delta": 0,
+      "anchors": [
+        72
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 35.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 33,
+      "road": 0,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 1,
+      "anchors": [
+        32
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 10.0,
+      "final_score": 34.0,
+      "tags": [
+        "边码邻近"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 2,
+      "road": 2,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 2,
+      "anchors": [
+        4
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 32.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 14,
+      "road": 2,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 2,
+      "anchors": [
+        12
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 32.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 17,
+      "road": 2,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 2,
+      "anchors": [
+        19
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 32.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 41,
+      "road": 2,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 2,
+      "anchors": [
+        39
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 32.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 74,
+      "road": 2,
+      "zone_index": 7,
+      "zone_name": "八区(71-80)",
+      "min_delta": 2,
+      "anchors": [
+        72
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 18.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 32.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 48,
+      "road": 0,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 1,
+      "anchors": [
+        49,
+        50
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 31.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 51,
+      "road": 0,
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "min_delta": 1,
+      "anchors": [
+        49,
+        50
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 31.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 25,
+      "road": 1,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 0,
+      "anchors": [
+        24,
+        25,
+        27
+      ],
+      "coverage_count": 3,
+      "base_score": 35.0,
+      "overlap_bonus": 15.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 30.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 21,
+      "road": 0,
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "min_delta": 2,
+      "anchors": [
+        19
+      ],
+      "coverage_count": 1,
+      "base_score": 14.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 12.0,
+      "final_score": 26.0,
+      "tags": [
+        "重复高连庄"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 61,
+      "road": 1,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 1,
+      "anchors": [
+        60
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 22.0,
+      "final_score": 26.0,
+      "tags": [
+        "重复高连庄",
+        "边码邻近"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 3,
+      "road": 0,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 1,
+      "anchors": [
+        4
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 24.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 18,
+      "road": 0,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 1,
+      "anchors": [
+        19
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 24.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 36,
+      "road": 0,
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "min_delta": 1,
+      "anchors": [
+        37
+      ],
+      "coverage_count": 1,
+      "base_score": 24.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": 0.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 24.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 49,
+      "road": 1,
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "min_delta": 0,
+      "anchors": [
+        49,
+        50
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 22.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 64,
+      "road": 1,
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "min_delta": 0,
+      "anchors": [
+        64,
+        65
+      ],
+      "coverage_count": 2,
+      "base_score": 35.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 22.5,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 10,
+      "road": 1,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 1,
+      "anchors": [
+        9,
+        12
+      ],
+      "coverage_count": 2,
+      "base_score": 24.0,
+      "overlap_bonus": 7.5,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 8.0,
+      "final_score": 19.5,
+      "tags": [
+        "冷高回补"
+      ],
+      "prune_reason": ""
+    },
+    {
+      "number": 4,
+      "road": 1,
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "min_delta": 0,
+      "anchors": [
+        4
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 15.0,
+      "tags": [],
+      "prune_reason": ""
+    },
+    {
+      "number": 19,
+      "road": 1,
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "min_delta": 0,
+      "anchors": [
+        19
+      ],
+      "coverage_count": 1,
+      "base_score": 35.0,
+      "overlap_bonus": 0.0,
+      "macro_bonus": -20.0,
+      "zone_bonus": 0.0,
+      "tri_bonus": 0.0,
+      "final_score": 15.0,
+      "tags": [],
+      "prune_reason": ""
+    }
+  ],
+  "macro_road_skew": {
+    "road_0": {
+      "road": 0,
+      "count": 30,
+      "actual_ratio": 0.3,
+      "expected_ratio": 0.325,
+      "diff": -0.025,
+      "status": "BALANCED",
+      "action": "NEUTRAL"
+    },
+    "road_1": {
+      "road": 1,
+      "count": 43,
+      "actual_ratio": 0.43,
+      "expected_ratio": 0.3375,
+      "diff": 0.0925,
+      "status": "OVERHEATED",
+      "action": "PENALIZE"
+    },
+    "road_2": {
+      "road": 2,
+      "count": 27,
+      "actual_ratio": 0.27,
+      "expected_ratio": 0.3375,
+      "diff": -0.0675,
+      "status": "DEFICIT",
+      "action": "BOOST"
+    }
+  },
+  "zone_saturation": {
+    "zone_0": {
+      "zone_index": 0,
+      "zone_name": "一区(01-10)",
+      "range": [
+        1,
+        10
+      ],
+      "total_in_zone": 8,
+      "road_0_count": 3,
+      "road_1_count": 3,
+      "road_2_count": 2
+    },
+    "zone_1": {
+      "zone_index": 1,
+      "zone_name": "二区(11-20)",
+      "range": [
+        11,
+        20
+      ],
+      "total_in_zone": 8,
+      "road_0_count": 2,
+      "road_1_count": 4,
+      "road_2_count": 2
+    },
+    "zone_2": {
+      "zone_index": 2,
+      "zone_name": "三区(21-30)",
+      "range": [
+        21,
+        30
+      ],
+      "total_in_zone": 8,
+      "road_0_count": 4,
+      "road_1_count": 2,
+      "road_2_count": 2
+    },
+    "zone_3": {
+      "zone_index": 3,
+      "zone_name": "四区(31-40)",
+      "range": [
+        31,
+        40
+      ],
+      "total_in_zone": 9,
+      "road_0_count": 3,
+      "road_1_count": 5,
+      "road_2_count": 1
+    },
+    "zone_4": {
+      "zone_index": 4,
+      "zone_name": "五区(41-50)",
+      "range": [
+        41,
+        50
+      ],
+      "total_in_zone": 5,
+      "road_0_count": 1,
+      "road_1_count": 2,
+      "road_2_count": 2
+    },
+    "zone_5": {
+      "zone_index": 5,
+      "zone_name": "六区(51-60)",
+      "range": [
+        51,
+        60
+      ],
+      "total_in_zone": 8,
+      "road_0_count": 3,
+      "road_1_count": 3,
+      "road_2_count": 2
+    },
+    "zone_6": {
+      "zone_index": 6,
+      "zone_name": "七区(61-70)",
+      "range": [
+        61,
+        70
+      ],
+      "total_in_zone": 8,
+      "road_0_count": 3,
+      "road_1_count": 3,
+      "road_2_count": 2
+    },
+    "zone_7": {
+      "zone_index": 7,
+      "zone_name": "八区(71-80)",
+      "range": [
+        71,
+        80
+      ],
+      "total_in_zone": 6,
+      "road_0_count": 3,
+      "road_1_count": 2,
+      "road_2_count": 1
+    }
+  },
+  "summary_report": "# 🧬 点位012压缩推演量化决策研报 (PointRoadCompressor v1.0)\n> 📅 **目标期号**：第 `2026292` 期 ｜ **分析日期**：`2026-11-02` ｜ **执行引擎**：点位正负2引力展开 × 012路偏态剪枝\n> ⚖️ **核心操盘原则**：点位是引力中心，出号多在正负2；结合大哥012路偏态风水轮流转，该砍就砍，精准压缩！\n\n---\n\n## 一、 核心操盘手压缩战利品 (黄金决策阵容)\n\n- 👑 **至尊压缩第一金胆**：`【 50 】` (综合势能分最高)\n- 🌟 **最优 3 码锋线 (Top 3)**：**`50 59 44`**\n- 🎯 **精选 5 码突击连 (Top 5)**：**`50 59 44 65 38`**\n- 🛡️ **十全防线大底 (Top 10)**：`50 59 44 65 38 26 32 27 20 11`\n- 💎 **跨 012 路对冲黄金选 2 搭档**：`[27-50] ｜ [27-59] ｜ [27-44]`\n\n---\n\n## 二、 012 路大盘宏观与微观偏态透视\n\n| 012路别 | 近期出号数 | 实际占比 | 理论期望占比 | 偏态诊断（大白话） | 操盘指令 |\n| :---: | :---: | :---: | :---: | :--- | :--- |\n| **0路** | 30 码 | 30.0% | 32.5% | ⚖️ 相对均衡（温和波动态） | ⚡ 中性常态跟随 |\n| **1路** | 43 码 | 43.0% | 33.8% | 🔥 严重超发（能量耗尽熔断态） | 🛑 触发防守扣分剪枝 |\n| **2路** | 27 码 | 27.0% | 33.8% | ❄️ 严重欠发（超跌蓄力反弹态） | 🔥 优先重仓加分回补 |\n\n---\n\n## 三、 ✂️ 剪枝剔除防空档案 (哪些点位/近邻被一票否决？)\n\n> 大白话说明：这部分号码原本在点位及其正负2辐射圈内，但因为撞上了 012 路局部严重过热或大盘熔断期，被系统严格剪枝剔除，防范诱多陷阱！\n\n| 剔除号码 | 012路别 | 所属分区 | 原所属点位锚点 | 剪枝熔断剔除原因 |\n| :---: | :---: | :---: | :---: | :--- |\n| **`34`** | 1路 | 四区(31-40) | 点位 [32] | 四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守 |\n| **`31`** | 1路 | 四区(31-40) | 点位 [32] | 四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守 |\n| **`40`** | 1路 | 四区(31-40) | 点位 [39] | 四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守 |\n| **`07`** | 1路 | 一区(01-10) | 点位 [09] | 012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分) |\n| **`22`** | 1路 | 三区(21-30) | 点位 [24] | 012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分) |\n| **`52`** | 1路 | 六区(51-60) | 点位 [50] | 012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分) |\n| **`55`** | 1路 | 六区(51-60) | 点位 [57] | 012路过热叠加距离衰减，综合得分低于防线阈值(-6.0分) |\n| **`37`** | 1路 | 四区(31-40) | 点位 [37、39] | 四区(31-40)1路近3期过度饱和(占5/9)，触发展开剪枝防守 |\n\n---\n\n## 四、 原始点位档案\n- **当期录入 20 点位**：`04 09 12 19 24 25 27 32 37 39 44 45 49 50 57 60 64 65 69 72`\n- **展开辐射池容量**：共覆盖 `69` 码，经 012 路剪枝压缩后保留 `50` 码精选池。",
+  "generated_at": "2026-11-02T11:06:02.965295"
+}

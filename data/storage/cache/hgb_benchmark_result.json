@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "HistGradientBoostingClassifier",
+  "features": [
+    "omission",
+    "freq_5",
+    "freq_10",
+    "freq_20",
+    "freq_50",
+    "freq_all",
+    "prev_hit"
+  ],
+  "oos_periods": 1830,
+  "total_picks": 36600,
+  "total_hits": 9189,
+  "hit_rate": 0.2511,
+  "lift": 1.0043,
+  "folds": [
+    {
+      "fold": 1,
+      "periods": [
+        "2021236",
+        "2022341"
+      ],
+      "n_periods": 457,
+      "hits": 2306,
+      "picks": 9140,
+      "lift": 1.0092
+    },
+    {
+      "fold": 2,
+      "periods": [
+        "2022342",
+        "2024097"
+      ],
+      "n_periods": 458,
+      "hits": 2316,
+      "picks": 9160,
+      "lift": 1.0114
+    },
+    {
+      "fold": 3,
+      "periods": [
+        "2024098",
+        "2025202"
+      ],
+      "n_periods": 457,
+      "hits": 2335,
+      "picks": 9140,
+      "lift": 1.0219
+    },
+    {
+      "fold": 4,
+      "periods": [
+        "2025203",
+        "2026309"
+      ],
+      "n_periods": 458,
+      "hits": 2232,
+      "picks": 9160,
+      "lift": 0.9747
+    }
+  ],
+  "note": "lift≈1.0 表示与随机基线无差异; >1.1 且样本>500 期才值得关注。本结果仅为基准对照, 不构成投注建议。",
+  "generated_at": "2026-11-20 15:43:45"
+}

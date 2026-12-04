@@ -1,0 +1,1058 @@
+{
+  "module_name": "markov_line",
+  "module_cn": "马尔可夫链与特征直线校准推演引擎",
+  "latest_issue": "2026323",
+  "target_issue": "2026324",
+  "latest_draw_numbers": [
+    2,
+    3,
+    8,
+    10,
+    11,
+    13,
+    24,
+    26,
+    28,
+    32,
+    35,
+    36,
+    45,
+    46,
+    50,
+    53,
+    62,
+    65,
+    67,
+    68
+  ],
+  "generated_at": "2026-12-04 16:50:14",
+  "top5_gold": [
+    10,
+    36,
+    45,
+    46,
+    66
+  ],
+  "top12_elite": [
+    3,
+    10,
+    11,
+    12,
+    28,
+    32,
+    35,
+    36,
+    45,
+    46,
+    66,
+    67
+  ],
+  "regime_mode": "BALANCED_TACTIC",
+  "regime_desc": "⚖️ 均衡常态推进",
+  "current_state": {
+    "state_id": 0,
+    "description": "低位聚集 + 冷号回补态(和值<785)"
+  },
+  "predicted_primary_state": {
+    "state_id": 0,
+    "state_key": "LOW_COLD",
+    "probability": 0.3256,
+    "description": "低位聚集 + 冷号回补态(和值<785)",
+    "sum_level": "SUM_LOW",
+    "odd_level": "ODD_BAL",
+    "momentum_level": "COLD_REBOUND"
+  },
+  "predicted_alternative_states": [
+    {
+      "state_id": 1,
+      "state_key": "LOW_REPEAT",
+      "probability": 0.2268,
+      "description": "低位聚集 + 连庄热态(和值<785)"
+    }
+  ],
+  "transition_entropy": 2.1668,
+  "straight_line_calibration": {
+    "slope": 0.9734,
+    "intercept": 0.0985,
+    "r_squared": 0.968,
+    "ks_statistic": 0.1828,
+    "is_straight": false,
+    "curve_points_sample": [
+      {
+        "x": 0.0059703108536642005,
+        "y": 0.04285714285714286,
+        "y_ideal": 0.0059703108536642005
+      },
+      {
+        "x": 0.04354454874475628,
+        "y": 0.18571428571428572,
+        "y_ideal": 0.04354454874475628
+      },
+      {
+        "x": 0.24504125500161478,
+        "y": 0.3,
+        "y_ideal": 0.24504125500161478
+      },
+      {
+        "x": 0.44754695315733317,
+        "y": 0.5571428571428572,
+        "y_ideal": 0.44754695315733317
+      },
+      {
+        "x": 0.674368561468296,
+        "y": 0.8571428571428572,
+        "y_ideal": 0.674368561468296
+      },
+      {
+        "x": 1.0,
+        "y": 1.0,
+        "y_ideal": 1.0
+      }
+    ],
+    "total_points": 6
+  },
+  "auto_tuning": {
+    "best_half_life": 33.0,
+    "best_alpha": 0.022,
+    "best_beta": 0.1,
+    "best_r_squared": 0.968,
+    "best_loss": 0.4633,
+    "best_line_fit": {
+      "slope": 0.9734,
+      "intercept": 0.0985,
+      "r_squared": 0.968,
+      "ks_statistic": 0.1828,
+      "is_straight": false,
+      "curve_points_sample": [
+        {
+          "x": 0.0059703108536642005,
+          "y": 0.04285714285714286,
+          "y_ideal": 0.0059703108536642005
+        },
+        {
+          "x": 0.04354454874475628,
+          "y": 0.18571428571428572,
+          "y_ideal": 0.04354454874475628
+        },
+        {
+          "x": 0.24504125500161478,
+          "y": 0.3,
+          "y_ideal": 0.24504125500161478
+        },
+        {
+          "x": 0.44754695315733317,
+          "y": 0.5571428571428572,
+          "y_ideal": 0.44754695315733317
+        },
+        {
+          "x": 0.674368561468296,
+          "y": 0.8571428571428572,
+          "y_ideal": 0.674368561468296
+        },
+        {
+          "x": 1.0,
+          "y": 1.0,
+          "y_ideal": 1.0
+        }
+      ],
+      "total_points": 6
+    },
+    "total_iterations": 15,
+    "trajectory": [
+      {
+        "iteration": 1,
+        "half_life": 30.0,
+        "smoothing_alpha": 0.02,
+        "second_order_weight": 0.1,
+        "loss": 0.6169,
+        "r_squared": 0.9511,
+        "slope": 0.9412,
+        "intercept": 0.1427,
+        "ks_stat": 0.2118,
+        "curve_sample": [
+          {
+            "x": 0.005849224103438389,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.005849224103438389
+          },
+          {
+            "x": 0.04052397537405426,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.04052397537405426
+          },
+          {
+            "x": 0.2310957088839362,
+            "y": 0.44285714285714284,
+            "y_ideal": 0.2310957088839362
+          },
+          {
+            "x": 0.4316836593383413,
+            "y": 0.5571428571428572,
+            "y_ideal": 0.4316836593383413
+          },
+          {
+            "x": 0.6598460142544768,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.6598460142544768
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 2,
+        "half_life": 60.0,
+        "smoothing_alpha": 0.15,
+        "second_order_weight": 0.35,
+        "loss": 0.7032,
+        "r_squared": 0.9149,
+        "slope": 0.9839,
+        "intercept": 0.1386,
+        "ks_stat": 0.2522,
+        "curve_sample": [
+          {
+            "x": 0.02789149494226874,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.02789149494226874
+          },
+          {
+            "x": 0.08680601120534524,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.08680601120534524
+          },
+          {
+            "x": 0.24851342148349764,
+            "y": 0.4857142857142857,
+            "y_ideal": 0.24851342148349764
+          },
+          {
+            "x": 0.43975671310729114,
+            "y": 0.6285714285714286,
+            "y_ideal": 0.43975671310729114
+          },
+          {
+            "x": 0.6334869480153273,
+            "y": 0.8857142857142857,
+            "y_ideal": 0.6334869480153273
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 3,
+        "half_life": 20.0,
+        "smoothing_alpha": 0.05,
+        "second_order_weight": 0.2,
+        "loss": 1.0174,
+        "r_squared": 0.8781,
+        "slope": 0.9379,
+        "intercept": 0.1848,
+        "ks_stat": 0.3511,
+        "curve_sample": [
+          {
+            "x": 0.019027929589368428,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.019027929589368428
+          },
+          {
+            "x": 0.053466958917473516,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.053466958917473516
+          },
+          {
+            "x": 0.18693636801613364,
+            "y": 0.44285714285714284,
+            "y_ideal": 0.18693636801613364
+          },
+          {
+            "x": 0.39175157651601783,
+            "y": 0.7428571428571429,
+            "y_ideal": 0.39175157651601783
+          },
+          {
+            "x": 0.6543442092492173,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.6543442092492173
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 4,
+        "half_life": 75.0,
+        "smoothing_alpha": 0.2,
+        "second_order_weight": 0.4,
+        "loss": 0.76,
+        "r_squared": 0.8999,
+        "slope": 0.9918,
+        "intercept": 0.1396,
+        "ks_stat": 0.2746,
+        "curve_sample": [
+          {
+            "x": 0.033440965569170464,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.033440965569170464
+          },
+          {
+            "x": 0.09774273860306225,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.09774273860306225
+          },
+          {
+            "x": 0.24847500104537495,
+            "y": 0.4857142857142857,
+            "y_ideal": 0.24847500104537495
+          },
+          {
+            "x": 0.4197165988932632,
+            "y": 0.6285714285714286,
+            "y_ideal": 0.4197165988932632
+          },
+          {
+            "x": 0.6110825489090881,
+            "y": 0.8857142857142857,
+            "y_ideal": 0.6110825489090881
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 5,
+        "half_life": 45.0,
+        "smoothing_alpha": 0.08,
+        "second_order_weight": 0.25,
+        "loss": 0.803,
+        "r_squared": 0.9104,
+        "slope": 0.9687,
+        "intercept": 0.1569,
+        "ks_stat": 0.2904,
+        "curve_sample": [
+          {
+            "x": 0.01764621648438408,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.01764621648438408
+          },
+          {
+            "x": 0.06726342865995204,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.06726342865995204
+          },
+          {
+            "x": 0.25282235666887504,
+            "y": 0.4857142857142857,
+            "y_ideal": 0.25282235666887504
+          },
+          {
+            "x": 0.45246905423278233,
+            "y": 0.7428571428571429,
+            "y_ideal": 0.45246905423278233
+          },
+          {
+            "x": 0.6892124287444393,
+            "y": 0.8857142857142857,
+            "y_ideal": 0.6892124287444393
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 6,
+        "half_life": 35.0,
+        "smoothing_alpha": 0.1,
+        "second_order_weight": 0.15,
+        "loss": 0.6636,
+        "r_squared": 0.9373,
+        "slope": 0.976,
+        "intercept": 0.1268,
+        "ks_stat": 0.2583,
+        "curve_sample": [
+          {
+            "x": 0.023429382251451553,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.023429382251451553
+          },
+          {
+            "x": 0.07578092766650621,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.07578092766650621
+          },
+          {
+            "x": 0.2746007045070181,
+            "y": 0.44285714285714284,
+            "y_ideal": 0.2746007045070181
+          },
+          {
+            "x": 0.4845840509849335,
+            "y": 0.7428571428571429,
+            "y_ideal": 0.4845840509849335
+          },
+          {
+            "x": 0.7140799096878904,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.7140799096878904
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 7,
+        "half_life": 50.0,
+        "smoothing_alpha": 0.06,
+        "second_order_weight": 0.3,
+        "loss": 0.9076,
+        "r_squared": 0.889,
+        "slope": 0.9641,
+        "intercept": 0.1757,
+        "ks_stat": 0.3161,
+        "curve_sample": [
+          {
+            "x": 0.013268957941161095,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.013268957941161095
+          },
+          {
+            "x": 0.059138335767036865,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.059138335767036865
+          },
+          {
+            "x": 0.23190963273876594,
+            "y": 0.4857142857142857,
+            "y_ideal": 0.23190963273876594
+          },
+          {
+            "x": 0.42678506719084097,
+            "y": 0.7428571428571429,
+            "y_ideal": 0.42678506719084097
+          },
+          {
+            "x": 0.6429394616187533,
+            "y": 0.8857142857142857,
+            "y_ideal": 0.6429394616187533
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 8,
+        "half_life": 40.0,
+        "smoothing_alpha": 0.04,
+        "second_order_weight": 0.22,
+        "loss": 0.844,
+        "r_squared": 0.911,
+        "slope": 0.9521,
+        "intercept": 0.168,
+        "ks_stat": 0.3001,
+        "curve_sample": [
+          {
+            "x": 0.009892075719532944,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.009892075719532944
+          },
+          {
+            "x": 0.05164713938928721,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.05164713938928721
+          },
+          {
+            "x": 0.2460711394748079,
+            "y": 0.4857142857142857,
+            "y_ideal": 0.2460711394748079
+          },
+          {
+            "x": 0.4427928894733869,
+            "y": 0.7428571428571429,
+            "y_ideal": 0.4427928894733869
+          },
+          {
+            "x": 0.7022028173315726,
+            "y": 0.8857142857142857,
+            "y_ideal": 0.7022028173315726
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 9,
+        "half_life": 55.0,
+        "smoothing_alpha": 0.12,
+        "second_order_weight": 0.28,
+        "loss": 0.769,
+        "r_squared": 0.9092,
+        "slope": 0.9821,
+        "intercept": 0.1484,
+        "ks_stat": 0.2807,
+        "curve_sample": [
+          {
+            "x": 0.0231746491068184,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.0231746491068184
+          },
+          {
+            "x": 0.07990744959576257,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.07990744959576257
+          },
+          {
+            "x": 0.25620754076053004,
+            "y": 0.4857142857142857,
+            "y_ideal": 0.25620754076053004
+          },
+          {
+            "x": 0.46214942665118036,
+            "y": 0.7428571428571429,
+            "y_ideal": 0.46214942665118036
+          },
+          {
+            "x": 0.6756517501378735,
+            "y": 0.8857142857142857,
+            "y_ideal": 0.6756517501378735
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 10,
+        "half_life": 65.0,
+        "smoothing_alpha": 0.03,
+        "second_order_weight": 0.18,
+        "loss": 0.644,
+        "r_squared": 0.9535,
+        "slope": 0.941,
+        "intercept": 0.141,
+        "ks_stat": 0.2339,
+        "curve_sample": [
+          {
+            "x": 0.00573209886196831,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.00573209886196831
+          },
+          {
+            "x": 0.05703074137254534,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.05703074137254534
+          },
+          {
+            "x": 0.25181284767581413,
+            "y": 0.4857142857142857,
+            "y_ideal": 0.25181284767581413
+          },
+          {
+            "x": 0.48545697029308177,
+            "y": 0.6285714285714286,
+            "y_ideal": 0.48545697029308177
+          },
+          {
+            "x": 0.7316380698571173,
+            "y": 0.8857142857142857,
+            "y_ideal": 0.7316380698571173
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 11,
+        "half_life": 27.0,
+        "smoothing_alpha": 0.018,
+        "second_order_weight": 0.1,
+        "loss": 0.6733,
+        "r_squared": 0.942,
+        "slope": 0.9381,
+        "intercept": 0.1526,
+        "ks_stat": 0.2285,
+        "curve_sample": [
+          {
+            "x": 0.005740075411190647,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.005740075411190647
+          },
+          {
+            "x": 0.03731060774418832,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.03731060774418832
+          },
+          {
+            "x": 0.21436190414651068,
+            "y": 0.44285714285714284,
+            "y_ideal": 0.21436190414651068
+          },
+          {
+            "x": 0.41341110381582213,
+            "y": 0.5571428571428572,
+            "y_ideal": 0.41341110381582213
+          },
+          {
+            "x": 0.6424856604238511,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.6424856604238511
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 12,
+        "half_life": 33.0,
+        "smoothing_alpha": 0.022,
+        "second_order_weight": 0.1,
+        "loss": 0.4633,
+        "r_squared": 0.968,
+        "slope": 0.9734,
+        "intercept": 0.0985,
+        "ks_stat": 0.1828,
+        "curve_sample": [
+          {
+            "x": 0.0059703108536642005,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.0059703108536642005
+          },
+          {
+            "x": 0.04354454874475628,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.04354454874475628
+          },
+          {
+            "x": 0.24504125500161478,
+            "y": 0.3,
+            "y_ideal": 0.24504125500161478
+          },
+          {
+            "x": 0.44754695315733317,
+            "y": 0.5571428571428572,
+            "y_ideal": 0.44754695315733317
+          },
+          {
+            "x": 0.674368561468296,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.674368561468296
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 13,
+        "half_life": 30.0,
+        "smoothing_alpha": 0.016,
+        "second_order_weight": 0.11,
+        "loss": 0.6291,
+        "r_squared": 0.951,
+        "slope": 0.9376,
+        "intercept": 0.1443,
+        "ks_stat": 0.2163,
+        "curve_sample": [
+          {
+            "x": 0.004751074813384516,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.004751074813384516
+          },
+          {
+            "x": 0.03814958826775839,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.03814958826775839
+          },
+          {
+            "x": 0.22657896466335672,
+            "y": 0.44285714285714284,
+            "y_ideal": 0.22657896466335672
+          },
+          {
+            "x": 0.43620387203539535,
+            "y": 0.5571428571428572,
+            "y_ideal": 0.43620387203539535
+          },
+          {
+            "x": 0.6622694420788225,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.6622694420788225
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 14,
+        "half_life": 30.0,
+        "smoothing_alpha": 0.024,
+        "second_order_weight": 0.09,
+        "loss": 0.5047,
+        "r_squared": 0.9624,
+        "slope": 0.9755,
+        "intercept": 0.1053,
+        "ks_stat": 0.1997,
+        "curve_sample": [
+          {
+            "x": 0.006914689351565793,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.006914689351565793
+          },
+          {
+            "x": 0.04283140034359697,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.04283140034359697
+          },
+          {
+            "x": 0.23458203858708127,
+            "y": 0.3,
+            "y_ideal": 0.23458203858708127
+          },
+          {
+            "x": 0.4272536461699018,
+            "y": 0.5571428571428572,
+            "y_ideal": 0.4272536461699018
+          },
+          {
+            "x": 0.6574697450481349,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.6574697450481349
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      },
+      {
+        "iteration": 15,
+        "half_life": 31.5,
+        "smoothing_alpha": 0.019,
+        "second_order_weight": 0.105,
+        "loss": 0.5983,
+        "r_squared": 0.9548,
+        "slope": 0.9406,
+        "intercept": 0.139,
+        "ks_stat": 0.2063,
+        "curve_sample": [
+          {
+            "x": 0.005384892262249783,
+            "y": 0.04285714285714286,
+            "y_ideal": 0.005384892262249783
+          },
+          {
+            "x": 0.04091635825703266,
+            "y": 0.18571428571428572,
+            "y_ideal": 0.04091635825703266
+          },
+          {
+            "x": 0.23656652095637085,
+            "y": 0.44285714285714284,
+            "y_ideal": 0.23656652095637085
+          },
+          {
+            "x": 0.44215095466135534,
+            "y": 0.5571428571428572,
+            "y_ideal": 0.44215095466135534
+          },
+          {
+            "x": 0.6686354532354649,
+            "y": 0.8571428571428572,
+            "y_ideal": 0.6686354532354649
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "y_ideal": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "top_rebound_signals": [
+    {
+      "target_id": 67,
+      "target_type": "ball",
+      "current_residual": -2.0,
+      "z_score": -1.567,
+      "is_rebounding": true,
+      "rebound_strength": 2.7422
+    },
+    {
+      "target_id": 24,
+      "target_type": "ball",
+      "current_residual": -3.0,
+      "z_score": -1.42,
+      "is_rebounding": true,
+      "rebound_strength": 2.4854
+    },
+    {
+      "target_id": 65,
+      "target_type": "ball",
+      "current_residual": -6.0,
+      "z_score": -1.235,
+      "is_rebounding": true,
+      "rebound_strength": 2.1616
+    },
+    {
+      "target_id": 32,
+      "target_type": "ball",
+      "current_residual": -4.0,
+      "z_score": -0.936,
+      "is_rebounding": true,
+      "rebound_strength": 1.6381
+    },
+    {
+      "target_id": 29,
+      "target_type": "ball",
+      "current_residual": -4.0,
+      "z_score": -3.142,
+      "is_rebounding": false,
+      "rebound_strength": 1.5708
+    },
+    {
+      "target_id": 39,
+      "target_type": "ball",
+      "current_residual": -3.0,
+      "z_score": -2.732,
+      "is_rebounding": false,
+      "rebound_strength": 1.3662
+    },
+    {
+      "target_id": 76,
+      "target_type": "ball",
+      "current_residual": -5.0,
+      "z_score": -2.445,
+      "is_rebounding": false,
+      "rebound_strength": 1.2223
+    },
+    {
+      "target_id": 28,
+      "target_type": "ball",
+      "current_residual": -2.0,
+      "z_score": 0.685,
+      "is_rebounding": true,
+      "rebound_strength": 1.1983
+    },
+    {
+      "target_id": 73,
+      "target_type": "ball",
+      "current_residual": 2.0,
+      "z_score": -1.478,
+      "is_rebounding": true,
+      "rebound_strength": 1.1823
+    },
+    {
+      "target_id": 60,
+      "target_type": "ball",
+      "current_residual": -3.0,
+      "z_score": -2.34,
+      "is_rebounding": false,
+      "rebound_strength": 1.1702
+    }
+  ],
+  "candidate_details": [
+    {
+      "ball": 36,
+      "composite_score": 0.981,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 1.0,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散"
+    },
+    {
+      "ball": 46,
+      "composite_score": 0.9756,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0694,
+      "gaussian_gravity": 0.9019,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散"
+    },
+    {
+      "ball": 45,
+      "composite_score": 0.9738,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.9197,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散"
+    },
+    {
+      "ball": 10,
+      "composite_score": 0.9563,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.4111,
+      "gaussian_gravity": 0.4974,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散"
+    },
+    {
+      "ball": 66,
+      "composite_score": 0.9525,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 0.85,
+      "sandwich_boost": 1.8,
+      "omission_surge": 1.0,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.3947,
+      "reason": "16期黄金中热主力 | ⚡ 空间夹击高压影子点(穿透提权) | 黄金周期爆发(遗漏4期)"
+    },
+    {
+      "ball": 11,
+      "composite_score": 0.9382,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.5243,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散"
+    },
+    {
+      "ball": 3,
+      "composite_score": 0.9202,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.3247,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散"
+    },
+    {
+      "ball": 35,
+      "composite_score": 0.8829,
+      "mid_hot_score": 0.65,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.999,
+      "reason": "上期紧邻扩散"
+    },
+    {
+      "ball": 12,
+      "composite_score": 0.8506,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 0.85,
+      "sandwich_boost": 1.8,
+      "omission_surge": 0.4,
+      "rebound_score": 0.0796,
+      "gaussian_gravity": 0.5515,
+      "reason": "16期黄金中热主力 | ⚡ 空间夹击高压影子点(穿透提权)"
+    },
+    {
+      "ball": 67,
+      "composite_score": 0.8483,
+      "mid_hot_score": 0.55,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 1.0,
+      "gaussian_gravity": 0.3705,
+      "reason": "上期紧邻扩散 | 直线残差均值回归拐点"
+    },
+    {
+      "ball": 68,
+      "composite_score": 0.7962,
+      "mid_hot_score": 0.55,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.3472,
+      "reason": "上期紧邻扩散"
+    },
+    {
+      "ball": 2,
+      "composite_score": 0.7923,
+      "mid_hot_score": 0.55,
+      "neighbor_boost": 1.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.3029,
+      "reason": "上期紧邻扩散"
+    },
+    {
+      "ball": 31,
+      "composite_score": 0.7887,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 0.85,
+      "sandwich_boost": 0.0,
+      "omission_surge": 1.0,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.9745,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散 | 黄金周期爆发(遗漏3期)"
+    },
+    {
+      "ball": 32,
+      "composite_score": 0.7884,
+      "mid_hot_score": 1.0,
+      "neighbor_boost": 1.0,
+      "sandwich_boost": 0.0,
+      "omission_surge": 0.65,
+      "rebound_score": 0.5974,
+      "gaussian_gravity": 0.9836,
+      "reason": "16期黄金中热主力 | 上期紧邻扩散"
+    },
+    {
+      "ball": 25,
+      "composite_score": 0.7784,
+      "mid_hot_score": 0.65,
+      "neighbor_boost": 0.85,
+      "sandwich_boost": 1.8,
+      "omission_surge": 0.4,
+      "rebound_score": 0.0,
+      "gaussian_gravity": 0.8825,
+      "reason": "⚡ 空间夹击高压影子点(穿透提权)"
+    }
+  ]
+}

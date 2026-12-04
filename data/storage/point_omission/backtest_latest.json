@@ -1,0 +1,189 @@
+{
+  "T": 277,
+  "window_label": "全档案样本外滚动回测 (T=277)",
+  "elapsed_sec": 543.3,
+  "skipped": 0,
+  "missing_points": 0,
+  "system_test": {
+    "name": "系统 Top5",
+    "sample_size": 5,
+    "T": 277,
+    "mean_hits": 1.2671,
+    "expected_hits": 1.25,
+    "lift": 1.0137,
+    "z": 0.303,
+    "p_value": 0.3811,
+    "q_value": 0.3811,
+    "verdict": "未达显著 (平稳运行)"
+  },
+  "baselines": [
+    {
+      "name": "系统 Top5 (最终推荐)",
+      "sample_size": 5,
+      "T": 277,
+      "mean_hits": 1.2671,
+      "expected_hits": 1.25,
+      "lift": 1.0137,
+      "z": 0.303,
+      "p_value": 0.3811,
+      "verdict": "未达显著"
+    },
+    {
+      "name": "B1 拓展集内随机基线",
+      "sample_size": 5,
+      "T": 277,
+      "mean_hits": 1.2558,
+      "expected_hits": 1.25,
+      "lift": 1.0,
+      "z": 0.0,
+      "p_value": 0.5,
+      "verdict": "零分布基准"
+    },
+    {
+      "name": "B2 全 80 码随机基线",
+      "sample_size": 5,
+      "T": 277,
+      "mean_hits": 1.2514,
+      "expected_hits": 1.25,
+      "lift": 1.0,
+      "z": 0.0,
+      "p_value": 0.5,
+      "verdict": "零分布基准"
+    },
+    {
+      "name": "点位拓展集合 (46码池)",
+      "sample_size": 46,
+      "T": 277,
+      "mean_hits": 12.1047,
+      "expected_hits": 12.0821,
+      "lift": 1.0019,
+      "z": 0.198,
+      "p_value": 0.4217,
+      "verdict": "未达显著"
+    },
+    {
+      "name": "原始 20 点位基准",
+      "sample_size": 20,
+      "T": 277,
+      "mean_hits": 5.1047,
+      "expected_hits": 5.0,
+      "lift": 1.0209,
+      "z": 1.847,
+      "p_value": 0.0324,
+      "verdict": "✅ 统计显著 (p<0.05)"
+    }
+  ],
+  "methods": [
+    {
+      "method": "cluster",
+      "chinese_name": "连号集群行为",
+      "T": 277,
+      "mean_hits": 1.361,
+      "lift": 1.0888,
+      "z": 1.958,
+      "q": 0.2432,
+      "verdict": "正向增益 (接近显著)"
+    },
+    {
+      "method": "complex_fft",
+      "chinese_name": "复变/Hilbert/FFT",
+      "T": 190,
+      "mean_hits": 1.3526,
+      "lift": 1.0821,
+      "z": 1.5,
+      "q": 0.2452,
+      "verdict": "正向增益"
+    },
+    {
+      "method": "fibonacci",
+      "chinese_name": "斐波那契/黄金分割",
+      "T": 277,
+      "mean_hits": 1.3466,
+      "lift": 1.0773,
+      "z": 1.704,
+      "q": 0.2432,
+      "verdict": "正向增益"
+    },
+    {
+      "method": "entropy",
+      "chinese_name": "号码熵与均衡监控",
+      "T": 277,
+      "mean_hits": 1.3249,
+      "lift": 1.0599,
+      "z": 1.322,
+      "q": 0.2562,
+      "verdict": "正向增益"
+    },
+    {
+      "method": "linalg_svd",
+      "chinese_name": "SVD协方差共现",
+      "T": 277,
+      "mean_hits": 1.3141,
+      "lift": 1.0513,
+      "z": 1.13,
+      "q": 0.2841,
+      "verdict": "弱正向"
+    },
+    {
+      "method": "heatmap",
+      "chinese_name": "数字场域能量图",
+      "T": 277,
+      "mean_hits": 1.2599,
+      "lift": 1.0079,
+      "z": 0.175,
+      "q": 0.6962,
+      "verdict": "接近随机"
+    },
+    {
+      "method": "cyclic",
+      "chinese_name": "周期性波段节奏",
+      "T": 277,
+      "mean_hits": 1.2563,
+      "lift": 1.0051,
+      "z": 0.111,
+      "q": 0.6962,
+      "verdict": "接近随机"
+    },
+    {
+      "method": "graph_net",
+      "chinese_name": "图网络关联挖掘",
+      "T": 277,
+      "mean_hits": 1.2491,
+      "lift": 0.9993,
+      "z": -0.016,
+      "q": 0.6962,
+      "verdict": "接近随机"
+    },
+    {
+      "method": "markov",
+      "chinese_name": "马尔可夫转移矩阵",
+      "T": 277,
+      "mean_hits": 1.2202,
+      "lift": 0.9762,
+      "z": -0.525,
+      "q": 0.7824,
+      "verdict": "劣于随机"
+    },
+    {
+      "method": "volatility",
+      "chinese_name": "波动率二项过度离散",
+      "T": 277,
+      "mean_hits": 1.2094,
+      "lift": 0.9675,
+      "z": -0.716,
+      "q": 0.7824,
+      "verdict": "劣于随机"
+    },
+    {
+      "method": "remainder",
+      "chinese_name": "余数空间映射",
+      "T": 277,
+      "mean_hits": 1.2058,
+      "lift": 0.9646,
+      "z": -0.78,
+      "q": 0.7824,
+      "verdict": "劣于随机"
+    }
+  ],
+  "disclaimer": "本报告由统计模型根据历史数据自动回测生成，不构成任何投注建议。快乐8 每期开奖为独立随机事件，全部结论均附带显著性检验结果。"
+}

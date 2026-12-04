@@ -1,0 +1,6918 @@
+{
+  "generated_at": "2026-11-20T15:09:06",
+  "module": "backend.core.draw_randomness",
+  "n_draws": 2130,
+  "n_numbers": 80,
+  "base_hit_rate": 0.25,
+  "tests": {
+    "uniformity_per_number": {
+      "test": "uniformity_per_number",
+      "n_draws": 2130,
+      "expected_per_number": 532.5,
+      "min_count": 476,
+      "max_count": 594,
+      "chi2_stat": 59.8047,
+      "df": 79,
+      "p_value": 0.9471387451852707,
+      "n_significant_bh": 0,
+      "per_number": [
+        {
+          "number": 1,
+          "observed": 529,
+          "expected": 532.5,
+          "chi2": 0.023,
+          "p_value": 0.8794448642814447,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 2,
+          "observed": 575,
+          "expected": 532.5,
+          "chi2": 3.392,
+          "p_value": 0.06551269155970858,
+          "q_value": 0.8735025541294478,
+          "significant": false
+        },
+        {
+          "number": 3,
+          "observed": 536,
+          "expected": 532.5,
+          "chi2": 0.023,
+          "p_value": 0.8794448642814447,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 4,
+          "observed": 509,
+          "expected": 532.5,
+          "chi2": 1.0371,
+          "p_value": 0.3084994141578845,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 5,
+          "observed": 542,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 6,
+          "observed": 522,
+          "expected": 532.5,
+          "chi2": 0.207,
+          "p_value": 0.6490955989549307,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 7,
+          "observed": 553,
+          "expected": 532.5,
+          "chi2": 0.7892,
+          "p_value": 0.37434156921889605,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 8,
+          "observed": 542,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 9,
+          "observed": 555,
+          "expected": 532.5,
+          "chi2": 0.9507,
+          "p_value": 0.32954010757883356,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 10,
+          "observed": 533,
+          "expected": 532.5,
+          "chi2": 0.0005,
+          "p_value": 0.982713133485676,
+          "q_value": 0.982713133485676,
+          "significant": false
+        },
+        {
+          "number": 11,
+          "observed": 551,
+          "expected": 532.5,
+          "chi2": 0.6427,
+          "p_value": 0.42272647443648703,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 12,
+          "observed": 579,
+          "expected": 532.5,
+          "chi2": 4.0606,
+          "p_value": 0.04389585221653977,
+          "q_value": 0.8735025541294478,
+          "significant": false
+        },
+        {
+          "number": 13,
+          "observed": 536,
+          "expected": 532.5,
+          "chi2": 0.023,
+          "p_value": 0.8794448642814447,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 14,
+          "observed": 542,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 15,
+          "observed": 547,
+          "expected": 532.5,
+          "chi2": 0.3948,
+          "p_value": 0.5297684517179807,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 16,
+          "observed": 545,
+          "expected": 532.5,
+          "chi2": 0.2934,
+          "p_value": 0.5880326051420575,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 17,
+          "observed": 512,
+          "expected": 532.5,
+          "chi2": 0.7892,
+          "p_value": 0.37434156921889605,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 18,
+          "observed": 525,
+          "expected": 532.5,
+          "chi2": 0.1056,
+          "p_value": 0.745170822204941,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 19,
+          "observed": 525,
+          "expected": 532.5,
+          "chi2": 0.1056,
+          "p_value": 0.745170822204941,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 20,
+          "observed": 505,
+          "expected": 532.5,
+          "chi2": 1.4202,
+          "p_value": 0.2333724956758434,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 21,
+          "observed": 548,
+          "expected": 532.5,
+          "chi2": 0.4512,
+          "p_value": 0.5017781051014718,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 22,
+          "observed": 487,
+          "expected": 532.5,
+          "chi2": 3.8878,
+          "p_value": 0.04863828697374993,
+          "q_value": 0.8735025541294478,
+          "significant": false
+        },
+        {
+          "number": 23,
+          "observed": 528,
+          "expected": 532.5,
+          "chi2": 0.038,
+          "p_value": 0.845386586506887,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 24,
+          "observed": 515,
+          "expected": 532.5,
+          "chi2": 0.5751,
+          "p_value": 0.44823254504187926,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 25,
+          "observed": 523,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 26,
+          "observed": 523,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 27,
+          "observed": 594,
+          "expected": 532.5,
+          "chi2": 7.1028,
+          "p_value": 0.00769629036645935,
+          "q_value": 0.5739126987967479,
+          "significant": false
+        },
+        {
+          "number": 28,
+          "observed": 536,
+          "expected": 532.5,
+          "chi2": 0.023,
+          "p_value": 0.8794448642814447,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 29,
+          "observed": 507,
+          "expected": 532.5,
+          "chi2": 1.2211,
+          "p_value": 0.2691396381143063,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 30,
+          "observed": 530,
+          "expected": 532.5,
+          "chi2": 0.0117,
+          "p_value": 0.9137277013151082,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 31,
+          "observed": 476,
+          "expected": 532.5,
+          "chi2": 5.9948,
+          "p_value": 0.014347817469918698,
+          "q_value": 0.5739126987967479,
+          "significant": false
+        },
+        {
+          "number": 32,
+          "observed": 535,
+          "expected": 532.5,
+          "chi2": 0.0117,
+          "p_value": 0.9137277013151082,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 33,
+          "observed": 519,
+          "expected": 532.5,
+          "chi2": 0.3423,
+          "p_value": 0.5585313261387799,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 34,
+          "observed": 543,
+          "expected": 532.5,
+          "chi2": 0.207,
+          "p_value": 0.6490955989549307,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 35,
+          "observed": 547,
+          "expected": 532.5,
+          "chi2": 0.3948,
+          "p_value": 0.5297684517179807,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 36,
+          "observed": 528,
+          "expected": 532.5,
+          "chi2": 0.038,
+          "p_value": 0.845386586506887,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 37,
+          "observed": 528,
+          "expected": 532.5,
+          "chi2": 0.038,
+          "p_value": 0.845386586506887,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 38,
+          "observed": 490,
+          "expected": 532.5,
+          "chi2": 3.392,
+          "p_value": 0.06551269155970858,
+          "q_value": 0.8735025541294478,
+          "significant": false
+        },
+        {
+          "number": 39,
+          "observed": 540,
+          "expected": 532.5,
+          "chi2": 0.1056,
+          "p_value": 0.745170822204941,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 40,
+          "observed": 515,
+          "expected": 532.5,
+          "chi2": 0.5751,
+          "p_value": 0.44823254504187926,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 41,
+          "observed": 542,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 42,
+          "observed": 507,
+          "expected": 532.5,
+          "chi2": 1.2211,
+          "p_value": 0.2691396381143063,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 43,
+          "observed": 531,
+          "expected": 532.5,
+          "chi2": 0.0042,
+          "p_value": 0.948171843744469,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 44,
+          "observed": 542,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 45,
+          "observed": 528,
+          "expected": 532.5,
+          "chi2": 0.038,
+          "p_value": 0.845386586506887,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 46,
+          "observed": 517,
+          "expected": 532.5,
+          "chi2": 0.4512,
+          "p_value": 0.5017781051014718,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 47,
+          "observed": 521,
+          "expected": 532.5,
+          "chi2": 0.2484,
+          "p_value": 0.6182344836149745,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 48,
+          "observed": 535,
+          "expected": 532.5,
+          "chi2": 0.0117,
+          "p_value": 0.9137277013151082,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 49,
+          "observed": 535,
+          "expected": 532.5,
+          "chi2": 0.0117,
+          "p_value": 0.9137277013151082,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 50,
+          "observed": 549,
+          "expected": 532.5,
+          "chi2": 0.5113,
+          "p_value": 0.47459063359789944,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 51,
+          "observed": 541,
+          "expected": 532.5,
+          "chi2": 0.1357,
+          "p_value": 0.7126132576459827,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 52,
+          "observed": 545,
+          "expected": 532.5,
+          "chi2": 0.2934,
+          "p_value": 0.5880326051420575,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 53,
+          "observed": 571,
+          "expected": 532.5,
+          "chi2": 2.7836,
+          "p_value": 0.09523578258733212,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 54,
+          "observed": 555,
+          "expected": 532.5,
+          "chi2": 0.9507,
+          "p_value": 0.32954010757883356,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 55,
+          "observed": 498,
+          "expected": 532.5,
+          "chi2": 2.2352,
+          "p_value": 0.13489818487968164,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 56,
+          "observed": 543,
+          "expected": 532.5,
+          "chi2": 0.207,
+          "p_value": 0.6490955989549307,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 57,
+          "observed": 543,
+          "expected": 532.5,
+          "chi2": 0.207,
+          "p_value": 0.6490955989549307,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 58,
+          "observed": 534,
+          "expected": 532.5,
+          "chi2": 0.0042,
+          "p_value": 0.948171843744469,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 59,
+          "observed": 542,
+          "expected": 532.5,
+          "chi2": 0.1695,
+          "p_value": 0.6805711854197874,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 60,
+          "observed": 515,
+          "expected": 532.5,
+          "chi2": 0.5751,
+          "p_value": 0.44823254504187926,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 61,
+          "observed": 540,
+          "expected": 532.5,
+          "chi2": 0.1056,
+          "p_value": 0.745170822204941,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 62,
+          "observed": 543,
+          "expected": 532.5,
+          "chi2": 0.207,
+          "p_value": 0.6490955989549307,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 63,
+          "observed": 566,
+          "expected": 532.5,
+          "chi2": 2.1075,
+          "p_value": 0.14657748522070535,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 64,
+          "observed": 534,
+          "expected": 532.5,
+          "chi2": 0.0042,
+          "p_value": 0.948171843744469,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 65,
+          "observed": 519,
+          "expected": 532.5,
+          "chi2": 0.3423,
+          "p_value": 0.5585313261387799,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 66,
+          "observed": 528,
+          "expected": 532.5,
+          "chi2": 0.038,
+          "p_value": 0.845386586506887,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 67,
+          "observed": 515,
+          "expected": 532.5,
+          "chi2": 0.5751,
+          "p_value": 0.44823254504187926,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 68,
+          "observed": 520,
+          "expected": 532.5,
+          "chi2": 0.2934,
+          "p_value": 0.5880326051420575,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 69,
+          "observed": 543,
+          "expected": 532.5,
+          "chi2": 0.207,
+          "p_value": 0.6490955989549307,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 70,
+          "observed": 518,
+          "expected": 532.5,
+          "chi2": 0.3948,
+          "p_value": 0.5297684517179807,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 71,
+          "observed": 559,
+          "expected": 532.5,
+          "chi2": 1.3188,
+          "p_value": 0.25081123802864835,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 72,
+          "observed": 526,
+          "expected": 532.5,
+          "chi2": 0.0793,
+          "p_value": 0.7781901157273547,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 73,
+          "observed": 557,
+          "expected": 532.5,
+          "chi2": 1.1272,
+          "p_value": 0.288366946970133,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 74,
+          "observed": 521,
+          "expected": 532.5,
+          "chi2": 0.2484,
+          "p_value": 0.6182344836149745,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 75,
+          "observed": 524,
+          "expected": 532.5,
+          "chi2": 0.1357,
+          "p_value": 0.7126132576459827,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 76,
+          "observed": 500,
+          "expected": 532.5,
+          "chi2": 1.9836,
+          "p_value": 0.15901502160049474,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 77,
+          "observed": 541,
+          "expected": 532.5,
+          "chi2": 0.1357,
+          "p_value": 0.7126132576459827,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 78,
+          "observed": 530,
+          "expected": 532.5,
+          "chi2": 0.0117,
+          "p_value": 0.9137277013151082,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 79,
+          "observed": 515,
+          "expected": 532.5,
+          "chi2": 0.5751,
+          "p_value": 0.44823254504187926,
+          "q_value": 0.9724839423020194,
+          "significant": false
+        },
+        {
+          "number": 80,
+          "observed": 532,
+          "expected": 532.5,
+          "chi2": 0.0005,
+          "p_value": 0.982713133485676,
+          "q_value": 0.982713133485676,
+          "significant": false
+        }
+      ]
+    },
+    "pair_uniformity": {
+      "test": "pair_uniformity",
+      "n_draws": 2130,
+      "n_pairs": 3160,
+      "pairs_per_draw": 190,
+      "expected_per_pair": 128.0696,
+      "min_pair_count": 90,
+      "max_pair_count": 171,
+      "chi2_stat": 2990.7224,
+      "df": 3159,
+      "p_value": 0.9841214923996005,
+      "n_sampled_pairs": 500,
+      "n_significant_bh_in_sample": 0,
+      "sampled_pairs": [
+        {
+          "pair": [
+            1,
+            18
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            22
+          ],
+          "observed": 105,
+          "expected": 128.0696,
+          "chi2": 4.1556,
+          "p_value": 0.04149682747489467,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            31
+          ],
+          "observed": 113,
+          "expected": 128.0696,
+          "chi2": 1.7732,
+          "p_value": 0.18298615979078559,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            44
+          ],
+          "observed": 121,
+          "expected": 128.0696,
+          "chi2": 0.3903,
+          "p_value": 0.5321665385130903,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            57
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            58
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            65
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            66
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            68
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            1,
+            79
+          ],
+          "observed": 133,
+          "expected": 128.0696,
+          "chi2": 0.1898,
+          "p_value": 0.6630764266845248,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            10
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            21
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            27
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            35
+          ],
+          "observed": 155,
+          "expected": 128.0696,
+          "chi2": 5.6629,
+          "p_value": 0.017327457481764095,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            42
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            45
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            59
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            2,
+            60
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            10
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            19
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            30
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            37
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            53
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            55
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            67
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            75
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            3,
+            76
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            8
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            14
+          ],
+          "observed": 108,
+          "expected": 128.0696,
+          "chi2": 3.1451,
+          "p_value": 0.07615610003201888,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            16
+          ],
+          "observed": 112,
+          "expected": 128.0696,
+          "chi2": 2.0163,
+          "p_value": 0.1556131938396611,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            19
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            21
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            22
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            23
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            26
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            31
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            38
+          ],
+          "observed": 110,
+          "expected": 128.0696,
+          "chi2": 2.5495,
+          "p_value": 0.11033043153021316,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            45
+          ],
+          "observed": 119,
+          "expected": 128.0696,
+          "chi2": 0.6423,
+          "p_value": 0.42288227578369186,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            48
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            57
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            71
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            4,
+            72
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            14
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            17
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            18
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            26
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            33
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            38
+          ],
+          "observed": 112,
+          "expected": 128.0696,
+          "chi2": 2.0163,
+          "p_value": 0.1556131938396611,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            39
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            46
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            49
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            51
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            63
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            69
+          ],
+          "observed": 140,
+          "expected": 128.0696,
+          "chi2": 1.1114,
+          "p_value": 0.29178225476036956,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            71
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            5,
+            79
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            7
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            10
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            27
+          ],
+          "observed": 119,
+          "expected": 128.0696,
+          "chi2": 0.6423,
+          "p_value": 0.42288227578369186,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            28
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            32
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            37
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            41
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            43
+          ],
+          "observed": 119,
+          "expected": 128.0696,
+          "chi2": 0.6423,
+          "p_value": 0.42288227578369186,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            44
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            54
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            60
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            62
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            63
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            66
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            68
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            6,
+            79
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            10
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            16
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            21
+          ],
+          "observed": 145,
+          "expected": 128.0696,
+          "chi2": 2.2381,
+          "p_value": 0.1346428431457639,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            22
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            23
+          ],
+          "observed": 133,
+          "expected": 128.0696,
+          "chi2": 0.1898,
+          "p_value": 0.6630764266845248,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            38
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            44
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            47
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            59
+          ],
+          "observed": 151,
+          "expected": 128.0696,
+          "chi2": 4.1056,
+          "p_value": 0.042741485925541,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            60
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            66
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            67
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            71
+          ],
+          "observed": 148,
+          "expected": 128.0696,
+          "chi2": 3.1016,
+          "p_value": 0.07821564922853858,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            7,
+            76
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            12
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            14
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            20
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            24
+          ],
+          "observed": 107,
+          "expected": 128.0696,
+          "chi2": 3.4663,
+          "p_value": 0.06263091091685227,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            25
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            29
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            44
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            60
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            77
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            8,
+            78
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            9,
+            14
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            9,
+            17
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            9,
+            22
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            9,
+            27
+          ],
+          "observed": 145,
+          "expected": 128.0696,
+          "chi2": 2.2381,
+          "p_value": 0.1346428431457639,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            9,
+            62
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            9,
+            66
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            11
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            16
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            18
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            23
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            41
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            42
+          ],
+          "observed": 108,
+          "expected": 128.0696,
+          "chi2": 3.1451,
+          "p_value": 0.07615610003201888,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            61
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            67
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            10,
+            69
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            13
+          ],
+          "observed": 145,
+          "expected": 128.0696,
+          "chi2": 2.2381,
+          "p_value": 0.1346428431457639,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            16
+          ],
+          "observed": 145,
+          "expected": 128.0696,
+          "chi2": 2.2381,
+          "p_value": 0.1346428431457639,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            23
+          ],
+          "observed": 140,
+          "expected": 128.0696,
+          "chi2": 1.1114,
+          "p_value": 0.29178225476036956,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            28
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            34
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            36
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            42
+          ],
+          "observed": 119,
+          "expected": 128.0696,
+          "chi2": 0.6423,
+          "p_value": 0.42288227578369186,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            49
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            54
+          ],
+          "observed": 133,
+          "expected": 128.0696,
+          "chi2": 0.1898,
+          "p_value": 0.6630764266845248,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            55
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            58
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            61
+          ],
+          "observed": 140,
+          "expected": 128.0696,
+          "chi2": 1.1114,
+          "p_value": 0.29178225476036956,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            64
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            11,
+            78
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            25
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            35
+          ],
+          "observed": 152,
+          "expected": 128.0696,
+          "chi2": 4.4715,
+          "p_value": 0.034464759064544916,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            41
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            48
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            57
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            58
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            62
+          ],
+          "observed": 147,
+          "expected": 128.0696,
+          "chi2": 2.7982,
+          "p_value": 0.09437255699171088,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            72
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            12,
+            75
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            14
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            20
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            22
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            26
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            28
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            32
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            35
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            36
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            40
+          ],
+          "observed": 111,
+          "expected": 128.0696,
+          "chi2": 2.2751,
+          "p_value": 0.13146615338701728,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            45
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            46
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            59
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            65
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            69
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            13,
+            77
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            15
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            16
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            21
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            22
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            24
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            27
+          ],
+          "observed": 149,
+          "expected": 128.0696,
+          "chi2": 3.4206,
+          "p_value": 0.0643858250951782,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            35
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            38
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            40
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            44
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            45
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            47
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            53
+          ],
+          "observed": 146,
+          "expected": 128.0696,
+          "chi2": 2.5103,
+          "p_value": 0.11310140029627513,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            60
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            64
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            14,
+            76
+          ],
+          "observed": 121,
+          "expected": 128.0696,
+          "chi2": 0.3903,
+          "p_value": 0.5321665385130903,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            15,
+            16
+          ],
+          "observed": 148,
+          "expected": 128.0696,
+          "chi2": 3.1016,
+          "p_value": 0.07821564922853858,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            15,
+            18
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            15,
+            33
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            15,
+            48
+          ],
+          "observed": 150,
+          "expected": 128.0696,
+          "chi2": 3.7553,
+          "p_value": 0.05263992801439733,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            15,
+            52
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            15,
+            68
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            15,
+            77
+          ],
+          "observed": 146,
+          "expected": 128.0696,
+          "chi2": 2.5103,
+          "p_value": 0.11310140029627513,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            16,
+            18
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            16,
+            22
+          ],
+          "observed": 113,
+          "expected": 128.0696,
+          "chi2": 1.7732,
+          "p_value": 0.18298615979078559,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            16,
+            46
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            16,
+            56
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            16,
+            58
+          ],
+          "observed": 146,
+          "expected": 128.0696,
+          "chi2": 2.5103,
+          "p_value": 0.11310140029627513,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            16,
+            70
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            19
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            21
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            27
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            28
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            29
+          ],
+          "observed": 109,
+          "expected": 128.0696,
+          "chi2": 2.8395,
+          "p_value": 0.09197429060992657,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            43
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            54
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            55
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            66
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            71
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            72
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            17,
+            80
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            19
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            21
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            24
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            34
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            39
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            44
+          ],
+          "observed": 121,
+          "expected": 128.0696,
+          "chi2": 0.3903,
+          "p_value": 0.5321665385130903,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            56
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            64
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            77
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            18,
+            78
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            20
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            24
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            32
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            37
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            42
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            49
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            50
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            52
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            53
+          ],
+          "observed": 151,
+          "expected": 128.0696,
+          "chi2": 4.1056,
+          "p_value": 0.042741485925541,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            56
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            59
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            60
+          ],
+          "observed": 119,
+          "expected": 128.0696,
+          "chi2": 0.6423,
+          "p_value": 0.42288227578369186,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            61
+          ],
+          "observed": 107,
+          "expected": 128.0696,
+          "chi2": 3.4663,
+          "p_value": 0.06263091091685227,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            62
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            19,
+            64
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            21
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            30
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            32
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            33
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            36
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            42
+          ],
+          "observed": 109,
+          "expected": 128.0696,
+          "chi2": 2.8395,
+          "p_value": 0.09197429060992657,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            44
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            62
+          ],
+          "observed": 99,
+          "expected": 128.0696,
+          "chi2": 6.5983,
+          "p_value": 0.010207571479771886,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            64
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            20,
+            68
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            28
+          ],
+          "observed": 108,
+          "expected": 128.0696,
+          "chi2": 3.1451,
+          "p_value": 0.07615610003201888,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            35
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            38
+          ],
+          "observed": 111,
+          "expected": 128.0696,
+          "chi2": 2.2751,
+          "p_value": 0.13146615338701728,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            42
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            45
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            48
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            49
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            53
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            54
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            55
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            58
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            63
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            70
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            21,
+            76
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            22,
+            30
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            22,
+            38
+          ],
+          "observed": 96,
+          "expected": 128.0696,
+          "chi2": 8.0305,
+          "p_value": 0.00459966446149638,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            22,
+            40
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            22,
+            59
+          ],
+          "observed": 107,
+          "expected": 128.0696,
+          "chi2": 3.4663,
+          "p_value": 0.06263091091685227,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            22,
+            68
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            33
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            47
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            52
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            56
+          ],
+          "observed": 109,
+          "expected": 128.0696,
+          "chi2": 2.8395,
+          "p_value": 0.09197429060992657,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            57
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            62
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            63
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            64
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            70
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            76
+          ],
+          "observed": 106,
+          "expected": 128.0696,
+          "chi2": 3.8032,
+          "p_value": 0.05115621961031947,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            23,
+            79
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            30
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            31
+          ],
+          "observed": 101,
+          "expected": 128.0696,
+          "chi2": 5.7216,
+          "p_value": 0.016757363639942218,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            35
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            38
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            39
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            41
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            60
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            63
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            66
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            70
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            71
+          ],
+          "observed": 152,
+          "expected": 128.0696,
+          "chi2": 4.4715,
+          "p_value": 0.034464759064544916,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            24,
+            80
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            25,
+            41
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            25,
+            50
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            25,
+            65
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            25,
+            76
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            25,
+            78
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            26,
+            37
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            26,
+            38
+          ],
+          "observed": 102,
+          "expected": 128.0696,
+          "chi2": 5.3067,
+          "p_value": 0.021243744636250336,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            26,
+            47
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            26,
+            52
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            26,
+            57
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            26,
+            67
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            26,
+            80
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            27,
+            28
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            27,
+            30
+          ],
+          "observed": 151,
+          "expected": 128.0696,
+          "chi2": 4.1056,
+          "p_value": 0.042741485925541,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            27,
+            31
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            27,
+            42
+          ],
+          "observed": 151,
+          "expected": 128.0696,
+          "chi2": 4.1056,
+          "p_value": 0.042741485925541,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            27,
+            55
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            27,
+            69
+          ],
+          "observed": 150,
+          "expected": 128.0696,
+          "chi2": 3.7553,
+          "p_value": 0.05263992801439733,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            39
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            40
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            44
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            66
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            68
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            73
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            77
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            28,
+            80
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            31
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            32
+          ],
+          "observed": 108,
+          "expected": 128.0696,
+          "chi2": 3.1451,
+          "p_value": 0.07615610003201888,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            36
+          ],
+          "observed": 108,
+          "expected": 128.0696,
+          "chi2": 3.1451,
+          "p_value": 0.07615610003201888,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            53
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            55
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            56
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            59
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            60
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            63
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            70
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            73
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            29,
+            78
+          ],
+          "observed": 107,
+          "expected": 128.0696,
+          "chi2": 3.4663,
+          "p_value": 0.06263091091685227,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            33
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            39
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            48
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            51
+          ],
+          "observed": 133,
+          "expected": 128.0696,
+          "chi2": 0.1898,
+          "p_value": 0.6630764266845248,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            54
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            65
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            67
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            68
+          ],
+          "observed": 111,
+          "expected": 128.0696,
+          "chi2": 2.2751,
+          "p_value": 0.13146615338701728,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            30,
+            71
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            46
+          ],
+          "observed": 102,
+          "expected": 128.0696,
+          "chi2": 5.3067,
+          "p_value": 0.021243744636250336,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            50
+          ],
+          "observed": 105,
+          "expected": 128.0696,
+          "chi2": 4.1556,
+          "p_value": 0.04149682747489467,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            59
+          ],
+          "observed": 121,
+          "expected": 128.0696,
+          "chi2": 0.3903,
+          "p_value": 0.5321665385130903,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            63
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            72
+          ],
+          "observed": 106,
+          "expected": 128.0696,
+          "chi2": 3.8032,
+          "p_value": 0.05115621961031947,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            73
+          ],
+          "observed": 90,
+          "expected": 128.0696,
+          "chi2": 11.3165,
+          "p_value": 0.0007682262837255016,
+          "q_value": 0.3841131418627508,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            75
+          ],
+          "observed": 108,
+          "expected": 128.0696,
+          "chi2": 3.1451,
+          "p_value": 0.07615610003201888,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            31,
+            77
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            32,
+            37
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            32,
+            46
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            32,
+            52
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            32,
+            55
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            32,
+            70
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            32,
+            76
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            32,
+            78
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            33,
+            36
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            33,
+            37
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            33,
+            49
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            33,
+            50
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            33,
+            60
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            33,
+            62
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            37
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            38
+          ],
+          "observed": 110,
+          "expected": 128.0696,
+          "chi2": 2.5495,
+          "p_value": 0.11033043153021316,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            39
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            40
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            54
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            59
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            65
+          ],
+          "observed": 113,
+          "expected": 128.0696,
+          "chi2": 1.7732,
+          "p_value": 0.18298615979078559,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            66
+          ],
+          "observed": 121,
+          "expected": 128.0696,
+          "chi2": 0.3903,
+          "p_value": 0.5321665385130903,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            34,
+            74
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            35,
+            43
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            35,
+            50
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            35,
+            70
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            35,
+            75
+          ],
+          "observed": 148,
+          "expected": 128.0696,
+          "chi2": 3.1016,
+          "p_value": 0.07821564922853858,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            40
+          ],
+          "observed": 110,
+          "expected": 128.0696,
+          "chi2": 2.5495,
+          "p_value": 0.11033043153021316,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            41
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            43
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            52
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            58
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            62
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            66
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            69
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            70
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            77
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            36,
+            78
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            37,
+            38
+          ],
+          "observed": 111,
+          "expected": 128.0696,
+          "chi2": 2.2751,
+          "p_value": 0.13146615338701728,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            37,
+            45
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            37,
+            47
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            37,
+            56
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            37,
+            59
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            37,
+            61
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            37,
+            73
+          ],
+          "observed": 141,
+          "expected": 128.0696,
+          "chi2": 1.3055,
+          "p_value": 0.2532112636286463,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            39
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            42
+          ],
+          "observed": 103,
+          "expected": 128.0696,
+          "chi2": 4.9074,
+          "p_value": 0.02674222758567594,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            48
+          ],
+          "observed": 113,
+          "expected": 128.0696,
+          "chi2": 1.7732,
+          "p_value": 0.18298615979078559,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            50
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            60
+          ],
+          "observed": 110,
+          "expected": 128.0696,
+          "chi2": 2.5495,
+          "p_value": 0.11033043153021316,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            66
+          ],
+          "observed": 108,
+          "expected": 128.0696,
+          "chi2": 3.1451,
+          "p_value": 0.07615610003201888,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            70
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            71
+          ],
+          "observed": 146,
+          "expected": 128.0696,
+          "chi2": 2.5103,
+          "p_value": 0.11310140029627513,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            38,
+            72
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            40
+          ],
+          "observed": 140,
+          "expected": 128.0696,
+          "chi2": 1.1114,
+          "p_value": 0.29178225476036956,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            41
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            49
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            52
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            55
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            58
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            75
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            79
+          ],
+          "observed": 118,
+          "expected": 128.0696,
+          "chi2": 0.7917,
+          "p_value": 0.37357589394127677,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            39,
+            80
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            40,
+            63
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            40,
+            76
+          ],
+          "observed": 111,
+          "expected": 128.0696,
+          "chi2": 2.2751,
+          "p_value": 0.13146615338701728,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            42
+          ],
+          "observed": 105,
+          "expected": 128.0696,
+          "chi2": 4.1556,
+          "p_value": 0.04149682747489467,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            43
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            45
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            54
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            56
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            67
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            71
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            41,
+            80
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            42,
+            45
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            42,
+            71
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            43,
+            48
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            43,
+            56
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            43,
+            61
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            43,
+            64
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            43,
+            70
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            43,
+            71
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            43,
+            74
+          ],
+          "observed": 113,
+          "expected": 128.0696,
+          "chi2": 1.7732,
+          "p_value": 0.18298615979078559,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            44,
+            56
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            44,
+            61
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            44,
+            63
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            44,
+            70
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            45,
+            49
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            45,
+            70
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            45,
+            72
+          ],
+          "observed": 133,
+          "expected": 128.0696,
+          "chi2": 0.1898,
+          "p_value": 0.6630764266845248,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            46,
+            59
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            46,
+            63
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            47,
+            48
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            47,
+            49
+          ],
+          "observed": 102,
+          "expected": 128.0696,
+          "chi2": 5.3067,
+          "p_value": 0.021243744636250336,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            47,
+            55
+          ],
+          "observed": 107,
+          "expected": 128.0696,
+          "chi2": 3.4663,
+          "p_value": 0.06263091091685227,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            47,
+            71
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            47,
+            75
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            48,
+            52
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            48,
+            73
+          ],
+          "observed": 125,
+          "expected": 128.0696,
+          "chi2": 0.0736,
+          "p_value": 0.7862026771252544,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            49,
+            51
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            49,
+            54
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            49,
+            58
+          ],
+          "observed": 131,
+          "expected": 128.0696,
+          "chi2": 0.0671,
+          "p_value": 0.795680753024486,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            49,
+            75
+          ],
+          "observed": 113,
+          "expected": 128.0696,
+          "chi2": 1.7732,
+          "p_value": 0.18298615979078559,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            49,
+            77
+          ],
+          "observed": 140,
+          "expected": 128.0696,
+          "chi2": 1.1114,
+          "p_value": 0.29178225476036956,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            50,
+            57
+          ],
+          "observed": 133,
+          "expected": 128.0696,
+          "chi2": 0.1898,
+          "p_value": 0.6630764266845248,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            50,
+            61
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            50,
+            66
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            50,
+            75
+          ],
+          "observed": 142,
+          "expected": 128.0696,
+          "chi2": 1.5152,
+          "p_value": 0.21834211448365737,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            50,
+            77
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            51,
+            60
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            51,
+            62
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            51,
+            66
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            51,
+            78
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            51,
+            79
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            52,
+            61
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            52,
+            78
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            53,
+            56
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            53,
+            68
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            53,
+            71
+          ],
+          "observed": 133,
+          "expected": 128.0696,
+          "chi2": 0.1898,
+          "p_value": 0.6630764266845248,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            54,
+            56
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            54,
+            58
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            54,
+            60
+          ],
+          "observed": 146,
+          "expected": 128.0696,
+          "chi2": 2.5103,
+          "p_value": 0.11310140029627513,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            54,
+            61
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            54,
+            62
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            55,
+            70
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            55,
+            78
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            55,
+            79
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            56,
+            64
+          ],
+          "observed": 114,
+          "expected": 128.0696,
+          "chi2": 1.5457,
+          "p_value": 0.21377482972520823,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            56,
+            70
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            56,
+            75
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            56,
+            80
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            57,
+            60
+          ],
+          "observed": 129,
+          "expected": 128.0696,
+          "chi2": 0.0068,
+          "p_value": 0.9344778340816787,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            57,
+            68
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            58,
+            60
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            58,
+            62
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            58,
+            72
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            58,
+            74
+          ],
+          "observed": 126,
+          "expected": 128.0696,
+          "chi2": 0.0334,
+          "p_value": 0.8548917160634545,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            58,
+            78
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            59,
+            68
+          ],
+          "observed": 116,
+          "expected": 128.0696,
+          "chi2": 1.1375,
+          "p_value": 0.2861869327062355,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            59,
+            71
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            59,
+            73
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            60,
+            63
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            61,
+            62
+          ],
+          "observed": 140,
+          "expected": 128.0696,
+          "chi2": 1.1114,
+          "p_value": 0.29178225476036956,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            61,
+            69
+          ],
+          "observed": 130,
+          "expected": 128.0696,
+          "chi2": 0.0291,
+          "p_value": 0.8645566252621433,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            61,
+            73
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            61,
+            74
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            61,
+            79
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            62,
+            67
+          ],
+          "observed": 122,
+          "expected": 128.0696,
+          "chi2": 0.2877,
+          "p_value": 0.5917250653696176,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            63,
+            70
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            63,
+            73
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            63,
+            74
+          ],
+          "observed": 137,
+          "expected": 128.0696,
+          "chi2": 0.6227,
+          "p_value": 0.4300378221290616,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            63,
+            75
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            63,
+            77
+          ],
+          "observed": 145,
+          "expected": 128.0696,
+          "chi2": 2.2381,
+          "p_value": 0.1346428431457639,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            63,
+            78
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            64,
+            69
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            65,
+            70
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            65,
+            80
+          ],
+          "observed": 117,
+          "expected": 128.0696,
+          "chi2": 0.9568,
+          "p_value": 0.32799546103672417,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            66,
+            70
+          ],
+          "observed": 109,
+          "expected": 128.0696,
+          "chi2": 2.8395,
+          "p_value": 0.09197429060992657,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            66,
+            75
+          ],
+          "observed": 144,
+          "expected": 128.0696,
+          "chi2": 1.9816,
+          "p_value": 0.15922668450290145,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            67,
+            71
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            68,
+            71
+          ],
+          "observed": 120,
+          "expected": 128.0696,
+          "chi2": 0.5085,
+          "p_value": 0.47580460473163844,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            68,
+            76
+          ],
+          "observed": 119,
+          "expected": 128.0696,
+          "chi2": 0.6423,
+          "p_value": 0.42288227578369186,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            68,
+            78
+          ],
+          "observed": 121,
+          "expected": 128.0696,
+          "chi2": 0.3903,
+          "p_value": 0.5321665385130903,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            68,
+            79
+          ],
+          "observed": 134,
+          "expected": 128.0696,
+          "chi2": 0.2746,
+          "p_value": 0.6002549108406167,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            68,
+            80
+          ],
+          "observed": 132,
+          "expected": 128.0696,
+          "chi2": 0.1206,
+          "p_value": 0.7283619445723482,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            69,
+            72
+          ],
+          "observed": 136,
+          "expected": 128.0696,
+          "chi2": 0.4911,
+          "p_value": 0.48345117397309234,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            69,
+            74
+          ],
+          "observed": 101,
+          "expected": 128.0696,
+          "chi2": 5.7216,
+          "p_value": 0.016757363639942218,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            69,
+            80
+          ],
+          "observed": 140,
+          "expected": 128.0696,
+          "chi2": 1.1114,
+          "p_value": 0.29178225476036956,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            70,
+            71
+          ],
+          "observed": 143,
+          "expected": 128.0696,
+          "chi2": 1.7406,
+          "p_value": 0.1870645430218667,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            70,
+            79
+          ],
+          "observed": 110,
+          "expected": 128.0696,
+          "chi2": 2.5495,
+          "p_value": 0.11033043153021316,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            70,
+            80
+          ],
+          "observed": 115,
+          "expected": 128.0696,
+          "chi2": 1.3338,
+          "p_value": 0.2481362512217571,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            71,
+            72
+          ],
+          "observed": 128,
+          "expected": 128.0696,
+          "chi2": 0.0,
+          "p_value": 0.9950914879737086,
+          "q_value": 0.9950914879737086,
+          "significant": false
+        },
+        {
+          "pair": [
+            71,
+            74
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            71,
+            80
+          ],
+          "observed": 127,
+          "expected": 128.0696,
+          "chi2": 0.0089,
+          "p_value": 0.9246990617320857,
+          "q_value": 0.9693753465577579,
+          "significant": false
+        },
+        {
+          "pair": [
+            72,
+            73
+          ],
+          "observed": 139,
+          "expected": 128.0696,
+          "chi2": 0.9329,
+          "p_value": 0.33411645611734797,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            72,
+            78
+          ],
+          "observed": 124,
+          "expected": 128.0696,
+          "chi2": 0.1293,
+          "p_value": 0.7191393833335173,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            73,
+            78
+          ],
+          "observed": 138,
+          "expected": 128.0696,
+          "chi2": 0.77,
+          "p_value": 0.3802198680889811,
+          "q_value": 0.9479434783786125,
+          "significant": false
+        },
+        {
+          "pair": [
+            73,
+            79
+          ],
+          "observed": 135,
+          "expected": 128.0696,
+          "chi2": 0.375,
+          "p_value": 0.5402742710541113,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            74,
+            77
+          ],
+          "observed": 123,
+          "expected": 128.0696,
+          "chi2": 0.2007,
+          "p_value": 0.6541722888379906,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        },
+        {
+          "pair": [
+            77,
+            80
+          ],
+          "observed": 121,
+          "expected": 128.0696,
+          "chi2": 0.3903,
+          "p_value": 0.5321665385130903,
+          "q_value": 0.9649069478372134,
+          "significant": false
+        }
+      ]
+    },
+    "runs_test": {
+      "test": "runs_test",
+      "number": 10,
+      "n_draws": 2130,
+      "hits": 533,
+      "misses": 1597,
+      "runs_observed": 783,
+      "runs_expected": 800.2498,
+      "runs_var": 299.6716,
+      "z": -0.9965,
+      "p_value": 0.3190261448784181,
+      "interpretation": "consistent_with_random"
+    },
+    "serial_correlation": {
+      "test": "serial_correlation",
+      "number": 10,
+      "n_draws": 2130,
+      "lag_pairs": 2129,
+      "lag1_autocorr": 0.021429,
+      "z": 0.9888,
+      "p_value": 0.32278092364007444,
+      "note": "iid近似, Var(r1)≈1/n, 双侧正态近似"
+    },
+    "window_drift": {
+      "test": "window_drift",
+      "n_draws": 2130,
+      "window": 200,
+      "n_windows": 10,
+      "overall_top20_share": 0.261,
+      "windows": [
+        {
+          "window_index": 0,
+          "start_issue": "2020001",
+          "end_issue": "2021135",
+          "top20_hits": 1058,
+          "total_picks": 4000,
+          "top20_share": 0.2645
+        },
+        {
+          "window_index": 1,
+          "start_issue": "2021136",
+          "end_issue": "2021335",
+          "top20_hits": 1072,
+          "total_picks": 4000,
+          "top20_share": 0.268
+        },
+        {
+          "window_index": 2,
+          "start_issue": "2021336",
+          "end_issue": "2022184",
+          "top20_hits": 1027,
+          "total_picks": 4000,
+          "top20_share": 0.2567
+        },
+        {
+          "window_index": 3,
+          "start_issue": "2022185",
+          "end_issue": "2023033",
+          "top20_hits": 1008,
+          "total_picks": 4000,
+          "top20_share": 0.252
+        },
+        {
+          "window_index": 4,
+          "start_issue": "2023034",
+          "end_issue": "2023233",
+          "top20_hits": 1069,
+          "total_picks": 4000,
+          "top20_share": 0.2672
+        },
+        {
+          "window_index": 5,
+          "start_issue": "2023234",
+          "end_issue": "2024082",
+          "top20_hits": 1003,
+          "total_picks": 4000,
+          "top20_share": 0.2507
+        },
+        {
+          "window_index": 6,
+          "start_issue": "2024083",
+          "end_issue": "2024282",
+          "top20_hits": 1079,
+          "total_picks": 4000,
+          "top20_share": 0.2697
+        },
+        {
+          "window_index": 7,
+          "start_issue": "2024283",
+          "end_issue": "2025130",
+          "top20_hits": 1073,
+          "total_picks": 4000,
+          "top20_share": 0.2682
+        },
+        {
+          "window_index": 8,
+          "start_issue": "2025131",
+          "end_issue": "2025330",
+          "top20_hits": 1021,
+          "total_picks": 4000,
+          "top20_share": 0.2552
+        },
+        {
+          "window_index": 9,
+          "start_issue": "2025331",
+          "end_issue": "2026179",
+          "top20_hits": 1030,
+          "total_picks": 4000,
+          "top20_share": 0.2575
+        }
+      ],
+      "homogeneity": {
+        "method": "chi_square_homogeneity(top20_hits vs rest, df=n_windows-1)",
+        "chi2_stat": 9.9311,
+        "df": 9,
+        "p_value": 0.35609210895303267
+      },
+      "trend": {
+        "method": "OLS share~window_index, normal approx on slope",
+        "slope_per_window": -0.000352,
+        "z": -0.4171,
+        "p_value": 0.6765791852016769
+      }
+    }
+  },
+  "family_bh_fdr": {
+    "alpha": 0.05,
+    "names": [
+      "uniformity_combined_gof",
+      "pair_uniformity_combined_gof",
+      "runs_test",
+      "serial_correlation_lag1",
+      "window_drift_homogeneity",
+      "window_drift_trend"
+    ],
+    "p_values": [
+      0.94713875,
+      0.98412149,
+      0.31902614,
+      0.32278092,
+      0.35609211,
+      0.67657919
+    ],
+    "q_values": [
+      0.98412149,
+      0.98412149,
+      0.71218422,
+      0.71218422,
+      0.71218422,
+      0.98412149
+    ],
+    "significant": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "verdict": "consistent_with_random"
+}

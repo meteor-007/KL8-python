@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "doc": "已判定失效的优化方案/子系统清单。任何新增优化方案必须先在此登记; 命中"看似好但样本外失效"的方案一律退役, 防止被重新引入。判定依据来自核心复盘 (full_report_engine / run_full_pipeline)。",
+    "baseline": "单码随机命中率 20/80 = 25.0%; Lift = 命中率/基线。Lift<1.0 且样本外无改善即退役。",
+    "updated": "2026-09-01"
+  },
+  "retired_schemes": [
+    {
+      "id": "extreme_sprint",
+      "name": "极速爆破模块",
+      "lift_oos": 0.27,
+      "evidence": "近9期 Lift=0.27x (灾难性), 已在 full_report_engine.py v4.0 砍掉",
+      "reason": "样本外 Lift 远低于 1.0, 为过拟合噪声",
+      "retired": true
+    },
+    {
+      "id": "high_order_triple_rule",
+      "name": "高阶三元规律模块",
+      "lift_oos": 0.80,
+      "evidence": "连续多期 Lift=0.80 (低于随机), 已在 full_report_engine.py v4.2 移除 (过于复杂且无贡献)",
+      "reason": "复杂度高且样本外无贡献, Lift<1.0",
+      "retired": true
+    },
+    {
+      "id": "kill_correct_rate",
+      "name": "KillSeeker 杀号正确率指标",
+      "lift_oos": 1.0,
+      "evidence": "杀号正确率稳定在 ~70-90%, 但随机杀 20-25 码的正确率基线即 ~75%, 故无优势",
+      "reason": "口径失真: 该指标等于随机基线, 应改采保留集命中率口径",
+      "retired": true
+    }
+  ],
+  "active_gate": {
+    "min_oos_n": 30,
+    "lift_ci_lower_must_exceed": 1.0,
+    "fdr_alpha": 0.05,
+    "note": "仅当样本外 n>=30 且 95%CI 下界>1.0 且 BH-FDR q<0.05 才允许新增优化方案; 否则保持 learning_gate FROZEN。"
+  }
+}

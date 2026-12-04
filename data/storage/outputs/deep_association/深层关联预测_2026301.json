@@ -1,0 +1,168 @@
+{
+  "target_period": 2026301,
+  "latest_excel_issue": "2026301",
+  "anchor_period": "2026300",
+  "consensus_numbers": [
+    5,
+    16,
+    25,
+    40
+  ],
+  "top_hot_numbers": [
+    5,
+    40,
+    16
+  ],
+  "top3_gold": [
+    5,
+    40,
+    16
+  ],
+  "gold_pair": [
+    5,
+    16
+  ],
+  "gold_pair_cooccur_100": 5,
+  "rules_detail": {
+    "rule_hot_rebound": [
+      5,
+      16,
+      25,
+      40,
+      50
+    ],
+    "rule_hot_b1_streak": [
+      12,
+      17,
+      23,
+      28,
+      43,
+      45,
+      75
+    ],
+    "rule_hot_b0_silent": [
+      4,
+      5,
+      7,
+      15,
+      16,
+      19,
+      20,
+      21,
+      25,
+      27,
+      29,
+      34,
+      37,
+      40,
+      41,
+      42,
+      44,
+      53,
+      65,
+      68,
+      71,
+      72
+    ],
+    "rule_cold_overheat": [
+      43,
+      75
+    ],
+    "rule_cold_b2_kill": [
+      28,
+      35,
+      43,
+      45,
+      58,
+      63
+    ],
+    "rule_cold_dropped": [
+      9,
+      11,
+      36,
+      44,
+      53,
+      54,
+      63
+    ]
+  },
+  "hot_scores": {
+    "5": 13.2,
+    "40": 13.2,
+    "16": 13.2,
+    "50": 6.5,
+    "25": 13.2,
+    "43": 7.3,
+    "75": 7.3,
+    "12": 7.3,
+    "45": 7.3,
+    "17": 7.3,
+    "23": 7.3,
+    "28": 7.3,
+    "65": 6.7,
+    "4": 6.7,
+    "68": 6.7,
+    "7": 6.7,
+    "71": 6.7,
+    "72": 6.7,
+    "15": 6.7,
+    "19": 6.7,
+    "20": 6.7,
+    "21": 6.7,
+    "27": 6.7,
+    "29": 6.7,
+    "34": 6.7,
+    "37": 6.7,
+    "41": 6.7,
+    "42": 6.7,
+    "44": 6.7,
+    "53": 6.7
+  },
+  "next_likely_numbers": [
+    {
+      "ball": 5,
+      "score": 16.2,
+      "sources": [
+        "共识",
+        "黄金搭档",
+        "蓄力反弹",
+        "B0静默"
+      ],
+      "kill_flags": [],
+      "in_consensus": true,
+      "in_gold_pair": true,
+      "in_top_hot": true
+    },
+    {
+      "ball": 16,
+      "score": 16.2,
+      "sources": [
+        "共识",
+        "黄金搭档",
+        "蓄力反弹",
+        "B0静默"
+      ],
+      "kill_flags": [],
+      "in_consensus": true,
+      "in_gold_pair": true,
+      "in_top_hot": true
+    },
+    {
+      "ball": 25,
+      "score": 15.2,
+      "sources": [
+        "共识",
+        "蓄力反弹",
+        "B0静默"
+      ],
+      "kill_flags": [],
+      "in_consensus": true,
+      "in_gold_pair": false,
+      "in_top_hot": false
+    }
+  ],
+  "evidence_note": "结构推荐（非显著超额）；近29期样本外热码 Lift=0.87（单码命中 21.8% vs 基线25%），仅作形态参考。",
+  "hot_lift": 0.87,
+  "review_periods": 29,
+  "hot_single_rate": 0.2184
+}

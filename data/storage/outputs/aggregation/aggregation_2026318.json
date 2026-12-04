@@ -1,0 +1,276 @@
+{
+  "mode": "gallery",
+  "constitution": "independence_2026-09-11",
+  "target_period": 2026318,
+  "latest_period": 2026317,
+  "latest_date": "2026-11-27",
+  "primary_recommendation": {
+    "source_id": "sixteen_hot",
+    "source_name": "16期中热",
+    "top3_gold": [
+      15,
+      71,
+      49
+    ],
+    "top5": [
+      15,
+      71,
+      49
+    ],
+    "gold": 15,
+    "silver": 71,
+    "rebound_gold": 48,
+    "rebound_silver": 4,
+    "missing": false,
+    "source_path": "C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\storage\\reports\\sixteen_analysis_report_2026318.md",
+    "asset": "C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\storage\\reports\\sixteen_analysis_report_2026318.md"
+  },
+  "subsystems_count": 0,
+  "subsystems_detail": {},
+  "pick2_gallery": {},
+  "excluded_by_gate": [
+    {
+      "module": "顺口溜",
+      "id": "formula_jingle",
+      "status": "retired",
+      "weight": 0.0,
+      "reason": "2026-11-12 退役: 全量前瞻账 403票/90中 Lift=0.89x(单侧p=0.118), 30期 Lift=0.83x; 单模块占全部台账票数 6.1%, 是最大稀释源。引擎与产物保留, 撤销判决即可复启"
+    }
+  ],
+  "meta_gold": {
+    "mode": "gallery",
+    "supreme_gold": 15,
+    "supreme_gold_missing": false,
+    "supreme_gold_score": 1.0,
+    "supreme_gold_sources": [
+      "16期中热"
+    ],
+    "top3_gold": [
+      15,
+      71,
+      49
+    ],
+    "meta_gold_top5": [
+      15,
+      71,
+      49
+    ],
+    "meta_gold_top5_padded": false,
+    "gold_gallery": [
+      {
+        "module": "16期中热",
+        "id": "sixteen_hot",
+        "gold": 15,
+        "note": "主看·最优3码之首(tip3[0])",
+        "audit_lift_weight": 0.0
+      },
+      {
+        "module": "16期中热·次席",
+        "id": "sixteen_hot_silver",
+        "gold": 71,
+        "note": "并列展示·tip3次席",
+        "audit_lift_weight": 0.0
+      },
+      {
+        "module": "16期中热·回补",
+        "id": "sixteen_hot_rebound",
+        "gold": 48,
+        "note": "遗漏甜区回补·非主推",
+        "audit_lift_weight": 0.0
+      },
+      {
+        "module": "定金选2",
+        "id": "gold_pick2",
+        "gold": 48,
+        "note": "选2舱独立·不进单码主推",
+        "audit_lift_weight": 0.0
+      },
+      {
+        "module": "点位反弹",
+        "id": "point_suppression",
+        "gold": 8,
+        "note": "独立引擎并列",
+        "audit_lift_weight": 0.0923
+      },
+      {
+        "module": "顺口溜",
+        "id": "formula_jingle",
+        "gold": 1,
+        "note": "独立引擎并列",
+        "audit_lift_weight": 0.0
+      }
+    ],
+    "weights_note": "独立宪法(2026-09-11): 禁止模块间票权熔炉；supreme/主推荐 = 16期中热最优3码；其余仅对照陈列；audit_lift_weight 仅展示，不参与排序",
+    "gold_votes_detail": {
+      "15": {
+        "score": 0.0,
+        "sources": [
+          "16期中热(主看·最优3码之首(tip3[0]))"
+        ]
+      },
+      "71": {
+        "score": 0.0,
+        "sources": [
+          "16期中热·次席(并列展示·tip3次席)"
+        ]
+      },
+      "48": {
+        "score": 0.0,
+        "sources": [
+          "定金选2(选2舱独立·不进单码主推)"
+        ]
+      },
+      "08": {
+        "score": 0.0,
+        "sources": [
+          "点位反弹(独立引擎并列)"
+        ]
+      },
+      "01": {
+        "score": 0.0,
+        "sources": [
+          "顺口溜(独立引擎并列)"
+        ]
+      }
+    }
+  },
+  "top3_gold": [
+    15,
+    71,
+    49
+  ],
+  "consensus_dan_pool": [
+    15,
+    71,
+    49
+  ],
+  "votes_rank": [],
+  "stable_top10": [
+    35,
+    25,
+    28,
+    49,
+    58,
+    63,
+    17,
+    69,
+    14,
+    9
+  ],
+  "freq_top10_reference": [
+    35,
+    25,
+    28,
+    49,
+    58,
+    63,
+    17,
+    69,
+    14,
+    9
+  ],
+  "eight_zones_status": {
+    "full_coverage": false,
+    "miss_zones": [
+      "01-10",
+      "21-30",
+      "31-40",
+      "51-60",
+      "61-70"
+    ],
+    "note": "仅诊断，不回填改写主推荐"
+  },
+  "walk_forward": {
+    "stable_mean_hits": 2.56,
+    "stable_expected": 2.5,
+    "stable_lift": 1.024,
+    "proxy_consensus_mean_hits": 0.82,
+    "proxy_consensus_size": 3.8,
+    "proxy_consensus_expected": 0.94,
+    "proxy_consensus_lift": 0.87,
+    "stable_eval": {
+      "n_periods": 100,
+      "total_picks": 1000,
+      "total_hits": 256,
+      "lift": 1.024,
+      "lift_ci_lo": 0.9197,
+      "p_value": 0.330629,
+      "bh_q": 0.661258,
+      "bh_significant": false,
+      "insufficient": false,
+      "significant": false
+    },
+    "proxy_eval": {
+      "n_periods": 100,
+      "total_picks": 377,
+      "total_hits": 82,
+      "lift": 0.87,
+      "lift_ci_lo": 0.7153,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "bh_significant": false,
+      "insufficient": false,
+      "significant": false
+    },
+    "ef_eval": {
+      "n_periods": 100,
+      "total_picks": 1000,
+      "total_hits": 267,
+      "lift": 1.068,
+      "lift_ci_lo": 0.962,
+      "p_value": 0.10721,
+      "bh_q": 0.42884,
+      "bh_significant": false,
+      "insufficient": false,
+      "significant": false
+    },
+    "rw_eval": {
+      "n_periods": 100,
+      "total_picks": 1000,
+      "total_hits": 241,
+      "lift": 0.964,
+      "lift_ci_lo": 0.8621,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "bh_significant": false,
+      "insufficient": false,
+      "significant": false
+    },
+    "fo_eval": {
+      "n_periods": 100,
+      "total_picks": 1000,
+      "total_hits": 241,
+      "lift": 0.964,
+      "lift_ci_lo": 0.8621,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "bh_significant": false,
+      "insufficient": false,
+      "significant": false
+    },
+    "fdr_summary": {
+      "winning": [],
+      "n_channels": 5,
+      "channels": [
+        "stable_top10",
+        "proxy_consensus",
+        "energy_field",
+        "omission_sigmoid",
+        "feature_omission"
+      ],
+      "excluded_channels": [],
+      "channel_note": "EF/RW/FO 通道完成历史无前瞻切片代理重放与 BH-FDR 显著性检验",
+      "eval_standard": "五条链路 BH-FDR (q<0.05) + 单链路 CI下界>1.0 方为有效"
+    },
+    "wf_validation": {
+      "n_folds": 416,
+      "ci_lift_lo": 0.7653,
+      "method": "WalkForwardValidator.validate() 内联计算 (未调 .report(), 不写盘, 不污染 learning_gate)"
+    },
+    "sample_watermark": null,
+    "eval_standard": "Walk-Forward ≥30期, Lift CI下界>1.0 且 BH-FDR q<0.05 方为有效信号; <100期挂'样本不足'水印"
+  },
+  "gate_note": "独立宪法: 主推荐=sixteen 最优3码；module_gate 只过滤 retired 与展示审计 Lift；禁止票权加权出号",
+  "generated_at": "2026-11-27 22:03:02",
+  "report_file": "汇总复盘_2026318.txt"
+}
