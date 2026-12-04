@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "audit_time": "2026-12-04T16:46:31.256587",
+  "target_period": 2026323,
+  "n_review": 5,
+  "eval_standard": "C2整改口径: 收缩Lift=(n·lift+30)/(n+30) | 评级封顶规则: n<100期或未证显著(p>0.05)不得标🟢",
+  "leaderboard": [
+    {
+      "id": "aggregation_stable10",
+      "name": "终审共识 Stable Top 10",
+      "type": "pick_set",
+      "n_periods": 5,
+      "picks_per_period": 10.0,
+      "mean_hits": 3.6,
+      "actual_rate": 36.0,
+      "baseline_rate": 25.0,
+      "lift": 1.44,
+      "lift_shrunk": 1.0629,
+      "lift_ci_lo": 0.9655,
+      "p_value": 0.036224,
+      "insufficient": true,
+      "recent_5_rate": 36.0,
+      "momentum": "⚡ 处于稳健平稳期",
+      "per_period_estimated": false,
+      "status_tag": "🟡 样本不足100期·仅供观察"
+    },
+    {
+      "id": "sixteen_hot",
+      "name": "16期中热号出窗进窗推演",
+      "type": "pick_set",
+      "n_periods": 5,
+      "picks_per_period": 3.0,
+      "mean_hits": 1.0,
+      "actual_rate": 33.3,
+      "baseline_rate": 25.0,
+      "lift": 1.33,
+      "lift_shrunk": 1.0476,
+      "lift_ci_lo": 0.607,
+      "p_value": 0.228028,
+      "insufficient": true,
+      "recent_5_rate": 33.3,
+      "momentum": "⚡ 处于稳健平稳期",
+      "per_period_estimated": false,
+      "status_tag": "🟡 样本不足100期·仅供观察"
+    },
+    {
+      "id": "point_suppression",
+      "name": "空间高压反弹与影子追踪",
+      "type": "pick_set",
+      "n_periods": 5,
+      "picks_per_period": 1.0,
+      "mean_hits": 0.2,
+      "actual_rate": 20.0,
+      "baseline_rate": 25.0,
+      "lift": 0.8,
+      "lift_shrunk": 0.9714,
+      "lift_ci_lo": 0.1449,
+      "p_value": 1.0,
+      "insufficient": true,
+      "recent_5_rate": 20.0,
+      "momentum": "➖ 汇总口径(无逐期明细)",
+      "per_period_estimated": true,
+      "status_tag": "🔴 熔断防御(收缩后落后于基线)"
+    },
+    {
+      "id": "gold_pick2",
+      "name": "黄金定胆选2搭档",
+      "type": "pick2_pair",
+      "n_periods": 5,
+      "both_hits": 0,
+      "one_hits": 3,
+      "zero_hits": 2,
+      "both_rate": 0.0,
+      "one_rate": 60.0,
+      "total_win_rate": 60.0,
+      "lift": 0.0,
+      "lift_shrunk": 0.8571,
+      "lift_ci_lo": 0.0,
+      "p_value": 1.0,
+      "insufficient": true,
+      "breakeven_note": "选2盈亏平衡双中率需≥10.53%(≈1.75x)",
+      "status_tag": "🟡 样本不足100期·仅供观察"
+    }
+  ],
+  "detailed_ledger": [
+    {
+      "period": 2026319,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026320,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026321,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026322,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026323,
+      "actual_count": 20,
+      "modules": {}
+    }
+  ],
+  "detailed_ledger_total_periods": 5,
+  "total_evaluated_modules": 4,
+  "no_data_modules": [
+    "顺口溜(复盘文件缺 mean_pair_hits 指标)"
+  ],
+  "data_integrity_note": "缺关键实测指标的模块不再用默认值冒充实测（2026-09-10 数据诚信整改）"
+}

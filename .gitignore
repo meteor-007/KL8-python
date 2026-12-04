@@ -60,6 +60,12 @@ data/storage/*
 data/storage/cache/*
 !data/storage/cache/self_learning_state.json
 !data/storage/cache/paper_trading_modules.jsonl
+
+# 运行状态目录整体入库：复盘存档 / 统计 AUC 与窗口 / 进化账本（约4MB，换机零拷贝）
+# 注：data/storage/* 只匹配一级子项，放行目录本身即放行整棵子树
+!data/storage/reviews/
+!data/storage/stats/
+!data/storage/evolution/
 !data/storage/raw/
 !data/storage/points/
 data/storage/raw/*

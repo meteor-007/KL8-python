@@ -1,0 +1,1263 @@
+{
+  "status": "ok",
+  "period": "2026269",
+  "date": "2026-10-10",
+  "actual": [
+    1,
+    2,
+    3,
+    7,
+    11,
+    13,
+    15,
+    18,
+    25,
+    27,
+    30,
+    35,
+    44,
+    46,
+    55,
+    57,
+    60,
+    63,
+    70,
+    73
+  ],
+  "generated_at": "2026-10-11T18:13:50.690949",
+  "baseline": 0.25,
+  "modules_reviewed": 35,
+  "modules_unreviewed": 0,
+  "total_picks": 167,
+  "total_hits": 50,
+  "pooled_rate": 0.2994011976047904,
+  "pooled_lift": 1.1976047904191616,
+  "reviewed": [
+    {
+      "module": "genetic",
+      "picks": [
+        73
+      ],
+      "size": 1,
+      "hits": [
+        73
+      ],
+      "hit_count": 1,
+      "rate": 1.0,
+      "lift": 4.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "tri_high",
+      "picks": [
+        61,
+        2,
+        18
+      ],
+      "size": 3,
+      "hits": [
+        2,
+        18
+      ],
+      "hit_count": 2,
+      "rate": 0.6666666666666666,
+      "lift": 2.6666666666666665,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "tda",
+      "picks": [
+        2,
+        11,
+        32
+      ],
+      "size": 3,
+      "hits": [
+        2,
+        11
+      ],
+      "hit_count": 2,
+      "rate": 0.6666666666666666,
+      "lift": 2.6666666666666665,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "random_forest",
+      "picks": [
+        13,
+        73,
+        23
+      ],
+      "size": 3,
+      "hits": [
+        13,
+        73
+      ],
+      "hit_count": 2,
+      "rate": 0.6666666666666666,
+      "lift": 2.6666666666666665,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "lstm",
+      "picks": [
+        21,
+        2,
+        35,
+        73,
+        63,
+        18,
+        53,
+        59,
+        12,
+        27
+      ],
+      "size": 10,
+      "hits": [
+        2,
+        18,
+        27,
+        35,
+        63,
+        73
+      ],
+      "hit_count": 6,
+      "rate": 0.6,
+      "lift": 2.4,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "trinity_top5",
+      "picks": [
+        2,
+        7,
+        44,
+        51,
+        62
+      ],
+      "size": 5,
+      "hits": [
+        2,
+        7,
+        44
+      ],
+      "hit_count": 3,
+      "rate": 0.6,
+      "lift": 2.4,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "formula_jingle",
+      "picks": [
+        2,
+        14,
+        15,
+        27,
+        46,
+        47,
+        53,
+        59,
+        60,
+        71
+      ],
+      "size": 10,
+      "hits": [
+        2,
+        15,
+        27,
+        46,
+        60
+      ],
+      "hit_count": 5,
+      "rate": 0.5,
+      "lift": 2.0,
+      "recorded_at": "2026-10-10 19:06:26",
+      "settled": false
+    },
+    {
+      "module": "optimal_pick2",
+      "picks": [
+        46,
+        49
+      ],
+      "size": 2,
+      "hits": [
+        46
+      ],
+      "hit_count": 1,
+      "rate": 0.5,
+      "lift": 2.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "unified_brain",
+      "picks": [
+        50,
+        59,
+        2,
+        60,
+        51
+      ],
+      "size": 5,
+      "hits": [
+        2,
+        60
+      ],
+      "hit_count": 2,
+      "rate": 0.4,
+      "lift": 1.6,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "point_omission",
+      "picks": [
+        34,
+        10,
+        15,
+        30,
+        9
+      ],
+      "size": 5,
+      "hits": [
+        15,
+        30
+      ],
+      "hit_count": 2,
+      "rate": 0.4,
+      "lift": 1.6,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "multi_resonance",
+      "picks": [
+        17,
+        47,
+        15,
+        23,
+        13
+      ],
+      "size": 5,
+      "hits": [
+        13,
+        15
+      ],
+      "hit_count": 2,
+      "rate": 0.4,
+      "lift": 1.6,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "mrmr_top12",
+      "picks": [
+        51,
+        53,
+        55,
+        7,
+        12,
+        75,
+        10,
+        2,
+        65,
+        47,
+        62,
+        44
+      ],
+      "size": 12,
+      "hits": [
+        2,
+        7,
+        44,
+        55
+      ],
+      "hit_count": 4,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "gold_pick2",
+      "picks": [
+        68,
+        76,
+        59,
+        18,
+        27,
+        28
+      ],
+      "size": 6,
+      "hits": [
+        18,
+        27
+      ],
+      "hit_count": 2,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "sixteen_hot",
+      "picks": [
+        64,
+        25,
+        20
+      ],
+      "size": 3,
+      "hits": [
+        25
+      ],
+      "hit_count": 1,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "aggregation",
+      "picks": [
+        64,
+        25,
+        20
+      ],
+      "size": 3,
+      "hits": [
+        25
+      ],
+      "hit_count": 1,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "psychological_game",
+      "picks": [
+        38,
+        18,
+        69
+      ],
+      "size": 3,
+      "hits": [
+        18
+      ],
+      "hit_count": 1,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "follow_rank",
+      "picks": [
+        21,
+        51,
+        2
+      ],
+      "size": 3,
+      "hits": [
+        2
+      ],
+      "hit_count": 1,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "transformer",
+      "picks": [
+        13,
+        34,
+        77
+      ],
+      "size": 3,
+      "hits": [
+        13
+      ],
+      "hit_count": 1,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "linear_algebra",
+      "picks": [
+        73,
+        62,
+        42
+      ],
+      "size": 3,
+      "hits": [
+        73
+      ],
+      "hit_count": 1,
+      "rate": 0.3333333333333333,
+      "lift": 1.3333333333333333,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "trinity_top12",
+      "picks": [
+        2,
+        7,
+        16,
+        20,
+        31,
+        40,
+        41,
+        44,
+        47,
+        51,
+        52,
+        62
+      ],
+      "size": 12,
+      "hits": [
+        2,
+        7,
+        44
+      ],
+      "hit_count": 3,
+      "rate": 0.25,
+      "lift": 1.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "spear_shield",
+      "picks": [
+        58,
+        76,
+        71,
+        27
+      ],
+      "size": 4,
+      "hits": [
+        27
+      ],
+      "hit_count": 1,
+      "rate": 0.25,
+      "lift": 1.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "aggregation_stable10",
+      "picks": [
+        73,
+        50,
+        62,
+        54,
+        2,
+        4,
+        8,
+        26,
+        51,
+        59
+      ],
+      "size": 10,
+      "hits": [
+        2,
+        73
+      ],
+      "hit_count": 2,
+      "rate": 0.2,
+      "lift": 0.8,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "hidden_energy5",
+      "picks": [
+        2,
+        48,
+        52,
+        68,
+        69
+      ],
+      "size": 5,
+      "hits": [
+        2
+      ],
+      "hit_count": 1,
+      "rate": 0.2,
+      "lift": 0.8,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "traditional_ai_top5",
+      "picks": [
+        2,
+        16,
+        52,
+        68,
+        8
+      ],
+      "size": 5,
+      "hits": [
+        2
+      ],
+      "hit_count": 1,
+      "rate": 0.2,
+      "lift": 0.8,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "traditional_ai_top12",
+      "picks": [
+        2,
+        16,
+        52,
+        68,
+        8,
+        14,
+        32,
+        36,
+        45,
+        48,
+        51,
+        57
+      ],
+      "size": 12,
+      "hits": [
+        2,
+        57
+      ],
+      "hit_count": 2,
+      "rate": 0.16666666666666666,
+      "lift": 0.6666666666666666,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "point_suppression",
+      "picks": [
+        78
+      ],
+      "size": 1,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:06:26",
+      "settled": false
+    },
+    {
+      "module": "datasource_1x2_hot",
+      "picks": [
+        16,
+        31
+      ],
+      "size": 2,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:06:26",
+      "settled": false
+    },
+    {
+      "module": "datasource",
+      "picks": [
+        16,
+        31,
+        65
+      ],
+      "size": 3,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "prime_composite",
+      "picks": [
+        53,
+        71,
+        17
+      ],
+      "size": 3,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "error_correction",
+      "picks": [
+        76,
+        53,
+        28
+      ],
+      "size": 3,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "dtw",
+      "picks": [
+        66,
+        49,
+        26
+      ],
+      "size": 3,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "matrix_profile",
+      "picks": [
+        45,
+        4,
+        47
+      ],
+      "size": 3,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "deep_assoc_blast5",
+      "picks": [
+        50,
+        65,
+        12,
+        56,
+        41
+      ],
+      "size": 5,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "deep_assoc_consensus",
+      "picks": [
+        12,
+        50,
+        65
+      ],
+      "size": 3,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    },
+    {
+      "module": "consensus_straddle",
+      "picks": [
+        58,
+        38,
+        71,
+        61,
+        33
+      ],
+      "size": 5,
+      "hits": [],
+      "hit_count": 0,
+      "rate": 0.0,
+      "lift": 0.0,
+      "recorded_at": "2026-10-10 19:07:58",
+      "settled": false
+    }
+  ],
+  "unreviewed": [],
+  "rolling": {
+    "point_suppression": {
+      "name": "空间高压反弹与影子追踪",
+      "n_periods": 19,
+      "total_picks": 19,
+      "total_hits": 6,
+      "pooled_rate": 0.3158,
+      "lift": 1.2632,
+      "lift_ci_lo": 0.6146,
+      "p_value": 0.2539,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "19/200",
+      "recorded": 22,
+      "pending": 3
+    },
+    "gold_pick2": {
+      "name": "黄金定胆选2搭档",
+      "n_periods": 8,
+      "total_picks": 48,
+      "total_hits": 10,
+      "pooled_rate": 0.2083,
+      "lift": 0.8333,
+      "lift_ci_lo": 0.4692,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "8/200",
+      "recorded": 11,
+      "pending": 3
+    },
+    "formula_jingle": {
+      "name": "顺口溜 90 条精英口诀",
+      "n_periods": 18,
+      "total_picks": 145,
+      "total_hits": 34,
+      "pooled_rate": 0.2345,
+      "lift": 0.9379,
+      "lift_ci_lo": 0.6917,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "18/200",
+      "recorded": 21,
+      "pending": 3
+    },
+    "sixteen_hot": {
+      "name": "16期中热号出窗进窗推演",
+      "n_periods": 11,
+      "total_picks": 42,
+      "total_hits": 13,
+      "pooled_rate": 0.3095,
+      "lift": 1.2381,
+      "lift_ci_lo": 0.7628,
+      "p_value": 0.186499,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "11/200",
+      "recorded": 14,
+      "pending": 3
+    },
+    "datasource_1x2_hot": {
+      "name": "数据源1×2 爆发 Top 5 (选号侧)",
+      "n_periods": 6,
+      "total_picks": 28,
+      "total_hits": 6,
+      "pooled_rate": 0.2143,
+      "lift": 0.8571,
+      "lift_ci_lo": 0.4085,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "lstm": {
+      "name": "双层LSTM时序深度学习",
+      "n_periods": 6,
+      "total_picks": 60,
+      "total_hits": 11,
+      "pooled_rate": 0.1833,
+      "lift": 0.7333,
+      "lift_ci_lo": 0.4223,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "datasource": {
+      "name": "数据源1×2 矩阵联动",
+      "n_periods": 2,
+      "total_picks": 6,
+      "total_hits": 1,
+      "pooled_rate": 0.1667,
+      "lift": 0.6667,
+      "lift_ci_lo": 0.1202,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "2/200",
+      "recorded": 5,
+      "pending": 3
+    },
+    "unified_brain": {
+      "name": "统一决策脑",
+      "n_periods": 2,
+      "total_picks": 10,
+      "total_hits": 0,
+      "pooled_rate": 0.0,
+      "lift": 0.0,
+      "lift_ci_lo": 0.0,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "2/200",
+      "recorded": 5,
+      "pending": 3
+    },
+    "aggregation": {
+      "name": "子系统汇总陈列",
+      "n_periods": 6,
+      "total_picks": 18,
+      "total_hits": 6,
+      "pooled_rate": 0.3333,
+      "lift": 1.3333,
+      "lift_ci_lo": 0.6511,
+      "p_value": 0.207108,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "aggregation_stable10": {
+      "name": "终审共识 Stable Top 10",
+      "n_periods": 6,
+      "total_picks": 60,
+      "total_hits": 17,
+      "pooled_rate": 0.2833,
+      "lift": 1.1333,
+      "lift_ci_lo": 0.7403,
+      "p_value": 0.275492,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "genetic": {
+      "name": "遗传算法",
+      "n_periods": 2,
+      "total_picks": 2,
+      "total_hits": 0,
+      "pooled_rate": 0.0,
+      "lift": 0.0,
+      "lift_ci_lo": 0.0,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "2/200",
+      "recorded": 5,
+      "pending": 3
+    },
+    "point_omission": {
+      "name": "点位与遗漏",
+      "n_periods": 1,
+      "total_picks": 5,
+      "total_hits": 3,
+      "pooled_rate": 0.6,
+      "lift": 2.4,
+      "lift_ci_lo": 0.9229,
+      "p_value": 0.035351,
+      "bh_q": 0.618642,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "1/200",
+      "recorded": 4,
+      "pending": 3
+    },
+    "prime_composite": {
+      "name": "质合数与尾数香农熵推演",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 3,
+      "pooled_rate": 0.2,
+      "lift": 0.8,
+      "lift_ci_lo": 0.2819,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "psychological_game": {
+      "name": "心理博弈论逆向推演",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 3,
+      "pooled_rate": 0.2,
+      "lift": 0.8,
+      "lift_ci_lo": 0.2819,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "multi_resonance": {
+      "name": "多维共振",
+      "n_periods": 5,
+      "total_picks": 25,
+      "total_hits": 7,
+      "pooled_rate": 0.28,
+      "lift": 1.12,
+      "lift_ci_lo": 0.5713,
+      "p_value": 0.364517,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "error_correction": {
+      "name": "残差改错预测",
+      "n_periods": 4,
+      "total_picks": 12,
+      "total_hits": 3,
+      "pooled_rate": 0.25,
+      "lift": 1.0,
+      "lift_ci_lo": 0.3558,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "4/200",
+      "recorded": 7,
+      "pending": 3
+    },
+    "dtw": {
+      "name": "DTW 动态时间规整",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 3,
+      "pooled_rate": 0.2,
+      "lift": 0.8,
+      "lift_ci_lo": 0.2819,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "tda": {
+      "name": "TDA 拓扑数据分析",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 4,
+      "pooled_rate": 0.2667,
+      "lift": 1.0667,
+      "lift_ci_lo": 0.4359,
+      "p_value": 0.440749,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "transformer": {
+      "name": "Transformer 时序",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 7,
+      "pooled_rate": 0.4667,
+      "lift": 1.8667,
+      "lift_ci_lo": 0.9924,
+      "p_value": 0.026316,
+      "bh_q": 0.618642,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "matrix_profile": {
+      "name": "Matrix Profile",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 1,
+      "pooled_rate": 0.0667,
+      "lift": 0.2667,
+      "lift_ci_lo": 0.0475,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "linear_algebra": {
+      "name": "线性代数特征",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 2,
+      "pooled_rate": 0.1333,
+      "lift": 0.5333,
+      "lift_ci_lo": 0.1494,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "random_forest": {
+      "name": "随机森林",
+      "n_periods": 5,
+      "total_picks": 15,
+      "total_hits": 4,
+      "pooled_rate": 0.2667,
+      "lift": 1.0667,
+      "lift_ci_lo": 0.4359,
+      "p_value": 0.440749,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "trinity_top5": {
+      "name": "Trinity 三维融合 Top 5",
+      "n_periods": 6,
+      "total_picks": 30,
+      "total_hits": 8,
+      "pooled_rate": 0.2667,
+      "lift": 1.0667,
+      "lift_ci_lo": 0.5673,
+      "p_value": 0.416514,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "trinity_top12": {
+      "name": "Trinity 三维融合 Top 12",
+      "n_periods": 6,
+      "total_picks": 72,
+      "total_hits": 17,
+      "pooled_rate": 0.2361,
+      "lift": 0.9444,
+      "lift_ci_lo": 0.6119,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "hidden_energy5": {
+      "name": "Hidden Energy 5 首席特供",
+      "n_periods": 6,
+      "total_picks": 30,
+      "total_hits": 3,
+      "pooled_rate": 0.1,
+      "lift": 0.4,
+      "lift_ci_lo": 0.1384,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "consensus_straddle": {
+      "name": "consensus_straddle",
+      "n_periods": 5,
+      "total_picks": 25,
+      "total_hits": 4,
+      "pooled_rate": 0.16,
+      "lift": 0.64,
+      "lift_ci_lo": 0.2561,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "spear_shield": {
+      "name": "spear_shield",
+      "n_periods": 5,
+      "total_picks": 20,
+      "total_hits": 5,
+      "pooled_rate": 0.25,
+      "lift": 1.0,
+      "lift_ci_lo": 0.4474,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "5/200",
+      "recorded": 8,
+      "pending": 3
+    },
+    "tri_high": {
+      "name": "三高×点位协同",
+      "n_periods": 6,
+      "total_picks": 18,
+      "total_hits": 4,
+      "pooled_rate": 0.2222,
+      "lift": 0.8889,
+      "lift_ci_lo": 0.36,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "optimal_pick2": {
+      "name": "optimal_pick2",
+      "n_periods": 6,
+      "total_picks": 12,
+      "total_hits": 3,
+      "pooled_rate": 0.25,
+      "lift": 1.0,
+      "lift_ci_lo": 0.3558,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "traditional_ai_top5": {
+      "name": "traditional_ai_top5",
+      "n_periods": 6,
+      "total_picks": 30,
+      "total_hits": 7,
+      "pooled_rate": 0.2333,
+      "lift": 0.9333,
+      "lift_ci_lo": 0.4717,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "traditional_ai_top12": {
+      "name": "traditional_ai_top12",
+      "n_periods": 6,
+      "total_picks": 72,
+      "total_hits": 17,
+      "pooled_rate": 0.2361,
+      "lift": 0.9444,
+      "lift_ci_lo": 0.6119,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "mrmr_top12": {
+      "name": "mrmr_top12",
+      "n_periods": 6,
+      "total_picks": 72,
+      "total_hits": 18,
+      "pooled_rate": 0.25,
+      "lift": 1.0,
+      "lift_ci_lo": 0.6576,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "deep_assoc_blast5": {
+      "name": "deep_assoc_blast5",
+      "n_periods": 6,
+      "total_picks": 30,
+      "total_hits": 7,
+      "pooled_rate": 0.2333,
+      "lift": 0.9333,
+      "lift_ci_lo": 0.4717,
+      "p_value": 1.0,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": false,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "deep_assoc_consensus": {
+      "name": "deep_assoc_consensus",
+      "n_periods": 6,
+      "total_picks": 14,
+      "total_hits": 5,
+      "pooled_rate": 0.3571,
+      "lift": 1.4286,
+      "lift_ci_lo": 0.6538,
+      "p_value": 0.17727,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    },
+    "follow_rank": {
+      "name": "follow_rank",
+      "n_periods": 6,
+      "total_picks": 18,
+      "total_hits": 6,
+      "pooled_rate": 0.3333,
+      "lift": 1.3333,
+      "lift_ci_lo": 0.6511,
+      "p_value": 0.207108,
+      "bh_q": 1.0,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "6/200",
+      "recorded": 9,
+      "pending": 3
+    }
+  },
+  "report_file": "C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\storage\\reports\\复盘明细_2026269.md"
+}

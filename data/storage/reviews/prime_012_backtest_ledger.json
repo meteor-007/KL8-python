@@ -1,0 +1,98 @@
+{
+  "test_periods": 200,
+  "sample_range": "从第 2026039 期 至 第 2026238 期",
+  "prime_top5_metrics": {
+    "avg_hits_per_period": 1.16,
+    "single_hit_rate": 23.2,
+    "lift_over_baseline": 0.93,
+    "hit_ge1_rate": 76.5,
+    "hit_ge2_rate": 31.0,
+    "hits_distribution": {
+      "1": 91,
+      "2": 48,
+      "0": 47,
+      "3": 12,
+      "5": 1,
+      "4": 1
+    }
+  },
+  "twin_prime_metrics": {
+    "double_hit_count": 11,
+    "double_hit_rate": 5.5,
+    "single_hit_count": 80,
+    "single_hit_rate": 40.0,
+    "at_least_one_rate": 45.5,
+    "lift_over_random": 0.92,
+    "double_hit_history": [
+      {
+        "period": "2026045",
+        "pair": "11-13",
+        "result": "双全中"
+      },
+      {
+        "period": "2026058",
+        "pair": "17-19",
+        "result": "双全中"
+      },
+      {
+        "period": "2026061",
+        "pair": "05-07",
+        "result": "双全中"
+      },
+      {
+        "period": "2026089",
+        "pair": "29-31",
+        "result": "双全中"
+      },
+      {
+        "period": "2026098",
+        "pair": "17-19",
+        "result": "双全中"
+      },
+      {
+        "period": "2026123",
+        "pair": "41-43",
+        "result": "双全中"
+      },
+      {
+        "period": "2026131",
+        "pair": "71-73",
+        "result": "双全中"
+      },
+      {
+        "period": "2026164",
+        "pair": "03-05",
+        "result": "双全中"
+      },
+      {
+        "period": "2026218",
+        "pair": "05-07",
+        "result": "双全中"
+      },
+      {
+        "period": "2026232",
+        "pair": "71-73",
+        "result": "双全中"
+      },
+      {
+        "period": "2026236",
+        "pair": "29-31",
+        "result": "双全中"
+      }
+    ]
+  },
+  "road_012_good_metrics": {
+    "r0_hit_rate": 24.5,
+    "r0_lift": 0.98,
+    "r1_hit_rate": 21.12,
+    "r1_lift": 0.84,
+    "r2_hit_rate": 26.1,
+    "r2_lift": 1.04
+  },
+  "cross_pair_metrics": {
+    "double_hit_count": 13,
+    "double_hit_rate": 6.5,
+    "single_hit_rate": 45.5,
+    "lift_over_random": 1.08
+  }
+}

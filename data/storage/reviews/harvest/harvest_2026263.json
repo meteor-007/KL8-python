@@ -1,0 +1,241 @@
+{
+  "status": "ok",
+  "target_period": "2026263",
+  "target_date": "2026-09-30",
+  "generated_at": "2026-09-30T10:54:29.050251",
+  "recorded_count": 8,
+  "newly_added": 6,
+  "refreshed": 0,
+  "skipped_count": 26,
+  "recorded": [
+    {
+      "id": "sixteen_hot",
+      "name": "16期中热号出窗进窗推演",
+      "lane": "daily",
+      "picks": [
+        35,
+        6,
+        30
+      ],
+      "source": "storage/outputs/reports/sixteen_analysis_report_2026263.md"
+    },
+    {
+      "id": "formula_jingle",
+      "name": "顺口溜 90 条精英口诀",
+      "lane": "daily",
+      "picks": [
+        2,
+        35,
+        39,
+        48
+      ],
+      "source": "storage/outputs/predictions/顺口溜预测_2026263.txt"
+    },
+    {
+      "id": "aggregation",
+      "name": "子系统汇总陈列",
+      "lane": "daily",
+      "picks": [
+        35,
+        6,
+        30
+      ],
+      "source": "storage/outputs/aggregation/aggregation_2026263.json"
+    },
+    {
+      "id": "aggregation_stable10",
+      "name": "终审共识 Stable Top 10",
+      "lane": "daily",
+      "picks": [
+        31,
+        65,
+        73,
+        50,
+        4,
+        8,
+        78,
+        54,
+        1,
+        2
+      ],
+      "source": "storage/outputs/aggregation/aggregation_2026263.json"
+    },
+    {
+      "id": "point_suppression",
+      "name": "空间高压反弹与影子追踪",
+      "lane": "daily",
+      "picks": [
+        34
+      ],
+      "source": "storage/outputs/point_suppression/未开点位反弹分析_20260930_T2026263.md"
+    },
+    {
+      "id": "tri_high",
+      "name": "三高×点位协同",
+      "lane": "daily",
+      "picks": [
+        6,
+        20,
+        50
+      ],
+      "source": "storage/points/tri_high_analysis.json"
+    },
+    {
+      "id": "follow_rank",
+      "name": "跟随统计推演 (1码×70期窗口)",
+      "lane": "daily",
+      "picks": [
+        51,
+        35,
+        2
+      ],
+      "source": "storage/outputs/follow_rank/follow_rank_2026263.json"
+    },
+    {
+      "id": "gold_pick2",
+      "name": "黄金定胆选2搭档",
+      "lane": "daily",
+      "picks": [
+        6,
+        70,
+        59,
+        3,
+        18,
+        41
+      ],
+      "source": "storage/outputs/gold_pick2/定金选2预测_2026263.txt"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "lstm",
+      "name": "双层LSTM时序深度学习",
+      "reason": "当期产物不存在 (storage/outputs/predictions/prediction_{period}.txt)"
+    },
+    {
+      "id": "datasource",
+      "name": "数据源1×2 矩阵联动",
+      "reason": "当期产物不存在 (storage/outputs/deep_association/深层关联预测_{period}.json)"
+    },
+    {
+      "id": "unified_brain",
+      "name": "统一决策脑",
+      "reason": "当期产物不存在 (storage/outputs/unified_brain/unified_decision_{period}.json)"
+    },
+    {
+      "id": "genetic",
+      "name": "遗传算法",
+      "reason": "当期产物不存在 (storage/reports/genetic_algorithm_report_{period}.md)"
+    },
+    {
+      "id": "point_omission",
+      "name": "点位与遗漏",
+      "reason": "当期产物不存在 (storage/outputs/point_omission/{date}/daily_report.md)"
+    },
+    {
+      "id": "prime_composite",
+      "name": "质合数与尾数香农熵推演",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "psychological_game",
+      "name": "心理博弈论逆向推演",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "multi_resonance",
+      "name": "多维共振",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "error_correction",
+      "name": "残差改错预测",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "dtw",
+      "name": "DTW 动态时间规整",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "tda",
+      "name": "TDA 拓扑数据分析",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer 时序",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "matrix_profile",
+      "name": "Matrix Profile",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "linear_algebra",
+      "name": "线性代数特征",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "random_forest",
+      "name": "随机森林",
+      "reason": "产物目标期=2026257, 与本期 2026263 不符(未刷新)"
+    },
+    {
+      "id": "trinity_top5",
+      "name": "Trinity 三维融合 Top 5",
+      "reason": "当期产物不存在 (daily_report)"
+    },
+    {
+      "id": "trinity_top12",
+      "name": "Trinity 三维融合 Top 12",
+      "reason": "当期产物不存在 (daily_report)"
+    },
+    {
+      "id": "hidden_energy5",
+      "name": "Hidden Energy 5 首席特供",
+      "reason": "当期产物不存在 (daily_report)"
+    },
+    {
+      "id": "optimal_pick2",
+      "name": "极简选2 黄金搭档(全场唯一推荐)",
+      "reason": "自学习状态里没有 2026263 期的记录"
+    },
+    {
+      "id": "traditional_ai_top5",
+      "name": "传统AI置信度 Top 5 (对照组)",
+      "reason": "自学习状态里没有 2026263 期的记录"
+    },
+    {
+      "id": "traditional_ai_top12",
+      "name": "传统AI综合拦截 Top 12 (对照组)",
+      "reason": "自学习状态里没有 2026263 期的记录"
+    },
+    {
+      "id": "mrmr_top12",
+      "name": "熵控优化 mRMR Top 12",
+      "reason": "自学习状态里没有 2026263 期的记录"
+    },
+    {
+      "id": "deep_assoc_blast5",
+      "name": "方案2 精选爆发 Top 5",
+      "reason": "自学习状态里没有 2026263 期的记录"
+    },
+    {
+      "id": "deep_assoc_consensus",
+      "name": "方案2 跨规则共识",
+      "reason": "自学习状态里没有 2026263 期的记录"
+    },
+    {
+      "id": "consensus_straddle",
+      "name": "三维交集共识定胆与选2冷热对冲",
+      "reason": "当期产物不存在 (storage/outputs/reports/consensus_straddle_report_{period}.md)"
+    },
+    {
+      "id": "spear_shield",
+      "name": "一胆拖三盾 · 选2组合拳",
+      "reason": "当期产物不存在 (storage/outputs/reports/spear_shield_report_{period}.md)"
+    }
+  ]
+}
