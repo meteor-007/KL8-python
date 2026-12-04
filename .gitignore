@@ -55,6 +55,11 @@ nul
 # 例外：两个"真相源"与三高录入台账属于不可再生的输入，单独放行
 # ================================
 data/storage/*
+# 例外之例外：自学习状态与前瞻账（复盘/水位依赖，约0.4MB，随机器延续）
+!data/storage/cache/
+data/storage/cache/*
+!data/storage/cache/self_learning_state.json
+!data/storage/cache/paper_trading_modules.jsonl
 !data/storage/raw/
 !data/storage/points/
 data/storage/raw/*
