@@ -1,0 +1,127 @@
+{
+  "weights": {
+    "cluster": 0.09734422002248087,
+    "cyclic": 0.11423450042459996,
+    "heatmap": 0.08986004072900934,
+    "markov": 0.0829512724839174,
+    "fibonacci": 0.08295127248391738,
+    "linalg_svd": 0.08986004072900936,
+    "complex_fft": 0.1237487569922787,
+    "graph_net": 0.07657367558347608,
+    "volatility": 0.08295127248391738,
+    "remainder": 0.07657367558347608,
+    "entropy": 0.08295127248391737
+  },
+  "cumulative_reward": {
+    "cluster": -1.4000000000000001,
+    "cyclic": 0.1999999999999999,
+    "heatmap": -2.1999999999999997,
+    "markov": -3.0,
+    "fibonacci": -3.0,
+    "linalg_svd": -2.1999999999999997,
+    "complex_fft": 1.0,
+    "graph_net": -3.8000000000000003,
+    "volatility": -3.0000000000000004,
+    "remainder": -3.8000000000000003,
+    "entropy": -3.0000000000000004
+  },
+  "pulls": {
+    "cluster": 7,
+    "cyclic": 7,
+    "heatmap": 7,
+    "markov": 7,
+    "fibonacci": 7,
+    "linalg_svd": 7,
+    "complex_fft": 7,
+    "graph_net": 7,
+    "volatility": 7,
+    "remainder": 7,
+    "entropy": 7
+  },
+  "periods": 7,
+  "gamma": 0.1,
+  "floor": 0.01,
+  "warmup": 60,
+  "pending": {
+    "period": 2026303,
+    "method_top5": {
+      "cluster": [
+        43,
+        73,
+        24,
+        74,
+        57
+      ],
+      "cyclic": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "heatmap": [
+        43,
+        45,
+        23,
+        44,
+        25
+      ],
+      "markov": [
+        78,
+        65,
+        71,
+        46,
+        5
+      ],
+      "fibonacci": [
+        9,
+        21,
+        55,
+        2,
+        5
+      ],
+      "linalg_svd": [
+        53,
+        54,
+        3,
+        19,
+        77
+      ],
+      "complex_fft": [
+        10,
+        53,
+        1,
+        2,
+        3
+      ],
+      "graph_net": [
+        31,
+        3,
+        55,
+        64,
+        54
+      ],
+      "volatility": [
+        69,
+        78,
+        25,
+        53,
+        1
+      ],
+      "remainder": [
+        70,
+        55,
+        46,
+        31,
+        78
+      ],
+      "entropy": [
+        31,
+        33,
+        24,
+        76,
+        25
+      ]
+    }
+  }
+}
