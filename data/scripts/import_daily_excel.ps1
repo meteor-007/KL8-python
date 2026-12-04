@@ -174,18 +174,44 @@ try {
     $Extracted.Period = $foundPeriod
     Write-Info "📌 捕获最新目标期号: [$foundPeriod] (点位块首行位于第 $periodRow 行)" "Green"
     
-    # 提取 K 列 (第 11 列) 对应的 20 个点位号码 (A列编号 1-20)
-    $pts = @()
-    for ($i = 1; $i -le 20; $i++) {
-        $r = $periodRow + 1 + $i
+    # 提取 K 列 (第 11 列) 点位号码：
+    # 同一期块里可能先出现“上期复盘”20码，再出现“本期”20码；
+    # 也可能夹着“点/位”“期/位”等非数字标题行。因此收集块内所有连续 19–20 码段，
+    # 优先取最后一段完整的 20 码；标题行/空行只作为分段符，不再让取码窗口错位。
+    $runs = @()
+    $cur = @()
+    $scanStart = $periodRow + 1
+    $scanEnd = [Math]::Min($maxRow, $scanStart + 120)
+    for ($r = $scanStart; $r -le $scanEnd; $r++) {
+        $aVal = $sh.Cells.Item($r, 1).Text.Trim()
+        if ($r -gt $scanStart -and $aVal -match "^(20\d{5})$") { break }
         $val = $sh.Cells.Item($r, 11).Text.Trim()
-        if ($val -ne "") {
+        if ($val -ne "" -and $val -match "^\d+$") {
             $num = [int]$val
             if ($num -ge 1 -and $num -le 80) {
-                $pts += $num.ToString("D2")
+                $cur += $num
+                continue
             }
         }
+        if ($cur.Count -ge 19) { $runs += ,$cur }
+        $cur = @()
     }
+    if ($cur.Count -ge 19) { $runs += ,$cur }
+
+    $pts = @()
+    for ($i = $runs.Count - 1; $i -ge 0; $i--) {
+        $cand = @($runs[$i])
+        $uniq = @($cand | Select-Object -Unique)
+        if ($uniq.Count -eq 20) {
+            $pts = $uniq
+            break
+        }
+    }
+    if ($pts.Count -eq 0 -and $runs.Count -gt 0) {
+        $cand = @($runs[$runs.Count - 1])
+        $pts = @($cand | Select-Object -Unique)
+    }
+    $pts = @($pts | ForEach-Object { ([int]$_).ToString("D2") })
     
     if ($pts.Count -lt 19) {
         Write-Info "❌ K 列点位号码不足 19 码 (当前检测到 $($pts.Count) 码)，放弃写入。" "Red"
