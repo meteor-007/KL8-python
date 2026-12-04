@@ -32,7 +32,7 @@ GUARDED_MODULES = [
     "core.deep_mining_engine",
 ]
 
-WATCHED = ("kl8_history_final.txt", "daily_points.txt")
+WATCHED = ("kl8_history_final.txt", "daily_points.txt", "热码统计")
 
 
 class TestDeclaredDataPathsExist(unittest.TestCase):
@@ -87,6 +87,22 @@ class TestDeclaredDataPathsExist(unittest.TestCase):
                     if pat.search(line):
                         bad.append(f"{os.path.relpath(path, PROJ_DIR)}:{lineno}: {line.strip()}")
         self.assertEqual(bad, [], "发现指向不存在路径的模块级常量：\n" + "\n".join(bad))
+
+
+    def test_hot_stats_has_single_source(self):
+        """热码统计目录只认 data_path('热码统计') → data/archive/historical_stats。
+
+        archive/backup/hot_numbers 与 backend/archive/historical_stats 只是历史存档，
+        不得被运行时代码读写；回填也不用它们。
+        """
+        from utils.paths import data_path
+        hot = data_path("热码统计")
+        self.assertTrue(os.path.isdir(hot), f"热码统计目录不存在：{hot}")
+        self.assertEqual(
+            os.path.normcase(os.path.abspath(hot)),
+            os.path.normcase(os.path.join(PROJ_DIR, "archive", "historical_stats")),
+            "热码统计目录必须解析到 data/archive/historical_stats —— 其它同名目录只是只读存档",
+        )
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ if os.path.dirname(os.path.dirname(os.path.abspath(__file__))) not in sys.path:
 from utils.paths import get_project_root, data_path, _ensure_project_path
 _ensure_project_path()
 _PROJ = get_project_root()
-HOT_DIR = os.path.join(_PROJ, '热码统计')
+HOT_DIR = data_path('热码统计')   # 单一真源：data/archive/historical_stats（勿改回 _PROJ 拼接）
 REPORT_DIR = os.path.join(get_reports_dir())
 CACHE_DIR = os.path.join(get_cache_dir())
 
