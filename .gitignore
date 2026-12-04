@@ -74,6 +74,9 @@ data/storage/*
 data/storage/raw/*
 !data/storage/raw/daily_points.txt
 !data/storage/raw/kl8_history_final.txt
+!data/storage/raw/data.xlsx
+!data/storage/raw/xinji.txt
+!data/storage/raw/reports/
 data/storage/points/*
 !data/storage/points/tri_high_points.json
 !data/storage/points/points_from_sources.csv
@@ -109,3 +112,6 @@ data/validation/file/*.xlsm
 *.bak
 *.bak.json
 *.bak_*
+
+# 点位图重复投放的归档副本（65MB 级、与正式件同源，不入库）
+data/validation/file/_archive/

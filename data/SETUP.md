@@ -27,23 +27,49 @@ python -m backend.pipeline.run_full_pipeline
 - 全程约 17 分钟（32 个任务），产物落在 `data/storage/reports/`（今日日报 `daily_analysis_report_YYYYMMDD.md`）与 `data/storage/outputs/`。
 - 关闭收尾的自动提交推送：`set AUTO_GIT_SYNC=0`（只提交不推送用 `AUTO_GIT_PUSH=0`）。开着就必须先配好 git 凭据。
 
-## 三、仓库里没有、但换机后最好一起带过去的东西
+## 三、换机需要什么（2026-12-04 起：除日志与密钥外全部随仓库走）
 
-| 内容 | 位置 | 不带会怎样 |
-| --- | --- | --- |
-| 每日点位图源文件（手工投放） | `data/validation/file/*.xls` | 点位/三高导入环节提示「未检测到 Excel」后跳过；历史点位已在 `data/storage/raw/daily_points.txt`，推演不受影响 |
-| 自学习状态、前瞻账 | `data/storage/cache/`（约 7.6MB） | 复盘显示「无历史预测记录」，全模块水位全是「— 无前瞻账」 |
-| 逐模块复盘与收割记录 | `data/storage/reviews/`（约 2.6MB）、`data/storage/stats/`、`data/storage/evolution/` | 同上，统计类模块从零开始 |
-| 历史热码统计 | `data/archive/historical_stats/`（已入库 137 份）；更老的期在 `data/archive/backup/hot_numbers/` | 缺的期由生成器 `--fill-missing` 现算补齐 |
+| 内容 | 状态 |
+| --- | --- |
+| 历史点位 / 三高台账 / 抽取件 | ✅ 入库（`data/storage/raw`、`data/storage/points`） |
+| 自学习状态、前瞻账 | ✅ 入库（`cache/self_learning_state.json`、`cache/paper_trading_modules.jsonl`） |
+| 复盘存档 / 统计 / 进化账本 | ✅ 入库（`reviews`、`stats`、`evolution`，约 4MB） |
+| 历史日报与运行产物 | ✅ 入库（`reports` 49MB / 676 文件、`outputs` 58MB / 1861 文件） |
+| 历史热码统计 | ✅ 入库 137 份，缺期由 `generate_hot_excel --fill-missing` 现算 |
+| 每日点位图源文件 | ⬅ 仍需每天手工投放 `data/validation/file/*.xls`（唯一外部输入；历史已在台账） |
+| `.env`（访问口令 / AI Key） | ⬅ 不入库（含密钥），按 `data/.env.example` 新建 |
+| `logs/`、`**/*.log`、`*.bak*`、`__pycache__` | 不入库（无迁移价值） |
 
-上述被 `.gitignore` 排除的目录，换机最省事的做法是从旧机整体拷贝。
+### 环境变量（只影响 Web 服务与 AI 功能）
+
+```bat
+copy data\.env.example data\.env
+:: 填 WEB_PASSCODE / WEB_SESSION_SECRET / AI_BASE_URL / AI_API_KEY / AI_MODEL
+```
+
+全流程推演不读 `.env`；只有 `backend/api/api_server.py`（Web/API 服务）与 `gemini_service` 需要它。
 
 ## 四、验证记录（2026-12-04）
 
-- `git clone` 后体积 182MB（版本库跟踪内容 28MB / 2066 个文件）。
-- `pytest tests/test_data_paths_resolve.py` → 3 passed。
-- 全流程实测：`AUTO_GIT_SYNC=0` 下 1033.6s 跑完，退出码 0，生成 `daily_analysis_report_20261204.md`（22,750 bytes）与 `20261204-2026324期-热码统计.xlsx`。
-- 已知告警（不影响出报告）：无点位 xls 时跳过导入；自学习状态缺失时复盘段为空；统一对账因无历史快照而 skip。
+**A. 早期验证（仅代码+真相源入库时代）**
+- `git clone` 后 182MB，跟踪 2066 文件；`pytest tests/test_data_paths_resolve.py` → 3 passed。
+- 全流程 1033.6s、退出码 0；但出现三条「缺失」告警（无点位 xls / 无历史预测记录 / 无前瞻账）。
+
+**B. 全量放行后（提交 `9789bdf`，深度 1 克隆，5029 文件）**
+
+| 目录 | 落位 |
+| --- | --- |
+| `storage/reports` | 676 文件 / 49M |
+| `storage/outputs` | 1861 文件 / 58M |
+| `storage/cache` | 107 文件 / 5.4M |
+| `storage/reviews` | 209 文件 / 2.6M |
+| `storage/stats` | 71 文件 / 1.1M |
+| `storage/evolution` | 2 文件 / 272K |
+| `storage/memory` | 6 文件 / 132K |
+
+- 全流程实测（`AUTO_GIT_SYNC=0`）：**637.4s 跑完，退出码 0**，生成 `daily_analysis_report_20261204.md`（19,469 bytes）。
+- 上述三条告警**全部消失**：点位步骤显示「台账已按最新 Excel 对齐」并自动执行 `1.15-B 抽取件补齐台账`；复盘出对账表；水位有 Lift 数字。
+- 克隆里 `git status --ignored` 只剩 `__pycache__` 与自建日志——没有别的被漏掉的运行必需文件。
 
 ## 五、坑
 
