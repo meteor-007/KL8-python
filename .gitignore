@@ -70,9 +70,17 @@ data/storage/points/*
 .workbuddy/
 # ================================
 # kl8_tprd_system 的 xlsx 运行时报表不入库
-# data/validation/ 是每日点位源文件（点位图 Excel）的投放目录，放行入库
+# data/validation/file/ 是每日点位源文件（点位图 Excel）的投放目录：
+# 单份 60~80MB、全目录约 12GB，二进制原始件不入库；
+# 入库的是指纹清单 _manifest_fingerprint.csv / _manifest_rename.csv / README.md，
+# 清单由 data/scripts/ops/manifest_validation_sources.py 生成，可追溯每期用了哪份、md5 多少。
 # ================================
 kl8_tprd_system/output/
+data/validation/file/*.xls
+data/validation/file/*.xlsx
+data/validation/file/*.xlsm
+!data/validation/file/_manifest_fingerprint.csv
+!data/validation/file/_manifest_rename.csv
 
 # ================================
 # DSH 会话本机工作目录（非项目产物）

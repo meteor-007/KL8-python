@@ -38,3 +38,15 @@ python data/scripts/organize_daily_excels.py --apply    # 执行改名/归档
 按 Sheet 自动识别「点位图 / 胆图 / 统计图」，改成 `{期号}-{类型}.xls`；同尺寸重复文件移入 `_archive/`；已规范命名的文件不再处理。
 
 > 注意：目录里 182 个点位文件中，155 个点位块的号码与 `daily_points` 上一期相同，存在“表头超前、内容滞后”现象；最近几期导入前建议先人工核对。
+## 入库策略（2026-12-04）
+
+- 原始点位文件单份 60~80MB、全目录约 12GB，**二进制不入库**（`.gitignore` 已排除 `*.xls/*.xlsx/*.xlsm`）。
+- 入库的是清单：`_manifest_fingerprint.csv`（期号/文件名/字节/mtime/md5/重复指向）、`_manifest_rename.csv`、`_missing_periods.md`。
+- 清单生成/刷新：
+
+  ```bash
+  python data/scripts/ops/manifest_validation_sources.py           # 重新生成
+  python data/scripts/ops/manifest_validation_sources.py --check   # 只校验不写
+  ```
+
+- 需要核对「某期用的是哪份文件、内容是否被替换」时，比对清单里的 md5 即可。
