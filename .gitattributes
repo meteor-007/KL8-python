@@ -1,0 +1,10 @@
+# 二进制资产：禁止 git 做文本 diff/合并/换行转换
+# 缺了这段，xlsx 会被当成文本处理 —— 工作区永久显示「已修改」，且一旦被按文本重写就会变成非法 zip
+*.xlsx binary -text
+*.xls  binary -text
+*.xlsm binary -text
+*.db   binary -text
+*.zip  binary -text
+*.png  binary -text
+*.jpg  binary -text
+*.pdf  binary -text
