@@ -168,11 +168,17 @@ class TestChallenger2ApiServerStress:
         assert resp_missing.status_code == 404
 
     def test_07_jingle_endpoints(self):
-        # formula_jingle（顺口溜）已于 2026-11-12 退役 → 410
+        # formula_jingle（顺口溜）2026-11-12 退役；2026-12-05 复启为 observation。
+        # 门禁约定：退役模块查询路由 410，在册模块 200 —— 判定与 module_gate 同源。
+        from backend.core.module_gate import is_module_active
+        retired = not is_module_active("formula_jingle")
         for path in ("/api/jingle/summary", "/api/jingle/review?n=10", "/api/jingle/rules"):
             res = self.client.get(path)
-            assert res.status_code == 410, f"{path} 应返回 410"
-            assert res.json().get("status") == "retired"
+            if retired:
+                assert res.status_code == 410, f"{path} 应返回 410"
+                assert res.json().get("status") == "retired"
+            else:
+                assert res.status_code == 200, f"{path} 在册时应返回 200"
 
     def test_08_spatial_points_endpoints(self):
         # spatial_points 已于 2026-09 退役：路由由 module_gate 判决拦截，统一返回 410

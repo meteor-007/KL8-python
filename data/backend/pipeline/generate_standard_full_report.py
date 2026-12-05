@@ -274,10 +274,10 @@ def _parse_play_picks(text: str) -> Dict[str, List[int]]:
 
 
 def build_hit_review_section(proj_dir: str, target: str) -> str:
-    """构建「金胆与主推玩法命中复盘」段落。
+    """构建「单胆与主推玩法命中复盘」段落。
 
     数据全部来自前瞻落账产物与往期研报原文：
-      - 16 期窗口金胆命中：storage/cache/sixteen_period/latest_review_n10.json / latest_review.json
+      - 16 期窗口单胆命中：storage/cache/sixteen_period/latest_review_n10.json / latest_review.json
       - 主推玩法命中：storage/reports/全模块预测明细_{期}.md + storage/raw/kl8_history_final.txt
     不补算、不编造；报告缺失的期中记为「—」。
     """
@@ -296,7 +296,7 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
     stats30 = review30.get("stats") or {}
     gold_rows = list(review10.get("rows") or [])[:10]
 
-    gold_table = ["| 期号 | 日期 | 金胆 | 结果 |", "| :---: | :---: | :---: | :---: |"]
+    gold_table = ["| 期号 | 日期 | 单胆 | 结果 |", "| :---: | :---: | :---: | :---: |"]
     for r in reversed(gold_rows):
         _g = r.get("gold")
         _g_txt = f"{int(_g):02d}" if _g not in (None, "") else "—"
@@ -334,7 +334,7 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
         play_rows.append((p, entry))
 
     play_table = [
-        "| 期号 | 金胆Top3 (中) | 五胆Top5 (中) | 混剪六码 (中) | 双胆选2 (中) |",
+        "| 期号 | Top3 单胆 (中) | Top5 主力 (中) | 混剪六码 (中) | 双胆选2 (中) |",
         "| :---: | :--- | :--- | :--- | :--- |",
     ]
     totals = {"g3": [0, 0], "f5": [0, 0], "mix": [0, 0], "pair": [0, 0]}
@@ -359,28 +359,28 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
         return f"- **{name}**：{hit}/{tot} = {rate:.1f}%（Lift {rate / 25.0:.2f}x）"
 
     agg_lines = [
-        _line("g3", "金胆Top3（3码）"),
-        _line("f5", "五胆Top5（5码）"),
+        _line("g3", "Top3 单胆（3码）"),
+        _line("f5", "Top5 主力（5码）"),
         _line("mix", "混剪六码（6码）"),
         _line("pair", "双胆选2（2码）"),
     ]
 
     gold10_line = (
-        f"- **近 10 期**：金胆命中 {stats10.get('gold_hit_count', 0)}/{stats10.get('n_periods', 0)} "
+        f"- **近 10 期**：单胆命中 {stats10.get('gold_hit_count', 0)}/{stats10.get('n_periods', 0)} "
         f"= {float(stats10.get('gold_hit_rate', 0)):.1f}%（Lift {float(stats10.get('gold_lift', 0)):.2f}x）"
     )
     gold30_line = (
-        f"- **近 30 期**：金胆命中 {stats30.get('gold_hit_count', 0)}/{stats30.get('n_periods', 0)} "
+        f"- **近 30 期**：单胆命中 {stats30.get('gold_hit_count', 0)}/{stats30.get('n_periods', 0)} "
         f"= {float(stats30.get('gold_hit_rate', 0)):.1f}%（Lift {float(stats30.get('gold_lift', 0)):.2f}x）"
     )
 
     lines = [
-        "## 八、🧾 金胆与主推玩法命中复盘（历史成绩单 · 截至上一期开奖）",
+        "## 八、🧾 单胆与主推玩法命中复盘（历史成绩单 · 截至上一期开奖）",
         "",
         "> 口径：全部为开奖前前瞻落账的预测，不补算、不编造；Lift = 实际命中率 ÷ 25.0%（单码随机基线）。"
-        "16 期窗口金胆为 Walk-Forward 口径（第 T 期只用 T-1 以前数据），报告缺失的期记为「—」。",
+        "16 期窗口单胆为 Walk-Forward 口径（第 T 期只用 T-1 以前数据），报告缺失的期记为「—」。",
         "",
-        "### 8.1 16 期窗口金胆（单胆）命中",
+        "### 8.1 16 期窗口单胆（Walk-Forward）命中",
         "",
         gold10_line,
         gold30_line,
@@ -388,6 +388,8 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
         *gold_table,
         "",
         "### 8.2 研报主推玩法近 10 期命中明细",
+        "",
+        "> 列名对应正文：Top3 单胆 = 第 15 节 TPRD「突击首选号 Top 3」；Top5 主力 = 第 15 节「主力精选 Top 5」；混剪六码 = 第 3 节「A-辅 混剪六码」；双胆选2 = 第 5 节「核心选2搭档」。本表为复盘，当期号请看上述各节。",
         "",
         *play_table,
         "",
@@ -397,7 +399,7 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
         "",
         "### 8.3 解读",
         "",
-        "- 16 期窗口金胆是长线唯一稳定跑赢随机的指标（近 30 期 1.7x 左右），可作为单点参考；",
+        "- 16 期窗口单胆是长线唯一稳定跑赢随机的指标（近 30 期 1.7x 左右），可作为单点参考；",
         "- 五胆/六码/双胆样本仅 9 期左右，单期波动很大，命中率高不等于稳定优势，不宜放大仓位；",
         "- 完整 100 期口径见 `storage/cache/sixteen_period/latest_review_n100.json`。",
     ]
@@ -1806,7 +1808,7 @@ class StandardDailyReportEngine:
         except Exception as e:
             print(f"[警告] 选1至选10 梯队生成跳过: {e}")
 
-        # 金胆与主推玩法命中复盘（历史成绩单）
+        # 命中复盘（历史成绩单）段落；展示区禁用暗示确定性的措辞
         try:
             review_section = build_hit_review_section(self.proj_dir, target)
             if review_section and review_section.strip():

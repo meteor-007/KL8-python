@@ -631,10 +631,17 @@ class ModuleGate:
         return m.get("status") == "votable"
 
     def retired_ids(self) -> List[str]:
-        """D3: 进化引擎的黑名单不再硬编码, 从这里读 (含别名展开)"""
+        """D3: 进化引擎的黑名单不再硬编码, 从这里读 (含别名展开)。
+
+        状态以判决层(MODULE_SEED + 人工覆盖层)为准, 不用注册表文件里的缓存值:
+        注册表是每晚流水线重写的生成物, 复启/退役后若还没到下一次刷新,
+        读它会拿到过期判决(2026-11-12 就因此把刚退役的模块改回了 observation;
+        2026-12-05 反向踩过一次, 人工复启后报告仍标「已退役」)。
+        """
         ids = []
         for mid, m in self._reg.get("modules", {}).items():
-            if m.get("status") == "retired":
+            status = decree_status_of(mid) or m.get("status")
+            if status == "retired":
                 ids.append(mid)
                 ids.extend(m.get("aliases", []))
         return ids

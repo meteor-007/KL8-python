@@ -23,11 +23,11 @@
       "basis": "近一个月(2026280-2026310)逐期实盘复盘决算"
     },
     "error_correction": {
-      "status": "retired",
-      "date": "2026-11-20",
+      "status": "observation",
+      "date": "2026-12-05",
       "who": "量化操盘手",
-      "reason": "近30期样本外实测命中率仅11.11%(Lift=0.44x)，严重拉低大盘，正式退役清零票权",
-      "basis": "近一个月(2026280-2026310)逐期实盘复盘决算"
+      "reason": "2026-12-05 操盘手要求复启展示：残差改错引擎完好、可正常产出 Top5；前瞻账 Lift=0.74x，research 舱且仅 observation 展示，不复投票权",
+      "basis": "人工复启裁决（引擎与产物验证通过）"
     },
     "deep_assoc_consensus": {
       "status": "retired",
@@ -35,6 +35,20 @@
       "who": "量化操盘手",
       "reason": "近30期样本外实测命中率仅14.89%(Lift=0.60x)，严重跑输随机基线，正式退役清零票权",
       "basis": "近一个月(2026280-2026310)逐期实盘复盘决算"
+    },
+    "formula_jingle": {
+      "status": "observation",
+      "date": "2026-12-05",
+      "who": "量化操盘手",
+      "reason": "2026-12-05 操盘手要求复启展示：顺口溜引擎与90条规则库完好、可正常产出，报告需补齐当期号码；前瞻账 Lift=0.85x，故仅 observation 参与展示，暂不复投票权",
+      "basis": "人工复启裁决（引擎与产物验证通过）"
+    },
+    "consensus_straddle": {
+      "status": "observation",
+      "date": "2026-12-05",
+      "who": "量化操盘手",
+      "reason": "2026-12-05 操盘手要求复启展示：三维交集共识引擎完好、可正常产出（top1/top5/选2），报告需补齐；前瞻账 Lift=0.84x，故仅 observation 展示，不复投票权",
+      "basis": "人工复启裁决（引擎与产物验证通过）"
     }
   },
   "applied_log": [
