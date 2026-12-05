@@ -123,6 +123,7 @@ from backend.modules.expert_intelligence.routes import router as expert_router
 from backend.modules.table10_shadow.routes import router as table10_shadow_router
 from backend.modules.kline_pick2.routes import router as kline_pick2_router
 from backend.modules.point_cycle5.routes import router as point_cycle5_router
+from backend.modules.legacy.consensus_straddle.routes import router as consensus_straddle_router
 
 # ══════════════════════════════════════════════════════════
 #  路由挂载门禁
@@ -186,6 +187,7 @@ _MODULE_ROUTERS = [
     ("table10_shadow", table10_shadow_router),
     ("kline_pick2", kline_pick2_router),
     ("point_cycle5", point_cycle5_router),
+    ("consensus_straddle", consensus_straddle_router),
 ]
 
 RETIRED_ROUTERS_SKIPPED: list[str] = []

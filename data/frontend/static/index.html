@@ -27,7 +27,7 @@
   <!-- Marked for Markdown -->
   <script src="/static/vendor/marked.min.js"></script>
   <!-- Custom Cyber Theme -->
-  <link rel="stylesheet" href="/static/css/cyber_theme.css?v=20261205_154508">
+  <link rel="stylesheet" href="/static/css/cyber_theme.css?v=20261205_192651">
   <style>
     [v-cloak] { display: none; }
   </style>
@@ -3140,6 +3140,102 @@
           </div>
         </div>
       </div>
+
+<!-- ═══ SUBVIEW: hub_engine/consensus/view.html ═══ -->
+<div v-show="activeTab === 'consensus_cockpit'" class="space-y-6">
+  <div class="glass-panel p-5">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xl">🧬</span>
+          <h2 class="text-lg font-bold text-amber-300">三维交集共识定胆与选2冷热对冲</h2>
+          <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono border border-amber-500/30">observation 观察级 · 不计投票权</span>
+          <span v-if="consensusSummary" class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">目标期: {{ consensusSummary.target_period }}</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+          💡 原理大白话：三个裁判同时举手才算数 —— 16 窗中热冠军底座 × 每日点位与三高特征深度共振 × 冷热对冲配对（跨度 10~40、非同尾）。与标准研报第 1.2 节同源同口径。
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] text-slate-500 font-mono" v-if="consensusSummary">{{ consensusSummary.generated_at }}</span>
+        <button @click="fetchConsensusSummary()" class="cyber-btn cyber-btn-dark text-xs py-1 px-3">刷新快照</button>
+        <button @click="triggerConsensusRun()" class="cyber-btn cyber-btn-cyan text-xs py-1 px-3" :disabled="isRunning">立即重算</button>
+      </div>
+    </div>
+  </div>
+
+  <div v-if="consensusLoading" class="glass-panel p-6 text-sm text-slate-400">正在读取三维共识快照…</div>
+  <div v-else-if="consensusError" class="glass-panel p-6 text-sm text-amber-300">{{ consensusError }}</div>
+
+  <template v-else-if="consensusSummary">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass-panel p-5">
+        <div class="text-[11px] text-slate-400">👑 至尊共识金胆</div>
+        <div class="text-3xl font-black text-amber-300 font-mono mt-1">{{ String(consensusSummary.gold).padStart(2, '0') }}</div>
+        <div class="text-[11px] text-slate-500 mt-1">三维交集共振首位</div>
+      </div>
+      <div class="glass-panel p-5">
+        <div class="text-[11px] text-slate-400">🥈 次席 / 🥉 三席</div>
+        <div class="text-2xl font-bold text-slate-100 font-mono mt-1">
+          {{ String(consensusSummary.silver).padStart(2, '0') }}
+          <span class="text-slate-500 mx-1">/</span>
+          {{ String(consensusSummary.bronze).padStart(2, '0') }}
+        </div>
+        <div class="text-[11px] text-slate-500 mt-1">备选共振梯队</div>
+      </div>
+      <div class="glass-panel p-5">
+        <div class="text-[11px] text-slate-400">🛡️ 精选 5 码钢铁防线</div>
+        <div class="flex gap-1.5 flex-wrap mt-2">
+          <span v-for="n in consensusSummary.defense_line" :key="'dl'+n"
+                class="w-7 h-7 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold flex items-center justify-center font-mono">{{ String(n).padStart(2, '0') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-panel p-6 space-y-3">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-sm font-bold text-white">💎 选2冷热对冲黄金配对阵容</h3>
+        <span class="text-[11px] text-slate-500">攻矛(共识分) × 守盾(遗漏反弹)，跨度 10~40 非同尾</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="cyber-table w-full text-left text-xs">
+          <thead>
+            <tr>
+              <th class="text-center">梯队</th>
+              <th class="text-center">黄金选2</th>
+              <th class="text-center">战力分</th>
+              <th class="text-center">跨度</th>
+              <th class="text-center">近100期同出</th>
+              <th class="text-center">历史 Lift</th>
+              <th>攻守对冲逻辑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(p, idx) in consensusSummary.pairs" :key="'pr'+idx">
+              <td class="text-center font-bold" :class="idx === 0 ? 'text-amber-300' : 'text-slate-300'">Top {{ idx + 1 }}</td>
+              <td class="text-center font-mono font-bold text-cyan-200">{{ p.pair }}</td>
+              <td class="text-center font-mono">{{ p.score }}</td>
+              <td class="text-center font-mono">{{ p.span }}</td>
+              <td class="text-center font-mono">{{ p.co_occur_100 }} 次</td>
+              <td class="text-center font-mono" :class="(p.lift || 0) >= 1 ? 'text-emerald-300' : 'text-slate-400'">{{ (p.lift || 0).toFixed(2) }}x</td>
+              <td class="text-slate-400 text-[11px]">{{ p.rationale }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="glass-panel p-5 flex flex-col md:flex-row md:items-center gap-3 text-xs">
+      <div>
+        <span class="text-slate-400">🛑 大盘风控：</span>
+        <span class="font-bold" :class="consensusSummary.risk_level === 'GREEN' ? 'text-emerald-300' : 'text-rose-300'">{{ consensusSummary.risk_level }}</span>
+        <span class="text-slate-500 font-mono ml-2">KL = {{ consensusSummary.kl }}</span>
+      </div>
+      <div class="text-slate-400">{{ consensusSummary.risk_action }}</div>
+      <div class="md:ml-auto text-slate-500 font-mono">金/银/铜：{{ (consensusSummary.top3 || []).join(' / ') }}</div>
+    </div>
+  </template>
+</div>
 
 <!-- ═══ SUBVIEW: hub_engine/table10_shadow/view.html ═══ -->
 <div v-show="activeTab === 'table10_shadow_cockpit'" class="space-y-6">
@@ -14400,35 +14496,36 @@
   
 
   <!-- Vue App Logic: registry → page mixins → shell -->
-  <script src="/static/js/k8_pages.js?v=20261205_154508"></script>
-  <script src="/static/js/menu_registry.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/jingle.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/data_hub.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/ops.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/expert_cockpit.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/retired.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/suppression.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/point_omission.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/gold_pick2.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/aggregation.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/sixteen.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/cockpit_live.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/datasource.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/reviews_audit.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/unified_brain.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/psychological_game.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/linear_algebra.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/random_forest.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/error_correction.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/genetic.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/markov_line.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/tprd_v40.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/dtw.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/transformer.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/matrix_profile.js?v=20261205_154508"></script>
-  <script src="/static/js/pages/tda.js?v=20261205_154508"></script>
-  <script src="/static/js/app.js?v=20261205_154508"></script>
+  <script src="/static/js/k8_pages.js?v=20261205_192651"></script>
+  <script src="/static/js/menu_registry.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/jingle.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/consensus.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/data_hub.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/ops.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/expert_cockpit.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/retired.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/suppression.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/point_omission.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/gold_pick2.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/aggregation.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/sixteen.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/cockpit_live.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/datasource.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/reviews_audit.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/unified_brain.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/psychological_game.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/linear_algebra.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/random_forest.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/error_correction.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/genetic.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/markov_line.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/tprd_v40.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/dtw.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/transformer.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/matrix_profile.js?v=20261205_192651"></script>
+  <script src="/static/js/pages/tda.js?v=20261205_192651"></script>
+  <script src="/static/js/app.js?v=20261205_192651"></script>
   <!-- AI 智能操盘大脑中继助手 -->
-  <script src="/static/js/ai_assistant.js?v=20261205_154508"></script>
+  <script src="/static/js/ai_assistant.js?v=20261205_192651"></script>
 </body>
 </html>

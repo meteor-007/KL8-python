@@ -547,4 +547,43 @@ def run_consensus_prediction(target_period: Optional[int] = None) -> ConsensusPr
     with open(latest_report_path, "w", encoding="utf-8") as f:
         f.write(result.summary_report)
 
+    # 供 Web API / 前端驾驶舱读取的结构化快照（与研报同源同口径）
+    try:
+        import json as _json
+        from datetime import datetime as _dt
+        payload = {
+            "target_period": result.target_period,
+            "anchor_period": result.anchor_period,
+            "draw_date": result.draw_date,
+            "gold": result.consensus_gold,
+            "silver": result.consensus_silver,
+            "bronze": result.consensus_bronze,
+            "top3": list(result.top3_gold_dān),
+            "defense_line": list(result.top5_defense_line),
+            "pairs": [
+                {
+                    "pair": p.pair_str,
+                    "attack": p.attack_ball,
+                    "defense": p.defense_ball,
+                    "score": p.pair_score,
+                    "span": p.span,
+                    "co_occur_100": p.co_occur_count_100,
+                    "lift": p.lift_100,
+                    "rationale": p.rationale,
+                }
+                for p in result.top5_straddle_pairs
+            ],
+            "kl": result.kl_divergence,
+            "risk_level": result.risk_level,
+            "risk_action": result.risk_action,
+            "sweet_omission_pool": list(result.sweet_omission_pool),
+            "midhot_pool": list(result.midhot_pool_3to5),
+            "generated_at": _dt.now().strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        snap_path = os.path.join(get_outputs_dir(), "reports", "consensus_straddle_latest.json")
+        with open(snap_path, "w", encoding="utf-8") as f:
+            _json.dump(payload, f, ensure_ascii=False, indent=2)
+    except Exception as _e:  # 快照失败不影响主流程
+        print(f"[consensus_straddle] 结构化快照写入失败: {_e}")
+
     return result

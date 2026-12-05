@@ -348,6 +348,7 @@ def find_module_script(script_name: str) -> str:
         "run_kl8_lab_daily.py": "kl8_lab/run_daily.py",
         "run_tri_high_daily.py": "tri_high/tri_high_engine.py",
         "run_error_correction_daily.py": "error_correction/run_daily.py",
+        "run_consensus_straddle_daily.py": "legacy/consensus_straddle/run_daily.py",
         "run_random_forest_daily.py": "legacy/random_forest/run_daily.py",
         "run_dtw_daily.py": "legacy/dtw_matching/run_daily.py",
         "run_tda_daily.py": "legacy/tda_engine/run_daily.py",

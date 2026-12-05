@@ -47,6 +47,7 @@
         { key: 'gold_pairs', title: '今日极简选2 · 黄金搭档', shortTitle: '极简选2', icon: '👑' },
         { key: 'hidden_energy', title: 'Hidden Energy 5 特供码', shortTitle: 'Hidden Energy', icon: '🌟' },
         { key: 'jingle_cockpit', title: '顺口溜组合带出研判', shortTitle: '顺口溜口诀', icon: '📜' },
+        { key: 'consensus_cockpit', title: '三维交集共识定胆与选2冷热对冲', shortTitle: '三维共识', icon: '🧬' },
         { key: 'table10_shadow_cockpit', title: '表10同数值影子观察舱（只记账不投票）', shortTitle: '表10同数值(观察)', icon: '🔭' },
         { key: 'point_cycle5_cockpit', title: '5期点位周期遗留追踪驾驶舱（只记账不投票）', shortTitle: '5期点位周期', icon: '🔁' },
         { key: 'kline_pick2_cockpit', title: '选二K线形态与反向排雷驾驶舱', shortTitle: '选二K线形态', icon: '📈' },

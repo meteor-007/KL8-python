@@ -331,6 +331,8 @@ const App = {
         fetchJingleReview(jingleReviewPeriods.value);
       } else if (key === 'jingle_review') {
         fetchJingleReview(jingleReviewPeriods.value);
+      } else if (key === 'consensus_cockpit') {
+        fetchConsensusSummary();
       } else if (key === 'table10_shadow_cockpit') {
         fetchTable10ShadowSummary();
       } else if (key === 'point_cycle5_cockpit') {
@@ -3330,6 +3332,12 @@ const App = {
       jingleRuleSearchKeyword,
       jingleLoading,
       filteredJingleRules,
+      // 三维交集共识 (consensus_straddle)
+      consensusSummary,
+      consensusLoading,
+      consensusError,
+      fetchConsensusSummary,
+      triggerConsensusRun,
       fetchJingleSummary,
       fetchJingleReview,
       fetchJingleRules,

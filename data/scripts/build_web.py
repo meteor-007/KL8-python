@@ -35,6 +35,7 @@ ORDERED_VIEWS = [
     "hub_engine/datasource/view.html",
     "hub_engine/gold_pick2/view.html",
     "hub_engine/jingle/view.html",
+    "hub_engine/consensus/view.html",
     "hub_engine/table10_shadow/view.html",
     "hub_engine/point_cycle5/view.html",
     "hub_engine/kline_pick2/view.html",
@@ -132,6 +133,7 @@ def build_index_html():
   <script src="/static/js/k8_pages.js?v={v_tag}"></script>
   <script src="/static/js/menu_registry.js?v={v_tag}"></script>
   <script src="/static/js/pages/jingle.js?v={v_tag}"></script>
+  <script src="/static/js/pages/consensus.js?v={v_tag}"></script>
   <script src="/static/js/pages/data_hub.js?v={v_tag}"></script>
   <script src="/static/js/pages/ops.js?v={v_tag}"></script>
   <script src="/static/js/pages/expert_cockpit.js?v={v_tag}"></script>

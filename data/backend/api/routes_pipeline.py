@@ -102,6 +102,22 @@ def trigger_jingle_pipeline():
     threading.Thread(target=run_script_task, args=(task_id, script, ["30"]), daemon=True).start()
     return {"task_id": task_id, "status": "QUEUED", "message": "顺口溜分析任务已在后台启动！"}
 
+@router.post("/run-consensus-straddle")
+@_retired_guard("consensus_straddle")
+def trigger_consensus_straddle_pipeline():
+    """异步触发三维交集共识定胆与选2冷热对冲每日推演"""
+    task_id = str(uuid.uuid4())[:8]
+    TASK_STORE[task_id] = {
+        "id": task_id,
+        "name": "run_consensus_straddle",
+        "title": "🧬 三维共识定胆与选2冷热对冲推演任务",
+        "status": "QUEUED",
+        "logs": [f"[{datetime.now().strftime('%H:%M:%S')}] 🧬 正在启动三维共识推演引擎..."],
+    }
+    script = "run_consensus_straddle_daily.py"
+    threading.Thread(target=run_script_task, args=(task_id, script), daemon=True).start()
+    return {"task_id": task_id, "status": "QUEUED", "message": "三维共识推演任务已在后台启动！"}
+
 @router.post("/run-spatial-points")
 @_retired_guard("spatial_points")
 def trigger_spatial_points_pipeline():
