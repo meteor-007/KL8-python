@@ -1,259 +1,259 @@
 {
-  "target_period": "2026324",
-  "target_issue": "2026324",
+  "target_period": "2026325",
+  "target_issue": "2026325",
   "meta": {
     "engine": "TreeRoadPrimeShrinkEngine v2.0 (Co-occurrence Affinity & Sum Guard)",
-    "latest_period": "2026323",
-    "target_period": "2026324",
+    "latest_period": "2026324",
+    "target_period": "2026325",
     "train_samples": 9600,
     "trees_count": 50
   },
   "macro_diagnosis": {
-    "latest_period": "2026323",
+    "latest_period": "2026324",
     "last_draw": [
-      2,
-      3,
-      8,
+      4,
       10,
       11,
       13,
+      20,
+      21,
+      23,
       24,
-      26,
-      28,
-      32,
-      35,
-      36,
-      45,
+      31,
+      34,
+      38,
+      42,
+      43,
       46,
-      50,
-      53,
-      62,
-      65,
+      51,
+      56,
       67,
-      68
+      71,
+      76,
+      79
     ],
     "cnt_road": {
       "0": 4,
-      "1": 5,
-      "2": 11
+      "1": 10,
+      "2": 6
     },
-    "cnt_prime": 6,
+    "cnt_prime": 8,
     "macro_road_diff": {
       "0": -2.67,
-      "1": -1.67,
-      "2": 4.33
+      "1": 3.33,
+      "2": -0.6699999999999999
     },
-    "macro_prime_diff": 0.5
+    "macro_prime_diff": 2.5
   },
   "feature_ranking": [
     {
       "rank": 1,
       "feature": "遗漏弹性比(憋冷程度)",
       "code": "f_elasticity",
-      "importance": 0.2026,
-      "weight_percent": "20.26%"
+      "importance": 0.2239,
+      "weight_percent": "22.39%"
     },
     {
       "rank": 2,
-      "feature": "冷热动能斜率",
-      "code": "f_momentum",
-      "importance": 0.1122,
-      "weight_percent": "11.22%"
+      "feature": "十分区编号",
+      "code": "f_zone",
+      "importance": 0.1017,
+      "weight_percent": "10.17%"
     },
     {
       "rank": 3,
-      "feature": "当前遗漏",
-      "code": "f_omission",
-      "importance": 0.1084,
-      "weight_percent": "10.84%"
+      "feature": "号码个位尾数",
+      "code": "f_tail",
+      "importance": 0.0985,
+      "weight_percent": "9.85%"
     },
     {
       "rank": 4,
-      "feature": "近15期频次",
-      "code": "f_freq_recent15",
-      "importance": 0.0995,
-      "weight_percent": "9.95%"
+      "feature": "当前遗漏",
+      "code": "f_omission",
+      "importance": 0.0905,
+      "weight_percent": "9.05%"
     },
     {
       "rank": 5,
-      "feature": "号码个位尾数",
-      "code": "f_tail",
-      "importance": 0.0948,
-      "weight_percent": "9.48%"
+      "feature": "大盘质数偏离度",
+      "code": "f_macro_prime_diff",
+      "importance": 0.0897,
+      "weight_percent": "8.97%"
     },
     {
       "rank": 6,
-      "feature": "大盘路数偏离度",
-      "code": "f_macro_road_diff",
-      "importance": 0.0927,
-      "weight_percent": "9.27%"
+      "feature": "冷热动能斜率",
+      "code": "f_momentum",
+      "importance": 0.0897,
+      "weight_percent": "8.97%"
     },
     {
       "rank": 7,
-      "feature": "十分区编号",
-      "code": "f_zone",
-      "importance": 0.0786,
-      "weight_percent": "7.86%"
+      "feature": "大盘路数偏离度",
+      "code": "f_macro_road_diff",
+      "importance": 0.0864,
+      "weight_percent": "8.64%"
     },
     {
       "rank": 8,
-      "feature": "大盘质数偏离度",
-      "code": "f_macro_prime_diff",
-      "importance": 0.0659,
-      "weight_percent": "6.59%"
+      "feature": "近15期频次",
+      "code": "f_freq_recent15",
+      "importance": 0.0847,
+      "weight_percent": "8.47%"
     },
     {
       "rank": 9,
-      "feature": "012路余数",
-      "code": "f_road",
-      "importance": 0.0379,
-      "weight_percent": "3.79%"
+      "feature": "邻居牵引力(沾光度)",
+      "code": "f_neighbor_pull",
+      "importance": 0.0445,
+      "weight_percent": "4.45%"
     },
     {
       "rank": 10,
-      "feature": "邻居牵引力(沾光度)",
-      "code": "f_neighbor_pull",
-      "importance": 0.0326,
-      "weight_percent": "3.26%"
+      "feature": "近5期频次",
+      "code": "f_freq_recent5",
+      "importance": 0.0298,
+      "weight_percent": "2.98%"
     },
     {
       "rank": 11,
-      "feature": "质合属性",
-      "code": "f_prime",
-      "importance": 0.0325,
-      "weight_percent": "3.25%"
+      "feature": "012路余数",
+      "code": "f_road",
+      "importance": 0.0292,
+      "weight_percent": "2.92%"
     },
     {
       "rank": 12,
-      "feature": "近5期频次",
-      "code": "f_freq_recent5",
-      "importance": 0.029,
-      "weight_percent": "2.90%"
+      "feature": "质合属性",
+      "code": "f_prime",
+      "importance": 0.0222,
+      "weight_percent": "2.22%"
     },
     {
       "rank": 13,
       "feature": "连击重号惯性",
       "code": "f_repeat_last",
-      "importance": 0.0132,
-      "weight_percent": "1.32%"
+      "importance": 0.0091,
+      "weight_percent": "0.91%"
     }
   ],
-  "tree_rules_text": "|--- 近15期频次 <= 2.50\n|   |--- 遗漏弹性比(憋冷程度) <= 0.75\n|   |   |--- 遗漏弹性比(憋冷程度) <= 0.74\n|   |   |   |--- 号码个位尾数 <= 8.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- 号码个位尾数 >  8.50\n|   |   |   |   |--- class: 0\n|   |   |--- 遗漏弹性比(憋冷程度) >  0.74\n|   |   |   |--- class: 0\n|   |--- 遗漏弹性比(憋冷程度) >  0.75\n|   |   |--- 遗漏弹性比(憋冷程度) <= 1.00\n|   |   |   |--- 十分区编号 <= 5.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- 十分区编号 >  5.50\n|   |   |   |   |--- class: 0\n|   |   |--- 遗漏弹性比(憋冷程度) >  1.00\n|   |   |   |--- 大盘路数偏离度 <= 2.83\n|   |   |   |   |--- class: 0\n|   |   |   |--- 大盘路数偏离度 >  2.83\n|   |   |   |   |--- class: 0\n|--- 近15期频次 >  2.50\n|   |--- 冷热动能斜率 <= 0.71\n|   |   |--- 遗漏弹性比(憋冷程度) <= 0.71\n|   |   |   |--- 遗漏弹性比(憋冷程度) <= 0.52\n|   |   |   |   |--- class: 0\n|   |   |   |--- 遗漏弹性比(憋冷程度) >  0.52\n|   |   |   |   |--- class: 0\n|   |   |--- 遗漏弹性比(憋冷程度) >  0.71\n|   |   |   |--- 遗漏弹性比(憋冷程度) <= 0.73\n|   |   |   |   |--- class: 1\n|   |   |   |--- 遗漏弹性比(憋冷程度) >  0.73\n|   |   |   |   |--- class: 0\n|   |--- 冷热动能斜率 >  0.71\n|   |   |--- 遗漏弹性比(憋冷程度) <= 1.03\n|   |   |   |--- 遗漏弹性比(憋冷程度) <= 1.02\n|   |   |   |   |--- class: 0\n|   |   |   |--- 遗漏弹性比(憋冷程度) >  1.02\n|   |   |   |   |--- class: 0\n|   |   |--- 遗漏弹性比(憋冷程度) >  1.03\n|   |   |   |--- 十分区编号 <= 2.50\n|   |   |   |   |--- class: 1\n|   |   |   |--- 十分区编号 >  2.50\n|   |   |   |   |--- class: 0\n",
+  "tree_rules_text": "|--- 近15期频次 <= 2.50\n|   |--- 近15期频次 <= 1.50\n|   |   |--- 十分区编号 <= 1.50\n|   |   |   |--- 大盘路数偏离度 <= 0.83\n|   |   |   |   |--- class: 0\n|   |   |   |--- 大盘路数偏离度 >  0.83\n|   |   |   |   |--- class: 0\n|   |   |--- 十分区编号 >  1.50\n|   |   |   |--- 质合属性 <= 0.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- 质合属性 >  0.50\n|   |   |   |   |--- class: 0\n|   |--- 近15期频次 >  1.50\n|   |   |--- 大盘路数偏离度 <= 1.83\n|   |   |   |--- 大盘路数偏离度 <= -2.17\n|   |   |   |   |--- class: 0\n|   |   |   |--- 大盘路数偏离度 >  -2.17\n|   |   |   |   |--- class: 0\n|   |   |--- 大盘路数偏离度 >  1.83\n|   |   |   |--- 遗漏弹性比(憋冷程度) <= 0.49\n|   |   |   |   |--- class: 0\n|   |   |   |--- 遗漏弹性比(憋冷程度) >  0.49\n|   |   |   |   |--- class: 0\n|--- 近15期频次 >  2.50\n|   |--- 冷热动能斜率 <= 0.71\n|   |   |--- 遗漏弹性比(憋冷程度) <= 0.71\n|   |   |   |--- 遗漏弹性比(憋冷程度) <= 0.53\n|   |   |   |   |--- class: 0\n|   |   |   |--- 遗漏弹性比(憋冷程度) >  0.53\n|   |   |   |   |--- class: 0\n|   |   |--- 遗漏弹性比(憋冷程度) >  0.71\n|   |   |   |--- 遗漏弹性比(憋冷程度) <= 0.73\n|   |   |   |   |--- class: 1\n|   |   |   |--- 遗漏弹性比(憋冷程度) >  0.73\n|   |   |   |   |--- class: 0\n|   |--- 冷热动能斜率 >  0.71\n|   |   |--- 遗漏弹性比(憋冷程度) <= 1.03\n|   |   |   |--- 遗漏弹性比(憋冷程度) <= 1.02\n|   |   |   |   |--- class: 0\n|   |   |   |--- 遗漏弹性比(憋冷程度) >  1.02\n|   |   |   |   |--- class: 0\n|   |   |--- 遗漏弹性比(憋冷程度) >  1.03\n|   |   |   |--- 十分区编号 <= 2.50\n|   |   |   |   |--- class: 1\n|   |   |   |--- 十分区编号 >  2.50\n|   |   |   |   |--- class: 0\n",
   "pool_distribution": {
     "0路质数": 0,
-    "0路合数": 9,
-    "1路质数": 3,
-    "1路合数": 7,
+    "0路合数": 10,
+    "1路质数": 4,
+    "1路合数": 5,
     "2路质数": 4,
     "2路合数": 7
   },
   "pool_distribution_25": {
     "0路质数": 0,
     "0路合数": 9,
-    "1路质数": 3,
-    "1路合数": 4,
-    "2路质数": 4,
-    "2路合数": 5
+    "1路质数": 4,
+    "1路合数": 3,
+    "2路质数": 3,
+    "2路合数": 6
   },
   "pool_distribution_20": {
     "0路质数": 0,
-    "0路合数": 7,
-    "1路质数": 2,
-    "1路合数": 3,
-    "2路质数": 3,
-    "2路合数": 5
+    "0路合数": 6,
+    "1路质数": 4,
+    "1路合数": 2,
+    "2路质数": 2,
+    "2路合数": 6
   },
   "top3_gold": [
-    44,
-    61,
-    8
+    68,
+    47,
+    73
   ],
   "top5_gold": [
+    68,
+    47,
+    73,
     44,
-    61,
-    8,
-    78,
-    63
+    9
   ],
   "top20_core_base": [
     8,
     9,
+    13,
     17,
-    23,
-    28,
-    35,
-    40,
+    25,
+    31,
+    43,
     44,
-    46,
-    48,
+    47,
+    50,
     51,
-    53,
-    54,
-    56,
-    61,
+    52,
+    62,
     63,
+    66,
+    68,
+    72,
     73,
-    75,
-    77,
+    74,
     78
   ],
   "top25_mid_base": [
-    5,
+    1,
+    6,
     8,
     9,
     13,
     17,
-    22,
-    23,
-    28,
-    35,
-    40,
+    21,
+    25,
+    31,
+    36,
+    43,
     44,
-    45,
-    46,
-    48,
+    47,
+    50,
     51,
+    52,
     53,
-    54,
-    56,
-    61,
+    62,
     63,
     66,
+    68,
+    72,
     73,
-    75,
-    77,
+    74,
     78
   ],
   "top30_large_base": [
     1,
-    5,
+    6,
     8,
     9,
+    11,
     13,
+    16,
     17,
-    22,
-    23,
-    28,
-    33,
+    21,
+    25,
+    31,
     35,
-    40,
+    36,
+    43,
     44,
-    45,
-    46,
+    47,
     48,
+    50,
     51,
     52,
     53,
-    54,
-    56,
-    61,
+    62,
     63,
-    65,
+    64,
+    66,
     68,
+    72,
     73,
-    75,
-    76,
-    77,
+    74,
     78
   ],
   "pick2_pairs": [
@@ -267,95 +267,63 @@
     },
     {
       "pair": [
-        44,
-        61
+        43,
+        44
       ],
       "label": "1路×2路 强动能连体搭档",
-      "desc": "1路金胆 44 与 2路搭档 61 (历史共现 17 次)，主打高频爆发"
+      "desc": "1路金胆 43 与 2路搭档 44 (历史共现 12 次)，主打高频爆发"
     },
     {
       "pair": [
-        44,
-        61
+        31,
+        51
       ],
       "label": "质合协同 孪生共振搭档",
-      "desc": "质数尖刀 44 搭配 稳健合数 61 (历史共现 17 次)，风险平价稳防守"
+      "desc": "质数尖刀 31 搭配 稳健合数 51 (历史共现 13 次)，风险平价稳防守"
     }
   ],
   "analysis_card": {
-    "macro_status": "上期012路比 [4:5:11]，质数开出 6 个",
-    "key_drivers": "机器虚拟裁判判定最管用的前三大指标为：① 遗漏弹性比(憋冷程度)、② 冷热动能斜率、③ 当前遗漏",
-    "tactical_advice": "上期0路出号仅5个显著偏冷，本期强烈看好0路绝地反弹回补；上期2路动能充沛，本期重点关注2路优质重号与邻号；",
+    "macro_status": "上期012路比 [4:10:6]，质数开出 8 个",
+    "key_drivers": "机器虚拟裁判判定最管用的前三大指标为：① 遗漏弹性比(憋冷程度)、② 十分区编号、③ 号码个位尾数",
+    "tactical_advice": "上期0路出号仅5个显著偏冷，本期强烈看好0路绝地反弹回补；上期1路出号8个达到高位，本期建议适度压制1路合数；上期质数开出扎堆，本期必须严格卡死质数配额在6~7码以内。",
     "pool_breakdown": {
       "0路质数": 0,
-      "0路合数": 9,
-      "1路质数": 3,
-      "1路合数": 7,
+      "0路合数": 10,
+      "1路质数": 4,
+      "1路合数": 5,
       "2路质数": 4,
       "2路合数": 7
     }
   },
   "all_80_scores": [
     {
-      "ball": 44,
-      "ball_str": "44",
-      "prob": 0.4645,
+      "ball": 68,
+      "ball_str": "68",
+      "prob": 0.4549,
       "road": 2,
       "is_prime": false,
       "pool": "2路合数"
     },
     {
-      "ball": 61,
-      "ball_str": "61",
-      "prob": 0.4308,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 8,
-      "ball_str": "08",
-      "prob": 0.4223,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 78,
-      "ball_str": "78",
-      "prob": 0.4142,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 63,
-      "ball_str": "63",
-      "prob": 0.413,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 73,
-      "ball_str": "73",
-      "prob": 0.3966,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 17,
-      "ball_str": "17",
-      "prob": 0.3827,
+      "ball": 47,
+      "ball_str": "47",
+      "prob": 0.4348,
       "road": 2,
       "is_prime": true,
       "pool": "2路质数"
     },
     {
-      "ball": 56,
-      "ball_str": "56",
-      "prob": 0.3735,
+      "ball": 73,
+      "ball_str": "73",
+      "prob": 0.4291,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 44,
+      "ball_str": "44",
+      "prob": 0.4224,
       "road": 2,
       "is_prime": false,
       "pool": "2路合数"
@@ -363,479 +331,23 @@
     {
       "ball": 9,
       "ball_str": "09",
-      "prob": 0.3662,
+      "prob": 0.4134,
       "road": 0,
       "is_prime": false,
       "pool": "0路合数"
-    },
-    {
-      "ball": 35,
-      "ball_str": "35",
-      "prob": 0.3646,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 23,
-      "ball_str": "23",
-      "prob": 0.36,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 53,
-      "ball_str": "53",
-      "prob": 0.3568,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 54,
-      "ball_str": "54",
-      "prob": 0.3558,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 77,
-      "ball_str": "77",
-      "prob": 0.3502,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 75,
-      "ball_str": "75",
-      "prob": 0.347,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 5,
-      "ball_str": "05",
-      "prob": 0.3451,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 68,
-      "ball_str": "68",
-      "prob": 0.3322,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 65,
-      "ball_str": "65",
-      "prob": 0.3303,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 48,
-      "ball_str": "48",
-      "prob": 0.3289,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 47,
-      "ball_str": "47",
-      "prob": 0.3281,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 66,
-      "ball_str": "66",
-      "prob": 0.327,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 72,
-      "ball_str": "72",
-      "prob": 0.327,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 40,
-      "ball_str": "40",
-      "prob": 0.3259,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 51,
-      "ball_str": "51",
-      "prob": 0.3246,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 46,
-      "ball_str": "46",
-      "prob": 0.3209,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 28,
-      "ball_str": "28",
-      "prob": 0.3081,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 45,
-      "ball_str": "45",
-      "prob": 0.303,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 11,
-      "ball_str": "11",
-      "prob": 0.2958,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 41,
-      "ball_str": "41",
-      "prob": 0.2949,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 33,
-      "ball_str": "33",
-      "prob": 0.2928,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 22,
-      "ball_str": "22",
-      "prob": 0.2912,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 13,
-      "ball_str": "13",
-      "prob": 0.2909,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 76,
-      "ball_str": "76",
-      "prob": 0.2903,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 52,
-      "ball_str": "52",
-      "prob": 0.2874,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 79,
-      "ball_str": "79",
-      "prob": 0.2836,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 26,
-      "ball_str": "26",
-      "prob": 0.2832,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 32,
-      "ball_str": "32",
-      "prob": 0.2807,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 1,
-      "ball_str": "01",
-      "prob": 0.2758,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 31,
-      "ball_str": "31",
-      "prob": 0.2756,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 7,
-      "ball_str": "07",
-      "prob": 0.2743,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 19,
-      "ball_str": "19",
-      "prob": 0.2717,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 80,
-      "ball_str": "80",
-      "prob": 0.2706,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 25,
-      "ball_str": "25",
-      "prob": 0.2704,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 15,
-      "ball_str": "15",
-      "prob": 0.2697,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 49,
-      "ball_str": "49",
-      "prob": 0.2671,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 69,
-      "ball_str": "69",
-      "prob": 0.267,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 14,
-      "ball_str": "14",
-      "prob": 0.2664,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 10,
-      "ball_str": "10",
-      "prob": 0.2651,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 6,
-      "ball_str": "06",
-      "prob": 0.2638,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 24,
-      "ball_str": "24",
-      "prob": 0.2632,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 67,
-      "ball_str": "67",
-      "prob": 0.2632,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 64,
-      "ball_str": "64",
-      "prob": 0.263,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 2,
-      "ball_str": "02",
-      "prob": 0.2623,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 12,
-      "ball_str": "12",
-      "prob": 0.2612,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 29,
-      "ball_str": "29",
-      "prob": 0.2601,
-      "road": 2,
-      "is_prime": true,
-      "pool": "2路质数"
-    },
-    {
-      "ball": 62,
-      "ball_str": "62",
-      "prob": 0.2593,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
-    },
-    {
-      "ball": 3,
-      "ball_str": "03",
-      "prob": 0.2548,
-      "road": 0,
-      "is_prime": true,
-      "pool": "0路质数"
-    },
-    {
-      "ball": 57,
-      "ball_str": "57",
-      "prob": 0.2526,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 74,
-      "ball_str": "74",
-      "prob": 0.251,
-      "road": 2,
-      "is_prime": false,
-      "pool": "2路合数"
     },
     {
       "ball": 50,
       "ball_str": "50",
-      "prob": 0.2498,
+      "prob": 0.4106,
       "road": 2,
       "is_prime": false,
       "pool": "2路合数"
     },
     {
-      "ball": 36,
-      "ball_str": "36",
-      "prob": 0.2474,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 55,
-      "ball_str": "55",
-      "prob": 0.2471,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 16,
-      "ball_str": "16",
-      "prob": 0.246,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 21,
-      "ball_str": "21",
-      "prob": 0.2447,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 18,
-      "ball_str": "18",
-      "prob": 0.2379,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 27,
-      "ball_str": "27",
-      "prob": 0.2377,
-      "road": 0,
-      "is_prime": false,
-      "pool": "0路合数"
-    },
-    {
-      "ball": 58,
-      "ball_str": "58",
-      "prob": 0.2352,
-      "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
-    },
-    {
-      "ball": 30,
-      "ball_str": "30",
-      "prob": 0.2333,
+      "ball": 72,
+      "ball_str": "72",
+      "prob": 0.4068,
       "road": 0,
       "is_prime": false,
       "pool": "0路合数"
@@ -843,87 +355,183 @@
     {
       "ball": 43,
       "ball_str": "43",
-      "prob": 0.2313,
+      "prob": 0.4052,
       "road": 1,
       "is_prime": true,
       "pool": "1路质数"
     },
     {
-      "ball": 37,
-      "ball_str": "37",
-      "prob": 0.2287,
-      "road": 1,
-      "is_prime": true,
-      "pool": "1路质数"
-    },
-    {
-      "ball": 20,
-      "ball_str": "20",
-      "prob": 0.2169,
+      "ball": 62,
+      "ball_str": "62",
+      "prob": 0.4029,
       "road": 2,
       "is_prime": false,
       "pool": "2路合数"
     },
     {
-      "ball": 4,
-      "ball_str": "04",
-      "prob": 0.2165,
+      "ball": 31,
+      "ball_str": "31",
+      "prob": 0.3961,
       "road": 1,
-      "is_prime": false,
-      "pool": "1路合数"
+      "is_prime": true,
+      "pool": "1路质数"
     },
     {
-      "ball": 42,
-      "ball_str": "42",
-      "prob": 0.2079,
+      "ball": 8,
+      "ball_str": "08",
+      "prob": 0.3922,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 48,
+      "ball_str": "48",
+      "prob": 0.3854,
       "road": 0,
       "is_prime": false,
       "pool": "0路合数"
     },
     {
-      "ball": 59,
-      "ball_str": "59",
-      "prob": 0.2025,
+      "ball": 51,
+      "ball_str": "51",
+      "prob": 0.3831,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 66,
+      "ball_str": "66",
+      "prob": 0.3752,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 52,
+      "ball_str": "52",
+      "prob": 0.3686,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 17,
+      "ball_str": "17",
+      "prob": 0.3679,
       "road": 2,
       "is_prime": true,
       "pool": "2路质数"
     },
     {
-      "ball": 38,
-      "ball_str": "38",
-      "prob": 0.2006,
+      "ball": 74,
+      "ball_str": "74",
+      "prob": 0.3655,
       "road": 2,
       "is_prime": false,
       "pool": "2路合数"
     },
     {
-      "ball": 34,
-      "ball_str": "34",
-      "prob": 0.1936,
+      "ball": 53,
+      "ball_str": "53",
+      "prob": 0.3627,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 49,
+      "ball_str": "49",
+      "prob": 0.3625,
       "road": 1,
       "is_prime": false,
       "pool": "1路合数"
     },
     {
-      "ball": 39,
-      "ball_str": "39",
-      "prob": 0.1929,
+      "ball": 56,
+      "ball_str": "56",
+      "prob": 0.3606,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 35,
+      "ball_str": "35",
+      "prob": 0.3585,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 11,
+      "ball_str": "11",
+      "prob": 0.3538,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 25,
+      "ball_str": "25",
+      "prob": 0.3532,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 63,
+      "ball_str": "63",
+      "prob": 0.3517,
       "road": 0,
       "is_prime": false,
       "pool": "0路合数"
     },
     {
-      "ball": 60,
-      "ball_str": "60",
-      "prob": 0.1782,
+      "ball": 13,
+      "ball_str": "13",
+      "prob": 0.3478,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 78,
+      "ball_str": "78",
+      "prob": 0.3476,
       "road": 0,
       "is_prime": false,
       "pool": "0路合数"
     },
     {
-      "ball": 70,
-      "ball_str": "70",
-      "prob": 0.1775,
+      "ball": 45,
+      "ball_str": "45",
+      "prob": 0.3445,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 5,
+      "ball_str": "05",
+      "prob": 0.3393,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 36,
+      "ball_str": "36",
+      "prob": 0.337,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 1,
+      "ball_str": "01",
+      "prob": 0.334,
       "road": 1,
       "is_prime": false,
       "pool": "1路合数"
@@ -931,10 +539,402 @@
     {
       "ball": 71,
       "ball_str": "71",
-      "prob": 0.1528,
+      "prob": 0.3325,
       "road": 2,
       "is_prime": true,
       "pool": "2路质数"
+    },
+    {
+      "ball": 23,
+      "ball_str": "23",
+      "prob": 0.3288,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 21,
+      "ball_str": "21",
+      "prob": 0.3264,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 65,
+      "ball_str": "65",
+      "prob": 0.3248,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 6,
+      "ball_str": "06",
+      "prob": 0.3243,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 7,
+      "ball_str": "07",
+      "prob": 0.3231,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 16,
+      "ball_str": "16",
+      "prob": 0.3216,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 64,
+      "ball_str": "64",
+      "prob": 0.3172,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 58,
+      "ball_str": "58",
+      "prob": 0.3133,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 61,
+      "ball_str": "61",
+      "prob": 0.31,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 26,
+      "ball_str": "26",
+      "prob": 0.3099,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 24,
+      "ball_str": "24",
+      "prob": 0.3082,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 59,
+      "ball_str": "59",
+      "prob": 0.3066,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 29,
+      "ball_str": "29",
+      "prob": 0.3062,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 46,
+      "ball_str": "46",
+      "prob": 0.3046,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 67,
+      "ball_str": "67",
+      "prob": 0.3043,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 14,
+      "ball_str": "14",
+      "prob": 0.3034,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 41,
+      "ball_str": "41",
+      "prob": 0.3033,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 12,
+      "ball_str": "12",
+      "prob": 0.3031,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 76,
+      "ball_str": "76",
+      "prob": 0.3022,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 18,
+      "ball_str": "18",
+      "prob": 0.2958,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 33,
+      "ball_str": "33",
+      "prob": 0.2952,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 4,
+      "ball_str": "04",
+      "prob": 0.295,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 42,
+      "ball_str": "42",
+      "prob": 0.2943,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 54,
+      "ball_str": "54",
+      "prob": 0.2936,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 15,
+      "ball_str": "15",
+      "prob": 0.2932,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 79,
+      "ball_str": "79",
+      "prob": 0.2918,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 77,
+      "ball_str": "77",
+      "prob": 0.2822,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 20,
+      "ball_str": "20",
+      "prob": 0.2807,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 80,
+      "ball_str": "80",
+      "prob": 0.2799,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 2,
+      "ball_str": "02",
+      "prob": 0.2763,
+      "road": 2,
+      "is_prime": true,
+      "pool": "2路质数"
+    },
+    {
+      "ball": 28,
+      "ball_str": "28",
+      "prob": 0.2762,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 75,
+      "ball_str": "75",
+      "prob": 0.2741,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 10,
+      "ball_str": "10",
+      "prob": 0.2727,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 22,
+      "ball_str": "22",
+      "prob": 0.2683,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 57,
+      "ball_str": "57",
+      "prob": 0.2673,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 40,
+      "ball_str": "40",
+      "prob": 0.2658,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 32,
+      "ball_str": "32",
+      "prob": 0.2657,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 30,
+      "ball_str": "30",
+      "prob": 0.2621,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 70,
+      "ball_str": "70",
+      "prob": 0.2526,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 37,
+      "ball_str": "37",
+      "prob": 0.2481,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 55,
+      "ball_str": "55",
+      "prob": 0.248,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 34,
+      "ball_str": "34",
+      "prob": 0.242,
+      "road": 1,
+      "is_prime": false,
+      "pool": "1路合数"
+    },
+    {
+      "ball": 3,
+      "ball_str": "03",
+      "prob": 0.2378,
+      "road": 0,
+      "is_prime": true,
+      "pool": "0路质数"
+    },
+    {
+      "ball": 39,
+      "ball_str": "39",
+      "prob": 0.2369,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 19,
+      "ball_str": "19",
+      "prob": 0.2341,
+      "road": 1,
+      "is_prime": true,
+      "pool": "1路质数"
+    },
+    {
+      "ball": 27,
+      "ball_str": "27",
+      "prob": 0.2265,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 60,
+      "ball_str": "60",
+      "prob": 0.2232,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
+    },
+    {
+      "ball": 38,
+      "ball_str": "38",
+      "prob": 0.2113,
+      "road": 2,
+      "is_prime": false,
+      "pool": "2路合数"
+    },
+    {
+      "ball": 69,
+      "ball_str": "69",
+      "prob": 0.1763,
+      "road": 0,
+      "is_prime": false,
+      "pool": "0路合数"
     }
   ]
 }

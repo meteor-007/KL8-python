@@ -143,76 +143,84 @@ try {
     $maxRow = $sh.UsedRange.Rows.Count
     if ($maxRow -lt 100) { $maxRow = 9500 }
     
-    # 从下往上扫描定位最新点位块 (7位数字，如 2026305)
-    # 2026-11-26 修正: 点位块是"两行期号 + 点/位 + 20码"的结构，块首行才是这 20 码的目标期；
-    # 紧挨着它下面那行是站点自己写的下一期占位标签。原来直接取从下往上第一个期号，
-    # 抓到的正是占位行，导致期号整体错位一期 (例: 2026317)，只能靠后面"智能校准"硬掰回来。
-    $periodRow = 0
-    $foundPeriod = ""
-    for ($r = $maxRow; $r -ge 1; $r--) {
-        $cellVal = $sh.Cells.Item($r, 1).Text.Trim()
-        if ($cellVal -match "^(20\d{5})$") {
-            $foundPeriod = $cellVal
-            $periodRow = $r
-            break
-        }
-    }
-    
-    if ($periodRow -eq 0) {
-        Write-Info "❌ 未能在 A 列检索到有效的 7 位快乐8期号，本次不写入。" "Red"
-        exit 1
-    }
-    
-    if ($periodRow -gt 1) {
-        $prevVal = $sh.Cells.Item($periodRow - 1, 1).Text.Trim()
-        if ($prevVal -match "^(20\d{5})$" -and [int]$prevVal -lt [int]$foundPeriod) {
-            Write-Info "🔧 期号锚定: 块首行 [$prevVal] 为本块目标期 (下一行 [$foundPeriod] 是站点占位标签)" "Gray"
-            $foundPeriod = $prevVal
-        }
-    }
-    
-    $Extracted.Period = $foundPeriod
-    Write-Info "📌 捕获最新目标期号: [$foundPeriod] (点位块首行位于第 $periodRow 行)" "Green"
-    
-    # 提取 K 列 (第 11 列) 点位号码：
-    # 同一期块里可能先出现“上期复盘”20码，再出现“本期”20码；
-    # 也可能夹着“点/位”“期/位”等非数字标题行。因此收集块内所有连续 19–20 码段，
-    # 优先取最后一段完整的 20 码；标题行/空行只作为分段符，不再让取码窗口错位。
-    $runs = @()
-    $cur = @()
-    $scanStart = $periodRow + 1
-    $scanEnd = [Math]::Min($maxRow, $scanStart + 120)
-    for ($r = $scanStart; $r -le $scanEnd; $r++) {
-        $aVal = $sh.Cells.Item($r, 1).Text.Trim()
-        if ($r -gt $scanStart -and $aVal -match "^(20\d{5})$") { break }
-        $val = $sh.Cells.Item($r, 11).Text.Trim()
-        if ($val -ne "" -and $val -match "^\d+$") {
-            $num = [int]$val
-            if ($num -ge 1 -and $num -le 80) {
-                $cur += $num
-                continue
+    # 2026-12-05 重构: 站点一块结构 = [上期/占位期号][本期期号][期/位][1-20 20码]。
+    # 但真实期号落在「上排」还是「下排」并不固定：硬取两行中较小者会把 2026325 错判成 2026324。
+    # 新口径(与 scripts/ops/extract_points_from_xls.py 对齐):
+    #   1) 自下而上找期号行，逐个验证其下方是否真有 19-20 码(空占位块直接跳过)；
+    #   2) 用抽到的 20 码回查 daily_points 台账，命中唯一一期则以台账期号为准 -> 期号自愈。
+    $ledger = @()
+    if (Test-Path $DailyPointsFile) {
+        foreach ($ln in (Get-Content -Path $DailyPointsFile -ErrorAction SilentlyContinue)) {
+            if ($ln -match "^date:[^,]+,period:(\d{7}),points:(.+)$") {
+                $sorted = (($Matches[2].Trim() -split "\s+") | Where-Object { $_ -ne "" }) | ForEach-Object { $_.PadLeft(2, "0") } | Sort-Object
+                $ledger += ,@($Matches[1], ($sorted -join " "))
             }
         }
-        if ($cur.Count -ge 19) { $runs += ,$cur }
-        $cur = @()
     }
-    if ($cur.Count -ge 19) { $runs += ,$cur }
 
+    $periodRow = 0
+    $foundPeriod = ""
     $pts = @()
-    for ($i = $runs.Count - 1; $i -ge 0; $i--) {
-        $cand = @($runs[$i])
-        $uniq = @($cand | Select-Object -Unique)
-        if ($uniq.Count -eq 20) {
-            $pts = $uniq
+    $cands = @()
+    for ($r = $maxRow; $r -ge 1; $r--) {
+        $cellVal = $sh.Cells.Item($r, 1).Text.Trim()
+        if ($cellVal -match "^(20\d{5})$") { $cands += ,@($r, $cellVal) }
+        if ($cands.Count -ge 6) { break }
+    }
+    foreach ($cand in $cands) {
+        $rowIdx = [int]$cand[0]; $label = [string]$cand[1]
+        $runs = @(); $cur = @()
+        $scanStart = $rowIdx + 1
+        $scanEnd = [Math]::Min($maxRow, $scanStart + 120)
+        for ($x = $scanStart; $x -le $scanEnd; $x++) {
+            $aVal = $sh.Cells.Item($x, 1).Text.Trim()
+            if ($x -gt $scanStart -and $aVal -match "^(20\d{5})$") { break }
+            $val = $sh.Cells.Item($x, 11).Text.Trim()
+            if ($val -ne "" -and $val -match "^\d+$") {
+                $num = [int]$val
+                if ($num -ge 1 -and $num -le 80) { $cur += $num; continue }
+            }
+            if ($cur.Count -ge 19) { $runs += ,$cur }
+            $cur = @()
+        }
+        if ($cur.Count -ge 19) { $runs += ,$cur }
+        $candPts = @()
+        for ($i = $runs.Count - 1; $i -ge 0; $i--) {
+            $uniq = @($runs[$i] | Select-Object -Unique)
+            if ($uniq.Count -eq 20) { $candPts = $uniq; break }
+        }
+        if ($candPts.Count -ge 19) {
+            $periodRow = $rowIdx; $foundPeriod = $label; $pts = $candPts
             break
         }
     }
-    if ($pts.Count -eq 0 -and $runs.Count -gt 0) {
-        $cand = @($runs[$runs.Count - 1])
-        $pts = @($cand | Select-Object -Unique)
+
+    if ($periodRow -eq 0) {
+        Write-Info "❌ A 列期号行下方均未找到完整 19-20 码点位块（可能全是站点占位标签），本次不写入。" "Red"
+        exit 1
     }
+
     $pts = @($pts | ForEach-Object { ([int]$_).ToString("D2") })
-    
+    $ptsKey = (@($pts | Sort-Object) -join " ")
+    $hitPeriods = @()
+    foreach ($kv in $ledger) { if ($kv[1] -eq $ptsKey) { $hitPeriods += $kv[0] } }
+    if ($hitPeriods.Count -eq 1 -and $hitPeriods[0] -ne $foundPeriod) {
+        Write-Info "🔧 期号校准: 20 码与台账 [$($hitPeriods[0])] 完全一致，块标签 [$foundPeriod] 修正为 [$($hitPeriods[0])]" "Gray"
+        $foundPeriod = $hitPeriods[0]
+    } elseif ($hitPeriods.Count -gt 1) {
+        $nearest = $hitPeriods | Sort-Object { [Math]::Abs([int]$_ - [int]$foundPeriod) } | Select-Object -First 1
+        if ($nearest -ne $foundPeriod) {
+            Write-Info "🔧 期号校准: 20 码命中多期，取最近 [$nearest]" "Gray"
+            $foundPeriod = $nearest
+        }
+    }
+
+    $Extracted.Period = $foundPeriod
+    Write-Info "📌 捕获最新目标期号: [$foundPeriod] (点位块标签位于第 $periodRow 行)" "Green"
+
+    $Extracted.Points = $pts
+    Write-Info "💎 成功提取 $($pts.Count) 码点位: $($pts -join ' ')" "Cyan"
+
     if ($pts.Count -lt 19) {
         Write-Info "❌ K 列点位号码不足 19 码 (当前检测到 $($pts.Count) 码)，放弃写入。" "Red"
         exit 1
@@ -221,10 +229,7 @@ try {
         Write-Info "⚠️ 源表 K 列只给了 $($pts.Count) 码点位 (缺 $(20 - $pts.Count) 码，最后一格是空的)。" "Yellow"
         Write-Info "   按实际 $($pts.Count) 码入库；研报会在缺口清单标注「点位不足 20 码」，点位类模块按实际数量算。" "Yellow"
     }
-    
-    $Extracted.Points = $pts
-    Write-Info "💎 成功提取 $($pts.Count) 码点位: $($pts -join ' ')" "Cyan"
-    
+
     # 提取图2数据源（三高高概率特征池）
     for ($r = $periodRow + 22; $r -le $periodRow + 32; $r++) {
         $label = $sh.Cells.Item($r, 1).Text.Trim()

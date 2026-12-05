@@ -100,6 +100,7 @@ def run_py(script, *args, cwd=None):
     cwd = cwd or PROJ
     env = os.environ.copy()
     env["PYTHONPATH"] = f"{PROJ};{_BACKEND_DIR}" + (";" + env.get("PYTHONPATH", "") if env.get("PYTHONPATH") else "")
+    env["PYTHONIOENCODING"] = "utf-8"
     print(c(f'  ▶ python {os.path.basename(script)} {" ".join(args)}', 'gray'))
     try:
         proc = subprocess.Popen(
