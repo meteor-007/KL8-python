@@ -163,6 +163,20 @@ def predict_jingle(draws: List[Tuple[int, str, List[int]]], rules: Optional[List
     k_count = len(top_nums)
     expected_baseline = at_least_one_baseline(k_count)
 
+    # 轨道三：人工 60 条原文口诀（规则类型置信度加权，仅 observation，不并入上面的主推码）
+    human_res: Dict[str, Any] = {
+        "status": "unavailable", "rule_count": 0, "fired_count": 0,
+        "fired_details": [], "recommended_numbers": [], "top3": [], "scores": {},
+    }
+    try:
+        from .jingle_human import load_human_rules, predict_human
+        _hrules, _hpath = load_human_rules()
+        if _hrules:
+            human_res = predict_human(draws, _hrules)
+            human_res["rule_path"] = _hpath
+    except Exception as _he:  # 人工轨道异常不得影响主引擎
+        human_res = dict(human_res, status=f"error: {_he}")
+
     return {
         "status": "ok",
         "latest_issue": str(l_issue),
@@ -171,6 +185,7 @@ def predict_jingle(draws: List[Tuple[int, str, List[int]]], rules: Optional[List
         "target_issue": str(target_issue),
         "fired_count": len(fired),
         "fired_details": fired_details,
+        "human": human_res,
         "recommended_numbers": top_nums,
         "top3_gold": top_nums[:3],
         "number_weights": {str(k): round(v, 4) for k, v in rec_sorted},
@@ -219,6 +234,41 @@ def save_jingle_prediction(predict_result: Dict[str, Any], custom_dir: Optional[
         content_lines.append(
             f"  - [{d['kind_name']}] 触发 [{tr_s}] → 推荐 [{pd_s}] | OOF命中率: {d['oof_hit_rate']*100:.1f}% (Lift={d['oof_lift']:.2f}x)"
         )
+
+    # 轨道三：人工 60 条原文口诀（observation 展示，不并入主推码与融合投票）
+    h_res = predict_result.get("human") or {}
+    if h_res.get("status") == "ok":
+        h_fired = h_res.get("fired_details", [])
+        h_nums = h_res.get("recommended_numbers", [])
+        h_top3 = h_res.get("top3", [])
+        content_lines.append("────────────────────────────────────────────────────────")
+        content_lines.append(
+            f"◎ 人工口诀（60条原文规则·observation）触发 {h_res.get('fired_count', 0)} 条:"
+        )
+        content_lines.append(
+            "◎ 人工口诀推荐码: "
+            + (" ".join(f"{n:02d}" for n in h_nums) if h_nums else "（今日无人工口诀触发）")
+        )
+        content_lines.append(
+            "◎ 人工口诀·最优 3 码: "
+            + (" ".join(f"{n:02d}" for n in h_top3) if h_top3 else "无")
+        )
+        content_lines.append("◎ 人工口诀触发明细:")
+        for d in h_fired:
+            tr_s = " ".join(f"{x:02d}" for x in d["trigger"])
+            pd_s = " ".join(f"{x:02d}" for x in d["predict"])
+            content_lines.append(
+                f"  - [人工·{d['type_name']}] #{d['rule_id']} 触发 [{tr_s}] → 推荐 [{pd_s}] | 原文: {d['raw']}"
+            )
+        bt = h_res.get("backtest") or {}
+        if bt.get("fires"):
+            content_lines.append(
+                f"  自检: {bt['start_period']}~{bt['end_period']} 触发 {bt['fires']} 条 → 全中 {bt['hits']} 条 "
+                f"({bt['hit_rate'] * 100:.1f}%) | 按自身随机基线期望 {bt['expected']} → "
+                f"Lift={bt['lift']:.2f}x（未经 FDR，不参与融合投票）"
+            )
+    elif h_res:
+        content_lines.append("◎ 人工口诀: 规则不可用 (" + str(h_res.get("status")) + ")")
 
     content_lines.extend([
         "════════════════════════════════════════════════════════",

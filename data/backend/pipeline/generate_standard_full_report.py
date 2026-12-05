@@ -925,6 +925,33 @@ class StandardDailyReportEngine:
                 j_details.append(line_s)
         j_detail_str = "\n".join(f"  {d}" for d in j_details[:5]) or f"  {MISSING}(顺口溜产物缺失)"
 
+        # 2a. 顺口溜轨道三: 60 条人工原文口诀 (2026-12-05 接入, 仅 observation)
+        #     大白话: 轨道一是数据挖出来的 90 条, 轨道二是历史跟随频率; 轨道三是操盘手线下顺口溜原文,
+        #     含链式/隔空/隔两空和 2~3 期偏移, 权重只有规则类型置信度, 所以只展示不投票。
+        _h_fire = re.search(r"◎\s*人工口诀[^\n]*触发\s*(\d+)\s*条", jingle_txt)
+        j_h_cnt = _h_fire.group(1) if _h_fire else "0"
+        _h_nums = re.search(r"◎\s*人工口诀推荐码:\s*([0-9\s]+)", jingle_txt)
+        j_h_nums = _h_nums.group(1).strip() if _h_nums else ""
+        _h_top3 = re.search(r"◎\s*人工口诀·最优\s*3\s*码:\s*([0-9\s]+)", jingle_txt)
+        j_h_top3 = _h_top3.group(1).strip() if _h_top3 else ""
+        j_h_items = [ln.strip() for ln in jingle_txt.splitlines()
+                     if ln.strip().startswith("- [人工·")]
+        _h_bt = re.search(
+            r"自检:\s*(\d+~\d+)\s*触发\s*(\d+)\s*条\s*→\s*全中\s*(\d+)\s*条\s*\(([\d.]+)%\).*?Lift=([\d.]+)x",
+            jingle_txt,
+        )
+        if j_h_nums:
+            j_h_line = (f"人工口诀推荐码（共 {len(j_h_nums.split())} 码）：`{j_h_nums}` ｜ "
+                        f"最优 3 码：`{j_h_top3 or '无'}`")
+        else:
+            j_h_line = "本期末人工口诀未触发（或当期产物缺失）"
+        j_h_detail_str = "\n".join(f"  {d}" for d in j_h_items[:6]) or "  - 本期末人工口诀未触发"
+        if _h_bt:
+            j_h_bt_str = (f"样本外自检 {_h_bt.group(1)}：触发 `{_h_bt.group(2)}` 条 → 全中 "
+                          f"`{_h_bt.group(3)}` 条（{_h_bt.group(4)}%），按各条自身随机基线 Lift≈`{_h_bt.group(5)}x`")
+        else:
+            j_h_bt_str = "样本外自检数据缺失"
+
         # 2b. 顺口溜轨道二: 上期出号的实际跟随带出 (读 follow_rank 当期产物, 不写死)
         follow_lines = []
         follow_top3: List[int] = []
@@ -1546,12 +1573,13 @@ class StandardDailyReportEngine:
 
 ## 一、daily 日常舱 · 核心预测模块逐项详细输出
 
-### 1. 📜 顺口溜口诀规律与组合带出 (formula_jingle) —— 【双轨全息展开】
+### 1. 📜 顺口溜口诀规律与组合带出 (formula_jingle) —— 【三轨全息展开】
 {note_jingle}
 
-> **操盘手大白话说明**：顺口溜绝不仅仅是背口诀，本系统采用**双引擎驱动**：
+> **操盘手大白话说明**：顺口溜绝不仅仅是背口诀，本系统采用**三引擎驱动**：
 > - **第一轨（基于规则库 Rule-Based）**：90 条经过多重统计检验与样本外检验的固定精英规则；
-> - **第二轨（基于历史大数据关联 Data-Driven）**：根据上期 20 码在历史大数据中的实际带出频次、条件共现概率计算的纯数据引力。
+> - **第二轨（基于历史大数据关联 Data-Driven）**：根据上期 20 码在历史大数据中的实际带出频次、条件共现概率计算的纯数据引力；
+> - **第三轨（基于 60 条人工原文）**：操盘手线下口诀原文逐条结构化，含链式/隔空/隔两空与 2~3 期偏移，仅展示不投票。
 
 #### 🔹 轨道一：基于 90 条精英口诀规则库
 - **触发口诀数**：今日触发 `{j_cnt}` 条精英口诀（至少一中理论期望 {j_base}，取自当期顺口溜产物）
@@ -1559,9 +1587,15 @@ class StandardDailyReportEngine:
 {j_detail_str}
 - **规则推荐码（共{len(j_rec_nums.split())}码）**：**`{j_rec_nums}`** ｜ **最优 3 码：`{j_top3}`**
 
-#### 🔹 轨道二：基于历史大数据跟随与引力带出
+### 轨道二：基于历史大数据跟随与引力带出
 - **上期出号实际跟随 Top3（读 follow_rank 当期产物，非模板）**：
 {j_follow_str}
+
+#### 🔹 轨道三：基于 60 条人工原文口诀（2026-12-05 接入 · 仅 observation）
+- **触发情况**：本期触发 `{j_h_cnt}` 条人工口诀（规则库 60 条，编号含历史缺口属正常）
+{j_h_detail_str}
+- **{j_h_line}**
+- **📉 口径声明**：{j_h_bt_str}；该轨道权重来自规则类型置信度（0.65~0.85），未经 BH-FDR 与样本外筛选，**只展示、不并入主推码、不参与融合投票**。
 
 ---
 
