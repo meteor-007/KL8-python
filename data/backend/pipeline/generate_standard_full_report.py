@@ -819,6 +819,11 @@ class StandardDailyReportEngine:
         if not tri_raw:
             gap.add("三高特征 (tri_high_points)",
                     f"第 {target} 期三高未录入；台账最新只到 {tri_ledger_latest} 期")
+        elif not any([rep_high, edge_l, edge_r, cold_h]):
+            # 2026-12-06 补：台账有该期记录但四个特征池全空（源表该期三高行尚未填数），
+            # 也不能算"无缺口"，否则第五节自证失实。
+            gap.add("三高特征 (tri_high_points)",
+                    f"第 {target} 期三高特征池为空（源表该期重复/边码/冷号行尚未填数），报告中三高相关位置已按无数据处理")
 
         # 1a. latest_summary.json → daily_ops_brief.wechat_bucket_lines
         summary_path = os.path.join(self.proj_dir, "storage", "cache", "sixteen_period", "latest_summary.json")
