@@ -1,47 +1,45 @@
 {
   "schema_version": 1,
-  "target_period": 2026325,
-  "based_on_period": 2026324,
-  "snapshot_at": "2026-12-05 19:36:29",
+  "target_period": 2026326,
+  "based_on_period": 2026325,
+  "snapshot_at": "2026-12-06 13:08:02",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
-    5,
-    30,
-    78
+    45,
+    53,
+    21
   ],
   "a_top5": [
-    5,
-    30,
-    78
+    45,
+    53,
+    21
   ],
   "a_top12": [
-    5,
-    30,
-    78
+    45,
+    53,
+    21
   ],
   "a_rebound": {
-    "gold": 64,
-    "silver": 57,
-    "bronze": 72
+    "gold": 63,
+    "silver": 37,
+    "bronze": 64
   },
   "a_homology4": [
-    12,
-    23,
-    64
+    28
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
     37,
-    29,
-    41
+    41,
+    17
   ],
   "b_twin_pair": [
-    59,
-    61
+    41,
+    43
   ],
-  "b_road_ratio": "4:10:6",
+  "b_road_ratio": "5:7:8",
   "tri_high_gold": 5,
   "tri_high_pair": [
     5,
@@ -60,45 +58,44 @@
     29,
     64
   ],
-  "pick2_golden": 57,
-  "pick2_hot": 24,
+  "pick2_golden": 63,
+  "pick2_hot": 27,
   "pick2_pair": [
-    24,
-    57
+    27,
+    63
   ],
-  "suppression_top1": 78,
+  "suppression_top1": 80,
   "suppression_top3": [
-    78,
-    47,
-    14
+    80,
+    12,
+    47
   ],
   "kill_high": [],
   "kill_avg_high_rate": null,
   "kill_high_n": null,
   "bridge_shortlist": [
-    64,
-    23
+    64
   ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [
       64
     ],
-    "homology4_x_pick4": [
-      23
-    ]
+    "homology4_x_pick4": []
   },
   "strategy_flags": {
     "tail0_extinct": false,
-    "freq3_extreme": false,
+    "freq3_extreme": true,
     "homology_ge5": false,
     "homology_evidence_active": false,
     "road_extreme": true,
     "tactical_boost_allowed": true,
-    "stance": "normal",
-    "heavy_triggers": [],
-    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
-    "homology_count": 3
+    "stance": "heavy",
+    "heavy_triggers": [
+      "freq3_extreme"
+    ],
+    "note": "加重仓触发: freq3_extreme",
+    "homology_count": 1
   },
   "hits": {},
   "meta": {

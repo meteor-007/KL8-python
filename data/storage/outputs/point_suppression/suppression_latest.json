@@ -1,497 +1,51 @@
 {
-  "timestamp": "2026-12-05T19:26:06.367270",
-  "latest_period": 2026324,
-  "latest_date": "2026-12-04",
-  "target_period": 2026325,
+  "timestamp": "2026-12-06T13:00:21.998398",
+  "latest_period": 2026325,
+  "latest_date": "2026-12-05",
+  "target_period": 2026326,
   "confidence": {
-    "code": "LEVEL_2",
-    "description": "🟡 中置信 (Level 2) - 稳健回补区间",
-    "z_score": 0.18
+    "code": "LEVEL_3",
+    "description": "🔴 弱置信 (Level 3) - 震荡观望区间",
+    "z_score": -0.19
   },
   "top1": {
-    "num": 78,
+    "num": 80,
     "k_suppression": 1,
-    "score": 82.2,
-    "res": 3,
+    "score": 85.8,
+    "res": 4,
     "gap": 3,
     "confidence": "🟡 A级 (稳健回补)",
     "conf_grade": "A",
-    "active_surrs": [],
+    "active_surrs": [
+      71
+    ],
     "surr_list": [
       {
-        "surrogate_num": 27,
-        "prob": 0.292,
-        "lift": 1.17,
-        "cnt": 250
+        "surrogate_num": 71,
+        "prob": 0.29,
+        "lift": 1.16,
+        "cnt": 234
       }
     ],
     "sigs": [
       "D",
       "G3",
+      "L",
       "O"
     ],
     "region": [
-      77,
-      78,
-      79
+      1,
+      79,
+      80
     ]
   },
   "top3_candidates": [
     {
-      "num": 78,
-      "k_suppression": 1,
-      "score": 82.2,
-      "res": 3,
-      "gap": 3,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.292,
-          "lift": 1.17,
-          "cnt": 250
-        }
-      ],
-      "sigs": [
-        "D",
-        "G3",
-        "O"
-      ],
-      "region": [
-        77,
-        78,
-        79
-      ]
-    },
-    {
-      "num": 47,
-      "k_suppression": 3,
-      "score": 80.0,
-      "res": 3,
-      "gap": 4,
-      "confidence": "🟢 S级 (特级反弹共振)",
-      "conf_grade": "S",
-      "active_surrs": [
-        50
-      ],
-      "surr_list": [
-        {
-          "surrogate_num": 50,
-          "prob": 0.29,
-          "lift": 1.16,
-          "cnt": 224
-        }
-      ],
-      "sigs": [
-        "D",
-        "L",
-        "O"
-      ],
-      "region": [
-        46,
-        47,
-        48
-      ]
-    },
-    {
-      "num": 14,
-      "k_suppression": 1,
-      "score": 78.2,
-      "res": 3,
-      "gap": 4,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [],
-      "sigs": [
-        "D",
-        "L",
-        "O"
-      ],
-      "region": [
-        13,
-        14,
-        15
-      ]
-    }
-  ],
-  "all_candidates": [
-    {
-      "num": 78,
-      "k_suppression": 1,
-      "score": 82.2,
-      "res": 3,
-      "gap": 3,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.292,
-          "lift": 1.17,
-          "cnt": 250
-        }
-      ],
-      "sigs": [
-        "D",
-        "G3",
-        "O"
-      ],
-      "region": [
-        77,
-        78,
-        79
-      ]
-    },
-    {
-      "num": 47,
-      "k_suppression": 3,
-      "score": 80.0,
-      "res": 3,
-      "gap": 4,
-      "confidence": "🟢 S级 (特级反弹共振)",
-      "conf_grade": "S",
-      "active_surrs": [
-        50
-      ],
-      "surr_list": [
-        {
-          "surrogate_num": 50,
-          "prob": 0.29,
-          "lift": 1.16,
-          "cnt": 224
-        }
-      ],
-      "sigs": [
-        "D",
-        "L",
-        "O"
-      ],
-      "region": [
-        46,
-        47,
-        48
-      ]
-    },
-    {
-      "num": 14,
-      "k_suppression": 1,
-      "score": 78.2,
-      "res": 3,
-      "gap": 4,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [],
-      "sigs": [
-        "D",
-        "L",
-        "O"
-      ],
-      "region": [
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "num": 55,
-      "k_suppression": 1,
-      "score": 71.8,
-      "res": 3,
-      "gap": 3,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [
-        56
-      ],
-      "surr_list": [
-        {
-          "surrogate_num": 56,
-          "prob": 0.291,
-          "lift": 1.16,
-          "cnt": 242
-        }
-      ],
-      "sigs": [
-        "D",
-        "G3",
-        "O"
-      ],
-      "region": [
-        54,
-        55,
-        56
-      ]
-    },
-    {
-      "num": 9,
-      "k_suppression": 1,
-      "score": 67.2,
-      "res": 3,
-      "gap": 2,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.298,
-          "lift": 1.19,
-          "cnt": 252
-        },
-        {
-          "surrogate_num": 12,
-          "prob": 0.29,
-          "lift": 1.16,
-          "cnt": 246
-        }
-      ],
-      "sigs": [
-        "D",
-        "G2",
-        "L"
-      ],
-      "region": [
-        8,
-        9,
-        10
-      ]
-    },
-    {
-      "num": 33,
-      "k_suppression": 1,
-      "score": 67.2,
-      "res": 3,
-      "gap": 2,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [],
-      "sigs": [
-        "D",
-        "G2",
-        "L"
-      ],
-      "region": [
-        32,
-        33,
-        34
-      ]
-    },
-    {
-      "num": 54,
-      "k_suppression": 1,
-      "score": 64.2,
-      "res": 2,
-      "gap": 3,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [],
-      "sigs": [
-        "G3",
-        "O"
-      ],
-      "region": [
-        53,
-        54,
-        55
-      ]
-    },
-    {
-      "num": 1,
-      "k_suppression": 2,
-      "score": 64.1,
-      "res": 2,
-      "gap": 3,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.288,
-          "lift": 1.15,
-          "cnt": 232
-        }
-      ],
-      "sigs": [
-        "G3",
-        "O"
-      ],
-      "region": [
-        1,
-        2,
-        80
-      ]
-    },
-    {
-      "num": 19,
-      "k_suppression": 1,
-      "score": 61.2,
-      "res": 2,
-      "gap": 2,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [],
-      "sigs": [
-        "D",
-        "G2"
-      ],
-      "region": [
-        18,
-        19,
-        20
-      ]
-    },
-    {
-      "num": 41,
-      "k_suppression": 3,
-      "score": 60.4,
-      "res": 1,
-      "gap": 14,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 12,
-          "prob": 0.3,
-          "lift": 1.2,
-          "cnt": 211
-        }
-      ],
-      "sigs": [
-        "D"
-      ],
-      "region": [
-        40,
-        41,
-        42
-      ]
-    },
-    {
-      "num": 17,
-      "k_suppression": 1,
-      "score": 60.2,
-      "res": 2,
-      "gap": 3,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 63,
-          "prob": 0.288,
-          "lift": 1.15,
-          "cnt": 245
-        }
-      ],
-      "sigs": [
-        "G3",
-        "O"
-      ],
-      "region": [
-        16,
-        17,
-        18
-      ]
-    },
-    {
-      "num": 69,
-      "k_suppression": 2,
-      "score": 59.9,
-      "res": 1,
-      "gap": 6,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [
-        11
-      ],
-      "surr_list": [
-        {
-          "surrogate_num": 11,
-          "prob": 0.296,
-          "lift": 1.18,
-          "cnt": 220
-        }
-      ],
-      "sigs": [
-        "O"
-      ],
-      "region": [
-        68,
-        69,
-        70
-      ]
-    },
-    {
-      "num": 25,
-      "k_suppression": 1,
-      "score": 59.2,
-      "res": 3,
-      "gap": 2,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.295,
-          "lift": 1.18,
-          "cnt": 244
-        }
-      ],
-      "sigs": [
-        "D",
-        "G2",
-        "L"
-      ],
-      "region": [
-        24,
-        25,
-        26
-      ]
-    },
-    {
-      "num": 45,
-      "k_suppression": 1,
-      "score": 59.2,
-      "res": 3,
-      "gap": 1,
-      "confidence": "🟡 A级 (稳健回补)",
-      "conf_grade": "A",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.288,
-          "lift": 1.15,
-          "cnt": 248
-        }
-      ],
-      "sigs": [
-        "D",
-        "G1",
-        "L"
-      ],
-      "region": [
-        44,
-        45,
-        46
-      ]
-    },
-    {
       "num": 80,
       "k_suppression": 1,
-      "score": 58.8,
-      "res": 2,
-      "gap": 2,
+      "score": 85.8,
+      "res": 4,
+      "gap": 3,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
       "active_surrs": [
@@ -507,7 +61,9 @@
       ],
       "sigs": [
         "D",
-        "G2"
+        "G3",
+        "L",
+        "O"
       ],
       "region": [
         1,
@@ -516,71 +72,242 @@
       ]
     },
     {
-      "num": 52,
-      "k_suppression": 2,
-      "score": 58.6,
-      "res": 2,
-      "gap": 11,
+      "num": 12,
+      "k_suppression": 1,
+      "score": 83.8,
+      "res": 3,
+      "gap": 4,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
       "active_surrs": [
-        53
+        9
       ],
       "surr_list": [
         {
-          "surrogate_num": 53,
-          "prob": 0.289,
-          "lift": 1.15,
-          "cnt": 218
+          "surrogate_num": 9,
+          "prob": 0.29,
+          "lift": 1.16,
+          "cnt": 225
         }
       ],
       "sigs": [
         "D",
-        "L"
+        "L",
+        "O"
       ],
       "region": [
-        51,
-        52,
-        53
+        11,
+        12,
+        13
       ]
     },
     {
-      "num": 49,
-      "k_suppression": 3,
-      "score": 58.4,
-      "res": 1,
-      "gap": 6,
+      "num": 47,
+      "k_suppression": 4,
+      "score": 82.5,
+      "res": 3,
+      "gap": 5,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [
+        {
+          "surrogate_num": 50,
+          "prob": 0.29,
+          "lift": 1.16,
+          "cnt": 224
+        }
+      ],
+      "sigs": [
+        "D",
+        "L",
+        "O"
+      ],
+      "region": [
+        46,
+        47,
+        48
+      ]
+    }
+  ],
+  "all_candidates": [
+    {
+      "num": 80,
+      "k_suppression": 1,
+      "score": 85.8,
+      "res": 4,
+      "gap": 3,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [
+        71
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 71,
+          "prob": 0.29,
+          "lift": 1.16,
+          "cnt": 234
+        }
+      ],
+      "sigs": [
+        "D",
+        "G3",
+        "L",
+        "O"
+      ],
+      "region": [
+        1,
+        79,
+        80
+      ]
+    },
+    {
+      "num": 12,
+      "k_suppression": 1,
+      "score": 83.8,
+      "res": 3,
+      "gap": 4,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [
+        9
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 9,
+          "prob": 0.29,
+          "lift": 1.16,
+          "cnt": 225
+        }
+      ],
+      "sigs": [
+        "D",
+        "L",
+        "O"
+      ],
+      "region": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "num": 47,
+      "k_suppression": 4,
+      "score": 82.5,
+      "res": 3,
+      "gap": 5,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [
+        {
+          "surrogate_num": 50,
+          "prob": 0.29,
+          "lift": 1.16,
+          "cnt": 224
+        }
+      ],
+      "sigs": [
+        "D",
+        "L",
+        "O"
+      ],
+      "region": [
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "num": 30,
+      "k_suppression": 1,
+      "score": 78.2,
+      "res": 3,
+      "gap": 4,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
       "active_surrs": [],
       "surr_list": [],
       "sigs": [
+        "D",
+        "L",
         "O"
       ],
       "region": [
-        48,
-        49,
-        50
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "num": 14,
+      "k_suppression": 2,
+      "score": 78.1,
+      "res": 3,
+      "gap": 5,
+      "confidence": "🟢 S级 (特级反弹共振)",
+      "conf_grade": "S",
+      "active_surrs": [],
+      "surr_list": [],
+      "sigs": [
+        "D",
+        "L",
+        "O"
+      ],
+      "region": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "num": 7,
+      "k_suppression": 3,
+      "score": 76.4,
+      "res": 2,
+      "gap": 6,
+      "confidence": "🟢 S级 (特级反弹共振)",
+      "conf_grade": "S",
+      "active_surrs": [],
+      "surr_list": [
+        {
+          "surrogate_num": 53,
+          "prob": 0.294,
+          "lift": 1.18,
+          "cnt": 232
+        }
+      ],
+      "sigs": [
+        "D",
+        "O"
+      ],
+      "region": [
+        6,
+        7,
+        8
       ]
     },
     {
       "num": 6,
       "k_suppression": 1,
-      "score": 58.2,
-      "res": 1,
-      "gap": 4,
+      "score": 76.2,
+      "res": 2,
+      "gap": 5,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
       "active_surrs": [],
       "surr_list": [
         {
           "surrogate_num": 12,
-          "prob": 0.291,
+          "prob": 0.29,
           "lift": 1.16,
           "cnt": 246
         }
       ],
       "sigs": [
+        "D",
         "O"
       ],
       "region": [
@@ -590,11 +317,183 @@
       ]
     },
     {
+      "num": 50,
+      "k_suppression": 1,
+      "score": 67.2,
+      "res": 3,
+      "gap": 2,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [
+        {
+          "surrogate_num": 53,
+          "prob": 0.292,
+          "lift": 1.17,
+          "cnt": 237
+        }
+      ],
+      "sigs": [
+        "D",
+        "G2",
+        "L"
+      ],
+      "region": [
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "num": 25,
+      "k_suppression": 2,
+      "score": 65.9,
+      "res": 2,
+      "gap": 3,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [
+        27
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 27,
+          "prob": 0.296,
+          "lift": 1.19,
+          "cnt": 245
+        }
+      ],
+      "sigs": [
+        "G3",
+        "O"
+      ],
+      "region": [
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "num": 15,
+      "k_suppression": 3,
+      "score": 60.5,
+      "res": 1,
+      "gap": 6,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [
+        27
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 27,
+          "prob": 0.303,
+          "lift": 1.21,
+          "cnt": 235
+        }
+      ],
+      "sigs": [
+        "O"
+      ],
+      "region": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "num": 19,
+      "k_suppression": 1,
+      "score": 60.2,
+      "res": 2,
+      "gap": 3,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [],
+      "sigs": [
+        "G3",
+        "O"
+      ],
+      "region": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "num": 33,
+      "k_suppression": 2,
+      "score": 60.1,
+      "res": 2,
+      "gap": 3,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [],
+      "sigs": [
+        "G3",
+        "O"
+      ],
+      "region": [
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "num": 78,
+      "k_suppression": 2,
+      "score": 59.8,
+      "res": 1,
+      "gap": 4,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [
+        27
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 27,
+          "prob": 0.293,
+          "lift": 1.17,
+          "cnt": 251
+        }
+      ],
+      "sigs": [
+        "O"
+      ],
+      "region": [
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "num": 70,
+      "k_suppression": 1,
+      "score": 58.2,
+      "res": 1,
+      "gap": 4,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [],
+      "sigs": [
+        "O"
+      ],
+      "region": [
+        69,
+        70,
+        71
+      ]
+    },
+    {
       "num": 37,
       "k_suppression": 1,
       "score": 57.2,
       "res": 2,
-      "gap": 10,
+      "gap": 11,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
       "active_surrs": [],
@@ -610,31 +509,76 @@
       ]
     },
     {
-      "num": 7,
-      "k_suppression": 3,
-      "score": 56.1,
+      "num": 55,
+      "k_suppression": 2,
+      "score": 55.7,
       "res": 1,
-      "gap": 5,
+      "gap": 4,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
       "active_surrs": [
-        53
+        56
       ],
       "surr_list": [
         {
-          "surrogate_num": 53,
-          "prob": 0.295,
-          "lift": 1.18,
-          "cnt": 232
+          "surrogate_num": 56,
+          "prob": 0.291,
+          "lift": 1.16,
+          "cnt": 242
         }
       ],
       "sigs": [
         "O"
       ],
       "region": [
-        6,
-        7,
-        8
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "num": 17,
+      "k_suppression": 1,
+      "score": 54.2,
+      "res": 1,
+      "gap": 4,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [
+        {
+          "surrogate_num": 63,
+          "prob": 0.288,
+          "lift": 1.15,
+          "cnt": 245
+        }
+      ],
+      "sigs": [
+        "O"
+      ],
+      "region": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "num": 54,
+      "k_suppression": 1,
+      "score": 54.2,
+      "res": 1,
+      "gap": 4,
+      "confidence": "🟡 A级 (稳健回补)",
+      "conf_grade": "A",
+      "active_surrs": [],
+      "surr_list": [],
+      "sigs": [
+        "O"
+      ],
+      "region": [
+        53,
+        54,
+        55
       ]
     },
     {
@@ -642,7 +586,7 @@
       "k_suppression": 1,
       "score": 54.2,
       "res": 1,
-      "gap": 5,
+      "gap": 6,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
       "active_surrs": [],
@@ -657,122 +601,133 @@
       ]
     },
     {
-      "num": 72,
-      "k_suppression": 2,
-      "score": 52.6,
+      "num": 66,
+      "k_suppression": 1,
+      "score": 54.2,
       "res": 1,
-      "gap": 10,
+      "gap": 6,
       "confidence": "🟡 A级 (稳健回补)",
       "conf_grade": "A",
-      "active_surrs": [
-        2
-      ],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.289,
-          "lift": 1.16,
-          "cnt": 251
-        },
-        {
-          "surrogate_num": 2,
-          "prob": 0.288,
-          "lift": 1.15,
-          "cnt": 250
-        }
-      ],
-      "sigs": [
-        "D"
-      ],
-      "region": [
-        71,
-        72,
-        73
-      ]
-    },
-    {
-      "num": 57,
-      "k_suppression": 3,
-      "score": 51.4,
-      "res": 1,
-      "gap": 11,
-      "confidence": "⚪ B级 (普通观察)",
-      "conf_grade": "B",
       "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 12,
-          "prob": 0.311,
-          "lift": 1.24,
-          "cnt": 246
-        },
-        {
-          "surrogate_num": 27,
-          "prob": 0.298,
-          "lift": 1.19,
-          "cnt": 236
-        }
-      ],
-      "sigs": [
-        "D"
-      ],
-      "region": [
-        56,
-        57,
-        58
-      ]
-    },
-    {
-      "num": 15,
-      "k_suppression": 3,
-      "score": 50.4,
-      "res": 1,
-      "gap": 5,
-      "confidence": "⚪ B级 (普通观察)",
-      "conf_grade": "B",
-      "active_surrs": [],
-      "surr_list": [
-        {
-          "surrogate_num": 27,
-          "prob": 0.302,
-          "lift": 1.21,
-          "cnt": 234
-        },
-        {
-          "surrogate_num": 54,
-          "prob": 0.288,
-          "lift": 1.15,
-          "cnt": 223
-        }
-      ],
+      "surr_list": [],
       "sigs": [
         "O"
       ],
       "region": [
-        14,
-        15,
-        16
+        65,
+        66,
+        67
       ]
     },
     {
-      "num": 29,
-      "k_suppression": 3,
-      "score": 42.4,
+      "num": 69,
+      "k_suppression": 2,
+      "score": 49.9,
       "res": 0,
-      "gap": 13,
+      "gap": 7,
+      "confidence": "⚪ B级 (普通观察)",
+      "conf_grade": "B",
+      "active_surrs": [
+        11
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 11,
+          "prob": 0.297,
+          "lift": 1.19,
+          "cnt": 221
+        }
+      ],
+      "sigs": [],
+      "region": [
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "num": 3,
+      "k_suppression": 1,
+      "score": 43.2,
+      "res": 1,
+      "gap": 2,
       "confidence": "⚪ B级 (普通观察)",
       "conf_grade": "B",
       "active_surrs": [],
       "surr_list": [],
-      "sigs": [],
+      "sigs": [
+        "G2"
+      ],
       "region": [
-        28,
-        29,
-        30
+        2,
+        3,
+        4
       ]
     },
     {
-      "num": 27,
+      "num": 35,
+      "k_suppression": 1,
+      "score": 40.9,
+      "res": 1,
+      "gap": 2,
+      "confidence": "⚪ B级 (普通观察)",
+      "conf_grade": "B",
+      "active_surrs": [
+        27
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 27,
+          "prob": 0.292,
+          "lift": 1.17,
+          "cnt": 221
+        }
+      ],
+      "sigs": [
+        "G2"
+      ],
+      "region": [
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "num": 68,
+      "k_suppression": 1,
+      "score": 40.9,
+      "res": 1,
+      "gap": 2,
+      "confidence": "⚪ B级 (普通观察)",
+      "conf_grade": "B",
+      "active_surrs": [
+        27
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 27,
+          "prob": 0.293,
+          "lift": 1.17,
+          "cnt": 257
+        },
+        {
+          "surrogate_num": 2,
+          "prob": 0.289,
+          "lift": 1.16,
+          "cnt": 253
+        }
+      ],
+      "sigs": [
+        "G2"
+      ],
+      "region": [
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "num": 32,
       "k_suppression": 1,
       "score": 39.2,
       "res": 1,
@@ -785,26 +740,84 @@
         "G2"
       ],
       "region": [
-        26,
-        27,
-        28
+        31,
+        32,
+        33
       ]
     },
     {
-      "num": 60,
-      "k_suppression": 1,
-      "score": 33.2,
+      "num": 41,
+      "k_suppression": 3,
+      "score": 38.4,
       "res": 0,
-      "gap": 9,
+      "gap": 15,
       "confidence": "⚪ B级 (普通观察)",
       "conf_grade": "B",
       "active_surrs": [],
       "surr_list": [
         {
+          "surrogate_num": 12,
+          "prob": 0.3,
+          "lift": 1.2,
+          "cnt": 211
+        }
+      ],
+      "sigs": [],
+      "region": [
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "num": 57,
+      "k_suppression": 3,
+      "score": 35.3,
+      "res": 0,
+      "gap": 12,
+      "confidence": "⚪ B级 (普通观察)",
+      "conf_grade": "B",
+      "active_surrs": [
+        27
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 12,
+          "prob": 0.31,
+          "lift": 1.24,
+          "cnt": 246
+        },
+        {
           "surrogate_num": 27,
-          "prob": 0.294,
-          "lift": 1.17,
-          "cnt": 242
+          "prob": 0.299,
+          "lift": 1.2,
+          "cnt": 237
+        }
+      ],
+      "sigs": [],
+      "region": [
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "num": 60,
+      "k_suppression": 1,
+      "score": 35.0,
+      "res": 0,
+      "gap": 10,
+      "confidence": "⚪ B级 (普通观察)",
+      "conf_grade": "B",
+      "active_surrs": [
+        27
+      ],
+      "surr_list": [
+        {
+          "surrogate_num": 27,
+          "prob": 0.295,
+          "lift": 1.18,
+          "cnt": 243
         }
       ],
       "sigs": [],
@@ -817,18 +830,20 @@
     {
       "num": 64,
       "k_suppression": 2,
-      "score": 33.1,
+      "score": 35.0,
       "res": 0,
-      "gap": 11,
+      "gap": 12,
       "confidence": "⚪ B级 (普通观察)",
       "conf_grade": "B",
-      "active_surrs": [],
+      "active_surrs": [
+        27
+      ],
       "surr_list": [
         {
           "surrogate_num": 27,
-          "prob": 0.298,
+          "prob": 0.299,
           "lift": 1.19,
-          "cnt": 248
+          "cnt": 249
         }
       ],
       "sigs": [],
@@ -837,66 +852,52 @@
         64,
         65
       ]
+    },
+    {
+      "num": 52,
+      "k_suppression": 2,
+      "score": 33.1,
+      "res": 0,
+      "gap": 12,
+      "confidence": "⚪ B级 (普通观察)",
+      "conf_grade": "B",
+      "active_surrs": [],
+      "surr_list": [
+        {
+          "surrogate_num": 53,
+          "prob": 0.288,
+          "lift": 1.15,
+          "cnt": 218
+        }
+      ],
+      "sigs": [],
+      "region": [
+        51,
+        52,
+        53
+      ]
     }
   ],
   "walk_forward": {
     "n_periods": 30,
-    "top1_single_hit": 4,
-    "top1_single_rate": 0.1333,
-    "top1_single_lift": 0.533,
-    "top1_region_hit": 18,
-    "top1_region_rate": 0.6,
-    "top1_region_lift": 1.028,
-    "top3_any_hit_rate": 0.7,
-    "avg_top3_hits": 0.97,
-    "s_level_total": 121,
-    "s_level_single_hit": 33,
-    "s_level_region_hit": 78,
-    "z_score": 0.18,
+    "top1_single_hit": 3,
+    "top1_single_rate": 0.1,
+    "top1_single_lift": 0.4,
+    "top1_region_hit": 17,
+    "top1_region_rate": 0.5667,
+    "top1_region_lift": 0.971,
+    "top3_any_hit_rate": 0.6667,
+    "avg_top3_hits": 0.9,
+    "s_level_total": 115,
+    "s_level_single_hit": 29,
+    "s_level_region_hit": 74,
+    "z_score": -0.19,
     "confidence": {
-      "code": "LEVEL_2",
-      "description": "🟡 中置信 (Level 2) - 稳健回补区间",
-      "z_score": 0.18
+      "code": "LEVEL_3",
+      "description": "🔴 弱置信 (Level 3) - 震荡观望区间",
+      "z_score": -0.19
     },
     "period_logs": [
-      {
-        "period": 2026295,
-        "date": "2026-11-05",
-        "top1_num": 24,
-        "top1_score": 84.0,
-        "top1_k": 2,
-        "top1_grade": "S",
-        "top1_single_hit": true,
-        "top1_region_hit": true,
-        "top3_nums": [
-          24,
-          61,
-          67
-        ],
-        "top3_hits": 2,
-        "actual_numbers": [
-          5,
-          6,
-          7,
-          11,
-          12,
-          16,
-          18,
-          21,
-          24,
-          32,
-          33,
-          36,
-          38,
-          44,
-          47,
-          56,
-          57,
-          61,
-          75,
-          77
-        ]
-      },
       {
         "period": 2026296,
         "date": "2026-11-06",
@@ -939,7 +940,7 @@
         "period": 2026297,
         "date": "2026-11-07",
         "top1_num": 53,
-        "top1_score": 79.6,
+        "top1_score": 81.1,
         "top1_k": 2,
         "top1_grade": "S",
         "top1_single_hit": false,
@@ -1402,8 +1403,8 @@
         "top1_region_hit": true,
         "top3_nums": [
           26,
-          79,
-          72
+          72,
+          79
         ],
         "top3_hits": 1,
         "actual_numbers": [
@@ -1782,8 +1783,8 @@
         "top1_region_hit": false,
         "top3_nums": [
           57,
-          79,
-          54
+          54,
+          79
         ],
         "top3_hits": 1,
         "actual_numbers": [
@@ -1998,6 +1999,44 @@
           76,
           79
         ]
+      },
+      {
+        "period": 2026325,
+        "date": "2026-12-05",
+        "top1_num": 78,
+        "top1_score": 82.2,
+        "top1_k": 1,
+        "top1_grade": "A",
+        "top1_single_hit": false,
+        "top1_region_hit": false,
+        "top3_nums": [
+          78,
+          47,
+          14
+        ],
+        "top3_hits": 0,
+        "actual_numbers": [
+          1,
+          5,
+          8,
+          9,
+          10,
+          11,
+          13,
+          22,
+          23,
+          27,
+          29,
+          38,
+          44,
+          45,
+          48,
+          49,
+          72,
+          73,
+          74,
+          76
+        ]
       }
     ]
   },
@@ -2005,27 +2044,37 @@
     "status": "ok",
     "cross_items": [
       {
-        "num": 78,
-        "score": 82.2,
+        "num": 80,
+        "score": 85.8,
         "k_suppression": 1,
         "conf_grade": "A",
-        "resonance_count": 1,
+        "resonance_count": 0,
         "tags": [
-          "🎯 主系统Top12"
+          "🪞 激活替身(71)"
+        ]
+      },
+      {
+        "num": 12,
+        "score": 83.8,
+        "k_suppression": 1,
+        "conf_grade": "A",
+        "resonance_count": 0,
+        "tags": [
+          "🪞 激活替身(09)"
         ]
       },
       {
         "num": 47,
-        "score": 80.0,
-        "k_suppression": 3,
-        "conf_grade": "S",
+        "score": 82.5,
+        "k_suppression": 4,
+        "conf_grade": "A",
         "resonance_count": 0,
         "tags": [
-          "🪞 激活替身(50)"
+          "🛡️ 独立弹簧回补"
         ]
       },
       {
-        "num": 14,
+        "num": 30,
         "score": 78.2,
         "k_suppression": 1,
         "conf_grade": "A",
@@ -2035,17 +2084,37 @@
         ]
       },
       {
-        "num": 55,
-        "score": 71.8,
+        "num": 14,
+        "score": 78.1,
+        "k_suppression": 2,
+        "conf_grade": "S",
+        "resonance_count": 0,
+        "tags": [
+          "🛡️ 独立弹簧回补"
+        ]
+      },
+      {
+        "num": 7,
+        "score": 76.4,
+        "k_suppression": 3,
+        "conf_grade": "S",
+        "resonance_count": 1,
+        "tags": [
+          "🔮 重点点位Core5"
+        ]
+      },
+      {
+        "num": 6,
+        "score": 76.2,
         "k_suppression": 1,
         "conf_grade": "A",
         "resonance_count": 0,
         "tags": [
-          "🪞 激活替身(56)"
+          "🛡️ 独立弹簧回补"
         ]
       },
       {
-        "num": 9,
+        "num": 50,
         "score": 67.2,
         "k_suppression": 1,
         "conf_grade": "A",
@@ -2055,57 +2124,29 @@
         ]
       },
       {
-        "num": 33,
-        "score": 67.2,
-        "k_suppression": 1,
+        "num": 25,
+        "score": 65.9,
+        "k_suppression": 2,
         "conf_grade": "A",
         "resonance_count": 2,
         "tags": [
-          "🔥 主系统Top5金胆"
+          "🔥 主系统Top5金胆",
+          "🪞 激活替身(27)"
         ]
       },
       {
-        "num": 54,
-        "score": 64.2,
-        "k_suppression": 1,
+        "num": 15,
+        "score": 60.5,
+        "k_suppression": 3,
         "conf_grade": "A",
-        "resonance_count": 0,
+        "resonance_count": 1,
         "tags": [
-          "🛡️ 独立弹簧回补"
-        ]
-      },
-      {
-        "num": 1,
-        "score": 64.1,
-        "k_suppression": 2,
-        "conf_grade": "A",
-        "resonance_count": 0,
-        "tags": [
-          "🛡️ 独立弹簧回补"
+          "🔮 重点点位Core5",
+          "🪞 激活替身(27)"
         ]
       },
       {
         "num": 19,
-        "score": 61.2,
-        "k_suppression": 1,
-        "conf_grade": "A",
-        "resonance_count": 0,
-        "tags": [
-          "🛡️ 独立弹簧回补"
-        ]
-      },
-      {
-        "num": 41,
-        "score": 60.4,
-        "k_suppression": 3,
-        "conf_grade": "A",
-        "resonance_count": 2,
-        "tags": [
-          "🔥 主系统Top5金胆"
-        ]
-      },
-      {
-        "num": 17,
         "score": 60.2,
         "k_suppression": 1,
         "conf_grade": "A",
@@ -2115,19 +2156,9 @@
         ]
       },
       {
-        "num": 69,
-        "score": 59.9,
+        "num": 33,
+        "score": 60.1,
         "k_suppression": 2,
-        "conf_grade": "A",
-        "resonance_count": 0,
-        "tags": [
-          "🪞 激活替身(11)"
-        ]
-      },
-      {
-        "num": 25,
-        "score": 59.2,
-        "k_suppression": 1,
         "conf_grade": "A",
         "resonance_count": 2,
         "tags": [
@@ -2135,48 +2166,18 @@
         ]
       },
       {
-        "num": 45,
-        "score": 59.2,
-        "k_suppression": 1,
-        "conf_grade": "A",
-        "resonance_count": 4,
-        "tags": [
-          "🔥 主系统Top5金胆",
-          "👑 选2黄金搭档"
-        ]
-      },
-      {
-        "num": 80,
-        "score": 58.8,
-        "k_suppression": 1,
-        "conf_grade": "A",
-        "resonance_count": 0,
-        "tags": [
-          "🪞 激活替身(71)"
-        ]
-      },
-      {
-        "num": 52,
-        "score": 58.6,
+        "num": 78,
+        "score": 59.8,
         "k_suppression": 2,
         "conf_grade": "A",
-        "resonance_count": 0,
+        "resonance_count": 1,
         "tags": [
-          "🪞 激活替身(53)"
+          "🎯 主系统Top12",
+          "🪞 激活替身(27)"
         ]
       },
       {
-        "num": 49,
-        "score": 58.4,
-        "k_suppression": 3,
-        "conf_grade": "A",
-        "resonance_count": 0,
-        "tags": [
-          "🛡️ 独立弹簧回补"
-        ]
-      },
-      {
-        "num": 6,
+        "num": 70,
         "score": 58.2,
         "k_suppression": 1,
         "conf_grade": "A",
@@ -2196,14 +2197,33 @@
         ]
       },
       {
-        "num": 7,
-        "score": 56.1,
-        "k_suppression": 3,
+        "num": 55,
+        "score": 55.7,
+        "k_suppression": 2,
         "conf_grade": "A",
-        "resonance_count": 1,
+        "resonance_count": 0,
         "tags": [
-          "🔮 重点点位Core5",
-          "🪞 激活替身(53)"
+          "🪞 激活替身(56)"
+        ]
+      },
+      {
+        "num": 17,
+        "score": 54.2,
+        "k_suppression": 1,
+        "conf_grade": "A",
+        "resonance_count": 0,
+        "tags": [
+          "🛡️ 独立弹簧回补"
+        ]
+      },
+      {
+        "num": 54,
+        "score": 54.2,
+        "k_suppression": 1,
+        "conf_grade": "A",
+        "resonance_count": 0,
+        "tags": [
+          "🛡️ 独立弹簧回补"
         ]
       },
       {
@@ -2217,48 +2237,57 @@
         ]
       },
       {
-        "num": 72,
-        "score": 52.6,
-        "k_suppression": 2,
+        "num": 66,
+        "score": 54.2,
+        "k_suppression": 1,
         "conf_grade": "A",
-        "resonance_count": 1,
+        "resonance_count": 0,
         "tags": [
-          "🔮 重点点位Core5",
-          "🪞 激活替身(02)"
+          "🛡️ 独立弹簧回补"
         ]
       },
       {
-        "num": 57,
-        "score": 51.4,
-        "k_suppression": 3,
+        "num": 69,
+        "score": 49.9,
+        "k_suppression": 2,
         "conf_grade": "B",
-        "resonance_count": 1,
+        "resonance_count": 0,
         "tags": [
-          "🔮 重点点位Core5"
+          "🪞 激活替身(11)"
         ]
       },
       {
-        "num": 15,
-        "score": 50.4,
-        "k_suppression": 3,
+        "num": 3,
+        "score": 43.2,
+        "k_suppression": 1,
         "conf_grade": "B",
-        "resonance_count": 1,
+        "resonance_count": 0,
         "tags": [
-          "🔮 重点点位Core5"
+          "🛡️ 独立弹簧回补"
         ]
       },
       {
-        "num": 29,
-        "score": 42.4,
-        "k_suppression": 3,
+        "num": 35,
+        "score": 40.9,
+        "k_suppression": 1,
         "conf_grade": "B",
-        "resonance_count": 1,
+        "resonance_count": 0,
         "tags": [
-          "🎯 主系统Top12"
+          "🪞 激活替身(27)"
         ]
       },
       {
-        "num": 27,
+        "num": 68,
+        "score": 40.9,
+        "k_suppression": 1,
+        "conf_grade": "B",
+        "resonance_count": 0,
+        "tags": [
+          "🪞 激活替身(27)"
+        ]
+      },
+      {
+        "num": 32,
         "score": 39.2,
         "k_suppression": 1,
         "conf_grade": "B",
@@ -2268,23 +2297,55 @@
         ]
       },
       {
+        "num": 41,
+        "score": 38.4,
+        "k_suppression": 3,
+        "conf_grade": "B",
+        "resonance_count": 2,
+        "tags": [
+          "🔥 主系统Top5金胆"
+        ]
+      },
+      {
+        "num": 57,
+        "score": 35.3,
+        "k_suppression": 3,
+        "conf_grade": "B",
+        "resonance_count": 1,
+        "tags": [
+          "🔮 重点点位Core5",
+          "🪞 激活替身(27)"
+        ]
+      },
+      {
         "num": 60,
-        "score": 33.2,
+        "score": 35.0,
         "k_suppression": 1,
         "conf_grade": "B",
         "resonance_count": 0,
         "tags": [
-          "🛡️ 独立弹簧回补"
+          "🪞 激活替身(27)"
         ]
       },
       {
         "num": 64,
-        "score": 33.1,
+        "score": 35.0,
         "k_suppression": 2,
         "conf_grade": "B",
         "resonance_count": 1,
         "tags": [
-          "🔮 重点点位Core5"
+          "🔮 重点点位Core5",
+          "🪞 激活替身(27)"
+        ]
+      },
+      {
+        "num": 52,
+        "score": 33.1,
+        "k_suppression": 2,
+        "conf_grade": "B",
+        "resonance_count": 0,
+        "tags": [
+          "🛡️ 独立弹簧回补"
         ]
       }
     ],
@@ -2309,11 +2370,11 @@
   },
   "patterns_summary": {
     "spill_stats": {
-      "total_miss": 65138,
-      "r1_hit": 28822,
-      "r2_hit": 28661,
-      "tail_hit": 57120,
-      "sym_hit": 16321
+      "total_miss": 65166,
+      "r1_hit": 28832,
+      "r2_hit": 28671,
+      "tail_hit": 57147,
+      "sym_hit": 16330
     },
     "total_surrogates_mapped": 80
   }
