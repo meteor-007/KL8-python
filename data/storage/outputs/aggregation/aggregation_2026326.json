@@ -8,17 +8,17 @@
     "source_id": "sixteen_hot",
     "source_name": "16期中热",
     "top3_gold": [
+      21,
       45,
-      53,
-      21
+      8
     ],
     "top5": [
+      21,
       45,
-      53,
-      21
+      8
     ],
-    "gold": 45,
-    "silver": 53,
+    "gold": 21,
+    "silver": 45,
     "rebound_gold": 63,
     "rebound_silver": 37,
     "missing": false,
@@ -45,35 +45,35 @@
   "excluded_by_gate": [],
   "meta_gold": {
     "mode": "gallery",
-    "supreme_gold": 45,
+    "supreme_gold": 21,
     "supreme_gold_missing": false,
     "supreme_gold_score": 1.0,
     "supreme_gold_sources": [
       "16期中热"
     ],
     "top3_gold": [
+      21,
       45,
-      53,
-      21
+      8
     ],
     "meta_gold_top5": [
+      21,
       45,
-      53,
-      21
+      8
     ],
     "meta_gold_top5_padded": false,
     "gold_gallery": [
       {
         "module": "16期中热",
         "id": "sixteen_hot",
-        "gold": 45,
+        "gold": 21,
         "note": "主看·最优3码之首(tip3[0])",
         "audit_lift_weight": 0.0
       },
       {
         "module": "16期中热·次席",
         "id": "sixteen_hot_silver",
-        "gold": 53,
+        "gold": 45,
         "note": "并列展示·tip3次席",
         "audit_lift_weight": 0.0
       },
@@ -108,13 +108,13 @@
     ],
     "weights_note": "独立宪法(2026-09-11): 禁止模块间票权熔炉；supreme/主推荐 = 16期中热最优3码；其余仅对照陈列；audit_lift_weight 仅展示，不参与排序",
     "gold_votes_detail": {
-      "45": {
+      "21": {
         "score": 0.0,
         "sources": [
           "16期中热(主看·最优3码之首(tip3[0]))"
         ]
       },
-      "53": {
+      "45": {
         "score": 0.0,
         "sources": [
           "16期中热·次席(并列展示·tip3次席)"
@@ -141,14 +141,14 @@
     }
   },
   "top3_gold": [
+    21,
     45,
-    53,
-    21
+    8
   ],
   "consensus_dan_pool": [
+    21,
     45,
-    53,
-    21
+    8
   ],
   "votes_rank": [
     {
@@ -234,9 +234,9 @@
   "eight_zones_status": {
     "full_coverage": false,
     "miss_zones": [
-      "01-10",
       "11-20",
       "31-40",
+      "51-60",
       "61-70",
       "71-80"
     ],
@@ -333,6 +333,6 @@
     "eval_standard": "Walk-Forward ≥30期, Lift CI下界>1.0 且 BH-FDR q<0.05 方为有效信号; <100期挂'样本不足'水印"
   },
   "gate_note": "独立宪法: 主推荐=sixteen 最优3码；module_gate 只过滤 retired 与展示审计 Lift；禁止票权加权出号",
-  "generated_at": "2026-12-06 13:07:37",
+  "generated_at": "2026-12-06 13:35:14",
   "report_file": "汇总复盘_2026326.txt"
 }

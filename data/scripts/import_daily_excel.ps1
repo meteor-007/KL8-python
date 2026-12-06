@@ -167,6 +167,14 @@ try {
         if ($cellVal -match "^(20\d{5})$") { $cands += ,@($r, $cellVal) }
         if ($cands.Count -ge 6) { break }
     }
+    # 2026-12-06 整改：站点同一张表可能同时贴「本期」和「下期」两块（如 2026326 与 2026327），
+    # 直接取最新块会锚到还没开奖的下下期。优先选「最新开奖期+1」那一块，找不到再退回最新块。
+    $lastPeriodForAnchor = 0
+    if (Test-Path $HistoryFile) {
+        $firstLineForAnchor = Get-Content -Path $HistoryFile -First 1
+        if ($firstLineForAnchor -match "period:(\d+)") { $lastPeriodForAnchor = [int]$Matches[1] }
+    }
+    $blockCands = @()
     foreach ($cand in $cands) {
         $rowIdx = [int]$cand[0]; $label = [string]$cand[1]
         $runs = @(); $cur = @()
@@ -189,11 +197,22 @@ try {
             $uniq = @($runs[$i] | Select-Object -Unique)
             if ($uniq.Count -eq 20) { $candPts = $uniq; break }
         }
-        if ($candPts.Count -ge 19) {
-            $periodRow = $rowIdx; $foundPeriod = $label; $pts = $candPts
-            break
-        }
+        if ($candPts.Count -ge 19) { $blockCands += ,@($rowIdx, $label, $candPts) }
     }
+    $preferred = $null
+    if ($blockCands.Count -gt 0) {
+        $preferred = $blockCands[0]
+        if ($lastPeriodForAnchor -gt 0) {
+            $targetPeriod = $lastPeriodForAnchor + 1
+            foreach ($b in $blockCands) {
+                if ([int]$b[1] -eq $targetPeriod) { $preferred = $b; break }
+            }
+        }
+        $periodRow = [int]$preferred[0]
+        $foundPeriod = [string]$preferred[1]
+        $pts = @($preferred[2])
+    }
+
 
     if ($periodRow -eq 0) {
         Write-Info "❌ A 列期号行下方均未找到完整 19-20 码点位块（可能全是站点占位标签），本次不写入。" "Red"
