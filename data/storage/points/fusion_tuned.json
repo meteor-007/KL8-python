@@ -1,0 +1,50 @@
+{
+ "split": {
+  "train": [
+   "2026089",
+   "2026247",
+   104
+  ],
+  "test": [
+   "2026248",
+   "2026326",
+   70
+  ]
+ },
+ "base_weights": {
+  "pts": 1.0,
+  "tri_rep": 1.2,
+  "tri_edge": 0.8,
+  "tri_cold": 0.5,
+  "dan20": 0.6,
+  "group": 0.3,
+  "tail": 0.5,
+  "kill": -0.9,
+  "rep": 0.35,
+  "edge": 0.35,
+  "horse": 0.3,
+  "rep2": 0.25,
+  "edge2": 0.25,
+  "omission": 0.0
+ },
+ "tuned_weights": {
+  "pts": 3.0,
+  "tri_rep": 0,
+  "tri_edge": 1.0,
+  "tri_cold": 0.5,
+  "dan20": 0.6,
+  "group": 0,
+  "tail": 2.0,
+  "kill": -0.9,
+  "rep": 0.5,
+  "edge": 0,
+  "horse": 0.75,
+  "rep2": 0.25,
+  "edge2": 0.25,
+  "omission": 0.0
+ },
+ "train_mean": 5.4519,
+ "test_mean": 4.7286,
+ "test_source_points": 4.7429,
+ "caveat": "训练集内均值会高于验证集；验证集才是可比数字"
+}
