@@ -50,6 +50,10 @@ def cats_for(period: str, periods: list[str], draws: dict, points: dict) -> dict
             for m in (n - 2, n + 2):
                 if 1 <= m <= N:
                     out[m].add("马步")
+        for n in prev:
+            for m in (n - 1, n + 1):
+                if 1 <= m <= N and m not in prev:
+                    out[m].add("边码")
         for n in pts:
             for m in (n - 1, n + 1):
                 if m in pts:
@@ -64,13 +68,17 @@ def rates(draws, points):
         "点位": lambda c: "点位" in c,
         "重码": lambda c: "重码" in c,
         "马步": lambda c: "马步" in c,
+        "边码": lambda c: "边码" in c,
         "连码": lambda c: "连码" in c,
         "点位∩重码": lambda c: {"点位", "重码"} <= c,
         "点位∩马步": lambda c: {"点位", "马步"} <= c,
+        "点位∩边码": lambda c: {"点位", "边码"} <= c,
         "点位∩连码": lambda c: {"点位", "连码"} <= c,
         "点位∩重码∩马步": lambda c: {"点位", "重码", "马步"} <= c,
+        "点位∩边码∩马步": lambda c: {"点位", "边码", "马步"} <= c,
         "点位∩(重码∪马步)": lambda c: "点位" in c and ("重码" in c or "马步" in c),
-        "点位∩(重码∪马步∪连码)": lambda c: "点位" in c and bool(c & {"重码", "马步", "连码"}),
+        "点位∩(重码∪马步∪边码)": lambda c: "点位" in c and bool(c & {"重码", "马步", "边码"}),
+        "点位∩(重码∪马步∪边码∪连码)": lambda c: "点位" in c and bool(c & {"重码", "马步", "边码", "连码"}),
     }
     res = {}
     for name, fn in combos.items():
@@ -110,17 +118,19 @@ def main():
         s += 1.0 * ("点位" in c)
         s += 1.0 * ("重码" in c)
         s += 1.0 * ("马步" in c)
+        s += 1.0 * ("边码" in c)
         s += 0.5 * ("连码" in c)
         sc[n] = s
     order = sorted(sc, key=lambda n: (-sc[n], n))
     tiers = {"S": [], "A": [], "B": []}
     for n in order:
-        c = cats[n]
-        if {"点位", "重码", "马步"} <= c:
+        if "点位" not in cats[n]:
+            continue
+        if sc[n] >= 3.0:
             tiers["S"].append(n)
-        elif "点位" in c and ({"重码", "马步"} & c):
+        elif sc[n] >= 2.0:
             tiers["A"].append(n)
-        elif "点位" in c:
+        else:
             tiers["B"].append(n)
     out = {"period": args.period, "tiers": {k: [f"{n:02d}" for n in v] for k, v in tiers.items()},
            "ranked": [{"num": f"{n:02d}", "score": sc[n], "cats": sorted(cats[n])} for n in order],
