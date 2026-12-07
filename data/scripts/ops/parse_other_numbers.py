@@ -194,6 +194,51 @@ def hits(nums: list[str], draw: set[int]) -> list[int]:
     return sorted(n for n in map(int, nums) if n in draw)
 
 
+def pattern_stats(period: str, hist: dict[str, set[int]]) -> dict:
+    """按《快乐8游戏找胆图各种形态出号统计表》口径计算六形态。
+
+    重码 = 本期开奖 ∩ 上期；边码 = 本期中与上期±1相邻（不含重码）；
+    连码 = 本期开奖号里连续号的段数（≥2 连段）；马步号 = 本期开奖中与上期号码相差 2 的号；
+    隔一期重码/边码 = 同上但对照上上期；上期关联 = 重码+边码。
+    另给出下一期马步候选池 = 本期开奖号码 ±2。
+    """
+    out: dict = {}
+    cur = hist.get(period)
+    prev_p = f"{int(period) - 1:07d}"
+    prev2_p = f"{int(period) - 2:07d}"
+    prev = hist.get(prev_p)
+    prev2 = hist.get(prev2_p)
+    if prev is not None:
+        cand = sorted({n for x in prev for n in (x - 2, x + 2) if 1 <= n <= 80})
+        out["horse_candidates_next"] = [f"{n:02d}" for n in cand]
+    if cur is None or prev is None:
+        return out
+    rep = cur & prev
+    edge = {n for n in cur if (n - 1) in prev or (n + 1) in prev} - rep
+    horse = {n for n in cur if (n - 2) in prev or (n + 2) in prev}
+    s = sorted(cur)
+    groups, run = 0, 0
+    for a, b in zip(s, s[1:]):
+        if b == a + 1:
+            run += 1
+        else:
+            if run >= 1:
+                groups += 1
+            run = 0
+    if run >= 1:
+        groups += 1
+    out.update({
+        "repeat": [f"{n:02d}" for n in sorted(rep)],
+        "edge": [f"{n:02d}" for n in sorted(edge)],
+        "lian_groups": groups,
+        "horse": [f"{n:02d}" for n in sorted(horse)],
+        "repeat_prev2": [f"{n:02d}" for n in sorted(cur & prev2)] if prev2 else [],
+        "edge_prev2": [f"{n:02d}" for n in sorted({n for n in cur if (n - 1) in prev2 or (n + 1) in prev2} - (cur & prev2))] if prev2 else [],
+        "assoc_prev": len(rep | edge),
+    })
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--period", action="append", help="期号，默认 325/326/327")
@@ -233,6 +278,10 @@ def main() -> int:
                 summary["kill_appeared"] = sorted(int(n) for n in killed if int(n) in draw)
         else:
             summary["draw"] = None
+        try:
+            summary["patterns"] = pattern_stats(p, hist)
+        except Exception as exc:  # 不因分析失败影响解析
+            summary["patterns_error"] = str(exc)
         result["periods"][p] = {**info, "summary": summary}
         print(f"\n== {p} ({fn}) ==")
         for k, v in summary.items():
