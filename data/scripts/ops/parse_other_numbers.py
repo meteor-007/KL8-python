@@ -138,6 +138,15 @@ def parse_file(path: Path, period: str) -> dict:
             cols = range(1, 21)
             out["replay_20"] = _row_nums(sh, rows[period], cols)
             out["replay_sheet"] = n
+            # 胆尾（复盘表 81-83 列，0-9 尾数）
+            tails = []
+            for c in range(81, 84):
+                if c < sh.ncols:
+                    v = _num(sh.cell_value(rows[period], c))
+                    if v is not None:
+                        tails.append(str(v))
+            if tails:
+                out["dan_tails"] = tails
             break
 
     # 3) 思静胆组（3 码一组）
@@ -276,7 +285,7 @@ def main() -> int:
             if not path.exists():
                 continue
             one = parse_file(path, p)
-            for k in ("dan_codes_20", "replay_20", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count"):
+            for k in ("dan_codes_20", "replay_20", "dan_tails", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count"):
                 if k not in info and one.get(k):
                     info[k] = one[k]
             if one.get("replay_sheet"):
@@ -287,13 +296,16 @@ def main() -> int:
         fn = info.get("file", "")
         info.setdefault("file_sources", {})
         draw = hist.get(p, set())
-        summary = {k: info.get(k) for k in ("dan_codes_20", "replay_20", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count")}
+        summary = {k: info.get(k) for k in ("dan_codes_20", "replay_20", "dan_tails", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count")}
         if draw:
             summary["draw"] = sorted(draw)
             if info.get("dan_codes_20"):
                 summary["dan_codes_hits"] = hits(info["dan_codes_20"], draw)
             if info.get("replay_20"):
                 summary["replay_hits"] = hits(info["replay_20"], draw)
+            if info.get("dan_tails"):
+                tails = set(info["dan_tails"])
+                summary["dan_tails_hits"] = sum(1 for n in draw if str(n % 10) in tails)
             if info.get("kill_groups"):
                 killed = [n for g in info["kill_groups"] for n in g]
                 summary["kill_appeared"] = sorted(int(n) for n in killed if int(n) in draw)
