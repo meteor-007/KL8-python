@@ -1,0 +1,63 @@
+{
+  "source_file": "2026327(1).xls",
+  "rows": 66,
+  "periods": [
+    "26261",
+    "26326"
+  ],
+  "source_means": {
+    "rep": 5.182,
+    "edge": 9.727,
+    "lian": 3.788,
+    "horse": 9.606,
+    "rep2": 4.667,
+    "edge2": 9.485,
+    "assoc": 13.182
+  },
+  "definition_means": {
+    "rep": 4.998,
+    "rep2": 5.001,
+    "edge_d": 6.649,
+    "edge_m": 9.901,
+    "horse_d": 6.497,
+    "horse_m": 9.706,
+    "edge2_d": 6.605,
+    "edge2_m": 9.874,
+    "lian_group": 3.647,
+    "lian_pair": 4.706,
+    "assoc_d": 11.647,
+    "assoc_m": 14.899
+  },
+  "alignment_scan": {
+    "multi": {
+      "best_exact_matches": 95,
+      "total_cells": 462,
+      "best_exact_pct": 20.6,
+      "best_exact_window": [
+        "2026074",
+        "2026139"
+      ],
+      "min_abs_err": 927.0,
+      "min_err_window": [
+        "2023214",
+        "2023279"
+      ]
+    },
+    "distinct": {
+      "best_exact_matches": 87,
+      "total_cells": 462,
+      "best_exact_pct": 18.8,
+      "best_exact_window": [
+        "2024114",
+        "2024179"
+      ],
+      "min_abs_err": 1080.0,
+      "min_err_window": [
+        "2023206",
+        "2023271"
+      ]
+    }
+  },
+  "label_window_mean_diff": null,
+  "conclusion": "源表为手工统计：66 行在全部历史窗口中无法对齐（最好窗口精确匹配率 ~20%，等同随机）；分布层面 边码/马步 均值与\"按相邻关系重数\"口径接近，重码/隔一重码/连码组 与去重口径接近；本期与上期关联 均值 13.18 无单一候选口径精确吻合。口径以用户定义（去重号码个数）为准，源表仅作参考。"
+}
