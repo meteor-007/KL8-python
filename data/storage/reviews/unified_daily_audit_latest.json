@@ -1,90 +1,77 @@
 {
   "schema_version": 1,
-  "target_period": 2026326,
-  "based_on_period": 2026325,
-  "snapshot_at": "2026-12-06 13:35:38",
-  "settled": true,
-  "settled_at": "2026-12-07 15:14:32",
-  "actual_numbers": [
-    2,
-    3,
-    4,
-    10,
-    13,
-    15,
-    19,
-    24,
-    28,
-    31,
-    32,
-    35,
-    49,
-    53,
-    55,
-    58,
-    67,
-    70,
-    77,
-    78
-  ],
+  "target_period": 2026327,
+  "based_on_period": 2026326,
+  "snapshot_at": "2026-12-07 17:00:28",
+  "settled": false,
+  "settled_at": null,
+  "actual_numbers": [],
   "a_tip3": [
-    21,
-    45,
-    8
+    24,
+    1,
+    4
   ],
   "a_top5": [
-    21,
-    45,
-    8
+    24,
+    1,
+    4
   ],
   "a_top12": [
-    21,
-    45,
-    8
+    24,
+    1,
+    4
   ],
   "a_rebound": {
-    "gold": 63,
-    "silver": 52,
+    "gold": 60,
+    "silver": 63,
     "bronze": 37
   },
   "a_homology4": [
-    28
+    16,
+    58,
+    62,
+    66
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
     37,
-    41,
-    17
+    17,
+    41
   ],
   "b_twin_pair": [
-    41,
-    43
+    71,
+    73
   ],
-  "b_road_ratio": "5:7:8",
-  "tri_high_gold": 8,
+  "b_road_ratio": "4:11:5",
+  "tri_high_gold": 24,
   "tri_high_pair": [
-    8,
-    11
+    24,
+    55
   ],
   "tri_high_top5": [
-    8,
-    11,
-    13,
-    15,
-    21
+    24,
+    55,
+    1,
+    12,
+    20
   ],
-  "tri_high_cold": [],
+  "tri_high_cold": [
+    20,
+    39,
+    54,
+    59
+  ],
   "pick2_golden": 63,
-  "pick2_hot": 27,
+  "pick2_hot": 24,
   "pick2_pair": [
-    27,
+    24,
     63
   ],
-  "suppression_top1": 80,
+  "suppression_top1": 50,
   "suppression_top3": [
-    80,
-    12,
-    47
+    50,
+    68,
+    12
   ],
   "kill_high": [],
   "kill_avg_high_rate": null,
@@ -97,43 +84,17 @@
   },
   "strategy_flags": {
     "tail0_extinct": false,
-    "freq3_extreme": true,
+    "freq3_extreme": false,
     "homology_ge5": false,
     "homology_evidence_active": false,
     "road_extreme": false,
     "tactical_boost_allowed": false,
-    "stance": "heavy",
-    "heavy_triggers": [
-      "freq3_extreme"
-    ],
-    "note": "加重仓触发: freq3_extreme",
-    "homology_count": 1
+    "stance": "normal",
+    "heavy_triggers": [],
+    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
+    "homology_count": 4
   },
-  "hits": {
-    "tip3_hits": 0,
-    "tip3_n": 3,
-    "top5_hits": 0,
-    "top5_n": 3,
-    "top12_hits": 0,
-    "top12_n": 3,
-    "vip_hits": 0,
-    "vip_n": 3,
-    "twin_hits": 0,
-    "twin_n": 2,
-    "twin_double": false,
-    "tri_top5_hits": 2,
-    "tri_cold_hits": 0,
-    "pick2_hits": 0,
-    "pick2_both": false,
-    "suppression_top1_hit": false,
-    "suppression_top3_hits": 0,
-    "bridge_hits": 0,
-    "bridge_n": 0,
-    "kill_high_opened": 0,
-    "kill_high_n": 0,
-    "kill_high_miss_rate": null,
-    "kill_high_success_rate": null
-  },
+  "hits": {},
   "meta": {
     "sixteen_path": "storage/cache/sixteen_period/latest_summary.json",
     "prime_path": "storage/stats/prime_tail_entropy_analysis.json"

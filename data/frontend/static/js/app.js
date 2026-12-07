@@ -179,6 +179,10 @@ const App = {
         fetchTriHighHistory();
         fetchTriHighSummary();
       }
+      if (newTab === 'fusion_lab_cockpit') {
+        // late-bound: mixin 在下方 3287 行才 apply
+        window.__k8PageBindings?.loadFusionLab?.(false);
+      }
       if (newTab === 'psychological_game') {
         fetchPsychologicalGameData();
         fetchPsychologicalGameBacktest();
@@ -3324,6 +3328,13 @@ const App = {
     );
     window.__k8PageBindings = __k8PageBindings;
     const {
+      // 今日全维度选号实验室
+      fusionLabData,
+      fusionLabLoading,
+      fusionLabError,
+      fusionLabTab,
+      fusionLabTabs,
+      loadFusionLab,
       jingleSummary,
       jingleReview,
       jingleRules,
@@ -3333,8 +3344,8 @@ const App = {
       jingleLoading,
       filteredJingleRules,
       // 三维交集共识 (consensus_straddle)
+      // consensusLoading 在 setup 下方已用 ref 声明（2026-12-07 修复同名重复声明导致的 SyntaxError）
       consensusSummary,
-      consensusLoading,
       consensusError,
       fetchConsensusSummary,
       triggerConsensusRun,
@@ -4242,6 +4253,13 @@ const App = {
       clearDailyPointsInput,
       submitDailyPointsForm,
       triggerDailyPointsSyncAll,
+      // 今日全维度选号实验室
+      fusionLabData,
+      fusionLabLoading,
+      fusionLabError,
+      fusionLabTab,
+      fusionLabTabs,
+      loadFusionLab,
       // 顺口溜口诀
       jingleSummary,
       jingleReview,

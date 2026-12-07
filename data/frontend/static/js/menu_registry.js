@@ -87,6 +87,16 @@
       ]
     },
     {
+      id: 'hub_fusion_lab',
+      name: '今日选号实验室',
+      sub: 'DAILY SELECTION LAB',
+      icon: '🧪',
+      opened: false,
+      children: [
+        { key: 'fusion_lab_cockpit', title: '今日全维度选号实验室（组合打分·融合选号·回测·形态研究）', shortTitle: '选号实验室', icon: '🧪', badge: '默认' }
+      ]
+    },
+    {
       id: 'hub_ops',
       name: '系统运维与录入',
       sub: 'SYSTEM & OPS',

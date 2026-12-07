@@ -912,6 +912,78 @@ def task399_error_correction():
 # ══════════════════════════════════════════════════════════
 # SECTION 4: 生成今日完整分析报告
 # ══════════════════════════════════════════════════════════
+def _latest_draw_period():
+    try:
+        with open(data_path('kl8_history_final.txt'), 'r', encoding='utf-8') as f:
+            m = re.search(r'period:(\d+)', f.readline())
+        return m.group(1) if m else None
+    except Exception:
+        return None
+
+
+def _run_quiet(script_rel, *args, label=''):
+    """静默跑 scripts/ops 下脚本（只回显错误尾部），用于实验室产物生成。"""
+    script = os.path.join(PROJ, script_rel)
+    if not os.path.exists(script):
+        warn(f'缺少脚本 {script_rel}，跳过 {label}')
+        return False
+    env = os.environ.copy()
+    env['PYTHONPATH'] = f'{PROJ};{_BACKEND_DIR}' + (';' + env.get('PYTHONPATH', '') if env.get('PYTHONPATH') else '')
+    env['PYTHONIOENCODING'] = 'utf-8'
+    try:
+        r = subprocess.run(
+            [get_python_runner(), '-u', script, *args], cwd=PROJ, env=env,
+            capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300,
+        )
+        if r.returncode != 0:
+            tail = ((r.stdout or '') + (r.stderr or '')).strip().splitlines()[-3:]
+            warn(f'{label or script_rel} 退出码 {r.returncode}: ' + ' | '.join(tail))
+            return False
+        return True
+    except Exception as e:
+        warn(f'{label or script_rel} 异常: {e}')
+        return False
+
+
+def task3995_fusion_lab():
+    """今日全维度选号实验室：组合打分 + 融合选号 + 台账记录（前端 /api/fusion-lab 数据源）。"""
+    banner('任务3.99.5：🧪 今日全维度选号实验室（组合打分 + 融合选号）', 'cyan')
+    latest = _latest_draw_period()
+    if not latest:
+        warn('无法读取最新开奖期，跳过选号实验室')
+        return
+    target = str(int(latest) + 1)
+    step('3.99.5-a', f'组合打分（点位×重码×马步×边码×连码）→ 第 {target} 期')
+    ok_q = _run_quiet('scripts/ops/quality_numbers.py', '--period', target, label='quality_numbers')
+    step('3.99.5-b', f'融合选号（多信号加权）→ 第 {target} 期')
+    _run_quiet('scripts/ops/fusion_picker.py', 'pick', '--period', target, label='fusion_picker pick')
+    _run_quiet('scripts/ops/fusion_picker.py', 'record', '--period', target, label='fusion_picker record')
+    if ok_q:
+        ok(f'选号实验室产物已就绪：quality_{target}.json / fusion_pick.json / fusion_picks.csv')
+    else:
+        warn('组合打分未成功，实验室页面会显示缺失提示（不影响其它模块）')
+    return target
+
+
+def task4b_forecast_report():
+    """生成"今日全维度选号研报"（Markdown，入库 storage/reports）。"""
+    banner('任务4-B：📄 今日全维度选号研报', 'cyan')
+    latest = _latest_draw_period()
+    target = str(int(latest) + 1) if latest else None
+    if not target:
+        warn('无法确定目标期，跳过研报生成')
+        return None
+    okr = _run_quiet('scripts/ops/generate_daily_report.py', '--period', target, label='forecast_report')
+    if okr:
+        p = data_path('reports')
+        f = os.path.join(p, f'forecast_report_{target}.md')
+        if os.path.exists(f):
+            ok(f'研报已生成: {f}')
+        else:
+            ok('研报已生成（storage/reports）')
+    return target
+
+
 def task4a_daily_report():
     """工业级日报先行: Trinity / HiddenEnergy5 / 传统AI 等模块只在日报里留档,
     必须先产出, 收割器才能按同一口径记账 (否则台账与最终报告会各说各话)。"""
@@ -1195,6 +1267,7 @@ if __name__ == '__main__':
         task3992_point_road_compressor()
         task3993_daily_gap_modules()
         task3994_road_prime_shrink()
+        task3995_fusion_lab()
         task4a_daily_report()
         task395_aggregation()
         task3951_follow_rank()
@@ -1205,6 +1278,7 @@ if __name__ == '__main__':
         task3956_period_review()
         report_path = task4_generate_report()
         print_report_summary(report_path)
+        task4b_forecast_report()
         ok_report = task5_verify(report_path)
         print_module_board()
         task6_cleanup()

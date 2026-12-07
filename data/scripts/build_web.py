@@ -71,7 +71,8 @@ ORDERED_VIEWS = [
     "hub_data/history_table/view.html",
     "hub_data/sixteen_matrix/view.html",
 
-    # 5. 系统运维与录入
+    # 5. 今日选号实验室 + 系统运维与录入
+    "hub_ops/fusion_lab/view.html",
     "hub_ops/expert_cockpit/view.html",
     "hub_ops/theme_gallery/view.html",
     "hub_ops/points_input/view.html",
@@ -158,6 +159,7 @@ def build_index_html():
   <script src="/static/js/pages/transformer.js?v={v_tag}"></script>
   <script src="/static/js/pages/matrix_profile.js?v={v_tag}"></script>
   <script src="/static/js/pages/tda.js?v={v_tag}"></script>
+  <script src="/static/js/pages/fusion_lab.js?v={v_tag}"></script>
   <script src="/static/js/app.js?v={v_tag}"></script>
   <!-- AI 智能操盘大脑中继助手 -->
   <script src="/static/js/ai_assistant.js?v={v_tag}"></script>

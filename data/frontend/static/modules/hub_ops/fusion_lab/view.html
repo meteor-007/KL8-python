@@ -1,0 +1,204 @@
+<div v-show="activeTab === 'fusion_lab_cockpit'" class="space-y-6">
+  <div class="glass-panel p-6 space-y-5 border border-amber-500/30">
+    <!-- 头部 -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-xl">🧪</div>
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2" style="color: var(--text-main);">
+            <span>今日全维度选号实验室</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 font-mono border border-amber-500/30">
+              点位 × 形态 × 融合 × 回测 × 2100+期研究
+            </span>
+          </h3>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+            目标第 <span class="font-mono font-bold text-amber-600 dark:text-amber-300">{{ fusionLabData?.period || '---' }}</span> 期
+            · 最新已开 <span class="font-mono">{{ fusionLabData?.latest_draw || '---' }}</span>
+            · 口径：全部信号均为该期开奖前已知（point-in-time）
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span v-if="fusionLabError" class="text-xs text-rose-400">⚠ {{ fusionLabError }}</span>
+        <button @click="loadFusionLab(true)" :disabled="fusionLabLoading"
+                class="cyber-btn cyber-btn-primary text-xs !py-1.5 !px-3 flex items-center gap-1.5">
+          <span :class="{'animate-spin': fusionLabLoading}">🔄</span>
+          <span>{{ fusionLabLoading ? '计算中…' : '刷新实验室数据' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 一屏速览 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+      <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
+        <div class="text-xs" style="color: var(--text-muted);">融合主推 20 码（多信号打分）</div>
+        <div class="mt-1 flex flex-wrap gap-1">
+          <span v-for="n in (fusionLabData?.fusion?.picks || [])" :key="'fp'+n"
+                class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-mono text-xs">{{ n }}</span>
+          <span v-if="!(fusionLabData?.fusion?.picks || []).length" class="text-xs" style="color: var(--text-muted);">暂无</span>
+        </div>
+      </div>
+      <div class="rounded-xl border border-rose-500/30 bg-rose-500/5 p-3">
+        <div class="text-xs" style="color: var(--text-muted);">S 档（点位+重码+马步+边码满分）</div>
+        <div class="mt-1 flex flex-wrap gap-1">
+          <span v-for="n in (fusionLabData?.quality?.tiers?.S || [])" :key="'fs'+n"
+                class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 font-mono text-xs">{{ n }}</span>
+          <span v-if="!(fusionLabData?.quality?.tiers?.S || []).length" class="text-xs" style="color: var(--text-muted);">暂无</span>
+        </div>
+      </div>
+      <div class="rounded-xl border border-sky-500/30 bg-sky-500/5 p-3">
+        <div class="text-xs" style="color: var(--text-muted);">三高（重/边/冷 各带过滤）</div>
+        <div class="mt-1 text-xs font-mono">
+          重 {{ (fusionLabData?.tri_high?.repeat_high || []).length }} ·
+          左 {{ (fusionLabData?.tri_high?.edge_high_left || []).length }} ·
+          右 {{ (fusionLabData?.tri_high?.edge_high_right || []).length }} ·
+          冷 {{ (fusionLabData?.tri_high?.cold_high || []).length }}
+        </div>
+      </div>
+      <div class="rounded-xl border border-violet-500/30 bg-violet-500/5 p-3">
+        <div class="text-xs" style="color: var(--text-muted);">融合回测（pointset 均命中 / 源表点位）</div>
+        <div class="mt-1 text-xs font-mono">
+          {{ fusionLabData?.backtests?.fusion?.pointset?.fusion?.mean ?? '—' }}
+          <span style="color: var(--text-muted);">vs</span>
+          {{ fusionLabData?.backtests?.fusion?.pointset?.source_points?.mean ?? '—' }}
+          <span class="ml-2" style="color: var(--text-muted);">n={{ fusionLabData?.backtests?.fusion?.pointset?.n ?? '—' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分栏 -->
+    <div class="flex flex-wrap gap-1.5">
+      <button v-for="t in fusionLabTabs" :key="t.k" @click="fusionLabTab = t.k"
+              class="px-2.5 py-1 rounded-lg text-xs border"
+              :class="fusionLabTab === t.k ? 'bg-amber-500/20 border-amber-400/50 text-amber-600 dark:text-amber-300' : 'border-slate-700'"
+              :style="fusionLabTab !== t.k ? 'color: var(--text-muted);' : ''">{{ t.label }}</button>
+    </div>
+
+    <!-- 组合打分 -->
+    <div v-show="fusionLabTab === 'quality'" class="space-y-3">
+      <p class="text-xs" style="color: var(--text-muted);">
+        打分 = 点位 1 + 重码 1 + 马步 1 + 边码 1 + 连码 0.5；S 档通常只有 2~6 码，A 档 10~14 码。
+        回测口径（近 200 期）：点位 25.5%、点位∩重码 25.6%、三重叠 26.3% —— 缩码幅度大，命中期望≈25%。
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div v-for="(nums, tier) in (fusionLabData?.quality?.tiers || {})" :key="'qt'+tier"
+             class="rounded-xl border border-slate-700 p-3">
+          <div class="text-xs font-bold mb-1">{{ tier }} 档（{{ (nums || []).length }} 码）</div>
+          <div class="flex flex-wrap gap-1">
+            <span v-for="n in nums" :key="tier+n"
+                  class="px-1.5 py-0.5 rounded bg-slate-700/40 font-mono text-xs">{{ n }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-xl border border-slate-700 p-3">
+        <div class="text-xs font-bold mb-2">逐码得分（前 30）</div>
+        <div class="flex flex-wrap gap-1">
+          <span v-for="r in (fusionLabData?.quality?.ranked || []).slice(0,30)" :key="'qr'+r.num"
+                class="px-1.5 py-0.5 rounded font-mono text-xs border border-slate-700"
+                :class="r.score >= 3 ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300' : (r.score >= 2 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-300' : '')"
+                :title="(r.cats || []).join(' + ')">
+            {{ r.num }}<span class="opacity-60">·{{ r.score }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 融合选号 -->
+    <div v-show="fusionLabTab === 'fusion'" class="space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl border border-emerald-500/30 p-3">
+          <div class="font-bold mb-1">主推 20</div>
+          <div class="flex flex-wrap gap-1">
+            <span v-for="n in (fusionLabData?.fusion?.picks || [])" :key="'f1'+n" class="px-1.5 py-0.5 rounded bg-emerald-500/15 font-mono">{{ n }}</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-sky-500/30 p-3">
+          <div class="font-bold mb-1">次选 10（bench）</div>
+          <div class="flex flex-wrap gap-1">
+            <span v-for="n in (fusionLabData?.fusion?.bench || [])" :key="'f2'+n" class="px-1.5 py-0.5 rounded bg-sky-500/15 font-mono">{{ n }}</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-rose-500/30 p-3">
+          <div class="font-bold mb-1">回避 10（avoid）</div>
+          <div class="flex flex-wrap gap-1">
+            <span v-for="n in (fusionLabData?.fusion?.avoid || [])" :key="'f3'+n" class="px-1.5 py-0.5 rounded bg-rose-500/15 font-mono">{{ n }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-xl border border-slate-700 p-3 overflow-auto">
+        <div class="text-xs font-bold mb-2">权重与逐码理由</div>
+        <div class="text-xs font-mono mb-2" style="color: var(--text-muted);">
+          {{ JSON.stringify(fusionLabData?.fusion?.weights || {}) }}
+        </div>
+        <table class="w-full text-xs">
+          <thead><tr class="text-left" style="color: var(--text-muted);"><th class="py-1">号码</th><th>得分</th><th>命中信号</th></tr></thead>
+          <tbody>
+            <tr v-for="d in (fusionLabData?.fusion?.detail || [])" :key="'fd'+d.num" class="border-t border-slate-800">
+              <td class="py-1 font-mono">{{ d.num }}</td>
+              <td class="font-mono">{{ d.score }}</td>
+              <td style="color: var(--text-muted);">
+                <span v-for="(v,k) in d.why" :key="'fw'+d.num+k" class="mr-2">{{ k }}={{ v }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 胆码/杀号/回测 -->
+    <div v-show="fusionLabTab === 'dims'" class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+      <div class="rounded-xl border border-slate-700 p-3 space-y-2">
+        <div class="font-bold">胆组 / 杀号（源表 → 融合特征）</div>
+        <div v-for="(gs, key) in (fusionLabData?.other?.dan_groups ? {胆组: fusionLabData.other.dan_groups, 一胆: fusionLabData.other.dan_groups_yiyuan, 思静2: fusionLabData.other.dan_groups_sijing2, 思静3: fusionLabData.other.dan_groups_sijing3} : {})" :key="'dg'+key">
+          <span class="font-bold mr-1">{{ key }}:</span>
+          <span v-for="(g,i) in (gs || [])" :key="key+i" class="inline-block mr-2 font-mono">{{ (g||[]).join(' ') }}</span>
+        </div>
+        <div>
+          <span class="font-bold mr-1">杀号:</span>
+          <span v-for="(g,i) in (fusionLabData?.other?.kill_groups || [])" :key="'kg'+i" class="inline-block mr-2 font-mono text-rose-500/80">{{ (g||[]).join(' ') }}</span>
+        </div>
+      </div>
+      <div class="rounded-xl border border-slate-700 p-3">
+        <div class="font-bold mb-2">回测账本（近 187 期，源表信号）</div>
+        <table class="w-full">
+          <thead><tr class="text-left" style="color: var(--text-muted);"><th class="py-1">信号</th><th>实测</th><th>随机</th><th>z</th></tr></thead>
+          <tbody>
+            <tr v-for="(m, key) in (fusionLabData?.backtests?.other_numbers?.metrics || {})" :key="'bm'+key" class="border-t border-slate-800">
+              <td class="py-1">{{ key }}</td>
+              <td class="font-mono">{{ m.hit_rate != null ? (m.hit_rate*100).toFixed(2)+'%' : (m.mean ?? '—') }}</td>
+              <td class="font-mono" style="color: var(--text-muted);">{{ m.random_hit_rate != null ? (m.random_hit_rate*100).toFixed(2)+'%' : (m.expected ?? '—') }}</td>
+              <td class="font-mono">{{ m.z ?? '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 形态研究 -->
+    <div v-show="fusionLabTab === 'pattern'" class="space-y-3">
+      <p class="text-xs" style="color: var(--text-muted);">{{ fusionLabData?.pattern?.verdict }}</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
+        <div v-for="(v, k) in (fusionLabData?.pattern?.null_model || {})" :key="'pn'+k" class="rounded-lg border border-slate-700 p-2">
+          <div class="font-mono" style="color: var(--text-muted);">{{ k }}</div>
+          <div class="font-mono">λ={{ v.mean ?? v.lambda ?? '—' }}</div>
+          <div class="font-mono opacity-70">sd={{ v.std ?? '—' }}</div>
+        </div>
+      </div>
+      <div class="text-xs" style="color: var(--text-muted);">
+        结论：单个形态维度全部贴合独立同分布（λ 期望）；A/B/C 模块给出的“连码回撤”等耦合是定义性假象（partial r≈-0.007）。
+        3200+ 组合回测只有 +2~4 个号优势；整池 25+ 码即无显著 lift 空间，点位缩到 20 码时 z≈-1.3（不显著）。
+      </div>
+    </div>
+
+    <!-- 台账 -->
+    <div class="rounded-xl border border-slate-700 p-3 text-xs">
+      <div class="font-bold mb-2">融合选号对账台账（近 12 期，命中/源表）</div>
+      <div class="flex flex-wrap gap-2">
+        <span v-for="r in (fusionLabData?.ledger || [])" :key="'lg'+r.period" class="px-2 py-1 rounded border border-slate-700 font-mono">
+          {{ r.period }} · 命中 {{ r.hits ?? '—' }} / 源表 {{ r.source_hits ?? '—' }}
+        </span>
+        <span v-if="!(fusionLabData?.ledger || []).length" style="color: var(--text-muted);">暂无台账</span>
+      </div>
+    </div>
+  </div>
+</div>
