@@ -148,6 +148,19 @@ def parse_file(path: Path, period: str) -> dict:
         if period in rows:
             out["dan_groups"] = _groups_with_blank(sh, rows[period], 1, 37)
 
+    # 3b) 其余胆组系列（均为 3 码一组，空列分隔）
+    for sheet_key, field in (
+        ("未来亿元户up主播分享胆组系列", "dan_groups_yiyuan"),
+        ("思静胆组系列（二）", "dan_groups_sijing2"),
+        ("思静胆组系列（三）", "dan_groups_sijing3"),
+    ):
+        sn = pick(sheet_key)
+        if sn:
+            sh = wb.sheet_by_name(sn)
+            rows = _last_period_rows(sh)
+            if period in rows:
+                out[field] = _groups_with_blank(sh, rows[period], 1, 41)
+
     # 4) 杀号（1）（2 码一组）
     sh_name = pick("快乐8游戏杀号（1）")
     if sh_name:
@@ -155,6 +168,14 @@ def parse_file(path: Path, period: str) -> dict:
         rows = _last_period_rows(sh)
         if period in rows:
             out["kill_groups"] = _groups_with_blank(sh, rows[period], 1, 31)
+
+    # 4b) 杀号（2）
+    sn = pick("快乐8游戏杀号（2）")
+    if sn:
+        sh = wb.sheet_by_name(sn)
+        rows = _last_period_rows(sh)
+        if period in rows:
+            out["kill_groups2"] = _groups_with_blank(sh, rows[period], 1, 31)
 
     # 5) 复盘围大底命中数
     sh_name = pick("快乐8找规律复盘围大底")
@@ -255,7 +276,7 @@ def main() -> int:
             if not path.exists():
                 continue
             one = parse_file(path, p)
-            for k in ("dan_codes_20", "replay_20", "dan_groups", "kill_groups", "replay_hit_count"):
+            for k in ("dan_codes_20", "replay_20", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count"):
                 if k not in info and one.get(k):
                     info[k] = one[k]
             if one.get("replay_sheet"):
@@ -266,7 +287,7 @@ def main() -> int:
         fn = info.get("file", "")
         info.setdefault("file_sources", {})
         draw = hist.get(p, set())
-        summary = {k: info.get(k) for k in ("dan_codes_20", "replay_20", "dan_groups", "kill_groups", "replay_hit_count")}
+        summary = {k: info.get(k) for k in ("dan_codes_20", "replay_20", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count")}
         if draw:
             summary["draw"] = sorted(draw)
             if info.get("dan_codes_20"):
