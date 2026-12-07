@@ -1,0 +1,252 @@
+"""从「找胆图」源文件解析点位图之外的号码集合。
+
+已确认的额外号码来源（2026325(1).xls / 2026326(1).xls / 2026327(1).xls）：
+  1. 快乐8游戏找胆图（初级版）      每期 20 码（期数矩阵行）
+  2. 快乐八找胆图{NNN}期复盘找规律  每期 20 码（期数矩阵行，含当期开奖对照列）
+  3. 思静分享胆组系列               每期若干胆组（3 码一组，空列分隔）
+  4. 快乐8游戏杀号（1）             每期若干组 2 码（按胆组统计，空列分隔）
+  5. 快乐7找规律复盘围大底          每期命中数（期数,值）
+
+用法：
+  python data/scripts/ops/parse_other_numbers.py                # 解析 325/326/327
+  python data/scripts/ops/parse_other_numbers.py --period 2026327
+  python data/scripts/ops/parse_other_numbers.py --out data/storage/points/other_numbers.json
+
+输出 JSON：{period: {dan_codes_20, replay_20, dan_groups, kill_groups, replay_hit_count}}
+若 data/storage/raw/kl8_history_final.txt 有该期开奖，附带命中统计。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+import xlrd
+
+ROOT = Path(__file__).resolve().parents[3]
+FILE_DIR = ROOT / "data" / "validation" / "file"
+HISTORY = ROOT / "data" / "storage" / "raw" / "kl8_history_final.txt"
+OUT_DEFAULT = ROOT / "data" / "storage" / "points" / "other_numbers.json"
+
+# 期号 -> 候选找胆图源文件（矩阵逐日滚动，新文件含最近若干期）
+CANDIDATES = {
+    "2026325": ["2026327(1).xls", "2026326(1).xls", "2026325(1).xls"],
+    "2026326": ["2026327(1).xls", "2026326(1).xls"],
+    "2026327": ["2026327(1).xls"],
+}
+
+
+def _txt(v) -> str:
+    if v is None or v == "":
+        return ""
+    if isinstance(v, float):
+        return str(int(v)) if v == int(v) else str(v).strip()
+    return str(v).strip()
+
+
+def _num(v) -> int | None:
+    s = _txt(v)
+    if not s:
+        return None
+    try:
+        n = int(float(s))
+    except ValueError:
+        return None
+    return n if 1 <= n <= 80 else None
+
+
+def _num2(v) -> str:
+    n = _num(v)
+    return f"{n:02d}" if n else ""
+
+
+def _period_key(v) -> str:
+    s = _txt(v)
+    s = re.sub(r"\.0$", "", s)
+    if re.fullmatch(r"2026\d{3}", s):
+        return s
+    if re.fullmatch(r"\d{1,3}", s):          # 杀号表里是 001..327
+        return "2026" + s.zfill(3)
+    if re.fullmatch(r"26\d{3}", s):          # 5 位旧写法 26327
+        return "2026" + s[-3:]
+    return ""
+
+
+def _last_period_rows(sh: xlrd.sheet.Sheet) -> dict[str, int]:
+    """返回 期号 -> 行号（0 基），仅取 col A 像期号的行。"""
+    out: dict[str, int] = {}
+    for r in range(sh.nrows):
+        p = _period_key(sh.cell_value(r, 0))
+        if p:
+            out[p] = r
+    return out
+
+
+def _row_nums(sh, r, cols) -> list[str]:
+    out = []
+    for c in cols:
+        n = _num(sh.cell_value(r, c))
+        if n:
+            out.append(f"{n:02d}")
+    return out
+
+
+def _groups_with_blank(sh, r, start=1, end=None) -> list[list[str]]:
+    """按空列切组：连续非空号码为 1 组。"""
+    end = sh.ncols if end is None else end
+    groups, cur = [], []
+    for c in range(start, end):
+        n = _num(sh.cell_value(r, c))
+        if n:
+            cur.append(f"{n:02d}")
+        elif cur:
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    return groups
+
+
+def parse_file(path: Path, period: str) -> dict:
+    wb = xlrd.open_workbook(str(path), on_demand=True)
+    names = wb.sheet_names()
+    out: dict = {"file": path.name, "sheets": names}
+
+    def pick(*cands):
+        for c in cands:
+            if c in names:
+                return c
+        return None
+
+    # 1) 初级版 20 码
+    sh_name = pick("快乐8游戏找胆图（初级版）")
+    if sh_name:
+        sh = wb.sheet_by_name(sh_name)
+        rows = _last_period_rows(sh)
+        if period in rows:
+            out["dan_codes_20"] = _row_nums(sh, rows[period], range(1, 21))
+
+    # 2) 复盘找规律 20 码（最近一期 sheet）
+    replay_candidates = [n for n in names if re.search(r"复盘找规律$", n)]
+    for n in sorted(replay_candidates, key=lambda x: int(re.search(r"(\d{3})期", x).group(1)) if re.search(r"(\d{3})期", x) else 0, reverse=True):
+        sh = wb.sheet_by_name(n)
+        rows = _last_period_rows(sh)
+        if period in rows:
+            cols = range(1, 21)
+            out["replay_20"] = _row_nums(sh, rows[period], cols)
+            out["replay_sheet"] = n
+            break
+
+    # 3) 思静胆组（3 码一组）
+    sh_name = pick("思静分享胆组系列")
+    if sh_name:
+        sh = wb.sheet_by_name(sh_name)
+        rows = _last_period_rows(sh)
+        if period in rows:
+            out["dan_groups"] = _groups_with_blank(sh, rows[period], 1, 37)
+
+    # 4) 杀号（1）（2 码一组）
+    sh_name = pick("快乐8游戏杀号（1）")
+    if sh_name:
+        sh = wb.sheet_by_name(sh_name)
+        rows = _last_period_rows(sh)
+        if period in rows:
+            out["kill_groups"] = _groups_with_blank(sh, rows[period], 1, 31)
+
+    # 5) 复盘围大底命中数
+    sh_name = pick("快乐8找规律复盘围大底")
+    if sh_name:
+        sh = wb.sheet_by_name(sh_name)
+        for r in range(sh.nrows):
+            if _txt(sh.cell_value(r, 0)).lstrip("0").endswith(period[-3:]) or _txt(sh.cell_value(r, 0)) == period[-3:]:
+                val = _txt(sh.cell_value(r, 1))
+                if val:
+                    out["replay_hit_count"] = val
+                    break
+    return out
+
+
+def load_history() -> dict[str, set[int]]:
+    data: dict[str, set[int]] = {}
+    if not HISTORY.exists():
+        return data
+    for line in HISTORY.read_text(encoding="utf-8").splitlines():
+        m = re.search(r"period:(\d{7}).*?numbers:([\d\-]+)", line)
+        if not m:
+            continue
+        nums = set()
+        for tok in m.group(2).split("-"):
+            try:
+                n = int(tok)
+            except ValueError:
+                continue
+            if 1 <= n <= 80:
+                nums.add(n)
+        if nums:
+            data[m.group(1)] = nums
+    return data
+
+
+def hits(nums: list[str], draw: set[int]) -> list[int]:
+    return sorted(n for n in map(int, nums) if n in draw)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--period", action="append", help="期号，默认 325/326/327")
+    ap.add_argument("--out", default=str(OUT_DEFAULT))
+    args = ap.parse_args()
+    periods = args.period or list(CANDIDATES)
+    hist = load_history()
+
+    result: dict = {"periods": {}, "draws_loaded": len(hist)}
+    for p in periods:
+        info: dict = {}
+        for fn in CANDIDATES.get(p, []):
+            path = FILE_DIR / fn
+            if not path.exists():
+                continue
+            one = parse_file(path, p)
+            for k in ("dan_codes_20", "replay_20", "dan_groups", "kill_groups", "replay_hit_count"):
+                if k not in info and one.get(k):
+                    info[k] = one[k]
+            if one.get("replay_sheet"):
+                info.setdefault("replay_sheet", one["replay_sheet"])
+        if not info:
+            print(f"[SKIP] {p}: 所有候选文件均无数据")
+            continue
+        fn = info.get("file", "")
+        info.setdefault("file_sources", {})
+        draw = hist.get(p, set())
+        summary = {k: info.get(k) for k in ("dan_codes_20", "replay_20", "dan_groups", "kill_groups", "replay_hit_count")}
+        if draw:
+            summary["draw"] = sorted(draw)
+            if info.get("dan_codes_20"):
+                summary["dan_codes_hits"] = hits(info["dan_codes_20"], draw)
+            if info.get("replay_20"):
+                summary["replay_hits"] = hits(info["replay_20"], draw)
+            if info.get("kill_groups"):
+                killed = [n for g in info["kill_groups"] for n in g]
+                summary["kill_appeared"] = sorted(int(n) for n in killed if int(n) in draw)
+        else:
+            summary["draw"] = None
+        result["periods"][p] = {**info, "summary": summary}
+        print(f"\n== {p} ({fn}) ==")
+        for k, v in summary.items():
+            if k == "draw" and v:
+                print(f"  {k}: {v}")
+            else:
+                print(f"  {k}: {v}")
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n写出 {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
