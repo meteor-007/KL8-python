@@ -1,0 +1,178 @@
+# -*- coding: utf-8 -*-
+"""生成"今日全系统研报"：把全维度选号研报 + 各模块今日结论汇总成一份主报告。
+
+用法：
+    python scripts/ops/build_daily_master_report.py [--period 2026327]
+
+输出：
+    storage/reports/daily_master_report_<period>.md
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import sys
+
+DATA_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def p(*parts: str) -> str:
+    return os.path.join(DATA_DIR, *parts)
+
+
+def read_text(path: str, n: int | None = None) -> str:
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().splitlines()
+    if n is not None:
+        lines = lines[:n]
+    return "\n".join(lines).strip()
+
+
+def latest_period() -> str | None:
+    hist = p("storage", "raw", "kl8_history_final.txt")
+    if os.path.exists(hist):
+        with open(hist, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                for tok in line.split(","):
+                    if tok.startswith("period:"):
+                        return tok.split(":", 1)[1].strip()
+    return None
+
+
+def digest_json(path: str, max_chars: int = 700) -> str:
+    if not os.path.exists(path):
+        return ""
+    try:
+        obj = json.load(open(path, encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        return f"(JSON 解析失败: {exc})"
+    text = json.dumps(obj, ensure_ascii=False, indent=1)
+    return text[:max_chars] + ("\n…（截断，见原文件）" if len(text) > max_chars else "")
+
+
+def build(period: str) -> str:
+    latest = latest_period() or "—"
+    forecast = p("storage", "reports", f"forecast_report_{period}.md")
+    out: list[str] = []
+    A = out.append
+
+    A(f"# 快乐8 · 第 {period} 期全系统研报（全流程产物汇总）")
+    A("")
+    A(f"- 生成时间：{dt.datetime.now().strftime('%Y-%m-%d %H:%M')}（北京时间）")
+    A(f"- 目标期：**{period}** ｜ 最新已开：{latest}")
+    A("- 口径：所有信号只用该期开奖前已知数据（point-in-time），不含事后信息")
+    A("- 说明：本文件由 `scripts/ops/build_daily_master_report.py` 汇总各模块当日产物；"
+      "第二部分为全维度选号实验室研报全文，第三部分为各子系统结论摘要（原文可点路径查看）。")
+    A("")
+
+    A("## 〇、全系统产物索引")
+    A("")
+    A("| 子系统 | 产物文件 |")
+    A("|---|---|")
+    idx = [
+        ("全维度选号实验室", f"storage/reports/forecast_report_{period}.md"),
+        ("统一决策主脑", f"storage/outputs/unified_brain/unified_decision_report_{period}.md"),
+        ("三维交集共识", f"storage/outputs/reports/consensus_straddle_report_{period}.md"),
+        ("一胆拖三盾", f"storage/outputs/reports/spear_shield_report_{period}.md"),
+        ("深层关联", f"storage/outputs/deep_association/深层关联分析_{period}.md"),
+        ("16 窗频次", f"storage/outputs/reports/sixteen_analysis_report_{period}.md"),
+        ("点位+遗漏", f"storage/outputs/reports/point_omission_report_{period}.md"),
+        ("顺口溜", f"storage/outputs/jingle/顺口溜预测_{period}.txt"),
+        ("定金选2", f"storage/outputs/gold_pick2/定金选2预测_{period}.txt"),
+        ("30 球", f"storage/outputs/thirty_ball/thirty_ball_{period}.json"),
+        ("点路压缩", f"storage/outputs/point_road_compressor/point_road_compressed_{period}.json"),
+        ("跟单排序", f"storage/outputs/follow_rank/follow_rank_{period}.json"),
+        ("汇总复盘", f"storage/outputs/aggregation/汇总复盘_{period}.txt"),
+    ]
+    for name, rel in idx:
+        mark = "✅" if os.path.exists(p(rel)) else "—"
+        A(f"| {name} | {mark} `{rel}` |")
+    A("")
+
+    A("---")
+    A("")
+    A(f"## 一、全维度选号实验室（研报全文）")
+    A("")
+    body = read_text(forecast)
+    A(body if body else "*(研报未生成)*")
+    A("")
+
+    A("---")
+    A("")
+    A("## 二、各子系统今日结论（摘要）")
+    A("")
+
+    modules = [
+        ("统一决策主脑（金胆/选2/3码）",
+         f"storage/outputs/unified_brain/unified_decision_report_{period}.md", 24),
+        ("三维交集共识（至尊金胆/5码/选2）",
+         f"storage/outputs/reports/consensus_straddle_report_{period}.md", 26),
+        ("一胆拖三盾（攻矛×守盾组合拳）",
+         f"storage/outputs/reports/spear_shield_report_{period}.md", 26),
+        ("深层关联（最优3码/共识金胆）",
+         f"storage/outputs/deep_association/深层关联分析_{period}.md", 20),
+        ("16 窗频次跃迁（五大梯队）",
+         f"storage/outputs/reports/sixteen_analysis_report_{period}.md", 46),
+        ("点位+遗漏（降级状态，仅供参考）",
+         f"storage/outputs/reports/point_omission_report_{period}.md", 40),
+        ("顺口溜预测", f"storage/outputs/jingle/顺口溜预测_{period}.txt", 20),
+        ("定金选2", f"storage/outputs/gold_pick2/定金选2预测_{period}.txt", 20),
+        ("汇总复盘（上期命中复盘）",
+         f"storage/outputs/aggregation/汇总复盘_{period}.txt", 30),
+    ]
+    for title, rel, nl in modules:
+        A(f"### {title}")
+        A("")
+        text = read_text(p(rel), nl)
+        A(text if text else "*(该模块本期无产物)*")
+        A("")
+
+    A("### 30 球 / 点路压缩 / 跟单排序（JSON 摘要）")
+    A("")
+    for title, rel in [
+        ("30 球", f"storage/outputs/thirty_ball/thirty_ball_{period}.json"),
+        ("点路压缩", f"storage/outputs/point_road_compressor/point_road_compressed_{period}.json"),
+        ("跟单排序", f"storage/outputs/follow_rank/follow_rank_{period}.json"),
+    ]:
+        A(f"#### {title}")
+        A("")
+        A("```json")
+        A(digest_json(p(rel)))
+        A("```")
+        A("")
+
+    A("---")
+    A("")
+    A("## 三、使用与风险声明")
+    A("")
+    A("- 上述各模块均为**缩码/排序/解释**工具，回测显示其命中率与随机基线无显著差异（详见实验室研报第七节）。")
+    A("- 任何组合都不构成收益承诺；请按自身纪律控制仓位。")
+    A("")
+
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--period", default=None)
+    args = ap.parse_args()
+    period = args.period or latest_period()
+    if not period:
+        print("[ERR] 无法确定目标期", file=sys.stderr)
+        return 2
+    period = str(period)
+    text = build(period)
+    out = p("storage", "reports", f"daily_master_report_{period}.md")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print(f"[OK] 全系统研报已生成: {out} ({len(text)} 字)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

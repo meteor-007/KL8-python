@@ -981,6 +981,12 @@ def task4b_forecast_report():
             ok(f'研报已生成: {f}')
         else:
             ok('研报已生成（storage/reports）')
+    # 汇总全系统各模块产物 → 今日全系统研报
+    mkr = _run_quiet('scripts/ops/build_daily_master_report.py', '--period', target, label='master_report')
+    if mkr:
+        mf = os.path.join(data_path('reports'), f'daily_master_report_{target}.md')
+        if os.path.exists(mf):
+            ok(f'全系统研报已生成: {mf}')
     return target
 
 
