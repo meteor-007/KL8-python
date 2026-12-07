@@ -58,12 +58,18 @@ def latest_draw() -> dict:
     return {}
 
 
+def _c2(x):
+    """号码统一两位显示：2→02，'2'→'02'，'02'保持。"""
+    s = str(x).strip()
+    return s.zfill(2) if s.isdigit() else s
+
+
 def j(v):
     if v is None:
         return "—"
     if isinstance(v, (list, tuple)):
-        return " ".join(str(x) for x in v) if v else "—"
-    return str(v)
+        return " ".join(_c2(x) for x in v) if v else "—"
+    return _c2(v) if str(v).strip().isdigit() else str(v)
 
 
 def fmt_groups(gs) -> str:
@@ -187,8 +193,9 @@ def main():
     A(f"- 最新开奖：{j([f'{n:02d}' for n in draw])}")
     A(f"- 下期重码候选（= 本期 20 码）：{j([f'{n:02d}' for n in draw])}")
     A("- 边码/马步/连码候选见组合打分全表「命中维度」列；隔一重/隔一边同理。")
-    A(f"- 三高：重 {j(tri.get('repeat_high'))} ｜ 左 {j(tri.get('edge_high_left'))}"
-      f" ｜ 右 {j(tri.get('edge_high_right'))} ｜ 冷 {j(tri.get('cold_high'))}")
+    _tri_sort = lambda xs: sorted((xs or []), key=lambda x: int(str(x)))
+    A(f"- 三高：重 {j(_tri_sort(tri.get('repeat_high')))} ｜ 左 {j(_tri_sort(tri.get('edge_high_left')))}"
+      f" ｜ 右 {j(_tri_sort(tri.get('edge_high_right')))} ｜ 冷 {j(_tri_sort(tri.get('cold_high')))}")
     A("")
 
     # 胆码杀号
