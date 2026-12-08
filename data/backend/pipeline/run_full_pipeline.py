@@ -263,7 +263,81 @@ def task115_points_import():
             info('未找到 backfill_ledgers_from_sources.py，跳过抽取件兜底')
     except Exception as e:
         warn(f'抽取件兜底补录异常（不影响台账现状）: {e}')
+
+    # 1.15-C 源文件 → 抽取件台账 points_from_sources.csv。
+    # 该台账是 quality_numbers.py（重码/边码/马步/连码 维度分档）与 fusion_picker.py
+    # （pts / tri_rep / tri_edge / tri_cold 权重）的唯一输入。缺这一行时不会报错，
+    # 只会静默降级：维度里"点位/连码"标签消失、三高全空、融合主推算歪。
+    try:
+        _sync_points_sources()
+    except Exception as e:
+        warn(f'抽取件台账同步异常（维度分档与融合会降级）: {e}')
+
+    # 1.15-D 胆图 → other_numbers_history.json（20 码胆/胆组/杀号/胆尾），
+    # 这是 fusion "20码/胆组/胆尾/杀号" 四项权重的来源，同样缺失即静默降级。
+    try:
+        from backend.utils.paths import get_project_root as _root
+        _oth = os.path.join(_root(), 'scripts', 'ops', 'extract_other_numbers_history.py')
+        if os.path.exists(_oth):
+            step('1.15-D', '胆图指标入库 (20码胆/胆组/杀号/胆尾)')
+            run_py(_oth, '--limit', '3')
+        else:
+            info('未找到 extract_other_numbers_history.py，跳过胆图入库')
+    except Exception as e:
+        warn(f'胆图指标入库异常（胆组/杀号/胆尾会缺）: {e}')
     return rc
+
+
+def _sync_points_sources(lookback: int = 3) -> None:
+    """把最近几期点位图源文件里的点位+三高补进 points_from_sources.csv（幂等）。"""
+    import csv as _csv
+    import glob as _glob
+    import re as _re
+    import sys as _sys
+    from backend.utils.paths import get_project_root
+
+    ops_dir = os.path.join(get_project_root(), 'scripts', 'ops')
+    if ops_dir not in _sys.path:
+        _sys.path.insert(0, ops_dir)
+    import extract_points_from_xls as _ep
+
+    rows = []
+    if os.path.exists(_ep.OUT_CSV):
+        with open(_ep.OUT_CSV, encoding='utf-8-sig', newline='') as fh:
+            rows = list(_csv.DictReader(fh))
+    have = {r.get('period') for r in rows}
+
+    periods = set()
+    for name in os.listdir(_ep.SRC_DIR):
+        m = _re.search(r'(20\d{5})', name)
+        if m and '-点位图' in name:
+            periods.add(m.group(1))
+
+    added = []
+    for p in sorted(periods)[-lookback:]:
+        if p in have:
+            continue
+        cands = sorted(_glob.glob(os.path.join(_ep.SRC_DIR, f'{p}-点位图.xls*')))
+        if not cands:
+            continue
+        try:
+            row = _ep.extract(cands[0])
+        except Exception as e:
+            warn(f'  点位图抽取失败 {os.path.basename(cands[0])}: {e}')
+            continue
+        if not row.get('points'):
+            continue
+        rows.append({k: row.get(k, '') for k in _ep.FIELDS})
+        added.append(p)
+
+    if not added:
+        return
+    os.makedirs(os.path.dirname(_ep.OUT_CSV), exist_ok=True)
+    with open(_ep.OUT_CSV, 'w', encoding='utf-8-sig', newline='') as fh:
+        w = _csv.DictWriter(fh, fieldnames=_ep.FIELDS, extrasaction='ignore')
+        w.writeheader()
+        w.writerows(rows)
+    step('1.15-C', f'抽取件台账新增 {len(added)} 期: {", ".join(added)}')
 
 
 # ══════════════════════════════════════════════════════════

@@ -148,6 +148,23 @@ def build(period: str) -> str:
 
     A("---")
     A("")
+    # 多维明细：点位/重码/边码/马步/连码/隔期/三高/胆组/杀号/胆尾/融合主推/分档。
+    # 之前这层只在对话里手工给，研报里缺 → 用户看不到维度依据。统一由
+    # scripts/ops/multidim_report.py 生成，缺源数据时分项降级为「—」，不中断研报。
+    try:
+        try:
+            import multidim_report as _md
+        except ImportError:
+            from scripts.ops import multidim_report as _md
+        for _ln in _md.build(period):
+            A(_ln)
+        A("")
+    except Exception as e:
+        A(f"> ⚠️ 多维明细渲染失败（不影响其它章节）：{e}")
+        A("")
+
+    A("---")
+    A("")
     A("## 三、使用与风险声明")
     A("")
     A("- 上述各模块均为**缩码/排序/解释**工具，回测显示其命中率与随机基线无显著差异（详见实验室研报第七节）。")
