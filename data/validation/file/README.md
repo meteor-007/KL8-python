@@ -28,6 +28,16 @@ python data/scripts/import_daily_excel.py
 
 导入器按文件名中的期号取最新（其次按修改时间），逐个探测前 5 个候选是否含「快乐8点位图」Sheet；没有点位文件时平稳降级，不阻断流水线。
 
+## 自动规范命名（2026-12-08 起）
+
+浏览器重复下载会留下 `2026328(1).xls`、`2026328(5).xls` 这类带括号副本名。现在主流水线
+`run_full_pipeline.py` 的任务 1.15-A 会在导入前对**最近 3 个期号**幂等执行一次
+`organize_daily_excels.py`，把副本名改回 `{期号}-{类型}.xls`。手工补跑：
+
+```bash
+python data/scripts/organize_daily_excels.py --period 2026328 --apply
+```
+
 ## 每日归档（三份 Excel）
 
 ```bash

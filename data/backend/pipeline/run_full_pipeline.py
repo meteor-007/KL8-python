@@ -215,6 +215,26 @@ def task115_points_import():
       1/3 = 解析失败 / 期号超前，需人工处理
     """
     banner('任务1.15：💎 点位与三高 Excel 导入 (daily_points / tri_high_points)', 'cyan')
+
+    # 1.15-A 先规范命名：浏览器下载的 2026328(1).xls / 2026328(5).xls 这类带括号副本名，
+    # 导入器虽然能靠 Sheet 探测兜底，但保留原名会让"文件名期号"口径与台账对不上。
+    # 这里对最近 3 个期号幂等执行一次 organize（已是规范名的不会重复动作）。
+    try:
+        from scripts.organize_daily_excels import plan_period as _organize_period, BASE_DIR as _organize_base
+        import re as _re
+        _base = str(_organize_base)
+        if os.path.isdir(_base):
+            _periods = set()
+            for _n in os.listdir(_base):
+                _m = _re.search(r'(20\d{5})', _n)
+                if _m:
+                    _periods.add(_m.group(1))
+            for _p in sorted(_periods)[-3:]:
+                step('1.15-A', f'源文件规范命名 {_p}')
+                _organize_period(_p, True)
+    except Exception as e:
+        warn(f'源文件规范命名异常（不影响导入，导入器会按 Sheet 探测兜底）: {e}')
+
     try:
         from scripts.import_daily_excel import run_excel_import
         rc = run_excel_import()
