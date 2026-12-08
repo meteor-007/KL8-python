@@ -1067,6 +1067,12 @@ def task4b_forecast_report():
     if not target:
         warn('无法确定目标期，跳过研报生成')
         return None
+    # 4-B.0 多维明细（点位/重码/边码/马步/连码/隔期/三高/胆组/杀号/融合/分档）
+    # 一次算清落盘：multidim_<period>.json（接口/复盘）+ 独立 md（交付）；
+    # 研报里的「十一、多维明细」直接复用同一口径，不再各处各算。
+    step('4-B.0', f'多维明细产物（①~⑬）→ multidim_{target}.json')
+    _run_quiet('scripts/ops/multidim_report.py', '--period', target,
+               '--out', f'storage/reports/多维明细_{target}.md', label='multidim_report')
     okr = _run_quiet('scripts/ops/generate_daily_report.py', '--period', target, label='forecast_report')
     if okr:
         p = data_path('reports')
@@ -1081,6 +1087,37 @@ def task4b_forecast_report():
         mf = os.path.join(data_path('reports'), f'daily_master_report_{target}.md')
         if os.path.exists(mf):
             ok(f'全系统研报已生成: {mf}')
+
+    # 4-B 收口校验：两份研报都必须含「十一、多维明细」，缺了显式告警（不静默降级）。
+    for _fn, _title in ((f'forecast_report_{target}.md', '预测研报'),
+                         (f'daily_master_report_{target}.md', '全系统研报')):
+        _fp = os.path.join(data_path('reports'), _fn)
+        if not os.path.exists(_fp):
+            warn(f'{_title} 未生成: {_fn}')
+            continue
+        with open(_fp, encoding='utf-8') as _fh:
+            _txt = _fh.read()
+        if '十一、多维明细' in _txt:
+            ok(f'{_title} 含多维明细（①~⑬）')
+        else:
+            warn(f'{_title} 缺「十一、多维明细」—— 检查 multidim_report.py 与 quality 产物')
+
+    # 4-B.1 多维明细 JSON 自检：5 项源数据（点位/三高/胆码/融合/分档）齐不齐一眼可见；
+    # 胆尾源表本就无该列，不计入缺项（会出现在 degraded 里供参考）。
+    _mj = os.path.join(PROJ, 'storage', 'points', f'multidim_{target}.json')
+    if not os.path.exists(_mj):
+        warn(f'多维明细 JSON 未落盘: {_mj}')
+    else:
+        try:
+            with open(_mj, encoding='utf-8') as _fh:
+                _mp = json.load(_fh)
+            _bad = [k for k, v in (_mp.get('source_ok') or {}).items() if not v]
+            if _bad:
+                warn(f'多维明细源数据缺项: {", ".join(_bad)}（降级原因: {"; ".join(_mp.get("degraded") or [])}）')
+            else:
+                ok('多维明细 5 项源数据齐全（点位/三高/胆码/融合/分档）')
+        except Exception as e:
+            warn(f'多维明细 JSON 读取失败: {e}')
     return target
 
 

@@ -306,6 +306,23 @@ def main():
         A("（台账未生成）")
     A("")
 
+    # 十一、多维明细（点位/重码/边码/马步/连码/隔期/三高/胆组/杀号/胆尾/融合/分档）
+    # 与全系统研报、multidim_<period>.json 共用 scripts/ops/multidim_report.py 一套口径；
+    # 缺源数据时逐项降级为「—」，绝不影响其它章节。
+    A("---")
+    A("")
+    try:
+        import sys as _sys
+        _here = str(Path(__file__).resolve().parent)
+        if _here not in _sys.path:
+            _sys.path.insert(0, _here)
+        import multidim_report as _md
+        for _ln in _md.build(period):
+            A(_ln)
+        A("")
+    except Exception as e:
+        A(f"> ⚠️ 多维明细渲染失败（不影响其它章节）：{e}")
+        A("")
     text = "\n".join(L)
     REPORTS.mkdir(parents=True, exist_ok=True)
     out = Path(args.out) if args.out else REPORTS / f"forecast_report_{period}.md"
