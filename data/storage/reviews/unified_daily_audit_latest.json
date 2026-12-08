@@ -1,48 +1,49 @@
 {
   "schema_version": 1,
-  "target_period": 2026327,
-  "based_on_period": 2026326,
-  "snapshot_at": "2026-12-07 17:34:46",
+  "target_period": 2026328,
+  "based_on_period": 2026327,
+  "snapshot_at": "2026-12-07 22:05:52",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
-    24,
-    1,
-    4
+    8,
+    45,
+    10
   ],
   "a_top5": [
-    24,
-    1,
-    4
+    8,
+    45,
+    10
   ],
   "a_top12": [
-    24,
-    1,
-    4
+    8,
+    45,
+    10
   ],
   "a_rebound": {
-    "gold": 60,
+    "gold": 69,
     "silver": 63,
-    "bronze": 37
+    "bronze": 60
   },
   "a_homology4": [
-    16,
-    58,
-    62,
-    66
+    6,
+    28,
+    36,
+    42,
+    51
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
-    37,
     17,
+    37,
     41
   ],
   "b_twin_pair": [
     71,
     73
   ],
-  "b_road_ratio": "4:11:5",
+  "b_road_ratio": "6:5:9",
   "tri_high_gold": 24,
   "tri_high_pair": [
     24,
@@ -61,11 +62,11 @@
     54,
     59
   ],
-  "pick2_golden": 63,
-  "pick2_hot": 24,
+  "pick2_golden": 69,
+  "pick2_hot": 27,
   "pick2_pair": [
-    24,
-    63
+    27,
+    69
   ],
   "suppression_top1": 50,
   "suppression_top3": [
@@ -76,23 +77,29 @@
   "kill_high": [],
   "kill_avg_high_rate": null,
   "kill_high_n": null,
-  "bridge_shortlist": [],
+  "bridge_shortlist": [
+    51
+  ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [],
-    "homology4_x_pick4": []
+    "homology4_x_pick4": [
+      51
+    ]
   },
   "strategy_flags": {
     "tail0_extinct": false,
     "freq3_extreme": false,
-    "homology_ge5": false,
-    "homology_evidence_active": false,
+    "homology_ge5": true,
+    "homology_evidence_active": true,
     "road_extreme": true,
     "tactical_boost_allowed": true,
-    "stance": "normal",
-    "heavy_triggers": [],
-    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
-    "homology_count": 4
+    "stance": "heavy",
+    "heavy_triggers": [
+      "homology_ge5"
+    ],
+    "note": "加重仓触发: homology_ge5",
+    "homology_count": 5
   },
   "hits": {},
   "meta": {

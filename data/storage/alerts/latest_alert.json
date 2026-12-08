@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-07T16:54:57.825144",
-  "key": "nightly_failed",
-  "level": "critical",
-  "title": "夜间流水线异常",
-  "content": "夜间自动流水线健康检查未通过：\n\n- ❌ 已 66.8 小时没有成功的夜间运行（阈值 26h），疑似静默停摆\n\n**当前状态**\n- last_status: `SUCCESS`\n- last_run_date: `2026-12-04`\n- last_finished_at: `2026-12-04 22:09:41`\n- 距上次成功: `66.75` 小时\n- 最后消息: ✅ 夜间流水线执行圆满成功 (耗时: 575.1s)！\n\n**排查建议**\n1. `Get-ScheduledTaskInfo -TaskName K8Quant_Nightly_2200` 看 LastTaskResult\n2. 确认任务 Arguments 指向 `backend/pipeline/run_nightly_daily.py`\n3. 手动跑一次：`python backend/pipeline/run_nightly_daily.py`"
+  "at": "2026-12-07T22:05:53.062322",
+  "key": "nightly_recovered",
+  "level": "info",
+  "title": "夜间流水线已恢复",
+  "content": "夜间自动流水线恢复正常。\n- 最近状态：`SUCCESS`\n- 最近成功：`2026-12-07 22:05:53`\n- 已恢复至阈值内（0.0h ≤ 26h）"
 }
