@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -97,7 +98,7 @@ def test_point_omission_brief_is_compact():
     lines = rc.point_omission_brief(period, heading=None)
     body = "\n".join(lines)
     assert "五码核心" in body and "两码备防" in body
-    assert "Top5" in body
+    assert re.search(r"Top5（综合分降序）：\d{2}\([\d.]+\) \d{2}\(", body), f"Top5 行缺失或格式不对：{body[:200]}"
     assert len(lines) <= 12, f"brief 过长（{len(lines)} 行），失去了摘要意义"
     # 摘要不应再重复完整表格的表头行
     assert "| 号 | 场域 | 关注理由 |" not in body

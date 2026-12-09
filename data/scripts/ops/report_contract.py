@@ -194,7 +194,7 @@ def point_omission_brief(
     condensed: list[str] = []
     for line in text.splitlines():
         s = line.strip()
-        m = re.match(r"^#####\s+(\d{1,2})\s*·\s*综合分\s*([\d.]+)", s)
+        m = re.match(r"^#{2,6}\s+(\d{1,2})\s*·\s*综合分\s*([\d.]+)", s)
         if m and len(top5) < 5:
             top5.append(f"{int(m.group(1)):02d}({m.group(2)})")
             continue
