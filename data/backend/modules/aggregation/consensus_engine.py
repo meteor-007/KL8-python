@@ -161,15 +161,34 @@ class ConsensusEngine:
             except Exception: pass
 
         # 3. 点位期数追踪与高压反弹 (30期榜口径约1.2x，未证显著)
+        # 3a. 结构化产物优先：point_suppression/suppression_latest.json（2026-12-09 修复：
+        #     旧兜底只认 "*点位每日分析*T*" 文件名，现产物叫 "未开点位反弹分析_*"，永远匹配不上，
+        #     导致点位模块 0 票且不报错）
+        pj = os.path.join(get_outputs_dir(), "point_suppression", "suppression_latest.json")
+        if os.path.exists(pj):
+            try:
+                with open(pj, "r", encoding="utf-8", errors="ignore") as fh:
+                    pdoc = json.load(fh)
+                if int(pdoc.get("target_period") or 0) == int(target):
+                    pset = set()
+                    for c in (pdoc.get("top3_candidates") or []):
+                        n = c.get("num") if isinstance(c, dict) else c
+                        if isinstance(n, int) and 1 <= n <= 80:
+                            pset.add(n)
+                    if pset:
+                        picks["点位反弹"] = pset
+            except Exception:
+                pass
         for f in glob.glob(os.path.join(get_outputs_dir(), f"*点位每日分析*T{target}*.md")) + \
                  glob.glob(os.path.join(get_outputs_dir(), "point_suppression", "未开点位反弹预测.txt")) + \
                  glob.glob(os.path.join(self.proj_root, "点位期数-追踪", "output", f"*点位每日分析*T{target}*.md")):
             try:
                 txt = open(f, encoding="utf-8", errors="ignore").read()
                 s = set()
-                m = re.search(r"(点位码池|高压反弹精选|首重反弹胆).*?:\s*([0-9\- ]+)", txt)
-                if m: s |= self._safe_nums(m.group(2))
-                if s: picks["点位反弹"] = s
+                m = re.search(r"(点位码池|高压反弹精选|首重反弹胆|核心反弹推荐).*?:?\s*([0-9\- ]+)", txt)
+                if m: s |= set(self._safe_nums(m.group(2)))
+                # 不覆盖结构化 JSON 结果（旧 txt 是无期号的固定快照，会压掉当期的 3 码）
+                if s and "点位反弹" not in picks: picks["点位反弹"] = s
             except Exception: pass
 
         # 7. 顺口溜
@@ -205,22 +224,38 @@ class ConsensusEngine:
             try:
                 txt = open(f, encoding="utf-8", errors="ignore").read()
                 s = set()
-                m = re.search(r"中热精选 5 码防线.*?`([0-9 ]+)`", txt)
-                if m: s |= self._safe_nums(m.group(1))
-                gm = re.search(r"中热首席金胆.*?`(\d{2})`", txt)
+                m = re.search(r"(?:中热精选 5 码防线|中热主推 ?5 ?码).*?`([0-9 ]+)`", txt)
+                if m: s |= set(self._safe_nums(m.group(1)))
+                gm = re.search(r"(?:中热首席金胆|回补金胆).*?`(\d{2})`", txt)
                 if gm: s.add(int(gm.group(1)))
                 if s: picks["16期中热"] = s
             except Exception: pass
 
         # 10. 数据源1×2深层关联
+        # 10a. 结构化 JSON 优先（txt 的 "精选爆发 Top 5" 已改名为 "精选爆发最优3码"，
+        #      2026-12-09 前因 set |= list 抛 TypeError 被 except 吞掉，该模块长期 0 票）
+        dj = os.path.join(get_outputs_dir(), "deep_association", f"深层关联预测_{target}.json")
+        if os.path.exists(dj):
+            try:
+                with open(dj, "r", encoding="utf-8", errors="ignore") as fh:
+                    ddoc = json.load(fh)
+                dset = set()
+                for key in ("consensus_numbers", "top_hot_numbers"):
+                    for n in (ddoc.get(key) or []):
+                        if isinstance(n, int) and 1 <= n <= 80:
+                            dset.add(n)
+                if dset:
+                    picks["深层关联"] = dset
+            except Exception:
+                pass
         for f in glob.glob(os.path.join(get_outputs_dir(), "deep_association", f"深层关联预测_{target}.txt")):
             try:
                 txt = open(f, encoding="utf-8", errors="ignore").read()
                 s = set()
-                m = re.search(r"\[精选爆发 Top 5\]:\s*([0-9, ]+)", txt)
-                if m: s |= self._safe_nums(m.group(1))
+                m = re.search(r"\[(?:精选爆发 Top 5|精选爆发最优3码)\+]:\s*([0-9, ]+)", txt)
+                if m: s |= set(self._safe_nums(m.group(1)))
                 cm = re.search(r"\[跨规则共识金胆\]:\s*([0-9, ]+)", txt)
-                if cm and "无" not in cm.group(1): s |= self._safe_nums(cm.group(1))
+                if cm and "无" not in cm.group(1): s |= set(self._safe_nums(cm.group(1)))
                 if s: picks["深层关联"] = s
             except Exception: pass
 

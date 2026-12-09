@@ -25,8 +25,13 @@
     "source_path": "C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\storage\\reports\\sixteen_analysis_report_2026329.md",
     "asset": "C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\storage\\reports\\sixteen_analysis_report_2026329.md"
   },
-  "subsystems_count": 1,
+  "subsystems_count": 3,
   "subsystems_detail": {
+    "点位反弹": [
+      22,
+      48,
+      71
+    ],
     "顺口溜": [
       9,
       16,
@@ -39,10 +44,26 @@
       61,
       62,
       68
+    ],
+    "16期中热": [
+      3,
+      10,
+      11,
+      58,
+      69,
+      76
     ]
   },
   "pick2_gallery": {},
-  "excluded_by_gate": [],
+  "excluded_by_gate": [
+    {
+      "module": "深层关联",
+      "id": "datasource_1x2_hot",
+      "status": "retired",
+      "weight": 0.0,
+      "reason": "B2: 30期实测 Lift=0.96x 负贡献; docstring 宣称的 43%/1.72x 系编造, 全历史实测 23.85%/0.954 无一显著; 杀号侧另册保留"
+    }
+  ],
   "meta_gold": {
     "mode": "gallery",
     "supreme_gold": 10,
@@ -152,12 +173,37 @@
   ],
   "votes_rank": [
     {
+      "num": 48,
+      "heads": 2,
+      "weight": 0.0
+    },
+    {
+      "num": 3,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
       "num": 9,
       "heads": 1,
       "weight": 0.0
     },
     {
+      "num": 10,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 11,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
       "num": 16,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 22,
       "heads": 1,
       "weight": 0.0
     },
@@ -182,12 +228,12 @@
       "weight": 0.0
     },
     {
-      "num": 48,
+      "num": 53,
       "heads": 1,
       "weight": 0.0
     },
     {
-      "num": 53,
+      "num": 58,
       "heads": 1,
       "weight": 0.0
     },
@@ -203,6 +249,21 @@
     },
     {
       "num": 68,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 69,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 71,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 76,
       "heads": 1,
       "weight": 0.0
     }
@@ -333,6 +394,6 @@
     "eval_standard": "Walk-Forward ≥30期, Lift CI下界>1.0 且 BH-FDR q<0.05 方为有效信号; <100期挂'样本不足'水印"
   },
   "gate_note": "独立宪法: 主推荐=sixteen 最优3码；module_gate 只过滤 retired 与展示审计 Lift；禁止票权加权出号",
-  "generated_at": "2026-12-09 16:29:58",
+  "generated_at": "2026-12-09 16:43:50",
   "report_file": "汇总复盘_2026329.txt"
 }
