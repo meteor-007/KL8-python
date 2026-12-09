@@ -1123,6 +1123,22 @@ def task4b_forecast_report():
         else:
             warn(f'{_title} 缺「十一、多维明细」—— 检查 multidim_report.py 与 quality 产物')
 
+    # 4-B.2 研报格式契约（2026-12-09）：章节必须齐全、顺序固定、不重复嵌入。
+    # 用户反馈"每天输出的格式都不一样" —— 根因是章节各自硬编码、还能被按行截断，
+    # 这里把契约写成机器校验：缺节/顺序乱/重复都显式报出来，不再静默降级。
+    _okc = _run_quiet('scripts/ops/report_contract.py', '--period', target, label='report_contract')
+    _cjson = os.path.join(PROJ, 'storage', 'cache', f'report_contract_{target}.json')
+    if _okc:
+        ok(f'研报格式契约通过（{target}）：章节齐全/有序/5期遗留+点位遗漏已就位')
+    else:
+        warn(f'研报格式契约不通过（{target}）—— 见 storage/cache/report_contract_{target}.json')
+        try:
+            with open(_cjson, encoding='utf-8') as _fh:
+                for _it in (json.load(_fh).get('issues') or []):
+                    warn(f'  契约缺项: {_it}')
+        except Exception:
+            pass
+
     # 4-B.1 多维明细 JSON 自检：5 项源数据（点位/三高/胆码/融合/分档）齐不齐一眼可见；
     # 胆尾源表本就无该列，不计入缺项（会出现在 degraded 里供参考）。
     _mj = os.path.join(PROJ, 'storage', 'points', f'multidim_{target}.json')

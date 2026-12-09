@@ -128,6 +128,8 @@ def main():
     A(f"# 快乐8 · 第 {period} 期全维度选号研报")
     A("")
     A(f"- 生成时间：{now}（北京时间）")
+    A("- 格式契约：**v2**（2026-12-09 起固定 一~十三 节；校验 "
+      "`python scripts/ops/report_contract.py --period <期> --strict`）")
     A(f"- 目标期：**{period}** ｜ 最新已开：{last.get('period', '—')}（{last.get('date', '—')}）"
       f" ｜ 最新开奖：{' '.join(f'{n:02d}' for n in last.get('numbers', []))}")
     A("- 口径：全部信号只用该期开奖前已知数据（point-in-time），不含任何事后信息")
@@ -327,6 +329,43 @@ def main():
         A("")
     except Exception as e:
         A(f"> ⚠️ 多维明细渲染失败（不影响其它章节）：{e}")
+        A("")
+
+    # 十二、【点位+遗漏】终极推荐明细
+    # 2026-12-09：此前这两个字只在全系统研报里按"前 40 行"硬截断，只到基础统计表，
+    # 六、终极推荐清单（五码核心/两码备防/浓缩）被砍掉 → 用户反馈"预测详细数据又没了"。
+    # 现在与全系统研报共用 report_contract.point_omission_digest()，一份文案两处一致。
+    A("---")
+    A("")
+    try:
+        import sys as _sys2
+        _here2 = str(Path(__file__).resolve().parent)
+        if _here2 not in _sys2.path:
+            _sys2.path.insert(0, _here2)
+        import report_contract as _rc
+        for _ln in _rc.point_omission_digest(period):
+            A(_ln)
+    except Exception as e:
+        A(f"> ⚠️ 点位+遗漏摘要渲染失败（不影响其它章节）：{e}")
+        A("")
+
+    # 十三、5期点位周期遗留追踪（point_cycle5）
+    # 2026-12-09：这一块原先只进"全模块预测明细"第 17 节，两份研报里都没有 →
+    # 用户反馈"5期点位遗漏的预测详细数据又没了"。现在三处共用 point_cycle5_report。
+    A("---")
+    A("")
+    A("## 十三、5期点位周期遗留追踪（point_cycle5）")
+    A("")
+    try:
+        import sys as _sys3
+        _here3 = str(Path(__file__).resolve().parent)
+        if _here3 not in _sys3.path:
+            _sys3.path.insert(0, _here3)
+        import point_cycle5_report as _pc5
+        for _ln in _pc5.build(period):
+            A(_ln)
+    except Exception as e:
+        A(f"> ⚠️ 5期点位周期遗留渲染失败（不影响其它章节）：{e}")
         A("")
     text = "\n".join(L)
     REPORTS.mkdir(parents=True, exist_ok=True)

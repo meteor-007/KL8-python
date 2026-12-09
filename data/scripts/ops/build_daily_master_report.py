@@ -33,6 +33,28 @@ def read_text(path: str, n: int | None = None) -> str:
     return "\n".join(lines).strip()
 
 
+def _demote_md_headings(text: str, up: int = 1) -> str:
+    """把 markdown 标题整体降一级（## → ###），代码块内不动。
+
+    2026-12-09：预测研报整篇内嵌进本报告第一节时，它自带的「## 一、一屏摘要」
+    「## 二、数据与方法」…会和本报告的「## 二、各子系统今日结论」撞号 ——
+    同一份文件里出现两套 ## 编号，观感就是"格式乱"。内嵌时统一降级，主报告只保留
+    一条 ## 主脊（〇/一/二/三），研报各节降为 ###。
+    """
+    out: list[str] = []
+    in_code = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            out.append(line)
+            continue
+        if not in_code and line.startswith("#"):
+            out.append("#" * up + line)
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
 def latest_period() -> str | None:
     hist = p("storage", "raw", "kl8_history_final.txt")
     if os.path.exists(hist):
@@ -64,6 +86,8 @@ def build(period: str) -> str:
     A(f"# 快乐8 · 第 {period} 期全系统研报（全流程产物汇总）")
     A("")
     A(f"- 生成时间：{dt.datetime.now().strftime('%Y-%m-%d %H:%M')}（北京时间）")
+    A("- 格式契约：**v2**（2026-12-09 起固定 〇/一/二/三 主脊 + 研报内嵌降级为 ###；"
+      "校验 `python scripts/ops/report_contract.py --period <期> --strict`）")
     A(f"- 目标期：**{period}** ｜ 最新已开：{latest}")
     A("- 口径：所有信号只用该期开奖前已知数据（point-in-time），不含事后信息")
     A("- 说明：本文件由 `scripts/ops/build_daily_master_report.py` 汇总各模块当日产物；"
@@ -82,6 +106,7 @@ def build(period: str) -> str:
         ("深层关联", f"storage/outputs/deep_association/深层关联分析_{period}.md"),
         ("16 窗频次", f"storage/outputs/reports/sixteen_analysis_report_{period}.md"),
         ("点位+遗漏", f"storage/outputs/reports/point_omission_report_{period}.md"),
+        ("全模块预测明细（50 模块逐条）", f"storage/reports/全模块预测明细_{period}.md"),
         ("顺口溜", f"storage/outputs/jingle/顺口溜预测_{period}.txt"),
         ("定金选2", f"storage/outputs/gold_pick2/定金选2预测_{period}.txt"),
         ("30 球", f"storage/outputs/thirty_ball/thirty_ball_{period}.json"),
@@ -98,7 +123,8 @@ def build(period: str) -> str:
     A("")
     A(f"## 一、全维度选号实验室（研报全文）")
     A("")
-    body = read_text(forecast)
+    body_raw = read_text(forecast)
+    body = _demote_md_headings(body_raw, 2) if body_raw else ""
     A(body if body else "*(研报未生成)*")
     A("")
 
@@ -125,11 +151,30 @@ def build(period: str) -> str:
         ("汇总复盘（上期命中复盘）",
          f"storage/outputs/aggregation/汇总复盘_{period}.txt", 30),
     ]
+    _po_digest: list[str] | None = None
     for title, rel, nl in modules:
         A(f"### {title}")
         A("")
+        if "point_omission_report" in rel:
+            # 2026-12-09：原实现 read_text(path, 40) 只留前 40 行，止于「基础统计表」，
+            # 把「六、终极推荐清单」（五码核心 44 48 10 30 43 / 两码备防 41 69 / 浓缩）
+            # 整段截掉 → 用户反馈"预测详细数据又没了"。
+            # 现改为与预测研报共用 report_contract 摘要，只留决策相关口径，不再按行截断。
+            if _po_digest is None:
+                try:
+                    import sys as _sys_po
+                    _here_po = os.path.dirname(os.path.abspath(__file__))
+                    if _here_po not in _sys_po.path:
+                        _sys_po.path.insert(0, _here_po)
+                    import report_contract as _rc
+                    _po_digest = _rc.point_omission_digest(period, heading=None, shift=2)
+                except Exception as exc:  # noqa: BLE001
+                    _po_digest = [f"> ⚠️ 点位+遗漏摘要渲染失败：{exc}", ""]
+            A("\n".join(_po_digest).strip() or "*(该模块本期无产物)*")
+            A("")
+            continue
         text = read_text(p(rel), nl)
-        A(text if text else "*(该模块本期无产物)*")
+        A(_demote_md_headings(text, 2) if text else "*(该模块本期无产物)*")
         A("")
 
     A("### 30 球 / 点路压缩 / 跟单排序（JSON 摘要）")
@@ -151,17 +196,22 @@ def build(period: str) -> str:
     # 多维明细：点位/重码/边码/马步/连码/隔期/三高/胆组/杀号/胆尾/融合主推/分档。
     # 之前这层只在对话里手工给，研报里缺 → 用户看不到维度依据。统一由
     # scripts/ops/multidim_report.py 生成，缺源数据时分项降级为「—」，不中断研报。
-    try:
+    # 2026-12-09：预测研报已内嵌「## 十一、多维明细」，master 原实现又追加一遍，
+    # 造成同一天同一节出现两次（用户观感"格式乱"）→ 已内嵌则跳过。
+    if "## 十一、多维明细" in body_raw:
+        pass
+    else:
         try:
-            import multidim_report as _md
-        except ImportError:
-            from scripts.ops import multidim_report as _md
-        for _ln in _md.build(period):
-            A(_ln)
-        A("")
-    except Exception as e:
-        A(f"> ⚠️ 多维明细渲染失败（不影响其它章节）：{e}")
-        A("")
+            try:
+                import multidim_report as _md
+            except ImportError:
+                from scripts.ops import multidim_report as _md
+            for _ln in _md.build(period):
+                A(_ln)
+            A("")
+        except Exception as e:
+            A(f"> ⚠️ 多维明细渲染失败（不影响其它章节）：{e}")
+            A("")
 
     A("---")
     A("")

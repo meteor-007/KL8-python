@@ -26,8 +26,23 @@ from backend.modules.point_road_compressor.engine import (
 )
 
 
-def test_compressor_basic_prediction():
-    """测试基本推演功能、产物 Schema 与落盘物理校验。"""
+def test_compressor_basic_prediction(tmp_path, monkeypatch):
+    """测试基本推演功能、产物 Schema 与落盘物理校验。
+
+    2026-12-09 修复：本用例原先直接写真实 storage/reports 与 storage/outputs，
+    每跑一次就凭空造出一份 `point_road_compressor_report_2026270.md`（2026-12-09
+    实测污染了研报目录，用户看到的就是"莫名多出一份期号对不上的研报"）。
+    现在落盘目录改到 tmp_path，真实产物目录只由流水线写。
+    """
+    from backend.modules.point_road_compressor import engine as _engine
+
+    out_dir = tmp_path / "outputs"
+    rep_dir = tmp_path / "reports"
+    out_dir.mkdir()
+    rep_dir.mkdir()
+    monkeypatch.setattr(_engine, "get_outputs_dir", lambda: str(out_dir))
+    monkeypatch.setattr(_engine, "get_reports_dir", lambda: str(rep_dir))
+
     compressor = PointRoadCompressor()
     res = compressor.run_prediction(target_period="2026270")
 
@@ -48,13 +63,13 @@ def test_compressor_basic_prediction():
     assert 1 <= p_b <= TOTAL_BALL_COUNT
     assert p_a != p_b
 
-    # 校验物理文件存在且大于0字节
-    out_json = os.path.join(_PROJ_DIR, "storage", "outputs", "point_road_compressor", "point_road_compressed_2026270.json")
-    out_md = os.path.join(_PROJ_DIR, "storage", "reports", "point_road_compressor_report_2026270.md")
-    assert os.path.exists(out_json)
-    assert os.path.getsize(out_json) > 100
-    assert os.path.exists(out_md)
-    assert os.path.getsize(out_md) > 100
+    # 校验物理文件存在且大于0字节（tmp 沙箱内，不污染真实产物目录）
+    out_json = out_dir / "point_road_compressor" / "point_road_compressed_2026270.json"
+    out_md = rep_dir / "point_road_compressor_report_2026270.md"
+    assert out_json.exists()
+    assert out_json.stat().st_size > 100
+    assert out_md.exists()
+    assert out_md.stat().st_size > 100
 
 
 def test_expand_neighborhood_logic():
