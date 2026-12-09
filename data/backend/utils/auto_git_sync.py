@@ -117,6 +117,21 @@ def _resolve_base(root: str, remote_sha: str) -> Optional[str]:
     return None
 
 
+def _commit_message(root: str, sha: str) -> str:
+    """取本地提交对象里的原始提交信息（不经 format=%B 的尾随分隔换行污染）。
+
+    GitHub Git Data API 是原样落盘：传什么 message 就存什么，所以这里必须
+    拿到与本地 commit 对象逐字节一致的 message，否则算出的 sha 会不同。
+    """
+    r = subprocess.run(["git", "cat-file", "commit", sha], cwd=root,
+                       capture_output=True, timeout=120)
+    raw = r.stdout
+    idx = raw.find(b"\n\n")
+    if r.returncode != 0 or idx < 0:
+        return ""
+    return raw[idx + 2:].decode("utf-8", "replace")
+
+
 def _push_via_api(root: str, branch: str) -> Dict[str, Any]:
     """用 GitHub Git Data API 把本地领先的提交推上去。
 
@@ -180,7 +195,7 @@ def _push_via_api(root: str, branch: str) -> Dict[str, Any]:
             return {"ok": False,
                     "message": f"生成的 tree 与本地不一致（{tree['sha'][:7]} vs {local_tree[:7]}），已中止"}
 
-        message = _run(["git", "log", "-1", "--format=%B", local_sha], root).stdout
+        message = _commit_message(root, local_sha)
         payload: Dict[str, Any] = {"message": message, "tree": tree["sha"], "parents": [remote_sha]}
 
         # 复用本地提交的 author/committer 与时间戳：当远端头就是本地父提交时，
