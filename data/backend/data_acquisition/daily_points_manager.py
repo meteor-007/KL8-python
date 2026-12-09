@@ -452,20 +452,27 @@ def save_daily_points(date_str: str, period_str: str, points: List[int], filepat
     """
     安全原子写入点位数据到 daily_points.txt
     保持期号由大到小（最新期在最上方）降序排序
+
+    2026-12-09 修复：原实现只保留「正好 20 码」的行，历史里的 19 码/异常行会在下一次
+    写入时被静默删除（实测 2026317 只有 19 码，一存就丢）。现在非常规行原样保留并计入返回值，
+    数据丢失必须显式告警，不能靠"正在写台账"顺手抹掉。
     """
     valid, msg = validate_points_list(points)
     if not valid:
         return {"status": "error", "message": msg}
-    
+
     target_file = filepath or POINTS_FILE
     pts_sorted = sorted(points)
-    
+
     # 1. 先做安全备份
     if target_file == POINTS_FILE:
         backup_points_file()
-        
-    # 2. 读取现有所有点位记录
-    entries: Dict[int, Tuple[str, str, List[int]]] = {} # period_int -> (date_str, period_str, points)
+
+    # 2. 读取现有记录：常规 20 码行参与合并，非常规行原样保留（不参与覆盖）
+    entries: Dict[int, Tuple[str, str, List[int]]] = {}  # period_int -> (date_str, period_str, points)
+    preserved: Dict[int, str] = {}                        # period_int -> 原始行（非 20 码）
+    loose: List[str] = []                                # 无期号的孤立行，原样贴回
+    irregular: List[Dict[str, Any]] = []
     if os.path.exists(target_file):
         with open(target_file, "r", encoding="utf-8", errors="ignore") as f:
             for line in f:
@@ -475,40 +482,46 @@ def save_daily_points(date_str: str, period_str: str, points: List[int], filepat
                 m_date = re.search(r"date:([0-9\-]+)", line)
                 m_iss = re.search(r"period:(\d+)", line)
                 m_pts = re.search(r"points:([\d\s]+)", line)
-                if m_iss and m_pts:
-                    p_int = int(m_iss.group(1))
-                    d_s = m_date.group(1) if m_date else ""
-                    p_s = m_iss.group(1)
-                    parsed_pts = [int(x) for x in m_pts.group(1).strip().split() if x.isdigit()]
-                    if len(parsed_pts) == POINTS_COUNT:
-                        entries[p_int] = (d_s, p_s, parsed_pts)
-                        
+                p_int = int(m_iss.group(1)) if m_iss else None
+                parsed_pts = ([int(x) for x in m_pts.group(1).strip().split() if x.isdigit()]
+                              if m_pts else [])
+                if p_int is not None and len(parsed_pts) == POINTS_COUNT:
+                    entries[p_int] = (m_date.group(1) if m_date else "", m_iss.group(1), parsed_pts)
+                elif p_int is not None:
+                    preserved[p_int] = line
+                    irregular.append({"period": p_int, "count": len(parsed_pts)})
+                else:
+                    loose.append(line)
+
     # 3. 插入或更新目标期
     cur_p_int = int(period_str)
     existed = cur_p_int in entries
     if existed and not overwrite:
         return {"status": "skipped", "message": f"期号 {period_str} 已存在且未开启覆盖模式"}
-    
+
     entries[cur_p_int] = (date_str, period_str, pts_sorted)
-    
+
     # 4. 按期号降序排序写入临时文件再替换 (原子写)
-    sorted_p_ints = sorted(entries.keys(), reverse=True)
     temp_file = target_file + ".tmp"
-    
+
     try:
         with open(temp_file, "w", encoding="utf-8") as f:
-            for p_int in sorted_p_ints:
-                d_s, p_s, pts_list = entries[p_int]
-                line_str = format_points_to_line(d_s, p_s, pts_list)
-                f.write(line_str)
-                
+            for p_int in sorted(set(entries) | set(preserved), reverse=True):
+                if p_int in entries:
+                    d_s, p_s, pts_list = entries[p_int]
+                    f.write(format_points_to_line(d_s, p_s, pts_list))
+                else:
+                    f.write(preserved[p_int] + "\n")
+            for line in loose:
+                f.write(line + "\n")
+
         # 原子重命名替换
         if os.path.exists(target_file):
             os.replace(temp_file, target_file)
         else:
             os.rename(temp_file, target_file)
-            
-        return {
+
+        res: Dict[str, Any] = {
             "status": "ok",
             "action": "updated" if existed else "created",
             "period": cur_p_int,
@@ -516,8 +529,13 @@ def save_daily_points(date_str: str, period_str: str, points: List[int], filepat
             "date": date_str,
             "points": pts_sorted,
             "points_str": " ".join(f"{x:02d}" for x in pts_sorted),
-            "total_records": len(entries)
+            "total_records": len(entries) + len(preserved),
         }
+        if irregular:
+            res["irregular_preserved"] = irregular
+            res["warning"] = f"保留 {len(irregular)} 条非 20 码历史行（原样未删）: " + \
+                             ", ".join(f"{r['period']}({r['count']}码)" for r in irregular)
+        return res
     except Exception as e:
         if os.path.exists(temp_file):
             try:
@@ -526,10 +544,6 @@ def save_daily_points(date_str: str, period_str: str, points: List[int], filepat
                 pass
         return {"status": "error", "message": f"写入点位文件失败: {e}"}
 
-
-# ═══════════════════════════════════════════════════════════════
-# 5. 下游预测模块一键联动调度
-# ═══════════════════════════════════════════════════════════════
 
 def run_downstream_task(task_key: str, verbose: bool = True) -> Dict[str, Any]:
     """

@@ -48,12 +48,47 @@ FIELDS = [
 ]
 
 
+MD5_CACHE = os.path.join(ROOT, "data", "storage", "cache", "extract_md5_cache.json")
+
+
+def _load_md5_cache() -> dict:
+    try:
+        with open(MD5_CACHE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def _save_md5_cache(cache: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(MD5_CACHE), exist_ok=True)
+        tmp = MD5_CACHE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(cache, fh)
+        os.replace(tmp, MD5_CACHE)
+    except Exception:
+        pass
+
+
 def md5_of(path: str, chunk: int = 8 << 20) -> str:
+    """按 文件绝对路径|大小|mtime 缓存 md5，避免每次全量重算 3GB+ 源文件。"""
+    try:
+        st = os.stat(path)
+        key = f"{os.path.abspath(path)}|{st.st_size}|{int(st.st_mtime)}"
+    except OSError:
+        return ""
+    cache = _load_md5_cache()
+    hit = cache.get(key)
+    if hit:
+        return hit
     h = hashlib.md5()
     with open(path, "rb") as fh:
         for block in iter(lambda: fh.read(chunk), b""):
             h.update(block)
-    return h.hexdigest()
+    val = h.hexdigest()
+    cache[key] = val
+    _save_md5_cache(cache)
+    return val
 
 
 def pick_sheet(wb: "xlrd.book.Book"):
@@ -164,6 +199,7 @@ def extract(path: str) -> dict:
         "name_period": m.group(1) if m else "",
         "filename": os.path.basename(path),
         "bytes": os.path.getsize(path),
+        "md5": md5_of(path),
         "sheet": sh.name,
         "block_row": period_row + 1,
         "points": " ".join(f"{n:02d}" for n in pts),

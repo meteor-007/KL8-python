@@ -46,10 +46,14 @@ class TestTable10Shadow(unittest.TestCase):
         self.assertTrue(detail_318["is_drawn"])
         self.assertTrue(len(detail_318["matrix"]) > 0)
 
-        detail_320 = get_period_detail(320)
-        self.assertEqual(detail_320["status"], "success")
-        self.assertFalse(detail_320["is_drawn"])
-        self.assertTrue(len(detail_320["matrix"]) > 0)
+        # 未开奖期必须"动态取最新期的下一期"：写死 320 到 2026-12 已被开奖，断言会随数据增长失效。
+        target = summary.get("computed_target") or {}
+        self.assertTrue(target.get("period"), "computed_target 缺失，无法验证未开奖期明细")
+        detail_next = get_period_detail(target["period"])
+        self.assertEqual(detail_next["status"], "success")
+        self.assertFalse(detail_next["is_drawn"])
+        # 未开奖期在台账里还没有遗漏分层行，matrix 允许为空（是同数值计算的输入，不是输出）
+        self.assertIsInstance(detail_next["matrix"], list)
 
         detail_317 = get_period_detail(317)
         self.assertEqual(detail_317["status"], "success")

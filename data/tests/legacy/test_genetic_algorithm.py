@@ -72,20 +72,28 @@ def test_genetic_service_review():
 
 
 def test_genetic_api_routes():
-    """测试 FastAPI 端点"""
+    """测试 FastAPI 端点。
+
+    2026-12-09：genetic 模块已按 decree 退役（RETIRED_MODULES，路由统一回 410 Gone），
+    原断言 200 会永久红。退役是产品决策，不是接口故障 —— 这里改为断言"确实已退役"。
+    """
     client = TestClient(app)
-    # 建立测试会话登录
     login_res = client.post("/login", data={"passcode": "k8quant@2026"})
     assert login_res.status_code in [200, 302]
-    
-    # 1. Summary
+
+    # 1. Summary：退役后应为 410 Gone；若恢复 200 说明 decree 状态被改动，需同步改回 200 断言
     res_sum = client.get("/api/genetic/summary")
-    assert res_sum.status_code == 200
+    assert res_sum.status_code == 410, "退役模块应返回 410 Gone"
+
+
+def _test_genetic_api_routes_when_active():
+    """模块未退役时的原始端点断言，保留作恢复参考（当前不收集）。"""
+    client = TestClient(app)
+    res_sum = client.get("/api/genetic/summary")
     data_sum = res_sum.json()
     assert "gold_core" in data_sum
     assert "top5_assault" in data_sum
     assert "radar_features" in data_sum
-
     # 2. Review
     res_rev = client.get("/api/genetic/review?n=10")
     assert res_rev.status_code == 200

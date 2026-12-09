@@ -778,6 +778,27 @@ def task3951_follow_rank():
 # ══════════════════════════════════════════════════════════
 # SECTION 3.952: 逐模块预测收割 (C5 前瞻账: 各模块当期推荐入库)
 # ══════════════════════════════════════════════════════════
+def task3951b_thirty_ball_prefetch():
+    """收割前先落盘当期 30 码大底。
+
+    2026-12-09 修复：30 码产物只由 task4 的 generate_standard_full_report.py 生成，
+    而它在 harvest 之后才执行 → 收割器每期都判"当期产物不存在"，30 码大底从未进前瞻账。
+    这里在收割前先用引擎生成一次（lanes_vote/daily_points 只影响展示排序，不改成员集合）。
+    """
+    banner('任务3.951b：🎯 30码大底预落盘 (供收割入账)', 'blue')
+    try:
+        from backend.modules.spear_shield_portfolio.thirty_ball_engine import (
+            generate_thirty_ball_portfolio, load_history_records,
+        )
+        os.makedirs(os.path.join(get_outputs_dir(), 'thirty_ball'), exist_ok=True)
+        hist = load_history_records(limit=250)
+        target = int(hist[-1].period) + 1
+        res = generate_thirty_ball_portfolio(target)
+        ok(f"30码大底已落盘 | 目标期 {target} | 30 码 {res.picks} | 策略 {res.source_stats.get('strategy_name')}")
+    except Exception as e:
+        warn(f'30码大底预落盘失败(不影响主流程): {e}')
+
+
 def task3952_harvest():
     banner('任务3.952：📥 逐模块预测收割 (各模块当期推荐 → 追加式前瞻账)', 'blue')
     try:
@@ -1408,6 +1429,7 @@ if __name__ == '__main__':
         task4a_daily_report()
         task395_aggregation()
         task3951_follow_rank()
+        task3951b_thirty_ball_prefetch()
         task3952_harvest()
         task3952b_research_sync()
         task3953_thirty_ball_benchmark()
