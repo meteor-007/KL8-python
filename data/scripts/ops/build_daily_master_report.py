@@ -167,7 +167,7 @@ def build(period: str) -> str:
                     if _here_po not in _sys_po.path:
                         _sys_po.path.insert(0, _here_po)
                     import report_contract as _rc
-                    _po_digest = _rc.point_omission_digest(period, heading=None, shift=2)
+                    _po_digest = _rc.point_omission_brief(period, heading=None, shift=2)
                 except Exception as exc:  # noqa: BLE001
                     _po_digest = [f"> ⚠️ 点位+遗漏摘要渲染失败：{exc}", ""]
             A("\n".join(_po_digest).strip() or "*(该模块本期无产物)*")

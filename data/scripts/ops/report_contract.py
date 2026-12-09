@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -167,6 +168,48 @@ def point_omission_digest(
     )
     lines.append("")
     return lines
+
+
+def point_omission_brief(
+    period: str,
+    heading: str | None = "##### 点位+遗漏（摘要 · 降级观察级）",
+    shift: int = 1,
+) -> list[str]:
+    """点位+遗漏的"一句话结论"版，供全系统研报 §二（各子系统摘要）使用。
+
+    §一 已内嵌预测研报全文，里面有 **十二、【点位+遗漏】终极推荐明细** 的完整
+    Top5 依据与五码核心/两码备防表；§二 若再整段复制一遍就是同一份内容在同一个
+    文件里出现两次（用户观感＝"格式乱"）。所以这里只留：Top5 号码顺序 +
+    五码核心/两码备防浓缩 + 指路一句。
+    """
+    path = OUTPUTS / "reports" / f"point_omission_report_{period}.md"
+    out = [heading, ""] if heading else []
+    text = _read(path)
+    if not text:
+        out.append(f"*(点位+遗漏报告未生成：`{path.relative_to(DATA).as_posix()}`)*")
+        out.append("")
+        return out
+
+    top5: list[str] = []
+    condensed: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        m = re.match(r"^#####\s+(\d{1,2})\s*·\s*综合分\s*([\d.]+)", s)
+        if m and len(top5) < 5:
+            top5.append(f"{int(m.group(1)):02d}({m.group(2)})")
+            continue
+        if s.startswith("- **五码核心**") or s.startswith("- **两码备防**"):
+            condensed.append(f"- {s[2:]}")
+    if top5:
+        out.append("Top5（综合分降序）：" + " ".join(top5))
+    out.extend(condensed)
+    out.append("")
+    out.append(
+        "> 完整 Top5 依据（热度/遗漏/定位）、场域与对抗门控见 §一 内嵌研报"
+        "**十二、【点位+遗漏】终极推荐明细**；本子系统处于降级观察级，不参与下注加权。"
+    )
+    out.append("")
+    return out
 
 
 # ------------------------------------------------------------------ 校验

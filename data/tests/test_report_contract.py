@@ -88,6 +88,21 @@ def test_point_omission_digest_keeps_recommendation():
     assert "五码核心" in body and "两码备防" in body
 
 
+def test_point_omission_brief_is_compact():
+    """全系统研报 §二 用 brief：只留一句话结论，不重复内嵌研报里的整表。"""
+    period = "2026329"
+    src = DATA / "storage" / "outputs" / "reports" / f"point_omission_report_{period}.md"
+    if not src.is_file():
+        pytest.skip(f"无 {src.name}，跳过线上产物断言")
+    lines = rc.point_omission_brief(period, heading=None)
+    body = "\n".join(lines)
+    assert "五码核心" in body and "两码备防" in body
+    assert "Top5" in body
+    assert len(lines) <= 12, f"brief 过长（{len(lines)} 行），失去了摘要意义"
+    # 摘要不应再重复完整表格的表头行
+    assert "| 号 | 场域 | 关注理由 |" not in body
+
+
 def test_latest_reports_pass_contract():
     """线上最新一期两份研报必须过契约（生成器回退时这里会红）。"""
     reports = DATA / "storage" / "reports"
