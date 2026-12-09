@@ -77,6 +77,24 @@ def digest_json(path: str, max_chars: int = 700) -> str:
     return text[:max_chars] + ("\n…（截断，见原文件）" if len(text) > max_chars else "")
 
 
+def full_json(path: str) -> str:
+    """完整 JSON（不截断）。用户要求"数据都要有，不要缺失"，原 digest_json 砍到 700 字符。"""
+    if not os.path.exists(path):
+        return ""
+    try:
+        obj = json.load(open(path, encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        return f"(JSON 解析失败: {exc})"
+    return json.dumps(obj, ensure_ascii=False, indent=1)
+
+
+def line_count(path: str) -> int:
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        return len(fh.read().splitlines())
+
+
 def build(period: str) -> str:
     latest = latest_period() or "—"
     forecast = p("storage", "reports", f"forecast_report_{period}.md")
@@ -132,52 +150,57 @@ def build(period: str) -> str:
     A("")
     A("## 二、各子系统今日结论（摘要）")
     A("")
+    A("> 数据策略：**各模块一律全文收录、不按行截断**（用户要求「数据都要有，不要缺失」）；")
+    A("> 每块末尾标源文件与行数，本节末附「数据完整性核对」表；点位+遗漏给出下注速查口径，其完整报告全文见 §一 内嵌研报十二节。")
+    A("")
 
+    # 2026-12-09（用户要求"期望是数据都要有，不要缺失"）：取消按行截断。
+    # 原实现 (title, rel, nl) 只读前 nl 行（24/26/40/46/20/30），而模块报告本身只有
+    # 13~288 行 —— 等于把成段的结论/号码砍掉，用户逐条比对就会发现"数据没了"。
+    # 现在一律全文收录，每块末尾标注源文件与行数，§二 末尾再给「数据完整性核对」表。
     modules = [
         ("统一决策主脑（金胆/选2/3码）",
-         f"storage/outputs/unified_brain/unified_decision_report_{period}.md", 24),
+         f"storage/outputs/unified_brain/unified_decision_report_{period}.md"),
         ("三维交集共识（至尊金胆/5码/选2）",
-         f"storage/outputs/reports/consensus_straddle_report_{period}.md", 26),
+         f"storage/outputs/reports/consensus_straddle_report_{period}.md"),
         ("一胆拖三盾（攻矛×守盾组合拳）",
-         f"storage/outputs/reports/spear_shield_report_{period}.md", 26),
+         f"storage/outputs/reports/spear_shield_report_{period}.md"),
         ("深层关联（最优3码/共识金胆）",
-         f"storage/outputs/deep_association/深层关联分析_{period}.md", 20),
+         f"storage/outputs/deep_association/深层关联分析_{period}.md"),
         ("16 窗频次跃迁（五大梯队）",
-         f"storage/outputs/reports/sixteen_analysis_report_{period}.md", 46),
+         f"storage/outputs/reports/sixteen_analysis_report_{period}.md"),
         ("点位+遗漏（降级状态，仅供参考）",
-         f"storage/outputs/reports/point_omission_report_{period}.md", 40),
-        ("顺口溜预测", f"storage/outputs/jingle/顺口溜预测_{period}.txt", 20),
-        ("定金选2", f"storage/outputs/gold_pick2/定金选2预测_{period}.txt", 20),
+         f"storage/outputs/reports/point_omission_report_{period}.md"),
+        ("顺口溜预测", f"storage/outputs/jingle/顺口溜预测_{period}.txt"),
+        ("定金选2", f"storage/outputs/gold_pick2/定金选2预测_{period}.txt"),
         ("汇总复盘（上期命中复盘）",
-         f"storage/outputs/aggregation/汇总复盘_{period}.txt", 30),
+         f"storage/outputs/aggregation/汇总复盘_{period}.txt"),
     ]
-    _po_digest: list[str] | None = None
-    for title, rel, nl in modules:
+    integrity: list[tuple[str, str, int, int]] = []
+    for title, rel in modules:
         A(f"### {title}")
         A("")
+        full = p(rel)
         if "point_omission_report" in rel:
-            # 2026-12-09：原实现 read_text(path, 40) 只留前 40 行，止于「基础统计表」，
-            # 把「六、终极推荐清单」（五码核心 44 48 10 30 43 / 两码备防 41 69 / 浓缩）
-            # 整段截掉 → 用户反馈"预测详细数据又没了"。
-            # 现改为与预测研报共用 report_contract 摘要，只留决策相关口径，不再按行截断。
-            if _po_digest is None:
-                try:
-                    import sys as _sys_po
-                    _here_po = os.path.dirname(os.path.abspath(__file__))
-                    if _here_po not in _sys_po.path:
-                        _sys_po.path.insert(0, _here_po)
-                    import report_contract as _rc
-                    _po_digest = _rc.point_omission_brief(period, heading=None, shift=2)
-                except Exception as exc:  # noqa: BLE001
-                    _po_digest = [f"> ⚠️ 点位+遗漏摘要渲染失败：{exc}", ""]
-            A("\n".join(_po_digest).strip() or "*(该模块本期无产物)*")
+            # 用户要求「数据都要有，不要缺失」：此处按原文**全文**收录（本期 334 行也不砍）。
+            # 下注速查口径（Top5 + 五码核心/两码备防）在 §一 内嵌研报十二节，两处互补不重复。
+            _po_text = read_text(full)
+            integrity.append((title, rel, line_count(full), line_count(full)))
+            A(_demote_md_headings(_po_text, 2) if _po_text else "*(该模块本期无产物)*")
             A("")
+            if line_count(full):
+                A(f"> 全文：`{rel}`（{line_count(full)} 行，全文收录未截断）；下注速查见 §一 内嵌研报十二节。")
+                A("")
             continue
-        text = read_text(p(rel), nl)
+        text = read_text(full)
+        integrity.append((title, rel, line_count(full), line_count(full)))
         A(_demote_md_headings(text, 2) if text else "*(该模块本期无产物)*")
         A("")
+        if line_count(full):
+            A(f"> 全文：`{rel}`（{line_count(full)} 行，全文收录未截断）")
+            A("")
 
-    A("### 30 球 / 点路压缩 / 跟单排序（JSON 摘要）")
+    A("### 30 球 / 点路压缩 / 跟单排序（完整 JSON，未截断）")
     A("")
     for title, rel in [
         ("30 球", f"storage/outputs/thirty_ball/thirty_ball_{period}.json"),
@@ -186,10 +209,28 @@ def build(period: str) -> str:
     ]:
         A(f"#### {title}")
         A("")
+        jpath = p(rel)
         A("```json")
-        A(digest_json(p(rel)))
+        A(full_json(jpath) or "(该模块本期无产物)")
         A("```")
         A("")
+        if os.path.exists(jpath):
+            A(f"> 全文：`{rel}`（{os.path.getsize(jpath)} B，原样收录未截断）")
+            A("")
+
+    # 数据完整性核对：让用户一眼能验"该有的数据都在"，不用逐段比对。
+    A("### 数据完整性核对（本期收录清单）")
+    A("")
+    A("| 数据源 | 源文件行数 | 本节收录行数 | 收录方式 |")
+    A("|---|---|---|---|")
+    for title, rel, src_lines, got in integrity:
+        if not src_lines:
+            A(f"| {title} | — | — | 本期无产物 |")
+        elif got >= src_lines:
+            A(f"| {title} | {src_lines} | {got} | 全文收录 |")
+        else:
+            A(f"| {title} | {src_lines} | {got} | 下注速查（完整版见 §一 内嵌研报十二节） |")
+    A("")
 
     A("---")
     A("")

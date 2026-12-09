@@ -64,13 +64,22 @@ REQUIRED: dict[str, tuple[str, list[tuple[str, tuple[str, ...]]]]] = {
         [
             ("〇、全系统产物索引", ("全模块预测明细",)),
             ("一、全维度选号实验室", ()),
-            ("二、各子系统今日结论", ("点位+遗漏",)),
+            ("二、各子系统今日结论", ("点位+遗漏", "数据完整性核对")),
             ("三、使用与风险声明", ()),
         ],
     ),
 }
 
 # 5期点位周期遗留只允许出现一次内容块（避免又变成"两处各算一遍"）
+# 不允许出现的"数据被砍掉"痕迹
+FORBIDDEN: dict[str, list[tuple[str, str]]] = {
+    "forecast": [("…（截断", "预测研报不得按字符/行截断数据")],
+    "master": [
+        ("…（截断", "全系统研报不得截断数据"),
+        ("（已截断", "全系统研报不得截断数据"),
+    ],
+}
+
 CYCLE5_MARK = "5期点位周期遗留追踪与滚动验证"
 
 
@@ -132,7 +141,7 @@ def extract_sections(text: str, prefixes: list[str], level: int = 2) -> list[str
 
 # ------------------------------------------------------- 点位+遗漏 摘要（共用）
 PO_DIGEST_SECTIONS = ["二、本期最值得关注的 Top 5", "六、终极推荐清单"]
-PO_MAX_LINES = 120
+PO_MAX_LINES = 400  # 用户要求"数据都要有，不要缺失"：120 行会砍掉终极清单尾部
 
 
 def point_omission_digest(
@@ -251,6 +260,11 @@ def validate_text(key: str, text: str, period: str | None = None) -> list[str]:
     md = text.count("、多维明细（")
     if md != 1:
         issues.append(f"{label}「多维明细」出现 {md} 次（应恰好 1 次：forecast 自带，master 不得再追加）")
+
+    # 用户要求"数据都要有，不要缺失"：正文不得出现被砍断的痕迹
+    for bad, why in FORBIDDEN.get(key, []):
+        if bad in text:
+            issues.append(f"{label} 出现截断痕迹「{bad}」：{why}")
 
     if period and period not in text:
         issues.append(f"{label} 正文未出现目标期 {period}")

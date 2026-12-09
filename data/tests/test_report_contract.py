@@ -104,6 +104,13 @@ def test_point_omission_brief_is_compact():
     assert "| 号 | 场域 | 关注理由 |" not in body
 
 
+def test_truncation_marker_is_forbidden():
+    """用户 2026-12-09 要求「数据都要有，不要缺失」：正文出现截断痕迹必须判不合格。"""
+    txt = _mk_forecast() + "\n…（截断，见原文件）\n"
+    issues = rc.validate_text("forecast", txt, "2026329")
+    assert any("截断" in i for i in issues), issues
+
+
 def test_latest_reports_pass_contract():
     """线上最新一期两份研报必须过契约（生成器回退时这里会红）。"""
     reports = DATA / "storage" / "reports"
