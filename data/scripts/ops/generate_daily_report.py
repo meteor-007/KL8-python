@@ -97,6 +97,11 @@ def main():
     fusion = load("fusion_pick.json") or {}
     other_all = load("other_numbers.json") or {}
     other = (other_all.get("periods") or {}).get(period) or {}
+    if not other:
+        # 2026-12-09 修复：other_numbers.json 是 325~327 时代的遗留快照（parse_other_numbers.py 硬编码期号），
+        # 之后各期只写 other_numbers_history.json。缺当期必须回落到历史账，否则研报第六节整段显示"—"。
+        hist = load("other_numbers_history.json") or {}
+        other = (hist.get("records") or {}).get(period) or {}
     tri_all = load("tri_high_points.json") or {}
     tri = next((r for r in (tri_all.get("records") or []) if str(r.get("period")) == period), {})
     bt_other = load("other_numbers_backtest.json") or {}
