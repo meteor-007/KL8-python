@@ -181,10 +181,27 @@ def _push_via_api(root: str, branch: str) -> Dict[str, Any]:
                     "message": f"生成的 tree 与本地不一致（{tree['sha'][:7]} vs {local_tree[:7]}），已中止"}
 
         message = _run(["git", "log", "-1", "--format=%B", local_sha], root).stdout
-        commit = _gh([f"repos/{repo}/git/commits"],
-                     {"message": message, "tree": tree["sha"], "parents": [remote_sha]})
+        payload: Dict[str, Any] = {"message": message, "tree": tree["sha"], "parents": [remote_sha]}
+
+        # 复用本地提交的 author/committer 与时间戳：当远端头就是本地父提交时，
+        # 服务端据此算出的 commit sha 与本地完全相同 —— 不再出现"内容一致但 sha 分叉"。
+        meta = _run(["git", "log", "-1", "--format=%an%x1f%ae%x1f%aI%x1f%cn%x1f%ce%x1f%cI",
+                     local_sha], root).stdout.strip()
+        local_parents = _run(["git", "log", "-1", "--format=%P", local_sha], root).stdout.split()
+        if meta.count("\x1f") == 5:
+            an, ae, aiso, cn, ce, ciso = [v.strip() for v in meta.split("\x1f")]
+            if len(local_parents) == 1 and remote_sha == local_parents[0]:
+                payload["parents"] = local_parents
+            payload["author"] = {"name": an, "email": ae, "date": aiso}
+            payload["committer"] = {"name": cn, "email": ce, "date": ciso}
+
+        commit = _gh([f"repos/{repo}/git/commits"], payload)
         _gh([f"repos/{repo}/git/refs/heads/{branch}", "--method", "PATCH"],
             {"sha": commit["sha"], "force": False})
+
+        if commit["sha"] == local_sha:
+            # sha 一致：顺手对齐本地跟踪引用，git status/divergence 检查不再误报落后
+            _run(["git", "update-ref", f"refs/remotes/origin/{branch}", local_sha], root)
 
         # 记录映射：远端 sha 由服务端生成，本地没有该对象，下次用它对应的本地提交作基准
         _save_state(root, {"remote_sha": commit["sha"], "local_sha": local_sha})

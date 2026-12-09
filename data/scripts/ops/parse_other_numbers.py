@@ -8,7 +8,7 @@
   5. 快乐7找规律复盘围大底          每期命中数（期数,值）
 
 用法：
-  python data/scripts/ops/parse_other_numbers.py                # 解析 325/326/327
+  python data/scripts/ops/parse_other_numbers.py                # 自动解析最近 3 期
   python data/scripts/ops/parse_other_numbers.py --period 2026327
   python data/scripts/ops/parse_other_numbers.py --out data/storage/points/other_numbers.json
 
@@ -37,6 +37,56 @@ CANDIDATES = {
     "2026326": ["2026327(1).xls", "2026326(1).xls"],
     "2026327": ["2026327(1).xls"],
 }
+
+
+# 源文件名两代：老版 2026327(1).xls、新版 2026329-胆图.xls
+MATRIX_RE = re.compile(r"^(2026\d{3})(?!\d)[^/]*\.xls$")
+MATRIX_HINTS = ("胆图", "(1)")
+
+
+def discover_matrix_files() -> list[tuple[int, Path]]:
+    """扫描 validation/file 下的找胆图源文件，按文件名期号升序返回。"""
+    out: list[tuple[int, Path]] = []
+    if FILE_DIR.exists():
+        for pth in FILE_DIR.iterdir():
+            m = MATRIX_RE.match(pth.name)
+            if not (m and pth.is_file()):
+                continue
+            if not any(h in pth.name for h in MATRIX_HINTS):
+                continue
+            out.append((int(m.group(1)), pth))
+    return sorted(out)
+
+
+def default_periods(n: int = 3) -> list[str]:
+    """默认解析期号：取最新源文件里最近 n 期；源文件缺失时退回历史最新 n 期。"""
+    files = discover_matrix_files()
+    if files:
+        try:
+            wb = xlrd.open_workbook(str(files[-1][1]), on_demand=True)
+            name = next((s for s in wb.sheet_names() if s.startswith("快乐8游戏找胆图")), None)
+            if name:
+                rows = sorted(_last_period_rows(wb.sheet_by_name(name)))
+                if rows:
+                    return rows[-n:]
+        except Exception:
+            pass
+    return sorted(load_history())[-n:]
+
+
+def candidates_for(period: str, files: list[tuple[int, Path]] | None = None) -> list[str]:
+    """某期的候选源文件：手工映射优先，否则取「文件名期号 >= 该期」的最近若干个。"""
+    explicit = [n for n in CANDIDATES.get(period, []) if (FILE_DIR / n).exists()]
+    if explicit:
+        return explicit
+    files = discover_matrix_files() if files is None else files
+    if not files:
+        return []
+    p = int(period)
+    newer = sorted((fp - p, path.name) for fp, path in files if fp >= p)
+    if newer:
+        return [name for _, name in newer[:6]]
+    return [files[-1][1].name]
 
 
 def _txt(v) -> str:
@@ -274,18 +324,19 @@ def main() -> int:
     ap.add_argument("--period", action="append", help="期号，默认 325/326/327")
     ap.add_argument("--out", default=str(OUT_DEFAULT))
     args = ap.parse_args()
-    periods = args.period or list(CANDIDATES)
+    periods = args.period or default_periods(3)
     hist = load_history()
+    files = discover_matrix_files()
 
     result: dict = {"periods": {}, "draws_loaded": len(hist)}
     for p in periods:
         info: dict = {}
-        for fn in CANDIDATES.get(p, []):
+        for fn in candidates_for(p, files):
             path = FILE_DIR / fn
             if not path.exists():
                 continue
             one = parse_file(path, p)
-            for k in ("dan_codes_20", "replay_20", "dan_tails", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count"):
+            for k in ("file", "dan_codes_20", "replay_20", "dan_tails", "dan_groups", "dan_groups_yiyuan", "dan_groups_sijing2", "dan_groups_sijing3", "kill_groups", "kill_groups2", "replay_hit_count"):
                 if k not in info and one.get(k):
                     info[k] = one[k]
             if one.get("replay_sheet"):
@@ -323,8 +374,20 @@ def main() -> int:
             else:
                 print(f"  {k}: {v}")
 
+    if not result["periods"]:
+        print("[ABORT] 没有任何一期解析成功，保留现有输出文件不覆盖")
+        return 2
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    # 合并写回：只更新本次解析到的期号，历史期（源文件已滚动的）保持原样，避免整份覆盖丢数据
+    if out.exists():
+        try:
+            old = json.loads(out.read_text(encoding="utf-8"))
+            old.setdefault("periods", {}).update(result["periods"])
+            old["draws_loaded"] = result.get("draws_loaded", old.get("draws_loaded"))
+            result = old
+        except Exception as exc:
+            print(f"[WARN] 读取已有 {out.name} 失败，本次全量覆盖: {exc}")
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n写出 {out}")
     return 0

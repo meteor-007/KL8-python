@@ -2510,9 +2510,9 @@
     "status": "ZERO_WEIGHT_EVOLUTION_SUCCESS"
   },
   {
-    "generation": 84,
+    "generation": 85,
     "architecture": "Zero-Weight Pure Resonance & Hard Gate Pipeline",
-    "evolved_at": "2026-12-09T15:45:49.243828",
+    "evolved_at": "2026-12-09T16:26:55.758749",
     "target_period": 2026329,
     "n_reviewed": 5,
     "resonance_threshold": 3,
@@ -2522,11 +2522,11 @@
     ],
     "muted_subsystems": [
       "aggregation_stable10",
-      "point_suppression"
+      "point_suppression",
+      "gold_pick2"
     ],
     "observation_subsystems": [
-      "sixteen_hot",
-      "gold_pick2"
+      "sixteen_hot"
     ],
     "kill_defense_size": 14,
     "rationales": [
@@ -2535,13 +2535,12 @@
       "🔴 【终审共识 Stable Top 10】实测 Lift=0.96x (收缩 0.99x, n=5) 落后基线，触发【一票静音机制】，本代自动休眠！",
       "🔴 【空间高压反弹与影子追踪】实测 Lift=0.80x (收缩 0.97x, n=5) 落后基线，触发【一票静音机制】，本代自动休眠！",
       "🔭 【16期中热号出窗进窗推演】观察仓: 实测 Lift=0.27x (收缩 0.90x, n=5)，小样本未证显著，撤销决议权，继续记账观察。",
-      "🔭 【黄金定胆选2搭档】观察仓: 实测 Lift=0.00x (收缩 0.86x, n=5)，小样本未证显著，撤销决议权，继续记账观察。",
+      "🔴 【黄金定胆选2搭档】实测 Lift=0.00x (收缩 0.86x, n=5) 落后基线，触发【一票静音机制】，本代自动休眠！",
       "🛡️ 大盘未达统计显著顺风 (超强信标<3路)，门禁维持【3路及以上共振】才准出票，坚决防洗盘。",
       "🛡️ 杀号引擎维持标准防守拦截池【14码一票否决】。"
     ],
     "params_changed": [
-      "新准入: trinity_top12, trinity_top5",
-      "退出表决: aggregation_stable10"
+      "门禁参数与上一代完全一致 (阈值/杀号池/表决名单均未变化)"
     ],
     "generation_meaning": "门禁迭代计数 (非参数学习; 自学习调参由 learning_gate 门控, 当前冻结)",
     "design_principle": "彻底断绝人造权重加权比，采用多维拓扑物理共振与硬门禁拦截",
