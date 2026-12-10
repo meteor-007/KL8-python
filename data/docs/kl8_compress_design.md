@@ -61,9 +61,24 @@ POST /api/kl8-compress/compress
 ## 8. 验证
 - pytest data/tests/test_kl8_compress_engine.py：7 用例（池校验、Wilson、超几何边界、10 规则切分与确定性、无前视、keep 约束、80 码载荷）。
 - 真实历史 2150 期，12 码压 8 码实测约 0.06s（进程内缓存后更快）。
-- 前端：python data/scripts/build_web.py 重建后访问 #/kl8-compress。
+- 前端：python data/scripts/build_web.py 重建后访问 #/kl8-compress（2026-12-10 起该直达与菜单入口已下线，见第 10 节）。
 
 ## 9. 已知边界
 - 池子必须由用户给定；本工具不做全 80 码选池。
 - 历史文件更新后缓存按 10 分钟 TTL 失效，最新一期开奖若刚写入需等 TTL 或重启服务。
 - 关联规则为池内两两，池子越小时条件概率噪声越大，已用 4 期先验收缩。
+
+## 10. 复盘（2026-12-10）：无正优势，入口下线
+用 100 期 Walk-forward（池=最新期前 15 码）扫 10 规则 × 保留 4/5/6/8 四档，z =（实际命中率 − 随机基准）/ 二项标准误：
+
+| 保留数 | 最强规则 | 最弱规则 | ensemble |
+| --- | --- | --- | --- |
+| 4 | assoc +0.75 | cold −1.43 | −0.56 |
+| 5 | adjacent +1.00 | ensemble −0.68 | −0.68 |
+| 6 | adjacent +1.09 | ensemble −0.55 | −0.55 |
+| 8 | hot10 +0.39 | repeat/bayes/markov −1.81 | −0.35 |
+
+合计 40 个组合 |z| ≤ 1.81、均值 −0.31，没有任何规则在任一档位稳定跑赢随机；keep=8 的贝叶斯/马尔可夫/重号反而显著偏弱（|z|≈1.8）。更早 20 期小样本扫描同样 |z|≤1.35。
+
+用户据此判定「命中率太低可以放弃了」。处置：下线菜单分组 hub_pick_assist 与 #/kl8-compress 直达（menu_registry.js、app.js），保留后端 engine/service/routes、页面源码与回测接口作为实验台；不删除 API，重建 index 后页面不可达。
+恢复方式：menu_registry.js 加回 hub_pick_assist 分组、app.js 加回 HASH_TAB_MAP 与 hashchange 监听（见 git 历史 933243b），重跑 python data/scripts/build_web.py。

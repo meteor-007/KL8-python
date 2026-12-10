@@ -96,16 +96,9 @@
         { key: 'fusion_lab_cockpit', title: '今日全维度选号实验室（组合打分·融合选号·回测·形态研究）', shortTitle: '选号实验室', icon: '🧪', badge: '默认' }
       ]
     },
-    {
-      id: 'hub_pick_assist',
-      name: '选号辅助大区',
-      sub: 'PICK ASSIST',
-      icon: '✂️',
-      opened: true,
-      children: [
-        { key: 'kl8_compress_cockpit', title: 'KL8 复式大底极限减码器（15 压 8 · 三模型综合杀号）', shortTitle: '极限减码器', icon: '✂️', badge: 'NEW' }
-      ]
-    },
+    // 2026-12-10：hub_pick_assist「选号辅助大区 / KL8 极限减码器」Walk-forward 回测无正优势
+    // （40 个 规则×保留数 组合 |z|≤1.81、均值 −0.31），入口已下线；源码保留在
+    // backend/modules/kl8_compress 与 pages/kl8_compress.js，需要时可恢复本分组与 #/kl8-compress 直达。
     {
       id: 'hub_ops',
       name: '系统运维与录入',
