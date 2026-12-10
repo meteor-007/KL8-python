@@ -185,7 +185,9 @@ def build(period: str) -> str:
             # 用户要求「数据都要有，不要缺失」：此处按原文**全文**收录（本期 334 行也不砍）。
             # 下注速查口径（Top5 + 五码核心/两码备防）在 §一 内嵌研报十二节，两处互补不重复。
             _po_text = read_text(full)
-            integrity.append((title, rel, line_count(full), line_count(full)))
+            # 2026-12-10：这里原先 src/got 是同一个表达式（恒等），表格永远显示"全文收录"。
+            # 改成实际收录行数，渲染丢段时表格能看出来。
+            integrity.append((title, rel, line_count(full), len(_po_text.splitlines())))
             A(_demote_md_headings(_po_text, 2) if _po_text else "*(该模块本期无产物)*")
             A("")
             if line_count(full):
@@ -193,7 +195,7 @@ def build(period: str) -> str:
                 A("")
             continue
         text = read_text(full)
-        integrity.append((title, rel, line_count(full), line_count(full)))
+        integrity.append((title, rel, line_count(full), len(text.splitlines())))
         A(_demote_md_headings(text, 2) if text else "*(该模块本期无产物)*")
         A("")
         if line_count(full):
@@ -269,7 +271,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--period", default=None)
     args = ap.parse_args()
-    period = args.period or latest_period()
+    # 2026-12-10 修正：不传 --period 时原来用"最新已开奖期"，与全链路 +1 口径冲突
+    # （会去读 forecast_report_<已开奖期>.md，通常不存在 → 第一节只剩"研报未生成"）。
+    _latest = latest_period()
+    period = args.period or (str(int(_latest) + 1) if _latest else None)
     if not period:
         print("[ERR] 无法确定目标期", file=sys.stderr)
         return 2

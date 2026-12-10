@@ -132,6 +132,16 @@ def extract(path: str) -> dict:
     if period_row < 0:
         return {"sheet": sh.name, "note": "A 列无 7 位期号"}
 
+    # 2026-12-10 修正（对齐 ps1 与本文档第 13 行口径）：一块点位块的 A 列会相邻贴两行期号
+    # （本期 X / 下期占位 X+1），20 码属于「块首行」那一期。自下而上命中的是占位行，
+    # 必须回退到块首行，否则当天点位会被记成下一期（2026330 的点位图被判成 2026331，
+    # 只能靠 20 码回查台账自愈，台账没写进去时就写脏一期）。
+    if period_row > 0:
+        prev_val = cell_text(sh, period_row - 1, 0)
+        if PERIOD_RE.match(prev_val) and int(found) - int(prev_val) == 1:
+            note = f"期号取块首行 {found}->{prev_val}"
+            found = prev_val
+
     # 期号最终以「点位与 daily_points 台账唯一匹配」为准（见文件末尾校准），
     # A 列最新期号仅作为兜底与冲突时的就近参照。
 

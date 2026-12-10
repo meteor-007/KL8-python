@@ -2,29 +2,29 @@
   "module_code": "error_correction",
   "module_name": "残差改错预测引擎 (V1.0)",
   "prediction_mode": "residual_boosting_gbdt",
-  "target_issue": "2026329",
-  "latest_issue": "2026328",
+  "target_issue": "2026330",
+  "latest_issue": "2026329",
   "latest_numbers": [
+    1,
+    4,
     9,
-    17,
+    14,
+    16,
     19,
-    21,
+    22,
     23,
-    29,
-    36,
-    37,
-    39,
+    26,
+    33,
+    35,
+    41,
+    42,
     49,
-    53,
-    56,
     57,
-    58,
-    60,
-    61,
+    59,
+    63,
     72,
-    73,
-    75,
-    76
+    74,
+    75
   ],
   "train_window": 100,
   "history_used": 100,
@@ -32,28 +32,28 @@
   "correction_lambda": 0.35,
   "total_historical_draws": 100,
   "top3_gold": [
-    69,
     25,
-    30
+    69,
+    40
   ],
   "top5_gold": [
-    69,
     25,
-    30
+    69,
+    40
   ],
   "top12_elite": [
-    69,
     25,
-    30
+    69,
+    40
   ],
   "gold_pairs": [
     {
-      "pair": "30+69",
+      "pair": "25+69",
       "balls": [
-        30,
+        25,
         69
       ],
-      "co_score": 6.0,
+      "co_score": 5.0,
       "desc": "改错纠偏金胆共现最强组合"
     }
   ],
@@ -61,322 +61,280 @@
     {
       "ball": 6,
       "ball_str": "06",
-      "base_score": 75.4,
-      "residual_penalty": -52.7,
-      "final_score": 56.9,
-      "reason": "基准分高达75.4但改错裁判扣除52.7分，谨防扎堆踩踏"
+      "base_score": 77.5,
+      "residual_penalty": -54.0,
+      "final_score": 58.6,
+      "reason": "基准分高达77.5但改错裁判扣除54.0分，谨防扎堆踩踏"
+    },
+    {
+      "ball": 8,
+      "ball_str": "08",
+      "base_score": 54.1,
+      "residual_penalty": -26.9,
+      "final_score": 44.6,
+      "reason": "基准分高达54.1但改错裁判扣除26.9分，谨防扎堆踩踏"
     },
     {
       "ball": 9,
       "ball_str": "09",
-      "base_score": 60.0,
-      "residual_penalty": -34.0,
-      "final_score": 48.1,
-      "reason": "基准分高达60.0但改错裁判扣除34.0分，谨防扎堆踩踏"
+      "base_score": 59.1,
+      "residual_penalty": -23.6,
+      "final_score": 50.9,
+      "reason": "基准分高达59.1但改错裁判扣除23.6分，谨防扎堆踩踏"
     },
     {
       "ball": 13,
       "ball_str": "13",
-      "base_score": 51.9,
-      "residual_penalty": -28.3,
-      "final_score": 42.0,
-      "reason": "基准分高达51.9但改错裁判扣除28.3分，谨防扎堆踩踏"
-    },
-    {
-      "ball": 16,
-      "ball_str": "16",
-      "base_score": 62.6,
-      "residual_penalty": -34.4,
-      "final_score": 50.6,
-      "reason": "基准分高达62.6但改错裁判扣除34.4分，谨防扎堆踩踏"
-    },
-    {
-      "ball": 17,
-      "ball_str": "17",
-      "base_score": 50.0,
-      "residual_penalty": -21.1,
-      "final_score": 42.6,
-      "reason": "基准分高达50.0但改错裁判扣除21.1分，谨防扎堆踩踏"
+      "base_score": 51.2,
+      "residual_penalty": -27.3,
+      "final_score": 41.6,
+      "reason": "基准分高达51.2但改错裁判扣除27.3分，谨防扎堆踩踏"
     },
     {
       "ball": 18,
       "ball_str": "18",
-      "base_score": 57.9,
-      "residual_penalty": -31.4,
-      "final_score": 46.9,
-      "reason": "基准分高达57.9但改错裁判扣除31.4分，谨防扎堆踩踏"
+      "base_score": 64.9,
+      "residual_penalty": -35.2,
+      "final_score": 52.6,
+      "reason": "基准分高达64.9但改错裁判扣除35.2分，谨防扎堆踩踏"
     },
     {
       "ball": 25,
       "ball_str": "25",
-      "base_score": 79.6,
-      "residual_penalty": -52.1,
-      "final_score": 61.4,
-      "reason": "基准分高达79.6但改错裁判扣除52.1分，谨防扎堆踩踏"
+      "base_score": 85.0,
+      "residual_penalty": -53.9,
+      "final_score": 66.2,
+      "reason": "基准分高达85.0但改错裁判扣除53.9分，谨防扎堆踩踏"
     },
     {
       "ball": 30,
       "ball_str": "30",
-      "base_score": 72.8,
-      "residual_penalty": -39.6,
-      "final_score": 58.9,
-      "reason": "基准分高达72.8但改错裁判扣除39.6分，谨防扎堆踩踏"
-    },
-    {
-      "ball": 33,
-      "ball_str": "33",
-      "base_score": 60.0,
-      "residual_penalty": -34.2,
-      "final_score": 48.0,
-      "reason": "基准分高达60.0但改错裁判扣除34.2分，谨防扎堆踩踏"
-    },
-    {
-      "ball": 35,
-      "ball_str": "35",
-      "base_score": 52.0,
-      "residual_penalty": -30.3,
-      "final_score": 41.4,
-      "reason": "基准分高达52.0但改错裁判扣除30.3分，谨防扎堆踩踏"
+      "base_score": 77.4,
+      "residual_penalty": -52.6,
+      "final_score": 59.0,
+      "reason": "基准分高达77.4但改错裁判扣除52.6分，谨防扎堆踩踏"
     },
     {
       "ball": 40,
       "ball_str": "40",
-      "base_score": 74.8,
-      "residual_penalty": -49.5,
-      "final_score": 57.5,
-      "reason": "基准分高达74.8但改错裁判扣除49.5分，谨防扎堆踩踏"
+      "base_score": 79.2,
+      "residual_penalty": -56.8,
+      "final_score": 59.4,
+      "reason": "基准分高达79.2但改错裁判扣除56.8分，谨防扎堆踩踏"
     },
     {
       "ball": 44,
       "ball_str": "44",
-      "base_score": 65.7,
-      "residual_penalty": -41.1,
-      "final_score": 51.4,
-      "reason": "基准分高达65.7但改错裁判扣除41.1分，谨防扎堆踩踏"
+      "base_score": 65.4,
+      "residual_penalty": -31.0,
+      "final_score": 54.5,
+      "reason": "基准分高达65.4但改错裁判扣除31.0分，谨防扎堆踩踏"
+    },
+    {
+      "ball": 45,
+      "ball_str": "45",
+      "base_score": 51.0,
+      "residual_penalty": -27.1,
+      "final_score": 41.5,
+      "reason": "基准分高达51.0但改错裁判扣除27.1分，谨防扎堆踩踏"
     },
     {
       "ball": 46,
       "ball_str": "46",
-      "base_score": 63.2,
-      "residual_penalty": -34.4,
-      "final_score": 51.2,
-      "reason": "基准分高达63.2但改错裁判扣除34.4分，谨防扎堆踩踏"
+      "base_score": 69.4,
+      "residual_penalty": -46.6,
+      "final_score": 53.1,
+      "reason": "基准分高达69.4但改错裁判扣除46.6分，谨防扎堆踩踏"
     },
     {
       "ball": 47,
       "ball_str": "47",
-      "base_score": 66.1,
-      "residual_penalty": -44.2,
-      "final_score": 50.6,
-      "reason": "基准分高达66.1但改错裁判扣除44.2分，谨防扎堆踩踏"
+      "base_score": 64.3,
+      "residual_penalty": -27.8,
+      "final_score": 54.6,
+      "reason": "基准分高达64.3但改错裁判扣除27.8分，谨防扎堆踩踏"
     },
     {
       "ball": 49,
       "ball_str": "49",
-      "base_score": 56.5,
-      "residual_penalty": -33.9,
-      "final_score": 44.6,
-      "reason": "基准分高达56.5但改错裁判扣除33.9分，谨防扎堆踩踏"
+      "base_score": 56.1,
+      "residual_penalty": -30.8,
+      "final_score": 45.4,
+      "reason": "基准分高达56.1但改错裁判扣除30.8分，谨防扎堆踩踏"
+    },
+    {
+      "ball": 51,
+      "ball_str": "51",
+      "base_score": 52.4,
+      "residual_penalty": -29.6,
+      "final_score": 42.0,
+      "reason": "基准分高达52.4但改错裁判扣除29.6分，谨防扎堆踩踏"
     },
     {
       "ball": 62,
       "ball_str": "62",
-      "base_score": 61.0,
-      "residual_penalty": -34.9,
-      "final_score": 48.8,
-      "reason": "基准分高达61.0但改错裁判扣除34.9分，谨防扎堆踩踏"
+      "base_score": 68.0,
+      "residual_penalty": -41.3,
+      "final_score": 53.6,
+      "reason": "基准分高达68.0但改错裁判扣除41.3分，谨防扎堆踩踏"
     },
     {
-      "ball": 63,
-      "ball_str": "63",
-      "base_score": 67.5,
-      "residual_penalty": -45.3,
-      "final_score": 51.6,
-      "reason": "基准分高达67.5但改错裁判扣除45.3分，谨防扎堆踩踏"
+      "ball": 65,
+      "ball_str": "65",
+      "base_score": 50.7,
+      "residual_penalty": -28.8,
+      "final_score": 40.7,
+      "reason": "基准分高达50.7但改错裁判扣除28.8分，谨防扎堆踩踏"
+    },
+    {
+      "ball": 68,
+      "ball_str": "68",
+      "base_score": 50.5,
+      "residual_penalty": -25.1,
+      "final_score": 41.8,
+      "reason": "基准分高达50.5但改错裁判扣除25.1分，谨防扎堆踩踏"
     },
     {
       "ball": 69,
       "ball_str": "69",
-      "base_score": 85.0,
-      "residual_penalty": -47.1,
-      "final_score": 68.5,
-      "reason": "基准分高达85.0但改错裁判扣除47.1分，谨防扎堆踩踏"
+      "base_score": 79.9,
+      "residual_penalty": -52.0,
+      "final_score": 61.7,
+      "reason": "基准分高达79.9但改错裁判扣除52.0分，谨防扎堆踩踏"
+    },
+    {
+      "ball": 71,
+      "ball_str": "71",
+      "base_score": 50.5,
+      "residual_penalty": -24.2,
+      "final_score": 42.1,
+      "reason": "基准分高达50.5但改错裁判扣除24.2分，谨防扎堆踩踏"
     },
     {
       "ball": 77,
       "ball_str": "77",
-      "base_score": 52.0,
-      "residual_penalty": -26.1,
-      "final_score": 42.9,
-      "reason": "基准分高达52.0但改错裁判扣除26.1分，谨防扎堆踩踏"
+      "base_score": 53.7,
+      "residual_penalty": -26.6,
+      "final_score": 44.4,
+      "reason": "基准分高达53.7但改错裁判扣除26.6分，谨防扎堆踩踏"
     },
     {
       "ball": 80,
       "ball_str": "80",
-      "base_score": 53.3,
-      "residual_penalty": -27.4,
-      "final_score": 43.7,
-      "reason": "基准分高达53.3但改错裁判扣除27.4分，谨防扎堆踩踏"
+      "base_score": 61.1,
+      "residual_penalty": -29.3,
+      "final_score": 50.8,
+      "reason": "基准分高达61.1但改错裁判扣除29.3分，谨防扎堆踩踏"
     }
   ],
   "rebounds_promoted": [],
   "ball_details": [
     {
-      "ball": 69,
-      "ball_str": "69",
-      "base_score": 85.0,
-      "residual_correction": -47.13,
-      "final_score": 68.51,
-      "gap": 10,
-      "tag": "虚火诱多",
-      "is_recent_open": false
-    },
-    {
       "ball": 25,
       "ball_str": "25",
-      "base_score": 79.6,
-      "residual_correction": -52.08,
-      "final_score": 61.38,
-      "gap": 6,
+      "base_score": 85.0,
+      "residual_correction": -53.85,
+      "final_score": 66.15,
+      "gap": 7,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
-      "ball": 30,
-      "ball_str": "30",
-      "base_score": 72.8,
-      "residual_correction": -39.59,
-      "final_score": 58.94,
-      "gap": 7,
+      "ball": 69,
+      "ball_str": "69",
+      "base_score": 79.9,
+      "residual_correction": -52.0,
+      "final_score": 61.7,
+      "gap": 11,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
       "ball": 40,
       "ball_str": "40",
-      "base_score": 74.78,
-      "residual_correction": -49.5,
-      "final_score": 57.46,
-      "gap": 7,
+      "base_score": 79.24,
+      "residual_correction": -56.77,
+      "final_score": 59.37,
+      "gap": 8,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 30,
+      "ball_str": "30",
+      "base_score": 77.4,
+      "residual_correction": -52.6,
+      "final_score": 58.99,
+      "gap": 8,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
       "ball": 6,
       "ball_str": "06",
-      "base_score": 75.38,
-      "residual_correction": -52.7,
-      "final_score": 56.94,
-      "gap": 8,
-      "tag": "虚火诱多",
-      "is_recent_open": false
-    },
-    {
-      "ball": 63,
-      "ball_str": "63",
-      "base_score": 67.47,
-      "residual_correction": -45.28,
-      "final_score": 51.63,
-      "gap": 13,
-      "tag": "虚火诱多",
-      "is_recent_open": false
-    },
-    {
-      "ball": 44,
-      "ball_str": "44",
-      "base_score": 65.73,
-      "residual_correction": -41.05,
-      "final_score": 51.36,
-      "gap": 3,
-      "tag": "虚火诱多",
-      "is_recent_open": false
-    },
-    {
-      "ball": 46,
-      "ball_str": "46",
-      "base_score": 63.22,
-      "residual_correction": -34.44,
-      "final_score": 51.16,
-      "gap": 4,
+      "base_score": 77.46,
+      "residual_correction": -53.97,
+      "final_score": 58.57,
+      "gap": 9,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
       "ball": 47,
       "ball_str": "47",
-      "base_score": 66.08,
-      "residual_correction": -44.21,
-      "final_score": 50.61,
-      "gap": 8,
+      "base_score": 64.3,
+      "residual_correction": -27.77,
+      "final_score": 54.58,
+      "gap": 9,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
-      "ball": 16,
-      "ball_str": "16",
-      "base_score": 62.62,
-      "residual_correction": -34.42,
-      "final_score": 50.58,
-      "gap": 6,
+      "ball": 44,
+      "ball_str": "44",
+      "base_score": 65.41,
+      "residual_correction": -31.05,
+      "final_score": 54.55,
+      "gap": 4,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
       "ball": 62,
       "ball_str": "62",
-      "base_score": 61.04,
-      "residual_correction": -34.91,
-      "final_score": 48.82,
-      "gap": 5,
+      "base_score": 68.02,
+      "residual_correction": -41.27,
+      "final_score": 53.58,
+      "gap": 6,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
-      "ball": 9,
-      "ball_str": "09",
-      "base_score": 59.98,
-      "residual_correction": -33.99,
-      "final_score": 48.08,
-      "gap": 0,
-      "tag": "虚火诱多",
-      "is_recent_open": true
-    },
-    {
-      "ball": 33,
-      "ball_str": "33",
-      "base_score": 59.96,
-      "residual_correction": -34.16,
-      "final_score": 48.0,
-      "gap": 6,
+      "ball": 46,
+      "ball_str": "46",
+      "base_score": 69.37,
+      "residual_correction": -46.62,
+      "final_score": 53.05,
+      "gap": 5,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
       "ball": 18,
       "ball_str": "18",
-      "base_score": 57.89,
-      "residual_correction": -31.44,
-      "final_score": 46.89,
-      "gap": 6,
+      "base_score": 64.89,
+      "residual_correction": -35.21,
+      "final_score": 52.57,
+      "gap": 7,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
-      "ball": 64,
-      "ball_str": "64",
-      "base_score": 49.86,
-      "residual_correction": -14.7,
-      "final_score": 44.72,
-      "gap": 15,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 49,
-      "ball_str": "49",
-      "base_score": 56.52,
-      "residual_correction": -33.94,
-      "final_score": 44.64,
+      "ball": 9,
+      "ball_str": "09",
+      "base_score": 59.12,
+      "residual_correction": -23.6,
+      "final_score": 50.86,
       "gap": 0,
       "tag": "虚火诱多",
       "is_recent_open": true
@@ -384,189 +342,149 @@
     {
       "ball": 80,
       "ball_str": "80",
-      "base_score": 53.29,
-      "residual_correction": -27.35,
-      "final_score": 43.71,
-      "gap": 6,
+      "base_score": 61.06,
+      "residual_correction": -29.34,
+      "final_score": 50.79,
+      "gap": 7,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 49,
+      "ball_str": "49",
+      "base_score": 56.15,
+      "residual_correction": -30.82,
+      "final_score": 45.36,
+      "gap": 0,
+      "tag": "虚火诱多",
+      "is_recent_open": true
+    },
+    {
+      "ball": 8,
+      "ball_str": "08",
+      "base_score": 54.05,
+      "residual_correction": -26.95,
+      "final_score": 44.62,
+      "gap": 4,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
       "ball": 77,
       "ball_str": "77",
-      "base_score": 52.01,
-      "residual_correction": -26.1,
-      "final_score": 42.88,
-      "gap": 1,
+      "base_score": 53.68,
+      "residual_correction": -26.65,
+      "final_score": 44.35,
+      "gap": 2,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 71,
+      "ball_str": "71",
+      "base_score": 50.53,
+      "residual_correction": -24.23,
+      "final_score": 42.05,
+      "gap": 5,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 51,
+      "ball_str": "51",
+      "base_score": 52.4,
+      "residual_correction": -29.58,
+      "final_score": 42.04,
+      "gap": 5,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 68,
+      "ball_str": "68",
+      "base_score": 50.52,
+      "residual_correction": -25.05,
+      "final_score": 41.75,
+      "gap": 6,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 13,
+      "ball_str": "13",
+      "base_score": 51.16,
+      "residual_correction": -27.3,
+      "final_score": 41.6,
+      "gap": 3,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 45,
+      "ball_str": "45",
+      "base_score": 51.02,
+      "residual_correction": -27.08,
+      "final_score": 41.54,
+      "gap": 4,
+      "tag": "虚火诱多",
+      "is_recent_open": false
+    },
+    {
+      "ball": 14,
+      "ball_str": "14",
+      "base_score": 48.51,
+      "residual_correction": -20.63,
+      "final_score": 41.29,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 65,
+      "ball_str": "65",
+      "base_score": 50.74,
+      "residual_correction": -28.75,
+      "final_score": 40.67,
+      "gap": 6,
       "tag": "虚火诱多",
       "is_recent_open": false
     },
     {
       "ball": 17,
       "ball_str": "17",
-      "base_score": 50.0,
-      "residual_correction": -21.09,
-      "final_score": 42.62,
-      "gap": 0,
-      "tag": "虚火诱多",
-      "is_recent_open": true
-    },
-    {
-      "ball": 13,
-      "ball_str": "13",
-      "base_score": 51.94,
-      "residual_correction": -28.31,
-      "final_score": 42.03,
-      "gap": 2,
-      "tag": "虚火诱多",
-      "is_recent_open": false
-    },
-    {
-      "ball": 35,
-      "ball_str": "35",
-      "base_score": 52.0,
-      "residual_correction": -30.33,
-      "final_score": 41.38,
-      "gap": 2,
-      "tag": "虚火诱多",
-      "is_recent_open": false
-    },
-    {
-      "ball": 8,
-      "ball_str": "08",
-      "base_score": 48.03,
-      "residual_correction": -21.25,
-      "final_score": 40.59,
-      "gap": 3,
+      "base_score": 46.33,
+      "residual_correction": -16.91,
+      "final_score": 40.41,
+      "gap": 1,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 56,
       "ball_str": "56",
-      "base_score": 44.58,
-      "residual_correction": -13.46,
-      "final_score": 39.87,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 5,
-      "ball_str": "05",
-      "base_score": 44.58,
-      "residual_correction": -14.74,
-      "final_score": 39.42,
-      "gap": 3,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 14,
-      "ball_str": "14",
-      "base_score": 47.89,
-      "residual_correction": -24.98,
-      "final_score": 39.14,
+      "base_score": 46.68,
+      "residual_correction": -19.11,
+      "final_score": 39.99,
       "gap": 1,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 45,
-      "ball_str": "45",
-      "base_score": 44.76,
-      "residual_correction": -18.24,
-      "final_score": 38.38,
-      "gap": 3,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 50,
-      "ball_str": "50",
-      "base_score": 42.51,
-      "residual_correction": -12.19,
-      "final_score": 38.24,
-      "gap": 1,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 53,
-      "ball_str": "53",
-      "base_score": 41.98,
-      "residual_correction": -11.34,
-      "final_score": 38.01,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 51,
-      "ball_str": "51",
-      "base_score": 44.89,
-      "residual_correction": -20.7,
-      "final_score": 37.65,
-      "gap": 4,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 42,
-      "ball_str": "42",
-      "base_score": 43.34,
-      "residual_correction": -16.57,
-      "final_score": 37.54,
-      "gap": 4,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 65,
-      "ball_str": "65",
-      "base_score": 41.99,
-      "residual_correction": -13.03,
-      "final_score": 37.43,
-      "gap": 5,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 71,
-      "ball_str": "71",
-      "base_score": 42.57,
-      "residual_correction": -16.45,
-      "final_score": 36.81,
-      "gap": 4,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 11,
       "ball_str": "11",
-      "base_score": 40.99,
-      "residual_correction": -12.71,
-      "final_score": 36.54,
-      "gap": 3,
+      "base_score": 47.53,
+      "residual_correction": -21.66,
+      "final_score": 39.95,
+      "gap": 4,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
-      "ball": 68,
-      "ball_str": "68",
-      "base_score": 41.85,
-      "residual_correction": -15.3,
-      "final_score": 36.5,
-      "gap": 5,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 79,
-      "ball_str": "79",
-      "base_score": 41.79,
-      "residual_correction": -19.84,
-      "final_score": 34.85,
+      "ball": 5,
+      "ball_str": "05",
+      "base_score": 45.82,
+      "residual_correction": -17.82,
+      "final_score": 39.59,
       "gap": 4,
       "tag": "平稳",
       "is_recent_open": false
@@ -574,259 +492,209 @@
     {
       "ball": 10,
       "ball_str": "10",
-      "base_score": 40.02,
-      "residual_correction": -15.48,
-      "final_score": 34.61,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 23,
-      "ball_str": "23",
-      "base_score": 35.61,
-      "residual_correction": -3.61,
-      "final_score": 34.35,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 55,
-      "ball_str": "55",
-      "base_score": 37.98,
-      "residual_correction": -11.73,
-      "final_score": 33.87,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 48,
-      "ball_str": "48",
-      "base_score": 37.66,
-      "residual_correction": -13.25,
-      "final_score": 33.02,
+      "base_score": 45.14,
+      "residual_correction": -16.55,
+      "final_score": 39.35,
       "gap": 3,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
-      "ball": 58,
-      "ball_str": "58",
-      "base_score": 35.01,
-      "residual_correction": -5.88,
-      "final_score": 32.95,
+      "ball": 79,
+      "ball_str": "79",
+      "base_score": 49.53,
+      "residual_correction": -29.14,
+      "final_score": 39.33,
+      "gap": 5,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 35,
+      "ball_str": "35",
+      "base_score": 44.74,
+      "residual_correction": -16.44,
+      "final_score": 38.98,
       "gap": 0,
       "tag": "平稳",
       "is_recent_open": true
     },
     {
-      "ball": 21,
-      "ball_str": "21",
-      "base_score": 37.44,
-      "residual_correction": -13.47,
-      "final_score": 32.72,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 43,
-      "ball_str": "43",
-      "base_score": 35.93,
-      "residual_correction": -12.29,
-      "final_score": 31.63,
+      "ball": 48,
+      "ball_str": "48",
+      "base_score": 44.92,
+      "residual_correction": -17.16,
+      "final_score": 38.92,
       "gap": 4,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
-      "ball": 75,
-      "ball_str": "75",
-      "base_score": 32.22,
-      "residual_correction": -2.18,
-      "final_score": 31.46,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 32,
-      "ball_str": "32",
-      "base_score": 34.93,
-      "residual_correction": -10.86,
-      "final_score": 31.13,
-      "gap": 2,
+      "ball": 43,
+      "ball_str": "43",
+      "base_score": 44.1,
+      "residual_correction": -16.52,
+      "final_score": 38.31,
+      "gap": 5,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 34,
       "ball_str": "34",
-      "base_score": 35.38,
-      "residual_correction": -13.3,
-      "final_score": 30.72,
-      "gap": 4,
+      "base_score": 43.59,
+      "residual_correction": -17.19,
+      "final_score": 37.57,
+      "gap": 5,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 55,
+      "ball_str": "55",
+      "base_score": 43.25,
+      "residual_correction": -17.15,
+      "final_score": 37.25,
+      "gap": 3,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 53,
+      "ball_str": "53",
+      "base_score": 38.97,
+      "residual_correction": -8.25,
+      "final_score": 36.08,
+      "gap": 1,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 50,
+      "ball_str": "50",
+      "base_score": 40.97,
+      "residual_correction": -15.68,
+      "final_score": 35.48,
+      "gap": 2,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 19,
       "ball_str": "19",
-      "base_score": 33.23,
-      "residual_correction": -8.02,
-      "final_score": 30.42,
+      "base_score": 40.13,
+      "residual_correction": -14.15,
+      "final_score": 35.17,
       "gap": 0,
       "tag": "平稳",
       "is_recent_open": true
     },
     {
+      "ball": 78,
+      "ball_str": "78",
+      "base_score": 40.57,
+      "residual_correction": -15.74,
+      "final_score": 35.06,
+      "gap": 3,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 32,
+      "ball_str": "32",
+      "base_score": 40.43,
+      "residual_correction": -16.14,
+      "final_score": 34.78,
+      "gap": 3,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
       "ball": 28,
       "ball_str": "28",
-      "base_score": 34.36,
-      "residual_correction": -11.65,
-      "final_score": 30.28,
-      "gap": 2,
+      "base_score": 39.9,
+      "residual_correction": -15.43,
+      "final_score": 34.5,
+      "gap": 3,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 23,
+      "ball_str": "23",
+      "base_score": 37.02,
+      "residual_correction": -8.55,
+      "final_score": 34.02,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 75,
+      "ball_str": "75",
+      "base_score": 38.63,
+      "residual_correction": -13.42,
+      "final_score": 33.93,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 58,
+      "ball_str": "58",
+      "base_score": 37.39,
+      "residual_correction": -12.58,
+      "final_score": 32.99,
+      "gap": 1,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 67,
       "ball_str": "67",
-      "base_score": 31.77,
-      "residual_correction": -4.89,
-      "final_score": 30.06,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 2,
-      "ball_str": "02",
-      "base_score": 32.55,
-      "residual_correction": -8.25,
-      "final_score": 29.66,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 78,
-      "ball_str": "78",
-      "base_score": 36.11,
-      "residual_correction": -19.47,
-      "final_score": 29.3,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 20,
-      "ball_str": "20",
-      "base_score": 31.73,
-      "residual_correction": -8.21,
-      "final_score": 28.85,
-      "gap": 1,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 26,
-      "ball_str": "26",
-      "base_score": 32.91,
-      "residual_correction": -11.93,
-      "final_score": 28.74,
-      "gap": 1,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 76,
-      "ball_str": "76",
-      "base_score": 29.93,
-      "residual_correction": -4.51,
-      "final_score": 28.35,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 7,
-      "ball_str": "07",
-      "base_score": 28.75,
-      "residual_correction": -1.51,
-      "final_score": 28.22,
-      "gap": 1,
+      "base_score": 37.5,
+      "residual_correction": -14.09,
+      "final_score": 32.57,
+      "gap": 3,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 3,
       "ball_str": "03",
-      "base_score": 31.05,
-      "residual_correction": -10.39,
-      "final_score": 27.42,
-      "gap": 2,
+      "base_score": 36.84,
+      "residual_correction": -14.04,
+      "final_score": 31.92,
+      "gap": 3,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 2,
+      "ball_str": "02",
+      "base_score": 33.19,
+      "residual_correction": -5.21,
+      "final_score": 31.37,
+      "gap": 3,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 24,
       "ball_str": "24",
-      "base_score": 29.92,
-      "residual_correction": -7.2,
-      "final_score": 27.4,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 57,
-      "ball_str": "57",
-      "base_score": 27.05,
-      "residual_correction": 0.39,
-      "final_score": 27.19,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 74,
-      "ball_str": "74",
-      "base_score": 29.62,
-      "residual_correction": -7.73,
-      "final_score": 26.91,
+      "base_score": 35.78,
+      "residual_correction": -12.72,
+      "final_score": 31.33,
       "gap": 3,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
-      "ball": 1,
-      "ball_str": "01",
-      "base_score": 27.32,
-      "residual_correction": -1.38,
-      "final_score": 26.84,
-      "gap": 3,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 15,
-      "ball_str": "15",
-      "base_score": 27.12,
-      "residual_correction": -1.73,
-      "final_score": 26.51,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 38,
-      "ball_str": "38",
-      "base_score": 26.79,
-      "residual_correction": -1.23,
-      "final_score": 26.36,
+      "ball": 76,
+      "ball_str": "76",
+      "base_score": 33.11,
+      "residual_correction": -6.23,
+      "final_score": 30.93,
       "gap": 1,
       "tag": "平稳",
       "is_recent_open": false
@@ -834,29 +702,99 @@
     {
       "ball": 31,
       "ball_str": "31",
-      "base_score": 30.33,
-      "residual_correction": -11.67,
-      "final_score": 26.25,
-      "gap": 2,
+      "base_score": 36.17,
+      "residual_correction": -15.37,
+      "final_score": 30.79,
+      "gap": 3,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 66,
       "ball_str": "66",
-      "base_score": 28.43,
-      "residual_correction": -6.5,
-      "final_score": 26.15,
+      "base_score": 33.25,
+      "residual_correction": -7.57,
+      "final_score": 30.6,
+      "gap": 2,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 38,
+      "ball_str": "38",
+      "base_score": 31.43,
+      "residual_correction": -3.71,
+      "final_score": 30.14,
+      "gap": 2,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 21,
+      "ball_str": "21",
+      "base_score": 34.64,
+      "residual_correction": -13.01,
+      "final_score": 30.09,
       "gap": 1,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
-      "ball": 36,
-      "ball_str": "36",
-      "base_score": 26.73,
-      "residual_correction": -3.93,
-      "final_score": 25.36,
+      "ball": 15,
+      "ball_str": "15",
+      "base_score": 33.19,
+      "residual_correction": -8.99,
+      "final_score": 30.05,
+      "gap": 3,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 7,
+      "ball_str": "07",
+      "base_score": 33.25,
+      "residual_correction": -9.34,
+      "final_score": 29.98,
+      "gap": 2,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 57,
+      "ball_str": "57",
+      "base_score": 29.31,
+      "residual_correction": -0.09,
+      "final_score": 29.28,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 26,
+      "ball_str": "26",
+      "base_score": 31.11,
+      "residual_correction": -6.57,
+      "final_score": 28.81,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 20,
+      "ball_str": "20",
+      "base_score": 30.98,
+      "residual_correction": -6.38,
+      "final_score": 28.75,
+      "gap": 2,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 16,
+      "ball_str": "16",
+      "base_score": 31.11,
+      "residual_correction": -7.62,
+      "final_score": 28.44,
       "gap": 0,
       "tag": "平稳",
       "is_recent_open": true
@@ -864,89 +802,129 @@
     {
       "ball": 27,
       "ball_str": "27",
-      "base_score": 23.46,
-      "residual_correction": -0.54,
-      "final_score": 23.26,
-      "gap": 1,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 12,
-      "ball_str": "12",
-      "base_score": 23.79,
-      "residual_correction": -1.82,
-      "final_score": 23.15,
-      "gap": 1,
+      "base_score": 28.35,
+      "residual_correction": -0.33,
+      "final_score": 28.23,
+      "gap": 2,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 70,
       "ball_str": "70",
-      "base_score": 23.22,
-      "residual_correction": -1.47,
-      "final_score": 22.71,
+      "base_score": 28.13,
+      "residual_correction": -2.31,
+      "final_score": 27.32,
+      "gap": 2,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 36,
+      "ball_str": "36",
+      "base_score": 29.81,
+      "residual_correction": -7.63,
+      "final_score": 27.14,
       "gap": 1,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
+      "ball": 33,
+      "ball_str": "33",
+      "base_score": 27.39,
+      "residual_correction": -1.17,
+      "final_score": 26.98,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 54,
+      "ball_str": "54",
+      "base_score": 27.05,
+      "residual_correction": -1.36,
+      "final_score": 26.58,
+      "gap": 2,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 42,
+      "ball_str": "42",
+      "base_score": 29.84,
+      "residual_correction": -9.68,
+      "final_score": 26.45,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 63,
+      "ball_str": "63",
+      "base_score": 27.19,
+      "residual_correction": -2.37,
+      "final_score": 26.36,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 72,
+      "ball_str": "72",
+      "base_score": 24.81,
+      "residual_correction": 4.4,
+      "final_score": 26.35,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
       "ball": 59,
       "ball_str": "59",
-      "base_score": 23.06,
-      "residual_correction": -1.06,
-      "final_score": 22.69,
-      "gap": 1,
+      "base_score": 25.34,
+      "residual_correction": -2.24,
+      "final_score": 24.55,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
+    },
+    {
+      "ball": 12,
+      "ball_str": "12",
+      "base_score": 23.63,
+      "residual_correction": 0.6,
+      "final_score": 23.84,
+      "gap": 2,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
       "ball": 4,
       "ball_str": "04",
-      "base_score": 21.33,
-      "residual_correction": 2.18,
-      "final_score": 22.1,
-      "gap": 2,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 54,
-      "ball_str": "54",
-      "base_score": 22.06,
-      "residual_correction": -1.12,
-      "final_score": 21.67,
-      "gap": 1,
-      "tag": "平稳",
-      "is_recent_open": false
-    },
-    {
-      "ball": 37,
-      "ball_str": "37",
-      "base_score": 19.67,
-      "residual_correction": 4.66,
-      "final_score": 21.31,
+      "base_score": 21.36,
+      "residual_correction": 5.4,
+      "final_score": 23.25,
       "gap": 0,
       "tag": "平稳",
       "is_recent_open": true
     },
     {
-      "ball": 22,
-      "ball_str": "22",
-      "base_score": 20.68,
-      "residual_correction": -0.69,
-      "final_score": 20.44,
-      "gap": 3,
+      "ball": 37,
+      "ball_str": "37",
+      "base_score": 23.06,
+      "residual_correction": -1.05,
+      "final_score": 22.69,
+      "gap": 1,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
-      "ball": 61,
-      "ball_str": "61",
-      "base_score": 18.77,
-      "residual_correction": -2.32,
-      "final_score": 17.96,
+      "ball": 1,
+      "ball_str": "01",
+      "base_score": 21.7,
+      "residual_correction": 1.04,
+      "final_score": 22.06,
       "gap": 0,
       "tag": "平稳",
       "is_recent_open": true
@@ -954,39 +932,59 @@
     {
       "ball": 73,
       "ball_str": "73",
-      "base_score": 18.88,
-      "residual_correction": -3.54,
-      "final_score": 17.64,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 29,
-      "ball_str": "29",
-      "base_score": 16.95,
-      "residual_correction": 0.58,
-      "final_score": 17.15,
-      "gap": 0,
-      "tag": "平稳",
-      "is_recent_open": true
-    },
-    {
-      "ball": 52,
-      "ball_str": "52",
-      "base_score": 14.58,
-      "residual_correction": 5.79,
-      "final_score": 16.6,
+      "base_score": 22.5,
+      "residual_correction": -1.41,
+      "final_score": 22.0,
       "gap": 1,
       "tag": "平稳",
       "is_recent_open": false
     },
     {
-      "ball": 72,
-      "ball_str": "72",
-      "base_score": 16.71,
-      "residual_correction": -3.54,
-      "final_score": 15.47,
+      "ball": 64,
+      "ball_str": "64",
+      "base_score": 25.67,
+      "residual_correction": -11.53,
+      "final_score": 21.64,
+      "gap": 16,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 61,
+      "ball_str": "61",
+      "base_score": 22.78,
+      "residual_correction": -5.28,
+      "final_score": 20.93,
+      "gap": 1,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 52,
+      "ball_str": "52",
+      "base_score": 20.13,
+      "residual_correction": 1.01,
+      "final_score": 20.48,
+      "gap": 2,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 29,
+      "ball_str": "29",
+      "base_score": 20.87,
+      "residual_correction": -3.61,
+      "final_score": 19.61,
+      "gap": 1,
+      "tag": "平稳",
+      "is_recent_open": false
+    },
+    {
+      "ball": 74,
+      "ball_str": "74",
+      "base_score": 18.8,
+      "residual_correction": 1.5,
+      "final_score": 19.33,
       "gap": 0,
       "tag": "平稳",
       "is_recent_open": true
@@ -994,185 +992,195 @@
     {
       "ball": 41,
       "ball_str": "41",
-      "base_score": 9.51,
-      "residual_correction": 10.29,
-      "final_score": 13.11,
-      "gap": 18,
+      "base_score": 15.96,
+      "residual_correction": 6.07,
+      "final_score": 18.09,
+      "gap": 0,
       "tag": "平稳",
-      "is_recent_open": false
+      "is_recent_open": true
+    },
+    {
+      "ball": 22,
+      "ball_str": "22",
+      "base_score": 15.55,
+      "residual_correction": 6.1,
+      "final_score": 17.69,
+      "gap": 0,
+      "tag": "平稳",
+      "is_recent_open": true
     },
     {
       "ball": 60,
       "ball_str": "60",
-      "base_score": 6.94,
-      "residual_correction": 7.75,
-      "final_score": 9.66,
-      "gap": 0,
+      "base_score": 11.54,
+      "residual_correction": 9.67,
+      "final_score": 14.92,
+      "gap": 1,
       "tag": "平稳",
-      "is_recent_open": true
+      "is_recent_open": false
     },
     {
       "ball": 39,
       "ball_str": "39",
       "base_score": 5.0,
-      "residual_correction": 12.58,
-      "final_score": 9.4,
-      "gap": 0,
+      "residual_correction": 13.4,
+      "final_score": 9.69,
+      "gap": 1,
       "tag": "平稳",
-      "is_recent_open": true
+      "is_recent_open": false
     }
   ],
   "ball_proba_top20": [
     {
-      "ball": 69,
-      "base_score": 85.0,
-      "residual_correction": -47.13,
-      "final_score": 68.51,
-      "tag": "虚火诱多"
-    },
-    {
       "ball": 25,
-      "base_score": 79.6,
-      "residual_correction": -52.08,
-      "final_score": 61.38,
+      "base_score": 85.0,
+      "residual_correction": -53.85,
+      "final_score": 66.15,
       "tag": "虚火诱多"
     },
     {
-      "ball": 30,
-      "base_score": 72.8,
-      "residual_correction": -39.59,
-      "final_score": 58.94,
+      "ball": 69,
+      "base_score": 79.9,
+      "residual_correction": -52.0,
+      "final_score": 61.7,
       "tag": "虚火诱多"
     },
     {
       "ball": 40,
-      "base_score": 74.78,
-      "residual_correction": -49.5,
-      "final_score": 57.46,
+      "base_score": 79.24,
+      "residual_correction": -56.77,
+      "final_score": 59.37,
+      "tag": "虚火诱多"
+    },
+    {
+      "ball": 30,
+      "base_score": 77.4,
+      "residual_correction": -52.6,
+      "final_score": 58.99,
       "tag": "虚火诱多"
     },
     {
       "ball": 6,
-      "base_score": 75.38,
-      "residual_correction": -52.7,
-      "final_score": 56.94,
-      "tag": "虚火诱多"
-    },
-    {
-      "ball": 63,
-      "base_score": 67.47,
-      "residual_correction": -45.28,
-      "final_score": 51.63,
-      "tag": "虚火诱多"
-    },
-    {
-      "ball": 44,
-      "base_score": 65.73,
-      "residual_correction": -41.05,
-      "final_score": 51.36,
-      "tag": "虚火诱多"
-    },
-    {
-      "ball": 46,
-      "base_score": 63.22,
-      "residual_correction": -34.44,
-      "final_score": 51.16,
+      "base_score": 77.46,
+      "residual_correction": -53.97,
+      "final_score": 58.57,
       "tag": "虚火诱多"
     },
     {
       "ball": 47,
-      "base_score": 66.08,
-      "residual_correction": -44.21,
-      "final_score": 50.61,
+      "base_score": 64.3,
+      "residual_correction": -27.77,
+      "final_score": 54.58,
       "tag": "虚火诱多"
     },
     {
-      "ball": 16,
-      "base_score": 62.62,
-      "residual_correction": -34.42,
-      "final_score": 50.58,
+      "ball": 44,
+      "base_score": 65.41,
+      "residual_correction": -31.05,
+      "final_score": 54.55,
       "tag": "虚火诱多"
     },
     {
       "ball": 62,
-      "base_score": 61.04,
-      "residual_correction": -34.91,
-      "final_score": 48.82,
+      "base_score": 68.02,
+      "residual_correction": -41.27,
+      "final_score": 53.58,
       "tag": "虚火诱多"
     },
     {
-      "ball": 9,
-      "base_score": 59.98,
-      "residual_correction": -33.99,
-      "final_score": 48.08,
-      "tag": "虚火诱多"
-    },
-    {
-      "ball": 33,
-      "base_score": 59.96,
-      "residual_correction": -34.16,
-      "final_score": 48.0,
+      "ball": 46,
+      "base_score": 69.37,
+      "residual_correction": -46.62,
+      "final_score": 53.05,
       "tag": "虚火诱多"
     },
     {
       "ball": 18,
-      "base_score": 57.89,
-      "residual_correction": -31.44,
-      "final_score": 46.89,
+      "base_score": 64.89,
+      "residual_correction": -35.21,
+      "final_score": 52.57,
       "tag": "虚火诱多"
     },
     {
-      "ball": 64,
-      "base_score": 49.86,
-      "residual_correction": -14.7,
-      "final_score": 44.72,
-      "tag": "平稳"
-    },
-    {
-      "ball": 49,
-      "base_score": 56.52,
-      "residual_correction": -33.94,
-      "final_score": 44.64,
+      "ball": 9,
+      "base_score": 59.12,
+      "residual_correction": -23.6,
+      "final_score": 50.86,
       "tag": "虚火诱多"
     },
     {
       "ball": 80,
-      "base_score": 53.29,
-      "residual_correction": -27.35,
-      "final_score": 43.71,
+      "base_score": 61.06,
+      "residual_correction": -29.34,
+      "final_score": 50.79,
+      "tag": "虚火诱多"
+    },
+    {
+      "ball": 49,
+      "base_score": 56.15,
+      "residual_correction": -30.82,
+      "final_score": 45.36,
+      "tag": "虚火诱多"
+    },
+    {
+      "ball": 8,
+      "base_score": 54.05,
+      "residual_correction": -26.95,
+      "final_score": 44.62,
       "tag": "虚火诱多"
     },
     {
       "ball": 77,
-      "base_score": 52.01,
-      "residual_correction": -26.1,
-      "final_score": 42.88,
+      "base_score": 53.68,
+      "residual_correction": -26.65,
+      "final_score": 44.35,
       "tag": "虚火诱多"
     },
     {
-      "ball": 17,
-      "base_score": 50.0,
-      "residual_correction": -21.09,
-      "final_score": 42.62,
+      "ball": 71,
+      "base_score": 50.53,
+      "residual_correction": -24.23,
+      "final_score": 42.05,
+      "tag": "虚火诱多"
+    },
+    {
+      "ball": 51,
+      "base_score": 52.4,
+      "residual_correction": -29.58,
+      "final_score": 42.04,
+      "tag": "虚火诱多"
+    },
+    {
+      "ball": 68,
+      "base_score": 50.52,
+      "residual_correction": -25.05,
+      "final_score": 41.75,
       "tag": "虚火诱多"
     },
     {
       "ball": 13,
-      "base_score": 51.94,
-      "residual_correction": -28.31,
-      "final_score": 42.03,
+      "base_score": 51.16,
+      "residual_correction": -27.3,
+      "final_score": 41.6,
+      "tag": "虚火诱多"
+    },
+    {
+      "ball": 45,
+      "base_score": 51.02,
+      "residual_correction": -27.08,
+      "final_score": 41.54,
       "tag": "虚火诱多"
     }
   ],
   "feature_importance": {
-    "base_score": 34.12,
-    "ball_id": 14.79,
-    "gap_ratio": 12.61,
-    "co_affinity": 12.25,
-    "freq_recent_20": 7.44,
-    "gap": 5.54,
-    "zone_density": 4.45,
-    "momentum_slope": 3.27
+    "base_score": 34.06,
+    "ball_id": 17.03,
+    "co_affinity": 12.86,
+    "gap_ratio": 10.96,
+    "freq_recent_20": 7.16,
+    "gap": 5.62,
+    "zone_density": 4.26,
+    "momentum_slope": 2.17
   },
   "engine_meta": {
     "n_train_rows": 6960,
@@ -1198,5 +1206,5 @@
     "max_depth": 4,
     "learning_rate": 0.03
   },
-  "generated_at": "2026-12-09 16:54:02"
+  "generated_at": "2026-12-10 14:30:11"
 }

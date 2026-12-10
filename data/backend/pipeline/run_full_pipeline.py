@@ -1126,7 +1126,9 @@ def task4b_forecast_report():
     # 4-B.2 研报格式契约（2026-12-09）：章节必须齐全、顺序固定、不重复嵌入。
     # 用户反馈"每天输出的格式都不一样" —— 根因是章节各自硬编码、还能被按行截断，
     # 这里把契约写成机器校验：缺节/顺序乱/重复都显式报出来，不再静默降级。
-    _okc = _run_quiet('scripts/ops/report_contract.py', '--period', target, label='report_contract')
+    # 2026-12-10 修正：必须带 --strict，否则 report_contract 契约不通过也返回 0，
+    # 流水线会把「缺节/截断」印成 ✅ 通过（假绿灯）。这里只影响判真假，不阻断推送。
+    _okc = _run_quiet('scripts/ops/report_contract.py', '--period', target, '--strict', label='report_contract')
     _cjson = os.path.join(PROJ, 'storage', 'cache', f'report_contract_{target}.json')
     if _okc:
         ok(f'研报格式契约通过（{target}）：章节齐全/有序/5期遗留+点位遗漏已就位')
@@ -1198,6 +1200,14 @@ def task4_generate_report():
     if os.path.exists(report_path):
         size = os.path.getsize(report_path)
         ok(f'报告已生成: reports/daily_analysis_report_{today}.md ({size:,} bytes)')
+        # 存在性 ≠ 完整性：空壳/骨架报告也要显式点名，避免"有文件就算过"
+        try:
+            with open(report_path, 'r', encoding='utf-8') as _f:
+                _head = _f.read()
+        except Exception:
+            _head = ''
+        if size < 5000 or '## 一、' not in _head:
+            warn(f'报告疑似不完整（{size:,} bytes，缺主章节标记）——请人工核对')
         return report_path
     else:
         err(f'未找到今日报告: {report_path}')
@@ -1463,11 +1473,21 @@ if __name__ == '__main__':
         warn('用户中断执行')
         sys.exit(1)
     except Exception as e:
+        # 2026-12-10 修正：原来异常只打印堆栈就往下走到 ✅ 横幅、退出码 0，
+        # 定时任务/批处理全看不见失败。现在以非零退出收场（bat 会跳过 git 推送）。
         err(f'执行过程发生异常: {e}')
         traceback.print_exc()
-    
+        elapsed = time.time() - start_time
+        print()
+        banner(f'❌ 全域推演中断（未跑完，耗时 {elapsed:.1f}s）—— 请查上面的堆栈', 'red')
+        print()
+        sys.exit(1)
+
     elapsed = time.time() - start_time
-    
+
     print()
-    banner(f'✅ 全域推演完成！耗时 {elapsed:.1f}s — 请查阅 reports/ 目录中的今日报告', 'green')
+    if ok_report is False:
+        banner(f'⚠️ 全域推演完成但任务5 校验未通过（日报缺模块关键词），耗时 {elapsed:.1f}s', 'yellow')
+    else:
+        banner(f'✅ 全域推演完成！耗时 {elapsed:.1f}s — 请查阅 reports/ 目录中的今日报告', 'green')
     print()

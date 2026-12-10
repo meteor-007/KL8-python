@@ -19,6 +19,7 @@ import argparse
 import datetime as _dt
 import json
 import re
+import sys
 from pathlib import Path
 
 # 脚本位于 data/scripts/ops/ 下，parents[2] 即 data/（backend 工作根）
@@ -95,6 +96,12 @@ def main():
 
     q = load(f"quality_{period}.json") or {}
     fusion = load("fusion_pick.json") or {}
+    # 2026-12-10 修正：fusion_pick.json 是单一全局文件，不做期号门控就会把上一期的
+    # 主推/次选/回避当成当期展示（用户照着买就错期，且标题写着本期看不出来）。
+    if fusion.get("period") and str(fusion.get("period")) != str(period):
+        print(f"[WARN] fusion_pick.json 期号 {fusion.get('period')} ≠ 目标期 {period}："
+              f"融合主推/次选/回避置空，不沿用旧期号码", file=sys.stderr)
+        fusion = {}
     other_all = load("other_numbers.json") or {}
     other = (other_all.get("periods") or {}).get(period) or {}
     if not other:
@@ -115,6 +122,9 @@ def main():
     bench = fusion.get("bench") or []
     avoid = fusion.get("avoid") or []
     detail = fusion.get("detail") or []
+    # 2026-12-10：源数据硬缺（质量分档与融合选号都空）= 研报只剩"—"，
+    # 不能再静默打 [OK]，这里显式降级并以 3 退出，供流水线 warn。
+    _degraded = not ranked and not picks
     weights = fusion.get("weights") or {}
     summary = (other or {}).get("summary") or {}
     groups = {k: (other or {}).get(k) or summary.get(k) for k in (
@@ -140,7 +150,7 @@ def main():
     A("## 一、一屏摘要")
     A("")
     A(f"- 融合主推 20 码：**{j(picks)}**")
-    A(f"- S 档（点位+重码+马步+边码满分）：**{j(tiers.get('S'))}**")
+    A(f"- S 档（含点位且综合分 ≥3.0，满分 4.5）：**{j(tiers.get('S'))}**")
     A(f"- 次选 10（bench）：{j(bench)}")
     A(f"- 回避 10（avoid）：{j(avoid)}")
     A(f"- 三高数量：重 {len(tri.get('repeat_high') or [])} · 左 {len(tri.get('edge_high_left') or [])}"
@@ -158,8 +168,8 @@ def main():
     A("")
     A("- 输入：点位图 20 码、上期/上上期开奖（派生重码/边码/马步/连码/隔期形态）、"
       "三高（重/左/右/冷）、源表胆组/杀号/胆尾、融合特征。")
-    A("- 组合打分：点位 1 分 · 重码 1 分 · 马步 1 分 · 边码 1 分 · 连码 0.5 分；"
-      "S 档 = 四项全中，A 档 = 3 分档，B 档 = 其余带分码。")
+    A("- 组合打分：点位 1 分 · 重码 1 分 · 马步 1 分 · 边码 1 分 · 连码 0.5 分（满分 4.5）；"
+      "分档仅对含点位的码：S 档 = 综合分 ≥3.0，A 档 = 2.0~2.5，B 档 = <2.0。")
     A("- 融合选号：点位/三高/20码/胆组/胆尾/重码/边码/马步/隔期/遗漏/杀号加权打分取前 20。"
       f"权重 `{json.dumps(weights, ensure_ascii=False)}`。")
     A("")
@@ -372,6 +382,10 @@ def main():
     out = Path(args.out) if args.out else REPORTS / f"forecast_report_{period}.md"
     out.write_text(text, encoding="utf-8")
     print(f"[OK] 研报已生成: {out}  ({len(text)} 字)")
+    if _degraded:
+        print(f"[DEGRADED] 目标期 {period} 源数据硬缺（quality ranked 与融合 picks 都为空）："
+              f"研报仅含降级说明", file=sys.stderr)
+        raise SystemExit(3)
     return out
 
 
