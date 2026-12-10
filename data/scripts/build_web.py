@@ -73,6 +73,9 @@ ORDERED_VIEWS = [
 
     # 5. 今日选号实验室 + 系统运维与录入
     "hub_ops/fusion_lab/view.html",
+
+    # 6. 选号辅助大区
+    "hub_pick_assist/kl8_compress/view.html",
     "hub_ops/expert_cockpit/view.html",
     "hub_ops/theme_gallery/view.html",
     "hub_ops/points_input/view.html",
@@ -155,6 +158,7 @@ def build_index_html():
   <script src="/static/js/pages/genetic.js?v={v_tag}"></script>
   <script src="/static/js/pages/markov_line.js?v={v_tag}"></script>
   <script src="/static/js/pages/tprd_v40.js?v={v_tag}"></script>
+  <script src="/static/js/pages/kl8_compress.js?v={v_tag}"></script>
   <script src="/static/js/pages/dtw.js?v={v_tag}"></script>
   <script src="/static/js/pages/transformer.js?v={v_tag}"></script>
   <script src="/static/js/pages/matrix_profile.js?v={v_tag}"></script>

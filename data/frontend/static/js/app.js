@@ -320,6 +320,15 @@ const App = {
         else if (!existing.shortTitle) existing.shortTitle = existing.title;
       }
       activeTab.value = key;
+      try {
+        if (key === 'kl8_compress_cockpit') {
+          if (window.location.hash !== '#/kl8-compress') {
+            window.history.replaceState(null, '', '#/kl8-compress');
+          }
+        } else if (window.location.hash === '#/kl8-compress') {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) { /* hash 路由失败不影响切页 */ }
       expandMenuGroupForKey(key);
       // 移动端：点击菜单后自动收起抽屉式侧边栏
       isMobileSidebarOpen.value = false;
@@ -3898,6 +3907,14 @@ const App = {
       { label: '空间点位矩阵', run: () => fetchSpatialPointsMatrix() }
     ];
 
+    // ── Hash 路由：支持 #/kl8-compress 直达（选号辅助大区）──
+    const HASH_TAB_MAP = { '#/kl8-compress': 'kl8_compress_cockpit' };
+    const applyHashRoute = () => {
+      const raw = (window.location.hash || '').trim().toLowerCase();
+      const key = HASH_TAB_MAP[raw];
+      if (key && activeTab.value !== key) openTab(key);
+    };
+
     const loadFirstScreen = async () => {
       bootFailures.value = await runLoaders(FIRST_SCREEN_LOADERS);
       if (bootFailures.value.length) {
@@ -3919,6 +3936,9 @@ const App = {
       await loadFirstScreen();
       // 默认页（16期中热）数据：首次进入不会触发 watch，需显式按当前 tab 加载
       openTab(activeTab.value);
+      // 直接访问 #/kl8-compress 时进入减码器；浏览器前进/后退同样生效
+      applyHashRoute();
+      window.addEventListener('hashchange', applyHashRoute);
 
       // 全局点击与滚动自动收起 Tab 右键快捷菜单
       window.addEventListener('click', closeTabContextMenu);
@@ -3941,6 +3961,7 @@ const App = {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('click', closeTabContextMenu);
       window.removeEventListener('scroll', closeTabContextMenu, true);
+      window.removeEventListener('hashchange', applyHashRoute);
     });
 
     // 表10「同数值」影子观察模块 (只记账不投票)

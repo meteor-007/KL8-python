@@ -169,16 +169,35 @@
       }
     };
 
+    // ── KL8 极限减码器交接（window.__kl8cHandoff）──
+    const tprdImportedPool = vueApi.ref(null);
+    const pullKl8cHandoff = () => {
+      try {
+        const h = window.__kl8cHandoff;
+        if (h && Array.isArray(h.kept) && h.kept.length) tprdImportedPool.value = h;
+      } catch (e) { /* ignore */ }
+    };
+    const openKl8cCompress = () => { if (typeof openTab === 'function') openTab('kl8_compress_cockpit'); };
+    const copyTprdImported = () => {
+      if (!tprdImportedPool.value) return;
+      copyText(tprdImportedPool.value.kept.map(n => String(n).padStart(2, '0')).join(' '));
+    };
+
     // 初始加载与激活监听
     fetchTprdV40Data();
+    pullKl8cHandoff();
     vueApi.watch(activeTab, (newTab) => {
-      if (newTab === 'tprd_v40_cockpit' && !tprdV40Data.value) {
-        fetchTprdV40Data();
+      if (newTab === 'tprd_v40_cockpit') {
+        pullKl8cHandoff();
+        if (!tprdV40Data.value) fetchTprdV40Data();
       }
     });
 
     return {
       tprdV40Data,
+      tprdImportedPool,
+      openKl8cCompress,
+      copyTprdImported,
       isTprdV40Running,
       selectedPool,
       dhmFilter,

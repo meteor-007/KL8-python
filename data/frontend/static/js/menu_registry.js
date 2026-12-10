@@ -97,6 +97,16 @@
       ]
     },
     {
+      id: 'hub_pick_assist',
+      name: '选号辅助大区',
+      sub: 'PICK ASSIST',
+      icon: '✂️',
+      opened: true,
+      children: [
+        { key: 'kl8_compress_cockpit', title: 'KL8 复式大底极限减码器（15 压 8 · 三模型综合杀号）', shortTitle: '极限减码器', icon: '✂️', badge: 'NEW' }
+      ]
+    },
+    {
       id: 'hub_ops',
       name: '系统运维与录入',
       sub: 'SYSTEM & OPS',

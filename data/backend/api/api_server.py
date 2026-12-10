@@ -115,6 +115,7 @@ from backend.modules.error_correction.routes import router as error_correction_r
 from backend.modules.spear_shield_portfolio.routes import router as spear_shield_router
 from backend.modules.point_road_compressor.routes import router as point_road_router
 from backend.modules.fusion_lab.routes import router as fusion_lab_router
+from backend.modules.kl8_compress.routes import router as kl8_compress_router
 
 from backend.modules.legacy.models.lstm.routes import router as lstm_router
 from backend.modules.legacy.gemini_pick2.routes import router as gemini_router
@@ -155,7 +156,7 @@ def _mount_retired_stub(module_id: str, router) -> None:
 
 
 # 系统级路由：不隶属任何可退役模块，始终挂载
-for _r in (ops_router, quant_router, pipeline_router, expert_router, fusion_lab_router):
+for _r in (ops_router, quant_router, pipeline_router, expert_router, fusion_lab_router, kl8_compress_router):
     app.include_router(_r)
 
 # 模块路由：(注册表模块 id, router)

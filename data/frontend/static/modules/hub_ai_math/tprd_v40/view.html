@@ -40,6 +40,22 @@
       </div>
     </div>
 
+    <!-- KL8 极限减码器联动：最近一次交接的保留码 -->
+    <div v-if="tprdImportedPool" class="glass-panel p-4 border border-fuchsia-500/40 bg-fuchsia-500/5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold text-fuchsia-300">✂️ 来自「KL8 极限减码器」的保留码 · 目标期 {{ tprdImportedPool.period }}（{{ tprdImportedPool.rule_label }}）</div>
+        <div class="flex gap-2">
+          <button class="cyber-btn cyber-btn-dark text-[11px]" @click="copyTprdImported">复制保留码</button>
+          <button class="cyber-btn cyber-btn-dark text-[11px]" @click="openKl8cCompress">回到减码器</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 mt-2">
+        <span v-for="n in tprdImportedPool.kept" :key="'kl8c-handoff-' + n"
+              class="w-8 h-8 rounded-lg border border-emerald-400 bg-emerald-500/20 text-emerald-200 font-mono text-sm font-bold flex items-center justify-center">{{ String(n).padStart(2, '0') }}</span>
+        <span class="text-[11px] text-slate-500 self-center ml-2">大底 {{ tprdImportedPool.pool.length }} 码 → 保留 {{ tprdImportedPool.kept.length }} 码</span>
+      </div>
+    </div>
+
     <!-- 顶层核心胆码出击矩阵 -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
       <!-- Top 1 独立金胆 -->
