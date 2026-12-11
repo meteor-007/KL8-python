@@ -1,25 +1,91 @@
 {
   "status": "success",
   "module_name": "error_correction",
-  "latest_period": 2026329,
+  "latest_period": 2026330,
   "n_periods": 5,
   "history_buffer": 100,
   "cache_tag": "ec_residual_v2_top3",
   "stats": {
-    "avg_top3_hit": 0.8,
-    "avg_top5_hit": 0.8,
-    "avg_top12_hit": 0.8,
+    "avg_top3_hit": 0.6,
+    "avg_top5_hit": 0.6,
+    "avg_top12_hit": 0.6,
     "gold_hit_rate": 0.0,
     "pair_double_rate": 20.0,
     "pair1_double_rate": 20.0,
     "pair2_double_rate": 0.0,
     "any_pair_double_rate": 20.0,
     "both_pairs_double_rate": 0.0,
-    "pair1_single_rate": 60.0,
+    "pair1_single_rate": 40.0,
     "pair2_single_rate": 0.0,
     "total_periods": 5
   },
   "records": [
+    {
+      "period": 2026330,
+      "draw_date": "2026-12-10",
+      "actual_draw": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        15,
+        18,
+        22,
+        27,
+        32,
+        35,
+        42,
+        46,
+        51,
+        55,
+        56,
+        59,
+        70,
+        74,
+        80
+      ],
+      "top3": [
+        25,
+        69,
+        40
+      ],
+      "top3_hits": 0,
+      "top3_hit_nums": [],
+      "top5": [
+        25,
+        69,
+        40
+      ],
+      "top5_hits": 0,
+      "top5_hit_nums": [],
+      "top12": [
+        25,
+        69,
+        40
+      ],
+      "top12_hits": 0,
+      "top12_hit_nums": [],
+      "gold_core": 25,
+      "gold_hit": false,
+      "gold_pair": [
+        25,
+        69
+      ],
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": [],
+      "pair1": [
+        25,
+        69
+      ],
+      "pair1_hits": 0,
+      "pair1_double": false,
+      "pair2": [],
+      "pair2_hits": 0,
+      "pair2_double": false,
+      "any_pair_double": false,
+      "both_pairs_double": false
+    },
     {
       "period": 2026329,
       "draw_date": "2026-12-09",
@@ -303,81 +369,7 @@
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
-    },
-    {
-      "period": 2026325,
-      "draw_date": "2026-12-05",
-      "actual_draw": [
-        1,
-        5,
-        8,
-        9,
-        10,
-        11,
-        13,
-        22,
-        23,
-        27,
-        29,
-        38,
-        44,
-        45,
-        48,
-        49,
-        72,
-        73,
-        74,
-        76
-      ],
-      "top3": [
-        63,
-        57,
-        49
-      ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        49
-      ],
-      "top5": [
-        63,
-        57,
-        49
-      ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        49
-      ],
-      "top12": [
-        63,
-        57,
-        49
-      ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        49
-      ],
-      "gold_core": 63,
-      "gold_hit": false,
-      "gold_pair": [
-        49,
-        63
-      ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        49
-      ],
-      "pair1": [
-        49,
-        63
-      ],
-      "pair1_hits": 1,
-      "pair1_double": false,
-      "pair2": [],
-      "pair2_hits": 0,
-      "pair2_double": false,
-      "any_pair_double": false,
-      "both_pairs_double": false
     }
   ],
-  "updated_at": "2026-12-10 14:26:23"
+  "updated_at": "2026-12-11 16:27:15"
 }
