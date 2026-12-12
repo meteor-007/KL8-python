@@ -116,6 +116,7 @@ from backend.modules.spear_shield_portfolio.routes import router as spear_shield
 from backend.modules.point_road_compressor.routes import router as point_road_router
 from backend.modules.fusion_lab.routes import router as fusion_lab_router
 from backend.modules.kl8_compress.routes import router as kl8_compress_router
+from backend.modules.system_pool.routes import router as system_pool_router
 
 from backend.modules.legacy.models.lstm.routes import router as lstm_router
 from backend.modules.legacy.gemini_pick2.routes import router as gemini_router
@@ -190,6 +191,7 @@ _MODULE_ROUTERS = [
     ("kline_pick2", kline_pick2_router),
     ("point_cycle5", point_cycle5_router),
     ("consensus_straddle", consensus_straddle_router),
+    ("system_pool", system_pool_router),
 ]
 
 RETIRED_ROUTERS_SKIPPED: list[str] = []

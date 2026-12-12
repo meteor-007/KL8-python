@@ -83,6 +83,7 @@
       children: [
         // 实战主推在「16期中热」；本组只留跨模块对照。已下架侧栏：实时主驾驶舱 / 三级漏斗 / 统一主脑（页面与 API 仍保留，openTab 可进）
         { key: 'agg_cockpit', title: '子系统汇总陈列（主推=16期）', shortTitle: '子系统陈列', icon: '🧬' },
+        { key: 'system_pool', title: '🏆 全系统汇总（票池·30码大底·选1-10梯队）', shortTitle: '全系统汇总', icon: '🏆' },
         { key: 'meta_gold_cockpit', title: '各模块金胆对照表（16期+经典+AI）', shortTitle: '金胆对照表', icon: '👑' }
       ]
     },

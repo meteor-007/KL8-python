@@ -77,9 +77,9 @@ class CoreServiceMixin:
         else:
             target_p = "2026232"
         
-        # 查找最新报告
+        # 查找最新报告（daily 家族，避免命中明细类报告）
         reports = self.get_report_list()
-        latest_report_meta = reports[0] if reports else None
+        latest_report_meta = self._latest_daily_report(reports)
         
         return {
             "status": "ONLINE",
@@ -181,57 +181,127 @@ class CoreServiceMixin:
             "items": items
         }
 
+    # 研报产物家族：(glob 模式, category, 中文标签)
+    _REPORT_FAMILIES = (
+        ("daily_analysis_report_*.md", "daily", "每日分析"),
+        ("daily_master_report_*.md", "master", "主报告"),
+        ("全模块预测明细_*.md", "full_module", "全模块明细"),
+        ("复盘明细_*.md", "review_detail", "复盘明细"),
+        ("多维明细_*.md", "multi_dim", "多维明细"),
+    )
+
+    def _period_date_map(self) -> Dict[str, str]:
+        """期号 -> 开奖日期（取历史库，找不到就空串，绝不编造日期）"""
+        mapping: Dict[str, str] = {}
+        try:
+            for h in self.load_history(limit=0):
+                p, d = str(h.get("period") or ""), str(h.get("date") or "")
+                if p and d:
+                    mapping[p] = d
+        except Exception:
+            pass
+        return mapping
+
     def _build_report_list(self, search_dirs) -> List[Dict[str, Any]]:
-        """扫描 reports 目录构建研报列表（纯读文件，结果由 get_report_list 缓存）"""
-        report_list = []
+        """扫描 reports 目录构建研报列表（5 个产物家族，结果由 get_report_list 缓存）"""
+        report_list: List[Dict[str, Any]] = []
         seen_files = set()
+        period_dates = self._period_date_map()
 
         for r_dir in search_dirs:
             if not os.path.exists(r_dir):
                 continue
-            pattern = os.path.join(r_dir, "daily_analysis_report_*.md")
-            files = glob.glob(pattern)
-            for file_path in files:
-                basename = os.path.basename(file_path)
-                if basename in seen_files:
-                    continue
-                seen_files.add(basename)
-                m = re.search(r"daily_analysis_report_(\d{8})\.md", basename)
-                if m:
-                    date_str = m.group(1)
-                    formatted_date = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
-                    target_period = "N/A"
-                    is_honest = False
-                    caliber_version = "v1.0 历史归档"
-                    caliber_desc = "历史旧口径（未收缩对账）"
+            for _pattern, category, category_label in self._REPORT_FAMILIES:
+                for file_path in glob.glob(os.path.join(r_dir, _pattern)):
+                    basename = os.path.basename(file_path)
+                    if basename.endswith("_latest.md"):
+                        continue
+                    if basename in seen_files:
+                        continue
+                    seen_files.add(basename)
                     try:
-                        with open(file_path, "r", encoding="utf-8", errors="ignore") as rf:
-                            head = rf.read(2000)
-                            pm = re.search(r"目标期号[\*：:\s]*(\d+)", head)
-                            if pm:
-                                target_period = pm.group(1)
-                            if "v3.0" in head or "诚实实战口径" in head or int(date_str) >= 20260910:
-                                is_honest = True
-                                caliber_version = "v3.0 诚实口径"
-                                caliber_desc = "100期收缩榜 · 零编造门禁"
-                    except Exception:
-                        pass
+                        st = os.stat(file_path)
+                        size, mtime = st.st_size, datetime.fromtimestamp(st.st_mtime).isoformat(timespec="seconds")
+                    except OSError:
+                        size, mtime = 0, ""
+
+                    if category == "daily":
+                        m = re.search(r"daily_analysis_report_(\d{8})\.md", basename)
+                        if not m:
+                            continue
+                        date_str = m.group(1)
+                        formatted_date = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
+                        target_period = "N/A"
+                        is_honest = False
+                        caliber_version = "v1.0 历史归档"
+                        caliber_desc = "历史旧口径（未收缩对账）"
+                        try:
+                            with open(file_path, "r", encoding="utf-8", errors="ignore") as rf:
+                                head = rf.read(2000)
+                                pm = re.search(r"目标期号[\*：:\s]*(\d+)", head)
+                                if pm:
+                                    target_period = pm.group(1)
+                                if "v3.0" in head or "诚实实战口径" in head or int(date_str) >= 20260910:
+                                    is_honest = True
+                                    caliber_version = "v3.0 诚实口径"
+                                    caliber_desc = "100期收缩榜 · 零编造门禁"
+                        except Exception:
+                            pass
+                        report_list.append({
+                            "date": formatted_date,
+                            "raw_date": date_str,
+                            "period": target_period,
+                            "filename": basename,
+                            "path": file_path,
+                            "is_honest_caliber": is_honest,
+                            "caliber_version": caliber_version,
+                            "caliber_desc": caliber_desc,
+                            "category": category,
+                            "category_label": category_label,
+                            "title": f"{category_label} · {formatted_date}",
+                            "size": size,
+                            "mtime": mtime,
+                        })
+                        continue
+
+                    # 其余家族：文件名随期号（如 全模块预测明细_2026332.md）
+                    pm2 = re.search(r"_(\d{6,8})\.md$", basename)
+                    target_period = pm2.group(1) if pm2 else "N/A"
+                    mapped_date = period_dates.get(target_period, "") if target_period != "N/A" else ""
                     report_list.append({
-                        "date": formatted_date,
-                        "raw_date": date_str,
+                        "date": mapped_date,
+                        "raw_date": mapped_date.replace("-", "") if mapped_date else (
+                            target_period if target_period != "N/A" else basename
+                        ),
                         "period": target_period,
                         "filename": basename,
                         "path": file_path,
-                        "is_honest_caliber": is_honest,
-                        "caliber_version": caliber_version,
-                        "caliber_desc": caliber_desc
+                        "is_honest_caliber": True,
+                        "caliber_version": "v3.0 诚实口径",
+                        "caliber_desc": "当期真实产物渲染 · 零编造门禁",
+                        "category": category,
+                        "category_label": category_label,
+                        "title": (f"{category_label} · 第 {target_period} 期"
+                                  if target_period != "N/A" else f"{category_label} · {basename}"),
+                        "size": size,
+                        "mtime": mtime,
                     })
-        
-        report_list.sort(key=lambda x: x["raw_date"], reverse=True)
+
+        # 日期倒序；同日按文件 mtime 倒序（稳定且不依赖 raw_date 混合口径）
+        report_list.sort(key=lambda x: (x.get("date") or "", x.get("mtime") or ""), reverse=True)
         return report_list
 
     def _report_search_dirs(self):
         return [self.reports_dir, os.path.join(get_storage_dir(), "reports")]
+
+    def _latest_daily_report(self, reports: Optional[List[Dict[str, Any]]] = None) -> Optional[Dict[str, Any]]:
+        """列表首位不一定是每日分析报告，取最新一份 daily 供预测解析使用。"""
+        if reports is None:
+            reports = self.get_report_list()
+        for r in reports:
+            if r.get("category", "daily") == "daily":
+                return r
+        return reports[0] if reports else None
 
     @memoize(lambda self, sig: sig)
     def _get_report_list_cached(self, sig):
@@ -239,11 +309,14 @@ class CoreServiceMixin:
         return self._build_report_list(self._report_search_dirs())
 
     def get_report_list(self) -> List[Dict[str, Any]]:
-        """获取 reports 目录下所有的每日分析报告（进程内缓存，文件增改自动失效）"""
+        """获取 reports 目录下全部研报（每日分析/主报告/全模块明细/复盘明细/多维明细）"""
         dirs = self._report_search_dirs()
-        sig = glob_fingerprint(
-            [os.path.join(d, "daily_analysis_report_*.md") for d in dirs if os.path.exists(d)]
-        )
+        patterns = [
+            os.path.join(d, _pattern)
+            for d in dirs if os.path.exists(d)
+            for _pattern, _cat, _label in self._REPORT_FAMILIES
+        ]
+        sig = glob_fingerprint(patterns)
         return list(self._get_report_list_cached(sig))
 
     def _compute_live_prediction(self, history: List[Dict[str, Any]], n: int = 50) -> Dict[str, Any]:
@@ -395,7 +468,10 @@ class CoreServiceMixin:
         if not reports:
             return default_pred
 
-        latest_report_file = reports[0]["path"]
+        _latest_daily = self._latest_daily_report(reports)
+        if not _latest_daily:
+            return default_pred
+        latest_report_file = _latest_daily["path"]
         try:
             with open(latest_report_file, "r", encoding="utf-8", errors="ignore") as f:
                 content = f.read()
@@ -404,11 +480,11 @@ class CoreServiceMixin:
             norm = content.replace('**', '').replace('`', '').replace('：', ':')
 
             pred = default_pred.copy()
-            pred["date"] = reports[0]["date"]
+            pred["date"] = _latest_daily["date"]
             _today = datetime.now().strftime("%Y-%m-%d")
-            _label = "当日研判报告" if reports[0]["date"] == _today else "最近研判报告"
+            _label = "当日研判报告" if _latest_daily["date"] == _today else "最近研判报告"
             pred["data_provenance"] = (
-                f"{_label}: {reports[0]['filename']}（未解析字段由实时历史兜底）"
+                f"{_label}: {_latest_daily['filename']}（未解析字段由实时历史兜底）"
             )
 
             def parse_list(pattern):
@@ -644,7 +720,7 @@ class CoreServiceMixin:
     def get_history_trends(self, limit: int = 30) -> Dict[str, Any]:
         """获取最近 30 期的开奖走势与命中率复盘折线数据"""
         reports = self.get_report_list()
-        report_map = {r["date"]: r["path"] for r in reports}
+        report_map = {r["date"]: r["path"] for r in reports if r.get("category", "daily") == "daily"}
         history = self.load_history(limit=limit)
         
         periods = []

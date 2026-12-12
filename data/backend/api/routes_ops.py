@@ -44,8 +44,18 @@ def get_report_detail(date_or_filename: str):
     """获取指定日期的分析报告全文"""
     reports = data_service.get_report_list()
     target_report = None
+    # 第一优先：文件名 / raw_date / date 精确命中（前端点开列表某行走这里）
     for r in reports:
-        if r["raw_date"] == date_or_filename or r["filename"] == date_or_filename or r["date"] == date_or_filename:
+        if (r["filename"] == date_or_filename or r["raw_date"] == date_or_filename
+                or r["date"] == date_or_filename):
+            target_report = r
+            break
+    # 第二优先：按开奖期号命中——同期有多份产物时，按"全模块 > 主报告 > 每日分析 >
+    # 复盘明细 > 多维明细"取信息最全的一份，避免返回复盘明细这类窄切片。
+    if target_report is None:
+        _priority = {"full_module": 0, "master": 1, "daily": 2, "review_detail": 3, "multi_dim": 4}
+        for r in sorted([x for x in reports if str(x.get("period") or "") == date_or_filename],
+                        key=lambda x: _priority.get(x.get("category"), 9)):
             target_report = r
             break
     

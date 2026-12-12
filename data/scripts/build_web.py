@@ -27,6 +27,7 @@ ORDERED_VIEWS = [
     "hub_core/funnel/view.html",
     "hub_core/live/view.html",
     "hub_core/agg/view.html",
+    "hub_core/system_pool/view.html",
     "hub_core/gold_pairs/view.html",
     "hub_core/hidden_energy/view.html",
 

@@ -386,6 +386,9 @@ const App = {
         fetchDatasourceReview(30);
       } else if (key === 'reports_browser') {
         fetchReportList();
+      } else if (key === 'system_pool') {
+        if (!systemPoolPeriods.value.length) fetchSystemPoolPeriods();
+        fetchSystemPool(systemPoolPeriod.value || '');
       } else if (key === 'daily_reviews_ledger') {
         fetchReviewsLedger(reviewsLedgerLimit.value);
       } else if (key === 'tail_entropy') {
@@ -1057,17 +1060,58 @@ const App = {
 
     // 研判报告
     const reportList = ref([]);
-    const currentReport = ref({ title: '', content: '', date: '', period: '' });
+    const currentReport = ref({ title: '', content: '', date: '', period: '', path: '', category_label: '' });
     // G4 整改: 研报总库新旧口径筛选器 (全量 / 诚实新口径 / 历史归档)
     const reportFilter = ref('all');
+    // 多类研报分类筛选 (daily/master/full_module/review_detail/multi_dim)，先分类后口径
+    const reportCategory = ref('all');
+    const reportCategoryTabs = [
+      { key: 'all', label: '全部' },
+      { key: 'daily', label: '每日分析' },
+      { key: 'master', label: '主报告' },
+      { key: 'full_module', label: '全模块明细' },
+      { key: 'review_detail', label: '复盘明细' },
+      { key: 'multi_dim', label: '多维明细' }
+    ];
+    // 后端旧版列表没有 category 字段时，按文件名前缀兜底，避免整页空白
+    const reportCategoryOf = (rep) => {
+      if (!rep) return 'other';
+      if (rep.category) return rep.category;
+      const f = String(rep.filename || '');
+      if (f.indexOf('daily_analysis_report') >= 0) return 'daily';
+      if (f.indexOf('daily_master_report') >= 0) return 'master';
+      if (f.indexOf('全模块预测明细') >= 0) return 'full_module';
+      if (f.indexOf('复盘明细') >= 0) return 'review_detail';
+      if (f.indexOf('多维明细') >= 0) return 'multi_dim';
+      return 'other';
+    };
+    const reportCategoryLabel = (rep) => {
+      if (!rep) return '其他';
+      if (rep.category_label) return rep.category_label;
+      const key = reportCategoryOf(rep);
+      const hit = reportCategoryTabs.find(c => c.key === key);
+      return hit ? hit.label : '其他';
+    };
+    const reportCategoryCounts = computed(() => {
+      const counts = { all: (reportList.value || []).length };
+      for (const r of (reportList.value || [])) {
+        const c = reportCategoryOf(r);
+        counts[c] = (counts[c] || 0) + 1;
+      }
+      return counts;
+    });
     const filteredReportList = computed(() => {
+      let list = reportList.value || [];
+      if (reportCategory.value !== 'all') {
+        list = list.filter(r => reportCategoryOf(r) === reportCategory.value);
+      }
       if (reportFilter.value === 'honest') {
-        return reportList.value.filter(r => r.is_honest_caliber);
+        return list.filter(r => r.is_honest_caliber);
       }
       if (reportFilter.value === 'legacy') {
-        return reportList.value.filter(r => !r.is_honest_caliber);
+        return list.filter(r => !r.is_honest_caliber);
       }
-      return reportList.value;
+      return list;
     });
 
     // 弹窗与详情
@@ -2126,18 +2170,181 @@ const App = {
 
     const openReportContent = async (item) => {
       try {
-        const res = await fetch(`/api/reports/detail/${item.raw_date || item.date}`);
+        // 多类研报同名日期会重叠，用 filename 唯一定位（后端 detail 支持 filename / raw_date / date）
+        const key = item.filename || item.raw_date || item.date;
+        if (!key) return;
+        const res = await fetch(`/api/reports/detail/${encodeURIComponent(key)}`);
         if (res.ok) {
           const data = await res.json();
           currentReport.value = {
-            date: data.date,
-            period: data.period,
-            title: `第 ${data.period} 期量化研判与复盘审计报告 (${data.date})`,
+            date: data.date || item.date || '',
+            period: data.period || item.period || '',
+            path: item.path || '',
+            category_label: item.category_label || reportCategoryLabel(item),
+            title: item.title || `第 ${data.period || item.period || '—'} 期量化研判与复盘审计报告 (${data.date || item.date || '—'})`,
             content: data.content
           };
         }
       } catch (err) {
         console.error('读取报告全文失败:', err);
+      }
+    };
+
+    // ──────────────── 全系统票池 / 30 码大底 / 选 1-10 梯队 ────────────────
+    const systemPool = ref({
+      period: '', vote_pool: [], consensus: [], best3: [], top5: [], defense10: [],
+      lanes: [], thirty_ball: { picks: [], method: '', members: '' },
+      gap_lines: [], quick_text: '', battle_rank: { tiers: [], copy_text: '' },
+      sections_md: {}, probability_table: [], updated_at: ''
+    });
+    const systemPoolPeriods = ref([]);
+    const systemPoolPeriod = ref('');
+    const systemPoolLoading = ref(false);
+    const systemPoolMultiResonance = ref({ ok: false, period: '', top5: [], raw: {}, updated_at: '' });
+
+    const toNumList = (arr) => (Array.isArray(arr) ? arr : []).map((x) => {
+      if (x == null) return null;
+      if (typeof x === 'number' || typeof x === 'string') return Number(x);
+      if (typeof x === 'object') {
+        const v = x.num != null ? x.num : (x.number != null ? x.number : (x.value != null ? x.value : null));
+        return v == null ? null : Number(v);
+      }
+      return null;
+    }).filter((n) => Number.isFinite(n));
+
+    const fmtNums = (arr) => toNumList(arr).map((n) => String(n).padStart(2, '0')).join(' ');
+
+    const normalizeVotePool = (arr) => (Array.isArray(arr) ? arr : []).map((x) => {
+      if (x == null) return null;
+      if (typeof x === 'number' || typeof x === 'string') return { num: Number(x), votes: 1 };
+      const num = x.num != null ? x.num : (x.number != null ? x.number : x.value);
+      const votes = x.votes != null ? x.votes : (x.count != null ? x.count : 1);
+      if (num == null) return null;
+      return { num: Number(num), votes: Number(votes) || 0 };
+    }).filter((x) => x && Number.isFinite(x.num))
+      .sort((a, b) => b.votes - a.votes || a.num - b.num);
+
+    const thirtyBallPicks = computed(() => {
+      const tb = systemPool.value.thirty_ball || {};
+      return toNumList(tb.picks || tb.numbers || []);
+    });
+
+    const systemPoolLanes = computed(() => {
+      const sp = systemPool.value || {};
+      const rows = [
+        { label: '精英共识梯队', text: fmtNums(sp.consensus) },
+        { label: '最优 3 码', text: fmtNums(sp.best3) },
+        { label: '精选 5 码', text: fmtNums(sp.top5) },
+        { label: '十全防线', text: fmtNums(sp.defense10) }
+      ];
+      const lanes = Array.isArray(sp.lanes) ? sp.lanes : [];
+      for (const lane of lanes) {
+        if (!lane) continue;
+        rows.push({
+          label: lane.name || lane.label || '梯队',
+          text: fmtNums(lane.numbers || lane.picks || lane.nums || lane.list || [])
+        });
+      }
+      return rows;
+    });
+
+    const systemPoolGaps = computed(() => {
+      const lines = systemPool.value.gap_lines || [];
+      return lines
+        .map((l) => String(l || '').trim())
+        .filter((l) => /^[-*•]/.test(l) && !/无缺口/.test(l));
+    });
+
+    const battleTiers = computed(() => {
+      const br = systemPool.value.battle_rank || {};
+      return Array.isArray(br.tiers) ? br.tiers : [];
+    });
+
+    const systemPoolSectionEntries = computed(() => {
+      const md = systemPool.value.sections_md || {};
+      return Object.keys(md).map((key) => ({ key, value: md[key] }));
+    });
+
+    const fetchSystemPoolPeriods = async () => {
+      try {
+        const res = await fetch('/api/system_pool/periods');
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.periods || []);
+        systemPoolPeriods.value = (list || []).map((p) => String(p)).slice(0, 60);
+      } catch (err) {
+        console.warn('获取全系统汇总期号失败:', err);
+      }
+    };
+
+    const fetchSystemPool = async (period) => {
+      systemPoolLoading.value = true;
+      try {
+        const qs = period ? `?period=${encodeURIComponent(period)}` : '';
+        const results = await Promise.allSettled([
+          fetch(`/api/system_pool/latest${qs}`),
+          fetch(`/api/system_pool/multi-resonance${qs}`)
+        ]);
+        const poolRes = results[0];
+        const mrRes = results[1];
+        if (poolRes.status === 'fulfilled' && poolRes.value.ok) {
+          const d = await poolRes.value.json();
+          const tb = d.thirty_ball || {};
+          systemPool.value = {
+            ...systemPool.value,
+            ...d,
+            vote_pool: normalizeVotePool(d.vote_pool),
+            consensus: toNumList(d.consensus),
+            best3: toNumList(d.best3),
+            top5: toNumList(d.top5),
+            defense10: toNumList(d.defense10),
+            gap_lines: Array.isArray(d.gap_lines) ? d.gap_lines : [],
+            sections_md: (d.sections_md && typeof d.sections_md === 'object') ? d.sections_md : {},
+            probability_table: Array.isArray(d.probability_table) ? d.probability_table : [],
+            thirty_ball: {
+              picks: toNumList(tb.picks || tb.numbers || []),
+              method: tb.method || '',
+              members: tb.members || ''
+            }
+          };
+          if (d.period) systemPoolPeriod.value = String(d.period);
+        }
+        if (mrRes.status === 'fulfilled' && mrRes.value.ok) {
+          const m = await mrRes.value.json();
+          systemPoolMultiResonance.value = {
+            ok: !!m.ok,
+            period: m.period || '',
+            top5: toNumList(m.top5),
+            raw: m.raw || {},
+            updated_at: m.updated_at || ''
+          };
+        } else {
+          systemPoolMultiResonance.value = { ok: false, period: '', top5: [], raw: {}, updated_at: '' };
+        }
+      } catch (err) {
+        console.warn('获取全系统汇总失败:', err);
+      } finally {
+        systemPoolLoading.value = false;
+      }
+    };
+
+    const copySystemPoolQuick = async () => {
+      const text = systemPool.value.quick_text || '';
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        addLog('📋 已复制全系统速发票面到剪贴板', 'success');
+      } catch (e) {
+        addLog('❌ 复制失败: ' + (e && e.message ? e.message : e), 'danger');
       }
     };
 
@@ -4224,8 +4431,27 @@ const App = {
       historyTable,
       reportList,
       reportFilter,
+      reportCategory,
+      reportCategoryTabs,
+      reportCategoryCounts,
+      reportCategoryLabel,
       filteredReportList,
       currentReport,
+      // 全系统票池 / 30 码大底
+      systemPool,
+      systemPoolPeriods,
+      systemPoolPeriod,
+      systemPoolLoading,
+      systemPoolMultiResonance,
+      thirtyBallPicks,
+      systemPoolLanes,
+      systemPoolGaps,
+      battleTiers,
+      systemPoolSectionEntries,
+      fetchSystemPool,
+      fetchSystemPoolPeriods,
+      copySystemPoolQuick,
+      fmtNums,
       selectedBall,
       showBallModal,
       modelParams,
