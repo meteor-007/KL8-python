@@ -270,7 +270,8 @@ def _scan_fired(draws: Sequence[Tuple[int, str, List[int]]], idx: int,
 
 def predict_human(draws: Sequence[Tuple[int, str, List[int]]],
                   rules: Optional[List[Dict[str, Any]]] = None,
-                  include_backtest: bool = True) -> Dict[str, Any]:
+                  include_backtest: bool = True,
+                  include_review: bool = False) -> Dict[str, Any]:
     """人工 60 条口诀当期推演。返回触发明细 + 加权码 + 纯文本自检指标。"""
     if rules is None:
         rules, _ = load_human_rules()
@@ -298,6 +299,12 @@ def predict_human(draws: Sequence[Tuple[int, str, List[int]]],
             result["backtest"] = _backtest(draws, rules)
         except Exception:
             result["backtest"] = {}
+    if include_review:
+        try:
+            rv = review_human(draws, rules, n=30)
+            result["review"] = {"metrics": rv.get("metrics", {}), "pairs": rv.get("pairs", [])}
+        except Exception:
+            result["review"] = {}
     return result
 
 

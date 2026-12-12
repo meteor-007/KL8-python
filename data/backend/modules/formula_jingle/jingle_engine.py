@@ -172,7 +172,7 @@ def predict_jingle(draws: List[Tuple[int, str, List[int]]], rules: Optional[List
         from .jingle_human import load_human_rules, predict_human
         _hrules, _hpath = load_human_rules()
         if _hrules:
-            human_res = predict_human(draws, _hrules)
+            human_res = predict_human(draws, _hrules, include_review=True)
             human_res["rule_path"] = _hpath
     except Exception as _he:  # 人工轨道异常不得影响主引擎
         human_res = dict(human_res, status=f"error: {_he}")
@@ -267,6 +267,32 @@ def save_jingle_prediction(predict_result: Dict[str, Any], custom_dir: Optional[
                 f"({bt['hit_rate'] * 100:.1f}%) | 按自身随机基线期望 {bt['expected']} → "
                 f"Lift={bt['lift']:.2f}x（未经 FDR，不参与融合投票）"
             )
+        rv = h_res.get("review") or {}
+        rm = rv.get("metrics") or {}
+        if rm.get("valid_trigger_periods"):
+            vp = rm["valid_trigger_periods"]
+            content_lines.append(
+                f"◎ 人工口诀·近{vp}期复盘对账: 至少一中 {rm['at_least_one_hits']}/{vp} "
+                f"({rm['at_least_one_rate'] * 100:.1f}%) | 随机基线 {rm['baseline_rate'] * 100:.1f}% "
+                f"| Lift {rm['overall_lift']:.2f}x"
+            )
+            content_lines.append(
+                f"  规则级全中 {rm['rule_hits']}/{rm['rule_fires']} ({rm['rule_full_hit_rate'] * 100:.1f}%) "
+                f"| 随机期望 {rm['rule_expected']} | Lift {rm['rule_lift']:.2f}x "
+                f"| 平均命中 {rm['avg_hit_per_period']} 码 / 平均推荐 {rm['avg_rec_per_period']} 码每期"
+            )
+            pairs = rv.get("pairs") or []
+            if pairs:
+                content_lines.append(f"◎ 人工口诀·逐期对账明细（近{len(pairs)}期，第t-1期触发→第t期实开）:")
+                for p_ in pairs:
+                    rec_s = " ".join(f"{x:02d}" for x in (p_.get("recommended") or []))
+                    hit_s = " ".join(f"{x:02d}" for x in (p_.get("hit_numbers") or [])) or "无"
+                    content_lines.append(
+                        f"  - {p_['trigger_issue']}→{p_['target_issue']} 触发{p_['fired_count']}条 "
+                        f"推荐[{rec_s}] 命中[{hit_s}] 中{p_['hit_count']}/{len(p_.get('recommended') or [])} "
+                        f"基线{p_['baseline_prob'] * 100:.1f}% "
+                        f"{'✅至少一中' if p_.get('at_least_one') else '❌未中'}"
+                    )
     elif h_res:
         content_lines.append("◎ 人工口诀: 规则不可用 (" + str(h_res.get("status")) + ")")
 

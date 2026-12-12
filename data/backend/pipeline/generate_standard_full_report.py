@@ -950,7 +950,23 @@ class StandardDailyReportEngine:
                         f"最优 3 码：`{j_h_top3 or '无'}`")
         else:
             j_h_line = "本期末人工口诀未触发（或当期产物缺失）"
-        j_h_detail_str = "\n".join(f"  {d}" for d in j_h_items[:6]) or "  - 本期末人工口诀未触发"
+        j_h_detail_str = "\n".join(f"  {d}" for d in j_h_items) or "  - 本期末人工口诀未触发"
+        # 近30期复盘对账（引擎产物内嵌，未接入时留空）
+        _rv_lines, _rv_on = [], False
+        for _ln in jingle_txt.splitlines():
+            _t = _ln.strip()
+            if _t.startswith("◎ 人工口诀·近") and "复盘对账" in _t:
+                _rv_on = True
+                _rv_lines.append(_t)
+                continue
+            if _rv_on:
+                if _t.startswith("◎") or _t.startswith("════"):
+                    break
+                if _t:
+                    _rv_lines.append(_t)
+        j_h_review_str = "\n".join(f"> {x}" for x in _rv_lines)
+        j_h_review_block = (f"- **📊 近30期复盘对账（引擎产物原文）**：\n{j_h_review_str}\n"
+                            if j_h_review_str else "")
         if _h_bt:
             j_h_bt_str = (f"样本外自检 {_h_bt.group(1)}：触发 `{_h_bt.group(2)}` 条 → 全中 "
                           f"`{_h_bt.group(3)}` 条（{_h_bt.group(4)}%），按各条自身随机基线 Lift≈`{_h_bt.group(5)}x`")
@@ -1601,6 +1617,7 @@ class StandardDailyReportEngine:
 {j_h_detail_str}
 - **{j_h_line}**
 - **📉 口径声明**：{j_h_bt_str}；该轨道权重来自规则类型置信度（0.65~0.85），未经 BH-FDR 与样本外筛选，**只展示、不并入主推码、不参与融合投票**。
+{j_h_review_block}
 
 ---
 
