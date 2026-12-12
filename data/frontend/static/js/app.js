@@ -333,8 +333,11 @@ const App = {
         fetchJingleSummary();
         fetchJingleRules();
         fetchJingleReview(jingleReviewPeriods.value);
+        fetchJingleHumanSummary();
+        fetchJingleHumanReview(jingleHumanPeriods.value);
       } else if (key === 'jingle_review') {
         fetchJingleReview(jingleReviewPeriods.value);
+        fetchJingleHumanReview(jingleHumanPeriods.value);
       } else if (key === 'consensus_cockpit') {
         fetchConsensusSummary();
       } else if (key === 'table10_shadow_cockpit') {
@@ -3355,6 +3358,14 @@ const App = {
       triggerJingleRun,
       jingleReviewPeriods,
       fetchJingleReviewEnhanced,
+      jingleTrack,
+      jingleHumanSummary,
+      jingleHumanReview,
+      jingleHumanPeriods,
+      jingleHumanRuleKeyword,
+      filteredHumanRules,
+      fetchJingleHumanSummary,
+      fetchJingleHumanReview,
       spatialPointsSummary,
       spatialPointsMatrix,
       spatialPointsReview,

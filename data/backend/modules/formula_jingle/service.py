@@ -88,3 +88,46 @@ class JingleServiceMixin:
         except Exception as e:
             return {"status": "error", "message": str(e), "rules": [], "total_count": 0}
 
+    # ── 人工 60 条原文经验口诀（observation 观察轨，与 90 条挖掘轨并列展示）──
+    def _load_jingle_draws(self, limit: int = 0) -> List[tuple]:
+        """按升序返回 [(期号, 日期, 20码)]，limit=0 取全量（供自检回测）。"""
+        rows = self.load_history(limit=limit)
+        draws = []
+        for h in reversed(rows):
+            nums = sorted(list(h["numbers"]))
+            if len(nums) == 20:
+                draws.append((int(h["period"]), h.get("date", ""), nums))
+        return draws
+
+    def get_jingle_human_summary(self) -> Dict[str, Any]:
+        """人工 60 条原文口诀：当期触发、推荐码、规则库与全量自检指标"""
+        try:
+            from core.formula_jingle.jingle_human import load_human_rules, predict_human
+
+            draws = self._load_jingle_draws(0)
+            key = (len(draws), draws[-1][0] if draws else 0)
+            if getattr(self, "_jingle_human_cache_key", None) == key:
+                return self._jingle_human_cache
+            rules, path = load_human_rules()
+            res = predict_human(draws, rules)
+            res["rules"] = rules
+            res["rule_path"] = path
+            res["track"] = "human60"
+            self._jingle_human_cache_key = key
+            self._jingle_human_cache = res
+            return res
+        except Exception as e:
+            return {"status": "error", "message": str(e), "rules": [],
+                    "fired_details": [], "recommended_numbers": [], "top3": []}
+
+    def get_jingle_human_review(self, n: int = 30) -> Dict[str, Any]:
+        """人工 60 条原文口诀近 N 期对账复盘（无未来函数）"""
+        try:
+            from core.formula_jingle.jingle_human import load_human_rules, review_human
+
+            rules, _ = load_human_rules()
+            draws = self._load_jingle_draws(n + 5)
+            return review_human(draws, rules, n=n)
+        except Exception as e:
+            return {"status": "error", "message": str(e), "pairs": [], "metrics": {}}
+

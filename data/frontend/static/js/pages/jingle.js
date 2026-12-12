@@ -1,4 +1,4 @@
-﻿/**
+/**
  * K8 page module: jingle
  * Registered via K8Pages; merged into Vue setup() bindings.
  */
@@ -64,6 +64,49 @@
       }
     };
 
+    // ──────────────── 人工 60 条原文经验口诀（观察轨）───────────────
+    const jingleHumanSummary = ref(null);
+    const jingleHumanReview = ref(null);
+    const jingleHumanPeriods = ref(30);
+    const jingleHumanRuleKeyword = ref('');
+    const jingleTrack = ref('human'); // 'human' = 人工60条经验轨 | 'elite' = 90条FDR挖掘轨
+
+    const fetchJingleHumanSummary = async () => {
+      try {
+        const res = await fetch('/api/jingle/human/summary');
+        if (res.ok) {
+          jingleHumanSummary.value = await res.json();
+        }
+      } catch (err) {
+        console.error('Failed to fetch jingle human summary:', err);
+      }
+    };
+
+    const fetchJingleHumanReview = async (n = 30) => {
+      try {
+        jingleHumanPeriods.value = n;
+        const res = await fetch(`/api/jingle/human/review?n=${n}`);
+        if (res.ok) {
+          jingleHumanReview.value = await res.json();
+        }
+      } catch (err) {
+        console.error('Failed to fetch jingle human review:', err);
+      }
+    };
+
+    const filteredHumanRules = computed(() => {
+      let list = (jingleHumanSummary.value && jingleHumanSummary.value.rules) || [];
+      const kw = (jingleHumanRuleKeyword.value || '').trim();
+      if (kw) {
+        list = list.filter(r => {
+          const trg = (r.triggers || []).map(x => String(x).padStart(2, '0')).join(' ');
+          const out = (r.outputs || []).map(x => String(x).padStart(2, '0')).join(' ');
+          return trg.includes(kw) || out.includes(kw) || String(r.rule_id).includes(kw) || String(r.raw || '').includes(kw);
+        });
+      }
+      return list;
+    });
+
     const triggerJingleRun = async () => {
       if (isRunning.value) return;
       try {
@@ -78,6 +121,8 @@
           startLogPolling(taskId, async () => {
             await fetchJingleSummary();
             await fetchJingleReview();
+            await fetchJingleHumanSummary();
+            await fetchJingleHumanReview(jingleHumanPeriods.value);
             addLog('✨ 顺口溜口诀数据与预测已实时刷新完毕！', 'success');
           });
         }
@@ -133,6 +178,14 @@
       jingleRuleKindFilter,
       jingleRuleSearchKeyword,
       jingleLoading,
+      jingleTrack,
+      jingleHumanSummary,
+      jingleHumanReview,
+      jingleHumanPeriods,
+      jingleHumanRuleKeyword,
+      filteredHumanRules,
+      fetchJingleHumanSummary,
+      fetchJingleHumanReview,
       filteredJingleRules,
       fetchJingleSummary,
       fetchJingleReview,

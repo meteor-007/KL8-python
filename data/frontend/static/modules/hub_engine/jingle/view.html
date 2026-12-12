@@ -29,7 +29,25 @@
               </button>
             </div>
           </div>
+
+          <!-- 轨道切换：人工60条经验轨 / 90条FDR挖掘轨 -->
+          <div class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-700/60">
+            <button @click="jingleTrack = 'human'"
+                    :class="jingleTrack === 'human' ? 'cyber-btn cyber-btn-gold' : 'cyber-btn cyber-btn-slate'"
+                    class="text-xs !py-1.5 px-3">
+              📝 人工60条经验口诀
+            </button>
+            <button @click="jingleTrack = 'elite'"
+                    :class="jingleTrack === 'elite' ? 'cyber-btn cyber-btn-cyan' : 'cyber-btn cyber-btn-slate'"
+                    class="text-xs !py-1.5 px-3">
+              📜 90条FDR精英口诀
+            </button>
+            <span class="text-[11px] text-slate-500 ml-1">默认展示人工经验轨；两轨口径独立，互不加权。</span>
+          </div>
         </div>
+
+        <!-- ===== 90条FDR挖掘轨 ===== -->
+        <div v-show="jingleTrack !== 'human'" class="space-y-6">
 
         <!-- 4大核心指标卡片 -->
         <div v-if="jingleSummary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -202,6 +220,238 @@
             </table>
           </div>
         </div>
+        </div>
+
+        <!-- ═══════════ 人工 60 条原文经验口诀（observation 观察轨）═══════════ -->
+        <div v-show="jingleTrack === 'human'" class="space-y-6">
+          <div class="glass-panel p-5">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xl">📝</span>
+                  <h2 class="text-lg font-bold text-amber-300">人工 60 条经验口诀 · 原文对照与组合带出</h2>
+                  <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono border border-emerald-500/30">
+                    {{ (jingleHumanSummary && jingleHumanSummary.rule_count) || 0 }} 条原文经验口诀
+                  </span>
+                  <span v-if="jingleHumanSummary" class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">
+                    目标期: {{ jingleHumanSummary.target_issue }}（基准 {{ jingleHumanSummary.latest_issue }}）
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  💡 原理大白话：操盘手线下口诀原文——上期开出某些死党号码后，下期带出指定号码；含链式「A下B给C」、隔空/隔两空、对子关注、2~3 期偏移。
+                  权重取自规则类型置信度，<span class="text-amber-300">未经 FDR 校正、未做样本外筛选</span>，仅 observation 展示，不并入主推码、不参与融合投票。
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button @click="fetchJingleHumanSummary(); fetchJingleHumanReview(jingleHumanPeriods);" class="cyber-btn cyber-btn-cyan text-xs !py-1.5">🔄 刷新人工口诀</button>
+                <span class="text-[11px] text-slate-500 font-mono">规则源: storage/raw/顺口溜/顺口溜_rules.txt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 指标卡 -->
+          <div v-if="jingleHumanSummary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-panel p-4 border-l-4 border-l-emerald-400">
+              <div class="text-xs text-slate-400">规则库条数</div>
+              <div class="text-2xl font-black text-emerald-300 mt-1">{{ jingleHumanSummary.rule_count || 0 }} <span class="text-xs font-normal text-slate-400">条</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">原文编号 R001~R066，含历史缺口属正常</div>
+            </div>
+            <div class="glass-panel p-4 border-l-4 border-l-cyan-400">
+              <div class="text-xs text-slate-400">本期触发口诀</div>
+              <div class="text-2xl font-black text-cyan-300 mt-1">{{ jingleHumanSummary.fired_count || 0 }} <span class="text-xs font-normal text-slate-400">条</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">基准期 {{ jingleHumanSummary.latest_issue }}</div>
+            </div>
+            <div class="glass-panel p-4 border-l-4 border-l-amber-400">
+              <div class="text-xs text-slate-400">人工口诀推荐码</div>
+              <div class="text-2xl font-black text-amber-300 mt-1">{{ (jingleHumanSummary.recommended_numbers || []).length }} <span class="text-xs font-normal text-slate-400">码</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">按规则置信度加权排序</div>
+            </div>
+            <div class="glass-panel p-4 border-l-4 border-l-purple-400">
+              <div class="text-xs text-slate-400">全量自检 Lift</div>
+              <div class="text-2xl font-black text-purple-300 mt-1">
+                {{ (jingleHumanSummary.backtest && jingleHumanSummary.backtest.lift != null) ? jingleHumanSummary.backtest.lift + 'x' : '--' }}
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">
+                <template v-if="jingleHumanSummary.backtest">触发 {{ jingleHumanSummary.backtest.fires }} 条 · 全中 {{ jingleHumanSummary.backtest.hits }} 条（{{ ((jingleHumanSummary.backtest.hit_rate || 0) * 100).toFixed(1) }}%）</template>
+                <template v-else>回测数据缺失</template>
+              </div>
+            </div>
+          </div>
+
+          <!-- 推荐码 -->
+          <div v-if="jingleHumanSummary && (jingleHumanSummary.recommended_numbers || []).length" class="glass-panel p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2"><span>🎯</span> 人工口诀推荐码（目标期 {{ jingleHumanSummary.target_issue }}）</h3>
+              <span class="text-xs font-mono text-slate-400">最优 3 码: <span class="text-amber-300 font-bold">{{ (jingleHumanSummary.top3 || []).map(x => String(x).padStart(2, '0')).join(' ') }}</span></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 py-1">
+              <div v-for="(num, i) in jingleHumanSummary.recommended_numbers" :key="num" class="flex flex-col items-center gap-1">
+                <div class="lottery-ball text-base font-bold shadow-lg"
+                     :class="i < 3 ? 'ball-gold pulse-gold' : 'ball-cyan'">
+                  {{ String(num).padStart(2, '0') }}
+                </div>
+                <div class="text-[10px] font-mono" :class="i < 3 ? 'text-amber-300' : 'text-slate-400'">{{ i < 3 ? '最优' : '带出' }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 触发明细 -->
+          <div v-if="jingleHumanSummary && (jingleHumanSummary.fired_details || []).length" class="glass-panel p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+                <span>⚡</span> 本期触发明细（共 {{ jingleHumanSummary.fired_details.length }} 条）
+              </h3>
+              <span class="text-xs text-slate-400">触发条件 ⊆ 前期开奖号码（按规则原文口径）</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              <div v-for="fd in jingleHumanSummary.fired_details" :key="fd.rule_id" class="bg-slate-900/80 rounded-lg p-4 border border-slate-700/60 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono font-bold text-emerald-300">#{{ fd.rule_id }} · {{ fd.type_name }}</span>
+                  <span class="text-xs px-2 py-0.5 rounded font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">置信度 {{ (fd.confidence * 100).toFixed(0) }}%</span>
+                </div>
+                <div class="text-xs text-slate-300 leading-relaxed">📖 原文：{{ fd.raw }}</div>
+                <div class="flex items-center justify-between bg-slate-950/60 p-2.5 rounded border border-slate-800">
+                  <div>
+                    <div class="text-[10px] text-slate-400 mb-1">触发组合</div>
+                    <div class="flex gap-1">
+                      <span v-for="tn in fd.trigger" :key="tn" class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono text-xs font-bold">{{ String(tn).padStart(2, '0') }}</span>
+                    </div>
+                  </div>
+                  <div class="text-slate-500 text-sm">➔</div>
+                  <div class="text-right">
+                    <div class="text-[10px] text-slate-400 mb-1">带出号码</div>
+                    <div class="flex gap-1 justify-end">
+                      <span v-for="pn in fd.predict" :key="pn" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-xs font-bold">{{ String(pn).padStart(2, '0') }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+                  <div>触发期: <span class="text-slate-200 font-mono">{{ fd.trigger_period }}</span></div>
+                  <div class="text-right">偏移: <span class="text-slate-200 font-mono">{{ fd.offset }} 期</span></div>
+                  <div v-if="fd.note" class="col-span-2 text-slate-500">备注：{{ fd.note }}</div>
+                </div>
+              </div>
+            </div>
+            <div v-if="!jingleHumanSummary.fired_details.length" class="text-xs text-slate-500">本期无人工口诀触发。</div>
+          </div>
+
+          <!-- 60 条规则库 -->
+          <div class="glass-panel p-5">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mb-4">
+              <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+                <span>📖</span> 人工 60 条原文口诀规则库
+                <span class="text-xs text-slate-500 font-mono">共 {{ (jingleHumanSummary && jingleHumanSummary.rule_count) || 0 }} 条 · 当前显示 {{ filteredHumanRules.length }} 条</span>
+              </h3>
+              <input type="text" v-model="jingleHumanRuleKeyword" placeholder="输入号码 / 规则ID / 原文关键字检索..." class="bg-slate-900 text-xs border border-slate-700 text-slate-200 rounded px-3 py-1.5 w-64">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              <div v-for="r in filteredHumanRules" :key="r.rule_id" class="bg-slate-900/70 p-3 rounded-lg border border-slate-700/60 hover:border-emerald-500/40 transition space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono font-bold text-emerald-300">#{{ r.rule_id }}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono">{{ r.type_name }}</span>
+                </div>
+                <div class="text-xs text-slate-200 leading-relaxed">{{ r.raw }}</div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <span>触发 <span class="text-cyan-300 font-bold">{{ (r.triggers || []).map(x => String(x).padStart(2, '0')).join(' ') }}</span></span>
+                  <span>带出 <span class="text-amber-300 font-bold">{{ (r.outputs || []).map(x => String(x).padStart(2, '0')).join(' ') }}</span></span>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-slate-500">
+                  <span>偏移 {{ r.offset }} 期</span>
+                  <span v-if="r.emphasis" class="text-amber-400">★ 重点</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 近 N 期复盘对账 -->
+          <div class="glass-panel p-5">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2"><span>📊</span> 人工口诀 · 近 {{ jingleHumanPeriods }} 期复盘对账流水</h3>
+                <p class="text-[11px] text-slate-500 mt-1">无未来函数：第 t-1 期触发 → 对照第 t 期实开。基线=推荐 k 码时随机「至少一中」的超几何概率。</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button @click="fetchJingleHumanReview(15)" :class="jingleHumanPeriods === 15 ? 'cyber-btn-cyan' : 'cyber-btn-slate'" class="cyber-btn text-xs !py-1 !px-3">近15期</button>
+                <button @click="fetchJingleHumanReview(30)" :class="jingleHumanPeriods === 30 ? 'cyber-btn-cyan' : 'cyber-btn-slate'" class="cyber-btn text-xs !py-1 !px-3">近30期</button>
+                <button @click="fetchJingleHumanReview(50)" :class="jingleHumanPeriods === 50 ? 'cyber-btn-cyan' : 'cyber-btn-slate'" class="cyber-btn text-xs !py-1 !px-3">近50期</button>
+              </div>
+            </div>
+
+            <div v-if="jingleHumanReview && jingleHumanReview.metrics && jingleHumanReview.metrics.valid_trigger_periods" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-xs font-mono">
+              <div class="bg-slate-900/70 rounded p-2.5 border border-slate-700/50">
+                <div class="text-slate-500 text-[10px]">至少一中命中率</div>
+                <div class="text-emerald-300 font-bold text-lg">{{ ((jingleHumanReview.metrics.at_least_one_rate || 0) * 100).toFixed(1) }}%</div>
+                <div class="text-slate-500 text-[10px]">基线 {{ ((jingleHumanReview.metrics.baseline_rate || 0) * 100).toFixed(1) }}% · Lift {{ jingleHumanReview.metrics.overall_lift }}x</div>
+              </div>
+              <div class="bg-slate-900/70 rounded p-2.5 border border-slate-700/50">
+                <div class="text-slate-500 text-[10px]">平均命中 / 期</div>
+                <div class="text-cyan-300 font-bold text-lg">{{ jingleHumanReview.metrics.avg_hit_per_period }}</div>
+                <div class="text-slate-500 text-[10px]">平均推荐 {{ jingleHumanReview.metrics.avg_rec_per_period }} 码</div>
+              </div>
+              <div class="bg-slate-900/70 rounded p-2.5 border border-slate-700/50">
+                <div class="text-slate-500 text-[10px]">规则级全中</div>
+                <div class="text-amber-300 font-bold text-lg">{{ jingleHumanReview.metrics.rule_hits }} / {{ jingleHumanReview.metrics.rule_fires }}</div>
+                <div class="text-slate-500 text-[10px]">全中率 {{ ((jingleHumanReview.metrics.rule_full_hit_rate || 0) * 100).toFixed(1) }}% · Lift {{ jingleHumanReview.metrics.rule_lift }}x</div>
+              </div>
+              <div class="bg-slate-900/70 rounded p-2.5 border border-slate-700/50">
+                <div class="text-slate-500 text-[10px]">有效触发期</div>
+                <div class="text-purple-300 font-bold text-lg">{{ jingleHumanReview.metrics.valid_trigger_periods }}</div>
+                <div class="text-slate-500 text-[10px]">共触发 {{ jingleHumanReview.metrics.total_rules_fired }} 条规则</div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="cyber-table w-full text-xs text-left">
+                <thead>
+                  <tr>
+                    <th>触发期 ➔ 目标期</th>
+                    <th>触发</th>
+                    <th>推荐码（绿=命中）</th>
+                    <th>实际开出</th>
+                    <th>命中/推荐</th>
+                    <th>至少一中</th>
+                    <th>基线</th>
+                    <th>规则明细</th>
+                  </tr>
+                </thead>
+                <tbody v-if="jingleHumanReview && jingleHumanReview.pairs">
+                  <tr v-for="(row, idx) in jingleHumanReview.pairs" :key="idx">
+                    <td class="font-mono text-cyan-300">{{ row.trigger_issue }} ➔ {{ row.target_issue }}</td>
+                    <td class="font-mono">{{ row.fired_count }} 条</td>
+                    <td class="font-mono">
+                      <span v-for="num in row.recommended" :key="num" class="inline-block mr-1 px-1 rounded"
+                            :class="row.hit_numbers.includes(num) ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40' : 'text-slate-400'">
+                        {{ String(num).padStart(2, '0') }}
+                      </span>
+                    </td>
+                    <td class="font-mono text-slate-500">
+                      <span v-for="n in row.actual_numbers" :key="n" class="inline-block mr-1">{{ String(n).padStart(2, '0') }}</span>
+                    </td>
+                    <td class="font-mono font-bold" :class="row.hit_count > 0 ? 'text-emerald-400' : 'text-red-400'">{{ row.hit_count }} / {{ (row.recommended || []).length }}</td>
+                    <td>
+                      <span v-if="row.at_least_one" class="text-emerald-400 font-bold">✅ 命中</span>
+                      <span v-else class="text-red-400 font-bold">❌ 未中</span>
+                    </td>
+                    <td class="font-mono text-slate-400">{{ ((row.baseline_prob || 0) * 100).toFixed(1) }}%</td>
+                    <td class="align-top">
+                      <details>
+                        <summary class="cursor-pointer text-cyan-400 text-[11px]">展开</summary>
+                        <div class="mt-1 space-y-0.5 text-[10px]">
+                          <div v-for="d in row.hit_rules" :key="d.rule_id" :class="d.hit ? 'text-emerald-400' : 'text-slate-500'">
+                            {{ d.hit ? '✔' : '✘' }} {{ d.rule_id }} {{ d.raw }} ➔ {{ (d.predict || []).join(' ') }}
+                          </div>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div v-if="!jingleHumanReview || !jingleHumanReview.pairs || !jingleHumanReview.pairs.length" class="text-xs text-slate-500 py-3">
+                {{ jingleHumanReview && jingleHumanReview.message ? jingleHumanReview.message : '复盘数据加载中或近 N 期无触发…' }}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- ═══════════ TAB 10: 90 条精英口诀规则总库 ═══════════ -->
@@ -301,7 +551,7 @@
               </thead>
               <tbody>
                 <tr v-for="p in jingleReview.pairs" :key="p.period" class="hover:bg-slate-800/40">
-                  <td class="py-2 px-3 font-mono font-bold text-emerald-400">{{ p.period }}</td>
+                  <td class="py-2 px-3 font-mono font-bold text-emerald-400">{{ p.target_issue }}</td>
                   <td class="py-2 px-3 font-mono">{{ p.fired_count != null ? p.fired_count : '--' }} 条</td>
                   <td class="py-2 px-3 font-mono">
                     <span v-for="n in p.recommended" :key="n" class="lottery-ball ball-emerald w-5 h-5 text-[10px] inline-flex mr-1">{{ String(n).padStart(2, '0') }}</span>

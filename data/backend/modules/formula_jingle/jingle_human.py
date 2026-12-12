@@ -232,18 +232,9 @@ def _backtest(draws: Sequence[Tuple[int, str, List[int]]], rules: List[Dict[str,
     }
 
 
-def predict_human(draws: Sequence[Tuple[int, str, List[int]]],
-                  rules: Optional[List[Dict[str, Any]]] = None,
-                  include_backtest: bool = True) -> Dict[str, Any]:
-    """人工 60 条口诀当期推演。返回触发明细 + 加权码 + 纯文本自检指标。"""
-    if rules is None:
-        rules, _ = load_human_rules()
-    if not draws or not rules:
-        return {"status": "unavailable", "rule_count": len(rules or []),
-                "fired_details": [], "recommended_numbers": [], "top3": [], "scores": {}}
-
-    idx = len(draws) - 1
-    latest_issue = draws[idx][0]
+def _scan_fired(draws: Sequence[Tuple[int, str, List[int]]], idx: int,
+                rules: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[int, float]]]:
+    """扫描 idx 期（作为触发期）的全部人工规则，返回 (触发明细, 加权排序码)。"""
     fired: List[Dict[str, Any]] = []
     scores: Dict[int, float] = {}
 
@@ -274,6 +265,22 @@ def predict_human(draws: Sequence[Tuple[int, str, List[int]]],
 
     fired.sort(key=lambda d: (-d["confidence"], d["rule_id"]))
     ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    return fired, ranked
+
+
+def predict_human(draws: Sequence[Tuple[int, str, List[int]]],
+                  rules: Optional[List[Dict[str, Any]]] = None,
+                  include_backtest: bool = True) -> Dict[str, Any]:
+    """人工 60 条口诀当期推演。返回触发明细 + 加权码 + 纯文本自检指标。"""
+    if rules is None:
+        rules, _ = load_human_rules()
+    if not draws or not rules:
+        return {"status": "unavailable", "rule_count": len(rules or []),
+                "fired_details": [], "recommended_numbers": [], "top3": [], "scores": {}}
+
+    idx = len(draws) - 1
+    latest_issue = draws[idx][0]
+    fired, ranked = _scan_fired(draws, idx, rules)
     result = {
         "status": "ok",
         "rule_count": len(rules),
@@ -292,3 +299,102 @@ def predict_human(draws: Sequence[Tuple[int, str, List[int]]],
         except Exception:
             result["backtest"] = {}
     return result
+
+
+def review_human(draws: Sequence[Tuple[int, str, List[int]]],
+                 rules: Optional[List[Dict[str, Any]]] = None,
+                 n: int = 30) -> Dict[str, Any]:
+    """近 n 期人工口诀对账复盘（无未来函数：第 t-1 期触发 → 对照第 t 期实开）。
+
+    返回逐期流水（推荐码/实开/命中码/命中个数/理论基线/规则级命中）与汇总指标。
+    """
+    if rules is None:
+        rules, _ = load_human_rules()
+    if len(draws) < 2 or not rules:
+        return {"status": "error", "message": "历史期数或人工规则库不足",
+                "pairs": [], "metrics": {}}
+
+    # 延迟导入：jingle_engine 在函数内反向导入本模块，顶层导入会成环
+    from .jingle_engine import at_least_one_baseline
+
+    start = max(1, len(draws) - n)
+    pairs: List[Dict[str, Any]] = []
+    for idx in range(start, len(draws)):
+        fired, ranked = _scan_fired(draws, idx - 1, rules)
+        if not fired:
+            continue
+        trigger, target = draws[idx - 1], draws[idx]
+        actual = sorted(target[2])
+        actual_set = set(actual)
+        rec_unique = [num for num, _ in ranked]
+        hit_numbers = [x for x in rec_unique if x in actual_set]
+        hit_rules = [
+            {"rule_id": f["rule_id"], "type_name": f["type_name"], "raw": f["raw"],
+             "predict": f["predict"],
+             "hit": bool(f["predict"]) and all(x in actual_set for x in f["predict"])}
+            for f in fired
+        ]
+        k = len(rec_unique)
+        pairs.append({
+            "trigger_issue": trigger[0],
+            "target_issue": target[0],
+            "trigger_date": trigger[1],
+            "target_date": target[1],
+            "fired_count": len(fired),
+            "recommended": rec_unique,
+            "actual_numbers": actual,
+            "hit_numbers": hit_numbers,
+            "hit_count": len(hit_numbers),
+            "at_least_one": bool(hit_numbers),
+            "baseline_prob": round(at_least_one_baseline(k), 4) if k else 0.0,
+            "hit_rules": hit_rules,
+        })
+
+    if not pairs:
+        return {"status": "warning", "message": f"近 {n} 期人工口诀无触发记录",
+                "pairs": [], "metrics": {}}
+
+    periods = len(pairs)
+    fired_total = sum(p["fired_count"] for p in pairs)
+    at_one = sum(1 for p in pairs if p["at_least_one"])
+    hits_total = sum(p["hit_count"] for p in pairs)
+    rec_total = sum(len(p["recommended"]) for p in pairs)
+    avg_base = sum(p["baseline_prob"] for p in pairs) / periods
+    at_rate = at_one / periods
+
+    rule_fires = sum(len(p["hit_rules"]) for p in pairs)
+    rule_hits = sum(1 for p in pairs for d in p["hit_rules"] if d["hit"])
+    rule_expected = sum(_num_base(d["predict"]) for p in pairs for d in p["hit_rules"])
+
+    type_stats: Dict[str, Dict[str, Any]] = {}
+    for p in pairs:
+        for d in p["hit_rules"]:
+            st = type_stats.setdefault(d["type_name"], {"fires": 0, "hits": 0})
+            st["fires"] += 1
+            st["hits"] += 1 if d["hit"] else 0
+    for st in type_stats.values():
+        st["rate"] = round(st["hits"] / st["fires"], 4) if st["fires"] else 0.0
+
+    return {
+        "status": "ok",
+        "rule_count": len(rules),
+        "pairs": pairs,
+        "metrics": {
+            "review_periods": n,
+            "valid_trigger_periods": periods,
+            "total_rules_fired": fired_total,
+            "avg_rec_per_period": round(rec_total / periods, 2),
+            "avg_hit_per_period": round(hits_total / periods, 2),
+            "at_least_one_hits": at_one,
+            "at_least_one_rate": round(at_rate, 4),
+            "baseline_rate": round(avg_base, 4),
+            "overall_lift": round(at_rate / avg_base, 2) if avg_base > 0 else 0.0,
+            "rule_hits": rule_hits,
+            "rule_fires": rule_fires,
+            "rule_full_hit_rate": round(rule_hits / rule_fires, 4) if rule_fires else 0.0,
+            "rule_expected": round(rule_expected, 2),
+            "rule_lift": round(rule_hits / rule_expected, 2) if rule_expected > 0 else 0.0,
+            "type_stats": type_stats,
+        },
+        "note": "人工原文口诀未经 FDR 校正与样本外筛选，仅 observation 展示，不并入主推码、不参与融合投票",
+    }

@@ -70,6 +70,7 @@ def review_jingle(
             "target_date": tgt_date,
             "fired_count": len(fired),
             "recommended": rec_unique,
+            "actual_numbers": sorted(tgt_nums),
             "hit_numbers": sorted(hit_set),
             "hit_count": hit_n,
             "at_least_one": at_least_one,

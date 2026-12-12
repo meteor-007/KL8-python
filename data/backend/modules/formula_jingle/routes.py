@@ -47,3 +47,13 @@ def get_jingle_rules(
     """获取 90 条精英口诀规则清单与元数据"""
     return data_service.get_jingle_rules(kind=kind, keyword=keyword)
 
+@router.get("/human/summary")
+def get_jingle_human_summary():
+    """获取人工 60 条原文经验口诀：当期触发、推荐码、规则库与自检指标"""
+    return data_service.get_jingle_human_summary()
+
+@router.get("/human/review")
+def get_jingle_human_review(n: int = Query(30, ge=5, le=100, description="复盘期数")):
+    """获取人工 60 条原文经验口诀近 N 期对账复盘与详情"""
+    return data_service.get_jingle_human_review(n=n)
+
