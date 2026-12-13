@@ -168,42 +168,4 @@
 
         </div>
 
-        <!-- ═════════════════ Trinity 子模块选号留档（只读 · 审计缺口补齐） ═════════════════ -->
-        <div class="glass-panel p-6 space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold text-slate-100 flex items-center gap-2">
-                <span>🔱</span> Trinity 子模块选号（只读留档）
-              </h2>
-              <div class="text-[11px] text-slate-400 mt-1">Trinity Top12 / 传统AI / mRMR / 方案2 · 来源 storage/reviews/harvest</div>
-            </div>
-            <span v-if="trinityBundle && trinityBundle.status === 'ok'" class="text-[10px] font-mono text-slate-500">
-              {{ trinityBundle.target_period }} · {{ trinityBundle.source_file }}
-            </span>
-          </div>
-          <div v-if="!trinityBundle || trinityBundle.status !== 'ok'" class="text-xs text-slate-500">
-            {{ trinityBundleLoading ? '加载中…' : ((trinityBundle && trinityBundle.message) || '暂无 Trinity 子模块留档（需上游 harvester 生成 harvest_<期号>.json）。') }}
-          </div>
-          <template v-else>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div v-for="(g, key) in trinityBundle.groups" :key="'tri-'+key" class="rounded-lg border border-white/10 bg-slate-900/40 p-3 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[12px] font-semibold text-purple-300">{{ g.label }}</span>
-                  <span class="text-[10px] text-slate-500 font-mono">{{ g.count }} 码</span>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  <span v-for="n in g.picks" :key="'tri-'+key+'-'+n" class="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold bg-gradient-to-br from-purple-500/70 to-indigo-600/70 text-white">{{ ('0'+n).slice(-2) }}</span>
-                </div>
-                <div class="text-[10px] text-slate-500 truncate" :title="g.source">{{ g.lane }} · {{ g.source }}</div>
-              </div>
-            </div>
-            <div class="text-[10px] text-slate-500">
-              留档时间 {{ trinityBundle.generated_at }}；未出现的子模块说明该期 harvest 未留档（不补造数据）。
-            </div>
-            <details class="rounded-lg border border-white/10 bg-slate-900/40 p-3">
-              <summary class="text-[11px] text-slate-400 cursor-pointer">展开留档原文（便于核对）</summary>
-              <pre class="mt-2 text-[10px] whitespace-pre-wrap text-slate-300 max-h-64 overflow-y-auto">{{ JSON.stringify(trinityBundle.groups, null, 2) }}</pre>
-            </details>
-          </template>
-        </div>
       </div>

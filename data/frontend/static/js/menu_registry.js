@@ -107,8 +107,9 @@
       icon: '🛠️',
       opened: false,
       children: [
-        { key: 'expert_cockpit', title: '🎯 专家作战室（含手机录入与逐期复盘）', shortTitle: '专家作战室', icon: '🎯', badge: 'LIVE' },
-        { key: 'points_input', title: '每日点位录入管理', shortTitle: '点位录入', icon: '📝' },
+    { key: 'expert_cockpit', title: '🎯 专家作战室（含手机录入与逐期复盘）', shortTitle: '专家作战室', icon: '🎯', badge: 'LIVE' },
+    { key: 'master_review_cockpit', title: '各模块样本外实战复盘（含单胆10/30期）', shortTitle: '实战复盘总决算', icon: '🏆' },
+    { key: 'points_input', title: '每日点位录入管理', shortTitle: '点位录入', icon: '📝' },
         { key: 'tri_high_input', title: '三高录入与实战分析（需点位）', shortTitle: '三高录入', icon: '📝' },
         { key: 'live_terminal', title: '流水线黑客实时日志终端', shortTitle: '实时日志终端', icon: '💻', badge: 'LIVE' },
         { key: 'theme_gallery', title: '系统主题外观展厅', shortTitle: '主题展厅', icon: '🎨' },
