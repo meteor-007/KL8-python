@@ -3,10 +3,13 @@
   "target_time": "22:00",
   "retry_minutes": 5,
   "max_retries": 6,
+  "catch_up_enabled": true,
+  "catch_up_stale_hours": 26,
+  "last_catchup_date": "",
   "last_run_date": "2026-12-10",
-  "last_status": "SUCCESS",
-  "last_message": "✅ 夜间流水线执行圆满成功 (耗时: 356s)",
+  "last_status": "RUNNING",
+  "last_message": "正在执行 22:00 夜间全自动闭环推演与自学习进化流水线...",
   "last_finished_at": "2026-12-10 22:05:57",
-  "last_trigger": "windows_scheduled_task",
-  "last_started_at": "2026-12-10 22:00:01"
+  "last_trigger": "web_scheduler_catchup",
+  "last_started_at": "2026-12-13 13:37:08"
 }

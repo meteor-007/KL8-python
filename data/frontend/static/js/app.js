@@ -411,6 +411,8 @@ const App = {
         fetchFdrAuditSummary(fdrAuditPeriods.value);
       } else if (key === 'paper_trading') {
         fetchPaperTradingSummary(paperTradingRolling.value);
+      } else if (key === 'live_cockpit') {
+        if (typeof fetchTrinityBundle === 'function') fetchTrinityBundle();
       } else if (key === 'agg_cockpit') {
         fetchAggCockpit();
       } else if (key === 'agg_reports') {
@@ -4137,6 +4139,8 @@ const App = {
       await loadFirstScreen();
       // 默认页（16期中热）数据：首次进入不会触发 watch，需显式按当前 tab 加载
       openTab(activeTab.value);
+      // Trinity 子模块留档为轻量只读接口，首屏预热一次，切到实时页即可直接渲染
+      if (typeof fetchTrinityBundle === 'function') fetchTrinityBundle();
 
       // 全局点击与滚动自动收起 Tab 右键快捷菜单
       window.addEventListener('click', closeTabContextMenu);
@@ -4958,5 +4962,3 @@ const App = {
 };
 
 createApp(App).mount('#app');
-
-

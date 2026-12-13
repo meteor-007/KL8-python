@@ -28,6 +28,50 @@
           </div>
         </div>
 
+        <!-- 口径说明：旧聚合口径 vs 全系统汇总 19 路票池 -->
+        <div class="glass-panel border-l-4 border-l-amber-400 p-4 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-sm font-semibold text-amber-300">⚠️ 口径说明：本页是旧聚合口径，不是 19 路票池</div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                本页「子系统汇总」按旧版聚合逻辑汇总当前实际 <span class="text-amber-200 font-mono">{{ aggCockpit.subsystems_count || 0 }}</span> 路模块的票权/主推，票池规模与权重口径均与「全系统汇总」页的 19 路票池不同，命中率不可直接横向比较。
+              </p>
+            </div>
+            <button @click="openTab('system_pool')" class="cyber-btn cyber-btn-gold text-xs whitespace-nowrap">
+              🏆 前往全系统汇总（19 路票池）
+            </button>
+          </div>
+          <div v-if="systemPoolLatest" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-lg border border-white/10 bg-slate-900/40 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-300">本页旧聚合 Top5</span>
+                <span class="text-[10px] text-slate-500 font-mono">主推：{{ (aggCockpit.primary_recommendation || {}).source_name || '—' }}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span v-for="n in ((aggCockpit.primary_recommendation || {}).top5 || [])" :key="'agg-top5-'+n" class="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold bg-amber-500/25 text-amber-200 border border-amber-500/40">{{ ('0'+n).slice(-2) }}</span>
+                <span v-if="!((aggCockpit.primary_recommendation || {}).top5 || []).length" class="text-[11px] text-slate-500">暂无主推 Top5</span>
+              </div>
+            </div>
+            <div class="rounded-lg border border-white/10 bg-slate-900/40 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-300">全系统汇总 Top5（19 路票池）</span>
+                <span class="text-[10px] text-slate-500 font-mono">第 {{ systemPoolLatest.period }} 期</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span v-for="n in (systemPoolLatest.top5 || [])" :key="'sys-top5-'+n" class="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold bg-cyan-500/25 text-cyan-200 border border-cyan-500/40">{{ ('0'+n).slice(-2) }}</span>
+                <span v-if="!(systemPoolLatest.top5 || []).length" class="text-[11px] text-slate-500">暂无票池 Top5</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400">
+            <template v-if="systemPoolLatest">两口径 Top5 交集：<span class="font-mono text-emerald-300">{{ aggVsSystemOverlap.length }}</span> 码
+              <span v-if="aggVsSystemOverlap.length" class="font-mono text-slate-300">（{{ aggVsSystemOverlap.map(n => ('0'+n).slice(-2)).join(' ') }}）</span>
+              ；口径不同属正常现象，仅作对照参考。
+            </template>
+            <template v-else>票池数据暂不可用，仅作口径提示。</template>
+          </div>
+        </div>
+
         <!-- 顶部核心 KPI 卡片阵列 -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           <div class="glass-card p-4 space-y-1">

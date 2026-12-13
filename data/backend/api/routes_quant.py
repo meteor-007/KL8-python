@@ -34,6 +34,70 @@ def get_latest_prediction():
     """获取最新一期的核心量化预测 (Top 5 / 12, 黄金搭档, 能量场, 雷达图)"""
     return data_service.get_latest_prediction()
 
+
+@router.get("/trinity-bundle")
+def get_trinity_bundle(period: str = Query("", description="期号，留空取最新一期留档")):
+    """Trinity 子模块选号留档（只读）。
+
+    数据源：storage/reviews/harvest/harvest_<期号>.json。Trinity Top12 / 传统AI /
+    mRMR / 方案2 这些子模块没有独立产物文件，harvest 是唯一按期留档处。
+    """
+    harvest_dir = os.path.join(PROJ_DIR, "storage", "reviews", "harvest")
+    if not os.path.isdir(harvest_dir):
+        return {"status": "empty", "message": "harvest 留档目录不存在", "groups": {}}
+
+    target = ""
+    if period:
+        target = os.path.join(harvest_dir, f"harvest_{period}.json")
+        if not os.path.exists(target):
+            return {"status": "empty", "message": f"期号 {period} 无 harvest 留档", "groups": {}}
+    else:
+        files = [
+            os.path.join(harvest_dir, fn) for fn in os.listdir(harvest_dir)
+            if fn.startswith("harvest_") and fn.endswith(".json")
+        ]
+        if not files:
+            return {"status": "empty", "message": "harvest 留档为空", "groups": {}}
+        target = max(files, key=lambda p: os.path.getmtime(p))
+
+    try:
+        with open(target, "r", encoding="utf-8") as f:
+            harvest = json.load(f)
+    except Exception as e:
+        logger.exception("读取 harvest 留档失败")
+        raise HTTPException(status_code=500, detail=f"读取 harvest 留档失败: {e}")
+
+    wanted = {
+        "trinity_top5": "Trinity Top5",
+        "trinity_top12": "Trinity Top12",
+        "traditional_ai_top5": "传统AI Top5",
+        "traditional_ai_top12": "传统AI Top12",
+        "mrmr_top12": "mRMR Top12",
+        "deep_assoc_consensus": "方案2 深度关联共识",
+    }
+    groups: Dict[str, Any] = {}
+    for item in harvest.get("recorded") or []:
+        rid = item.get("id")
+        if rid in wanted:
+            picks = item.get("picks") or []
+            groups[rid] = {
+                "label": wanted[rid],
+                "name": item.get("name"),
+                "lane": item.get("lane"),
+                "source": item.get("source"),
+                "picks": picks,
+                "count": len(picks),
+            }
+
+    return {
+        "status": "ok",
+        "target_period": harvest.get("target_period"),
+        "target_date": harvest.get("target_date"),
+        "generated_at": harvest.get("generated_at"),
+        "source_file": os.path.basename(target),
+        "groups": groups,
+    }
+
 @router.get("/matrix-80")
 def get_matrix_80():
     """获取 1-80 号码全景态势数据、热力图、尾数分布与分区占比"""
@@ -210,5 +274,4 @@ def run_tprd_v40_task(background_tasks: BackgroundTasks, backtest: int = Query(3
     except Exception as e:
         logger.exception("启动 TPRD v4.0 任务失败")
         raise HTTPException(status_code=500, detail=str(e))
-
 

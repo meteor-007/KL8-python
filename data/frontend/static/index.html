@@ -27,7 +27,7 @@
   <!-- Marked for Markdown -->
   <script src="/static/vendor/marked.min.js"></script>
   <!-- Custom Cyber Theme -->
-  <link rel="stylesheet" href="/static/css/cyber_theme.css?v=20261212_213845">
+  <link rel="stylesheet" href="/static/css/cyber_theme.css?v=20261213_133723">
   <style>
     [v-cloak] { display: none; }
   </style>
@@ -1577,6 +1577,45 @@
           </div>
 
         </div>
+
+        <!-- ═════════════════ Trinity 子模块选号留档（只读 · 审计缺口补齐） ═════════════════ -->
+        <div class="glass-panel p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+                <span>🔱</span> Trinity 子模块选号（只读留档）
+              </h2>
+              <div class="text-[11px] text-slate-400 mt-1">Trinity Top12 / 传统AI / mRMR / 方案2 · 来源 storage/reviews/harvest</div>
+            </div>
+            <span v-if="trinityBundle && trinityBundle.status === 'ok'" class="text-[10px] font-mono text-slate-500">
+              {{ trinityBundle.target_period }} · {{ trinityBundle.source_file }}
+            </span>
+          </div>
+          <div v-if="!trinityBundle || trinityBundle.status !== 'ok'" class="text-xs text-slate-500">
+            {{ trinityBundleLoading ? '加载中…' : ((trinityBundle && trinityBundle.message) || '暂无 Trinity 子模块留档（需上游 harvester 生成 harvest_<期号>.json）。') }}
+          </div>
+          <template v-else>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div v-for="(g, key) in trinityBundle.groups" :key="'tri-'+key" class="rounded-lg border border-white/10 bg-slate-900/40 p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[12px] font-semibold text-purple-300">{{ g.label }}</span>
+                  <span class="text-[10px] text-slate-500 font-mono">{{ g.count }} 码</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span v-for="n in g.picks" :key="'tri-'+key+'-'+n" class="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold bg-gradient-to-br from-purple-500/70 to-indigo-600/70 text-white">{{ ('0'+n).slice(-2) }}</span>
+                </div>
+                <div class="text-[10px] text-slate-500 truncate" :title="g.source">{{ g.lane }} · {{ g.source }}</div>
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-500">
+              留档时间 {{ trinityBundle.generated_at }}；未出现的子模块说明该期 harvest 未留档（不补造数据）。
+            </div>
+            <details class="rounded-lg border border-white/10 bg-slate-900/40 p-3">
+              <summary class="text-[11px] text-slate-400 cursor-pointer">展开留档原文（便于核对）</summary>
+              <pre class="mt-2 text-[10px] whitespace-pre-wrap text-slate-300 max-h-64 overflow-y-auto">{{ JSON.stringify(trinityBundle.groups, null, 2) }}</pre>
+            </details>
+          </template>
+        </div>
       </div>
 
 <!-- ═══ SUBVIEW: hub_core/agg/view.html ═══ -->
@@ -1607,6 +1646,50 @@
             <button @click="openModuleHistory('agg_cockpit')" class="cyber-btn text-xs flex items-center gap-1 bg-purple-500/15 text-purple-200 border border-purple-400/40 hover:border-purple-300/70">
               <span>📜</span> 历史战报记录
             </button>
+          </div>
+        </div>
+
+        <!-- 口径说明：旧聚合口径 vs 全系统汇总 19 路票池 -->
+        <div class="glass-panel border-l-4 border-l-amber-400 p-4 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-sm font-semibold text-amber-300">⚠️ 口径说明：本页是旧聚合口径，不是 19 路票池</div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                本页「子系统汇总」按旧版聚合逻辑汇总当前实际 <span class="text-amber-200 font-mono">{{ aggCockpit.subsystems_count || 0 }}</span> 路模块的票权/主推，票池规模与权重口径均与「全系统汇总」页的 19 路票池不同，命中率不可直接横向比较。
+              </p>
+            </div>
+            <button @click="openTab('system_pool')" class="cyber-btn cyber-btn-gold text-xs whitespace-nowrap">
+              🏆 前往全系统汇总（19 路票池）
+            </button>
+          </div>
+          <div v-if="systemPoolLatest" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-lg border border-white/10 bg-slate-900/40 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-300">本页旧聚合 Top5</span>
+                <span class="text-[10px] text-slate-500 font-mono">主推：{{ (aggCockpit.primary_recommendation || {}).source_name || '—' }}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span v-for="n in ((aggCockpit.primary_recommendation || {}).top5 || [])" :key="'agg-top5-'+n" class="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold bg-amber-500/25 text-amber-200 border border-amber-500/40">{{ ('0'+n).slice(-2) }}</span>
+                <span v-if="!((aggCockpit.primary_recommendation || {}).top5 || []).length" class="text-[11px] text-slate-500">暂无主推 Top5</span>
+              </div>
+            </div>
+            <div class="rounded-lg border border-white/10 bg-slate-900/40 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-300">全系统汇总 Top5（19 路票池）</span>
+                <span class="text-[10px] text-slate-500 font-mono">第 {{ systemPoolLatest.period }} 期</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span v-for="n in (systemPoolLatest.top5 || [])" :key="'sys-top5-'+n" class="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold bg-cyan-500/25 text-cyan-200 border border-cyan-500/40">{{ ('0'+n).slice(-2) }}</span>
+                <span v-if="!(systemPoolLatest.top5 || []).length" class="text-[11px] text-slate-500">暂无票池 Top5</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400">
+            <template v-if="systemPoolLatest">两口径 Top5 交集：<span class="font-mono text-emerald-300">{{ aggVsSystemOverlap.length }}</span> 码
+              <span v-if="aggVsSystemOverlap.length" class="font-mono text-slate-300">（{{ aggVsSystemOverlap.map(n => ('0'+n).slice(-2)).join(' ') }}）</span>
+              ；口径不同属正常现象，仅作对照参考。
+            </template>
+            <template v-else>票池数据暂不可用，仅作口径提示。</template>
           </div>
         </div>
 
@@ -3705,6 +3788,43 @@
       <div class="md:ml-auto text-slate-500 font-mono">金/银/铜：{{ (consensusSummary.top3 || []).join(' / ') }}</div>
     </div>
   </template>
+
+  <!-- ═════════════════ Trinity 子模块选号留档（只读 · 审计缺口补齐） ═════════════════ -->
+  <div class="glass-panel p-5 space-y-4">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <h3 class="text-sm font-bold text-purple-300 flex items-center gap-2"><span>🔱</span> Trinity 子模块选号（只读留档）</h3>
+        <p class="text-[11px] text-slate-400 mt-1">Trinity Top12 / 传统AI 选号 / mRMR 选号 / 方案2 选号 · 来源 storage/reviews/harvest（子模块无独立产物）</p>
+      </div>
+      <span v-if="trinityBundle && trinityBundle.status === 'ok'" class="text-[10px] font-mono text-slate-500">
+        {{ trinityBundle.target_period }} · {{ trinityBundle.source_file }}
+      </span>
+    </div>
+    <div v-if="!trinityBundle || trinityBundle.status !== 'ok'" class="text-xs text-slate-500">
+      {{ trinityBundleLoading ? '加载中…' : ((trinityBundle && trinityBundle.message) || '暂无 Trinity 子模块留档（需上游 harvester 生成 harvest_<期号>.json）。') }}
+    </div>
+    <template v-else>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div v-for="(g, key) in trinityBundle.groups" :key="'tri-'+key" class="rounded-lg border border-white/10 bg-slate-900/40 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[12px] font-semibold text-purple-300">{{ g.label }}</span>
+            <span class="text-[10px] text-slate-500 font-mono">{{ g.count }} 码</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span v-for="n in g.picks" :key="'tri-'+key+'-'+n" class="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold bg-gradient-to-br from-purple-500/70 to-indigo-600/70 text-white">{{ ('0'+n).slice(-2) }}</span>
+          </div>
+          <div class="text-[10px] text-slate-500 truncate" :title="g.source">{{ g.lane }}</div>
+        </div>
+      </div>
+      <div class="text-[10px] text-slate-500">
+        留档时间 {{ trinityBundle.generated_at }}；未出现的子模块说明该期 harvest 未留档（不补造数据）。
+      </div>
+      <details class="rounded-lg border border-white/10 bg-slate-900/40 p-3">
+        <summary class="text-[11px] text-slate-400 cursor-pointer">展开留档原文（便于核对）</summary>
+        <pre class="mt-2 text-[10px] whitespace-pre-wrap text-slate-300 max-h-64 overflow-y-auto">{{ JSON.stringify(trinityBundle.groups, null, 2) }}</pre>
+      </details>
+    </template>
+  </div>
 </div>
 
 <!-- ═══ SUBVIEW: hub_engine/table10_shadow/view.html ═══ -->
@@ -5129,6 +5249,136 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- ═════════════════ 三轨仲裁判词 & 桶混剪六码（只读留档 · 审计缺口补齐） ═════════════════ -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <!-- 三轨仲裁判词 -->
+        <div class="glass-panel p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-amber-300">⚖️ 三轨仲裁判词</div>
+              <div class="text-[11px] text-slate-400">纯动量 / 动量+维度约束 / 遗漏甜区回补 · 样本外回测</div>
+            </div>
+            <span v-if="arbitrageLatest" class="text-[10px] text-slate-500 font-mono">缓存 {{ arbitrageLatest.cache_mtime }}</span>
+          </div>
+          <div v-if="!arbitrageLatest" class="text-xs text-slate-500">仲裁缓存未就绪（待夜间流水线生成）。</div>
+          <template v-else>
+            <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-100">
+              {{ arbitrageLatest.verdict }}
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[11px] text-slate-300">
+                <thead class="text-slate-500">
+                  <tr>
+                    <th class="text-left py-1 font-normal">轨道</th>
+                    <th class="font-normal">平均命中</th>
+                    <th class="font-normal">命中率</th>
+                    <th class="font-normal">Lift</th>
+                    <th class="font-normal">p</th>
+                    <th class="font-normal">显著</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="t in arbitrageLatestTracks" :key="t.key" class="border-t border-white/5">
+                    <td class="py-1 text-left">{{ t.label }}</td>
+                    <td class="text-center">{{ t.avg_hits }}</td>
+                    <td class="text-center">{{ t.hit_rate_pct }}%</td>
+                    <td class="text-center">{{ t.lift }}</td>
+                    <td class="text-center">{{ t.p }}</td>
+                    <td class="text-center" :class="t.significant ? 'text-emerald-400' : 'text-slate-500'">{{ t.significant ? '是' : '否' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              配对检验：{{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.compare }} · 均差 {{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.mean_diff }} · p={{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.p }}
+              <span :class="arbitrageLatest.pair_test && arbitrageLatest.pair_test.significant ? 'text-emerald-400' : 'text-slate-500'">（{{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.significant ? '显著' : '不显著' }}）</span>
+              · 样本 {{ arbitrageLatest.records_total }} 期 / 窗口 {{ arbitrageLatest.window_size }} / 随机期望 {{ arbitrageLatest.random_expect }}
+            </div>
+            <div class="text-[10px] text-slate-500">
+              约束口径：{{ arbitrageLatest.constraints && arbitrageLatest.constraints.pick_size }} 码 · 尾数覆盖 ≥{{ arbitrageLatest.constraints && arbitrageLatest.constraints.min_tail_coverage }} · 路数 {{ arbitrageLatest.constraints && arbitrageLatest.constraints.road_min }}-{{ arbitrageLatest.constraints && arbitrageLatest.constraints.road_max }} · 质数 {{ arbitrageLatest.constraints && arbitrageLatest.constraints.prime_min }}-{{ arbitrageLatest.constraints && arbitrageLatest.constraints.prime_max }}。三轨均未显著优于随机期望，价值在结构描述与风险分散，不在选号增益。
+            </div>
+            <details class="rounded-lg border border-white/10 bg-slate-900/40 p-3">
+              <summary class="text-[11px] text-slate-400 cursor-pointer">展开仲裁原文与最近样本（便于核对）</summary>
+              <pre class="mt-2 text-[11px] whitespace-pre-wrap text-slate-300">{{ arbitrageLatest.verdict }}</pre>
+              <div class="mt-2 max-h-56 overflow-y-auto">
+                <table class="w-full text-[10px] text-slate-400">
+                  <thead><tr><th class="text-left font-normal">期号</th><th class="font-normal">动量</th><th class="font-normal">约束</th><th class="font-normal">回补</th></tr></thead>
+                  <tbody>
+                    <tr v-for="r in arbitrageLatest.records.slice(-10)" :key="r.period" class="border-t border-white/5">
+                      <td class="text-left font-mono">{{ r.period }}</td>
+                      <td class="text-center">{{ r.momentum_hit_n }}/20</td>
+                      <td class="text-center">{{ r.constrained_hit_n }}/20</td>
+                      <td class="text-center">{{ r.rebound_hit_n }}/20</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </template>
+        </div>
+
+        <!-- 桶混剪六码 -->
+        <div class="glass-panel p-6 space-y-4" v-if="sixteenSummary && sixteenSummary.ops_method2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-cyan-300">🪣 桶混剪六码</div>
+              <div class="text-[11px] text-slate-400">{{ sixteenSummary.ops_method2.role }} · {{ sixteenSummary.ops_method2.version }}</div>
+            </div>
+            <span class="text-[10px] text-slate-500 font-mono">{{ sixteenSummary.ops_method2.six_str }}</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span v-for="n in sixteenSummary.ops_method2.six" :key="'six-'+n" class="lottery-ball w-9 h-9 flex items-center justify-center text-sm font-bold bg-gradient-to-br from-cyan-500/80 to-blue-600/80 text-white rounded-full">{{ ('0'+n).slice(-2) }}</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] text-slate-300">
+              <thead class="text-slate-500">
+                <tr>
+                  <th class="text-left py-1 font-normal">席位</th>
+                  <th class="font-normal">桶号</th>
+                  <th class="font-normal">号码</th>
+                  <th class="font-normal">16期频次</th>
+                  <th class="font-normal">遗漏</th>
+                  <th class="font-normal">近8期</th>
+                  <th class="font-normal">中热分</th>
+                  <th class="font-normal">出号</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(s, i) in sixteenSummary.ops_method2.seats" :key="'seat-'+i" class="border-t border-white/5">
+                  <td class="py-1 text-left">{{ s.seat }}</td>
+                  <td class="text-center"><span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono">桶{{ s.freq_16 }}</span></td>
+                  <td class="text-center font-mono text-amber-300">{{ ('0'+s.number).slice(-2) }}</td>
+                  <td class="text-center">{{ s.freq_16 }}</td>
+                  <td class="text-center">{{ s.omission }}</td>
+                  <td class="text-center">{{ s.recent_8 }}</td>
+                  <td class="text-center">{{ s.midhot_score }}</td>
+                  <td class="text-center" :class="s.is_outgoing ? 'text-emerald-400' : 'text-slate-500'">{{ s.is_outgoing ? '是' : '否' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="space-y-1">
+            <div v-for="(p, i) in sixteenSummary.ops_method2.pairs" :key="'pair-'+i" class="text-[11px] text-slate-400">
+              <span class="font-mono text-slate-200">{{ p.pair_str }}</span>
+              <span class="ml-2 px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300">{{ p.kind }}</span>
+              <span class="ml-2">{{ p.desc }}</span>
+            </div>
+          </div>
+          <div class="text-[10px] text-slate-500 leading-relaxed">
+            {{ sixteenSummary.ops_method2.note }}
+          </div>
+          <details class="rounded-lg border border-white/10 bg-slate-900/40 p-3">
+            <summary class="text-[11px] text-slate-400 cursor-pointer">展开席位规则原文（便于核对）</summary>
+            <ul class="mt-2 space-y-1 text-[11px] text-slate-300">
+              <li v-for="(s, i) in sixteenSummary.ops_method2.seats" :key="'rule-'+i">
+                <span class="text-slate-500">{{ s.seat }}：</span>{{ s.rule }}
+              </li>
+            </ul>
+          </details>
+        </div>
+        <div v-else class="glass-panel p-6 text-xs text-slate-500">桶混剪六码暂无产物（ops_method2 为空）。</div>
       </div>
 
       <!-- ═════════════════ 16期中热频次动态推演：1~8+频次分桶大盘光谱 ═════════════════ -->
@@ -8809,8 +9059,22 @@
           </div>
         </div>
 
+        <!-- 页内页签：模块天梯榜 / 单胆复盘 -->
+        <div class="flex items-center gap-2">
+          <button @click="masterReviewTab = 'ledger'"
+                  class="px-3 py-1.5 rounded text-xs font-bold transition"
+                  :class="masterReviewTab === 'ledger' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'">
+            🏆 模块天梯榜
+          </button>
+          <button @click="masterReviewTab = 'dan'"
+                  class="px-3 py-1.5 rounded text-xs font-bold transition"
+                  :class="masterReviewTab === 'dan' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'">
+            🎯 单胆 10期/30期
+          </button>
+        </div>
+
         <!-- 天梯榜表格 -->
-        <div class="glass-panel overflow-hidden border border-slate-800">
+        <div v-show="masterReviewTab === 'ledger'" class="glass-panel overflow-hidden border border-slate-800">
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-900/90 text-slate-400 font-mono border-b border-slate-800">
@@ -8874,7 +9138,7 @@
         </div>
 
         <!-- 最近 10 期实战命中明细矩阵 -->
-        <div class="glass-panel p-5 space-y-4">
+        <div v-show="masterReviewTab === 'ledger'" class="glass-panel p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 class="font-bold text-white text-sm flex items-center gap-2">
               <span>📋</span>
@@ -8967,6 +9231,85 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- ═════════════════ 单胆复盘：近10期 / 近30期（只读 · 审计缺口补齐） ═════════════════ -->
+        <div v-show="masterReviewTab === 'dan'" class="space-y-4">
+          <div class="glass-panel p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-emerald-300 flex items-center gap-2"><span>🎯</span> 单胆复盘（近10期 / 近30期）</h3>
+                <p class="text-[11px] text-slate-400 mt-1">只读来源：/api/sixteen/review 的 gold 单胆与 gold_hit 逐期判定；无留档时显示空态，不补造数据。</p>
+              </div>
+              <button @click="fetchDanReview" class="cyber-btn cyber-btn-cyan text-xs" :disabled="danReviewLoading">
+                {{ danReviewLoading ? '加载中…' : '🔄 刷新单胆复盘' }}
+              </button>
+            </div>
+
+            <div v-if="!danReview" class="text-xs text-slate-500">{{ danReviewLoading ? '加载中…' : '暂无单胆复盘数据。' }}</div>
+            <div v-else-if="!(danReview.rows || []).length" class="rounded-lg border border-white/10 bg-slate-900/40 p-4 text-xs text-slate-500">
+              单胆历史留档为空（evidence：{{ danReview.evidence_note || '无' }}），暂无可展示的近10/30期记录。
+            </div>
+            <template v-else>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div v-for="w in danReviewWindows" :key="'dan-win-'+w.n" class="rounded-xl border border-emerald-500/25 bg-slate-900/40 p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-200">近 {{ w.n }} 期</span>
+                    <span class="text-[10px] text-slate-500 font-mono">样本 {{ w.total }}</span>
+                  </div>
+                  <div class="flex items-end gap-2">
+                    <span class="text-2xl font-mono font-bold text-emerald-300">{{ w.rate }}%</span>
+                    <span class="text-[11px] text-slate-400 pb-1">命中 {{ w.hitCount }} / {{ w.total }}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <span v-for="p in w.hitPeriods" :key="'dan-hit-'+w.n+'-'+p" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-mono">{{ p }}</span>
+                    <span v-if="!w.hitPeriods.length" class="text-[10px] text-slate-500">该窗口无命中</span>
+                  </div>
+                  <div class="h-1.5 rounded bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-emerald-500/70" :style="{ width: w.rate + '%' }"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto max-h-[28rem] overflow-y-auto rounded-lg border border-slate-800">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-900/90 text-slate-400 font-mono sticky top-0">
+                    <tr>
+                      <th class="p-2.5 text-center font-normal">期号</th>
+                      <th class="p-2.5 font-normal">开奖日</th>
+                      <th class="p-2.5 text-center font-normal">单胆</th>
+                      <th class="p-2.5 text-center font-normal">是否命中</th>
+                      <th class="p-2.5 text-center font-normal">号码序列（核对）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="r in danReview.rows.slice(0, 30)" :key="'dan-row-'+r.period" class="border-t border-slate-800/70">
+                      <td class="p-2.5 text-center font-mono text-slate-200">{{ r.period }}</td>
+                      <td class="p-2.5 text-slate-400">{{ r.date }}</td>
+                      <td class="p-2.5 text-center">
+                        <span class="inline-flex w-8 h-8 items-center justify-center rounded-full font-mono font-bold"
+                              :class="r.gold_hit ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-500/50' : 'bg-slate-800 text-slate-400 border border-slate-700'">
+                          {{ ('0'+r.gold).slice(-2) }}
+                        </span>
+                      </td>
+                      <td class="p-2.5 text-center">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold"
+                              :class="r.gold_hit ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'">
+                          {{ r.gold_hit ? '命中' : '未中' }}
+                        </span>
+                      </td>
+                      <td class="p-2.5 text-center font-mono text-[10px] text-slate-500 truncate max-w-[22rem]" :title="(r.actual_nums || []).join(' ')">
+                        {{ (r.actual_nums || []).map(n => ('0'+n).slice(-2)).join(' ') }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-[10px] text-slate-500">
+                口径：单胆 = 每期 1 码（gold），命中即该码出现在当期 20 个开奖号中；统计窗口为最新 {{ danReview.rows.length }} 期留档，近10/30期均按“最近 N 期”截取。当前期 {{ danReview.latest_period }}。
+              </div>
+            </template>
           </div>
         </div>
       </div>
@@ -14913,6 +15256,37 @@
 
       </div>
 
+      <!-- 三高每路 Top12（按评分表过滤+排序推导，非独立产物） -->
+      <div class="glass-panel p-6 space-y-4 lg:col-span-12">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="text-sm font-semibold text-amber-300">🎯 三高每路 Top12</div>
+            <div class="text-[11px] text-slate-400">重号路 / 边码路 / 冷号路 / 点位命中 / 全评分 · 每格下方为模型分数</div>
+          </div>
+          <span class="text-[10px] text-amber-200/80 border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 rounded">由评分表推导</span>
+        </div>
+        <div v-for="t in triHighTop12Tracks" :key="'top12-'+t.key" class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold text-slate-200">{{ t.label }}</span>
+            <span class="text-[10px] text-slate-500 font-mono">{{ t.total }}/12</span>
+          </div>
+          <div class="grid grid-cols-6 md:grid-cols-12 gap-1.5">
+            <div
+              v-for="p in t.picks"
+              :key="'top12-'+t.key+'-'+p.num"
+              class="rounded-lg border px-1 py-1.5 text-center bg-slate-900/50"
+              :class="p.in_point ? 'border-amber-400/60' : 'border-white/10'"
+              :title="(p.tags || []).join(' / ') || '无标签'"
+            >
+              <div class="font-mono text-sm font-bold text-slate-100">{{ ('0'+p.num).slice(-2) }}</div>
+              <div class="text-[9px] text-slate-400 leading-tight">{{ p.score }}</div>
+              <div v-if="p.in_point" class="text-[8px] text-amber-300 leading-tight">点位</div>
+            </div>
+          </div>
+        </div>
+        <div class="text-[10px] text-slate-500">口径说明：后端 summary 未单独产出每路 Top12，本表由 scores_table 按 in_repeat / in_edge / in_cold / in_point 过滤后按 score 降序取前 12 推导；“点位”标记表示该号码命中当日点位池。</div>
+      </div>
+
     </div>
   </div>
 
@@ -15497,38 +15871,38 @@
   
 
   <!-- Vue App Logic: registry → page mixins → shell -->
-  <script src="/static/js/k8_pages.js?v=20261212_213845"></script>
-  <script src="/static/js/menu_registry.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/jingle.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/consensus.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/data_hub.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/ops.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/expert_cockpit.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/retired.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/suppression.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/point_omission.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/gold_pick2.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/aggregation.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/sixteen.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/cockpit_live.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/datasource.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/reviews_audit.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/unified_brain.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/psychological_game.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/linear_algebra.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/random_forest.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/error_correction.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/genetic.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/markov_line.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/tprd_v40.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/kl8_compress.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/dtw.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/transformer.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/matrix_profile.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/tda.js?v=20261212_213845"></script>
-  <script src="/static/js/pages/fusion_lab.js?v=20261212_213845"></script>
-  <script src="/static/js/app.js?v=20261212_213845"></script>
+  <script src="/static/js/k8_pages.js?v=20261213_133723"></script>
+  <script src="/static/js/menu_registry.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/jingle.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/consensus.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/data_hub.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/ops.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/expert_cockpit.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/retired.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/suppression.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/point_omission.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/gold_pick2.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/aggregation.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/sixteen.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/cockpit_live.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/datasource.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/reviews_audit.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/unified_brain.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/psychological_game.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/linear_algebra.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/random_forest.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/error_correction.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/genetic.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/markov_line.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/tprd_v40.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/kl8_compress.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/dtw.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/transformer.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/matrix_profile.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/tda.js?v=20261213_133723"></script>
+  <script src="/static/js/pages/fusion_lab.js?v=20261213_133723"></script>
+  <script src="/static/js/app.js?v=20261213_133723"></script>
   <!-- AI 智能操盘大脑中继助手 -->
-  <script src="/static/js/ai_assistant.js?v=20261212_213845"></script>
+  <script src="/static/js/ai_assistant.js?v=20261213_133723"></script>
 </body>
 </html>

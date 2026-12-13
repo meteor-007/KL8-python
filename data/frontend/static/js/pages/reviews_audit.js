@@ -1,4 +1,4 @@
-﻿/**
+/**
  * K8 page module: reviews_audit
  * Registered via K8Pages; merged into Vue setup() bindings.
  */
@@ -145,6 +145,38 @@
     const masterReviewData = ref(null);
     const masterReviewLoading = ref(false);
     const masterReviewPeriods = ref(30);
+    const masterReviewTab = ref('ledger');
+    const danReview = ref(null);
+    const danReviewLoading = ref(false);
+
+    // 单胆复盘：/api/sixteen/review 的 rows 已带 gold / gold_hit，这里切近10/近30窗口
+    const fetchDanReview = async () => {
+      danReviewLoading.value = true;
+      try {
+        const res = await fetch('/api/sixteen/review?n=30');
+        if (res.ok) danReview.value = await res.json();
+      } catch (err) {
+        console.error('获取单胆复盘失败:', err);
+      } finally {
+        danReviewLoading.value = false;
+      }
+    };
+
+    const danReviewWindows = computed(() => {
+      const rows = (danReview.value || {}).rows || [];
+      return [10, 30].map((n) => {
+        const win = rows.slice(0, n);
+        const hits = win.filter((r) => r.gold_hit);
+        return {
+          n,
+          total: win.length,
+          hitCount: hits.length,
+          rate: win.length ? ((hits.length / win.length) * 100).toFixed(1) : '0.0',
+          rows: win,
+          hitPeriods: hits.map((r) => r.period),
+        };
+      });
+    });
 
     const fetchMasterReview = async (n = 30) => {
       masterReviewLoading.value = true;
@@ -153,6 +185,7 @@
         const res = await fetch(`/api/reviews/master-summary?n=${n}`);
         if (res.ok) {
           masterReviewData.value = await res.json();
+          fetchDanReview();
           addLog(`🏆 15大全模块实战命中复盘 (近${n}期) 已刷新`, 'success');
         }
       } catch (err) {
@@ -289,6 +322,11 @@
       masterReviewData,
       masterReviewLoading,
       masterReviewPeriods,
+      masterReviewTab,
+      danReview,
+      danReviewLoading,
+      danReviewWindows,
+      fetchDanReview,
       fetchMasterReview,
       triggerMasterReviewRun,
       evolutionData,

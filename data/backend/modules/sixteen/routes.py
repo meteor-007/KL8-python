@@ -161,3 +161,38 @@ def get_dimension_arbitrage(
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.get("/dimension-arbitrage-latest")
+def get_dimension_arbitrage_latest():
+    """三轨仲裁只读视图：直接读取夜间预计算的缓存产物（不在请求内重算）。
+
+    返回缓存文件的判定理由(verdict)、三轨汇总、配对检验与最近样本，供前端折叠展示。
+    """
+    cache_path = os.path.join(
+        PROJ_DIR, "storage", "cache", "sixteen_period",
+        "dimension_arbitrage_latest.json",
+    )
+    if not os.path.exists(cache_path):
+        raise HTTPException(status_code=404, detail="三轨仲裁缓存不存在，请先运行 /api/sixteen/dimension-arbitrage")
+    try:
+        with open(cache_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"读取三轨仲裁缓存失败: {e}")
+
+    records = data.get("records") or []
+    return {
+        "status": "ok",
+        "cached": True,
+        "cache_mtime": datetime.fromtimestamp(os.path.getmtime(cache_path)).strftime("%Y-%m-%d %H:%M:%S"),
+        "n_periods": data.get("n_periods"),
+        "window_size": data.get("window_size"),
+        "pick_size": data.get("pick_size"),
+        "random_expect": data.get("random_expect"),
+        "constraints": data.get("constraints"),
+        "tracks": data.get("tracks"),
+        "pair_test": data.get("pair_test"),
+        "verdict": data.get("verdict"),
+        "records_total": len(records),
+        "records": records[-30:],
+    }
+

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * K8 page module: ops
  * Registered via K8Pages; merged into Vue setup() bindings.
  */
@@ -408,6 +408,26 @@
       }
     };
 
+    // 三高每路 Top12：后端 summary 只给 scores_table，这里按 in_* 过滤 + score 降序推导
+    const triHighTop12Tracks = computed(() => {
+      const table = (triHighSummaryData.value || {}).scores_table || {};
+      const rows = Object.entries(table).map(([num, s]) => ({ num: Number(num), ...(s || {}) }));
+      const tracks = [
+        { key: 'repeat', label: '重号路', flag: 'in_repeat' },
+        { key: 'edge', label: '边码路', flag: 'in_edge' },
+        { key: 'cold', label: '冷号路', flag: 'in_cold' },
+        { key: 'point', label: '点位命中', flag: 'in_point' },
+        { key: 'all', label: '全评分', flag: null },
+      ];
+      return tracks.map((t) => {
+        const picked = rows
+          .filter((r) => !t.flag || r[t.flag])
+          .sort((a, b) => (b.score || 0) - (a.score || 0))
+          .slice(0, 12);
+        return { ...t, picks: picked, total: picked.length };
+      });
+    });
+
     return {
       dailyPointsInfo,
       dailyPointsHistory,
@@ -429,6 +449,7 @@
       triHighSubTab,
       triHighHistoryRows,
       triHighSummaryData,
+      triHighTop12Tracks,
       triHighInputPeriod,
       triHighInputDate,
       triHighRepeatText,

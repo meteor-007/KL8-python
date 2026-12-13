@@ -16,8 +16,23 @@
     const consensusSummary = ref(null);
     const consensusLoading = ref(false);
     const consensusError = ref('');
+    // Trinity 子模块留档（只读）：Trinity Top12 / 传统AI / mRMR / 方案2
+    const trinityBundle = ref(null);
+    const trinityBundleLoading = ref(false);
+    const fetchTrinityBundle = async () => {
+      trinityBundleLoading.value = true;
+      try {
+        const res = await fetch('/api/quant/trinity-bundle');
+        trinityBundle.value = res.ok ? await res.json() : null;
+      } catch (err) {
+        console.error('获取 Trinity 子模块留档失败:', err);
+      } finally {
+        trinityBundleLoading.value = false;
+      }
+    };
 
     const fetchConsensusSummary = async () => {
+      fetchTrinityBundle();
       consensusLoading.value = true;
       consensusError.value = '';
       try {
@@ -65,6 +80,9 @@
       consensusSummary,
       consensusLoading,
       consensusError,
+      trinityBundle,
+      trinityBundleLoading,
+      fetchTrinityBundle,
       fetchConsensusSummary,
       triggerConsensusRun,
     };

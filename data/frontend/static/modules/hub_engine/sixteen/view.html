@@ -748,6 +748,136 @@
         </div>
       </div>
 
+      <!-- ═════════════════ 三轨仲裁判词 & 桶混剪六码（只读留档 · 审计缺口补齐） ═════════════════ -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <!-- 三轨仲裁判词 -->
+        <div class="glass-panel p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-amber-300">⚖️ 三轨仲裁判词</div>
+              <div class="text-[11px] text-slate-400">纯动量 / 动量+维度约束 / 遗漏甜区回补 · 样本外回测</div>
+            </div>
+            <span v-if="arbitrageLatest" class="text-[10px] text-slate-500 font-mono">缓存 {{ arbitrageLatest.cache_mtime }}</span>
+          </div>
+          <div v-if="!arbitrageLatest" class="text-xs text-slate-500">仲裁缓存未就绪（待夜间流水线生成）。</div>
+          <template v-else>
+            <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-100">
+              {{ arbitrageLatest.verdict }}
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[11px] text-slate-300">
+                <thead class="text-slate-500">
+                  <tr>
+                    <th class="text-left py-1 font-normal">轨道</th>
+                    <th class="font-normal">平均命中</th>
+                    <th class="font-normal">命中率</th>
+                    <th class="font-normal">Lift</th>
+                    <th class="font-normal">p</th>
+                    <th class="font-normal">显著</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="t in arbitrageLatestTracks" :key="t.key" class="border-t border-white/5">
+                    <td class="py-1 text-left">{{ t.label }}</td>
+                    <td class="text-center">{{ t.avg_hits }}</td>
+                    <td class="text-center">{{ t.hit_rate_pct }}%</td>
+                    <td class="text-center">{{ t.lift }}</td>
+                    <td class="text-center">{{ t.p }}</td>
+                    <td class="text-center" :class="t.significant ? 'text-emerald-400' : 'text-slate-500'">{{ t.significant ? '是' : '否' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              配对检验：{{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.compare }} · 均差 {{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.mean_diff }} · p={{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.p }}
+              <span :class="arbitrageLatest.pair_test && arbitrageLatest.pair_test.significant ? 'text-emerald-400' : 'text-slate-500'">（{{ arbitrageLatest.pair_test && arbitrageLatest.pair_test.significant ? '显著' : '不显著' }}）</span>
+              · 样本 {{ arbitrageLatest.records_total }} 期 / 窗口 {{ arbitrageLatest.window_size }} / 随机期望 {{ arbitrageLatest.random_expect }}
+            </div>
+            <div class="text-[10px] text-slate-500">
+              约束口径：{{ arbitrageLatest.constraints && arbitrageLatest.constraints.pick_size }} 码 · 尾数覆盖 ≥{{ arbitrageLatest.constraints && arbitrageLatest.constraints.min_tail_coverage }} · 路数 {{ arbitrageLatest.constraints && arbitrageLatest.constraints.road_min }}-{{ arbitrageLatest.constraints && arbitrageLatest.constraints.road_max }} · 质数 {{ arbitrageLatest.constraints && arbitrageLatest.constraints.prime_min }}-{{ arbitrageLatest.constraints && arbitrageLatest.constraints.prime_max }}。三轨均未显著优于随机期望，价值在结构描述与风险分散，不在选号增益。
+            </div>
+            <details class="rounded-lg border border-white/10 bg-slate-900/40 p-3">
+              <summary class="text-[11px] text-slate-400 cursor-pointer">展开仲裁原文与最近样本（便于核对）</summary>
+              <pre class="mt-2 text-[11px] whitespace-pre-wrap text-slate-300">{{ arbitrageLatest.verdict }}</pre>
+              <div class="mt-2 max-h-56 overflow-y-auto">
+                <table class="w-full text-[10px] text-slate-400">
+                  <thead><tr><th class="text-left font-normal">期号</th><th class="font-normal">动量</th><th class="font-normal">约束</th><th class="font-normal">回补</th></tr></thead>
+                  <tbody>
+                    <tr v-for="r in arbitrageLatest.records.slice(-10)" :key="r.period" class="border-t border-white/5">
+                      <td class="text-left font-mono">{{ r.period }}</td>
+                      <td class="text-center">{{ r.momentum_hit_n }}/20</td>
+                      <td class="text-center">{{ r.constrained_hit_n }}/20</td>
+                      <td class="text-center">{{ r.rebound_hit_n }}/20</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </template>
+        </div>
+
+        <!-- 桶混剪六码 -->
+        <div class="glass-panel p-6 space-y-4" v-if="sixteenSummary && sixteenSummary.ops_method2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-cyan-300">🪣 桶混剪六码</div>
+              <div class="text-[11px] text-slate-400">{{ sixteenSummary.ops_method2.role }} · {{ sixteenSummary.ops_method2.version }}</div>
+            </div>
+            <span class="text-[10px] text-slate-500 font-mono">{{ sixteenSummary.ops_method2.six_str }}</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span v-for="n in sixteenSummary.ops_method2.six" :key="'six-'+n" class="lottery-ball w-9 h-9 flex items-center justify-center text-sm font-bold bg-gradient-to-br from-cyan-500/80 to-blue-600/80 text-white rounded-full">{{ ('0'+n).slice(-2) }}</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] text-slate-300">
+              <thead class="text-slate-500">
+                <tr>
+                  <th class="text-left py-1 font-normal">席位</th>
+                  <th class="font-normal">桶号</th>
+                  <th class="font-normal">号码</th>
+                  <th class="font-normal">16期频次</th>
+                  <th class="font-normal">遗漏</th>
+                  <th class="font-normal">近8期</th>
+                  <th class="font-normal">中热分</th>
+                  <th class="font-normal">出号</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(s, i) in sixteenSummary.ops_method2.seats" :key="'seat-'+i" class="border-t border-white/5">
+                  <td class="py-1 text-left">{{ s.seat }}</td>
+                  <td class="text-center"><span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono">桶{{ s.freq_16 }}</span></td>
+                  <td class="text-center font-mono text-amber-300">{{ ('0'+s.number).slice(-2) }}</td>
+                  <td class="text-center">{{ s.freq_16 }}</td>
+                  <td class="text-center">{{ s.omission }}</td>
+                  <td class="text-center">{{ s.recent_8 }}</td>
+                  <td class="text-center">{{ s.midhot_score }}</td>
+                  <td class="text-center" :class="s.is_outgoing ? 'text-emerald-400' : 'text-slate-500'">{{ s.is_outgoing ? '是' : '否' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="space-y-1">
+            <div v-for="(p, i) in sixteenSummary.ops_method2.pairs" :key="'pair-'+i" class="text-[11px] text-slate-400">
+              <span class="font-mono text-slate-200">{{ p.pair_str }}</span>
+              <span class="ml-2 px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300">{{ p.kind }}</span>
+              <span class="ml-2">{{ p.desc }}</span>
+            </div>
+          </div>
+          <div class="text-[10px] text-slate-500 leading-relaxed">
+            {{ sixteenSummary.ops_method2.note }}
+          </div>
+          <details class="rounded-lg border border-white/10 bg-slate-900/40 p-3">
+            <summary class="text-[11px] text-slate-400 cursor-pointer">展开席位规则原文（便于核对）</summary>
+            <ul class="mt-2 space-y-1 text-[11px] text-slate-300">
+              <li v-for="(s, i) in sixteenSummary.ops_method2.seats" :key="'rule-'+i">
+                <span class="text-slate-500">{{ s.seat }}：</span>{{ s.rule }}
+              </li>
+            </ul>
+          </details>
+        </div>
+        <div v-else class="glass-panel p-6 text-xs text-slate-500">桶混剪六码暂无产物（ops_method2 为空）。</div>
+      </div>
+
       <!-- ═════════════════ 16期中热频次动态推演：1~8+频次分桶大盘光谱 ═════════════════ -->
 
       <div v-show="activeTab === 'sixteen_dist'" class="space-y-6">

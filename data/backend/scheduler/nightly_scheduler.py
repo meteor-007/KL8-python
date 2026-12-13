@@ -32,6 +32,23 @@ from utils.paths import get_python_runner
 SCHEDULER_CONFIG_FILE = os.path.join(_PROJ_DIR, "backend", "config", "scheduler_config.json")
 os.makedirs(os.path.dirname(SCHEDULER_CONFIG_FILE), exist_ok=True)
 
+# 调度器自述日志：Windows 服务没有控制台，print 会丢失，落盘才能事后复盘。
+SCHEDULER_LOG_FILE = os.path.join(_PROJ_DIR, "storage", "logs", "nightly_scheduler.log")
+
+
+def _log(message: str, level: str = "INFO") -> None:
+    line = f"[{datetime.now():%Y-%m-%d %H:%M:%S}] [{level}] {message}"
+    try:
+        print(line, flush=True)
+    except Exception:
+        pass
+    try:
+        os.makedirs(os.path.dirname(SCHEDULER_LOG_FILE), exist_ok=True)
+        with open(SCHEDULER_LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+
 
 class NightlyScheduler:
     _instance = None
@@ -64,6 +81,10 @@ class NightlyScheduler:
             "target_time": "22:00",
             "retry_minutes": 5,
             "max_retries": 6,
+            # 补跑：机器在 22:00 关机/休眠、或服务重启后，靠这两项把停摆的夜间任务补上。
+            "catch_up_enabled": True,
+            "catch_up_stale_hours": 26,
+            "last_catchup_date": "",
             "last_run_date": "",
             "last_status": "IDLE",
             "last_message": "定时任务处于待命状态",
@@ -84,6 +105,58 @@ class NightlyScheduler:
                 json.dump(self.config, f, ensure_ascii=False, indent=2)
         except Exception as e:
             print(f"⚠️ 保存调度器配置失败: {e}")
+
+    def _target_datetime(self, now: datetime) -> datetime:
+        """当日 target_time 对应的精确时刻。"""
+        target_str = str(self.config.get("target_time", "22:00"))
+        th, tm = [int(x) for x in target_str.split(":")]
+        return now.replace(hour=th, minute=tm, second=0, microsecond=0)
+
+    def _hours_since_last_success(self) -> float:
+        """距最近一次 SUCCESS 的小时数；没有可信成功记录时返回一个极大值。"""
+        if str(self.last_status or "").upper() != "SUCCESS" or not self.last_finished_at:
+            return 1e9
+        try:
+            finished = datetime.strptime(self.last_finished_at, "%Y-%m-%d %H:%M:%S")
+        except (TypeError, ValueError):
+            return 1e9
+        return (datetime.now() - finished).total_seconds() / 3600.0
+
+    def _due_run(self, now: datetime):
+        """此刻是否该跑：返回 (是否执行, 是否补跑, 原因)。
+
+        两条路径：
+        1) 当日 target_time 之后、今天尚未成功 → 执行。判断放宽到"触发点之后的任意时刻"，
+           这样 22:00 机器休眠/服务重启，22:40 或 23:30 醒来仍能补上当天的批。
+        2) 当日 target_time 之前且长期停摆（默认 ≥26h 无 SUCCESS，与夜间 watchdog 同阈值）
+           → 补跑。补跑不动 last_run_date，只记 last_catchup_date，保证当晚 22:00 仍按日执行，
+           避免"白天补跑一次就把当晚开奖后的批吞掉"。
+        """
+        if not self.config.get("enabled", True):
+            return False, False, ""
+        today_str = now.strftime("%Y-%m-%d")
+        if self.last_run_date == today_str:
+            return False, False, ""
+
+        target_today = self._target_datetime(now)
+        if now >= target_today:
+            return True, False, (
+                f"已过当日 {self.config.get('target_time', '22:00')} 触发点且今日尚未成功运行"
+                f"（last_run_date={self.last_run_date or '—'}）"
+            )
+
+        if not self.config.get("catch_up_enabled", True):
+            return False, False, ""
+        if self.config.get("last_catchup_date") == today_str:
+            return False, False, ""
+        threshold = float(self.config.get("catch_up_stale_hours", 26) or 26)
+        age_hours = self._hours_since_last_success()
+        if age_hours >= threshold:
+            age_text = "无成功运行记录" if age_hours >= 1e8 else f"已 {age_hours:.1f}h 无成功夜间运行"
+            return True, True, (
+                f"{age_text}（阈值 {threshold:.0f}h，上次成功 {self.last_finished_at or '—'}），执行补跑"
+            )
+        return False, False, ""
 
     def get_next_run_time(self) -> str:
         """计算下一次 22:00 触发的时间戳字符串"""
@@ -113,6 +186,7 @@ class NightlyScheduler:
         mins = (countdown % 3600) // 60
         secs = countdown % 60
         countdown_human = f"{hours:02d}小时 {mins:02d}分 {secs:02d}秒"
+        age_hours = self._hours_since_last_success()
 
         return {
             "status": "ok",
@@ -126,6 +200,11 @@ class NightlyScheduler:
             "last_message": self.last_message,
             "last_run_date": self.last_run_date,
             "last_finished_at": self.last_finished_at,
+            "last_trigger": self.config.get("last_trigger", ""),
+            "last_catchup_date": self.config.get("last_catchup_date", ""),
+            "catch_up_enabled": self.config.get("catch_up_enabled", True),
+            "catch_up_stale_hours": self.config.get("catch_up_stale_hours", 26),
+            "hours_since_last_success": (None if age_hours >= 1e8 else round(age_hours, 2)),
             "recent_logs": self.recent_logs[-30:]
         }
 
@@ -136,7 +215,8 @@ class NightlyScheduler:
         self._stop_event.clear()
         self._thread = threading.Thread(target=self._loop, name="NightlySchedulerLoop", daemon=True)
         self._thread.start()
-        print(f"⏰ 22:00 夜间全自动定时调度线程已启动 (下次触发: {self.get_next_run_time()})")
+        _log(f"⏰ 夜间全自动定时调度线程已启动 (目标 {self.config.get('target_time', '22:00')}，"
+             f"下次触发: {self.get_next_run_time()})")
 
     def stop(self):
         """停止后台监视线程"""
@@ -153,7 +233,7 @@ class NightlyScheduler:
         else:
             return self._execute_pipeline()
 
-    def _execute_pipeline(self) -> Dict[str, Any]:
+    def _execute_pipeline(self, catch_up: bool = False) -> Dict[str, Any]:
         """执行夜间流水线核心任务（与 Windows 计划任务共用跨进程锁）。"""
         from backend.utils.nightly_lock import acquire_nightly_lock, release_nightly_lock
 
@@ -161,6 +241,7 @@ class NightlyScheduler:
         locked, lock_msg = acquire_nightly_lock(owner)
         if not locked:
             self.recent_logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] ⏭️ {lock_msg}")
+            _log(f"⏭️ 跳过本次夜间任务：{lock_msg}", "WARN")
             return {"status": "SKIPPED", "message": lock_msg}
 
         self.is_running_task = True
@@ -169,9 +250,11 @@ class NightlyScheduler:
         self.config["last_status"] = self.last_status
         self.config["last_message"] = self.last_message
         self.config["last_started_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        self.config["last_trigger"] = "web_scheduler"
+        self.config["last_trigger"] = "web_scheduler_catchup" if catch_up else "web_scheduler"
         self._save_config()
         self.recent_logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] 🚀 启动夜间全流程流水线任务")
+        _log(f"🚀 启动夜间全流程流水线任务 (trigger={self.config['last_trigger']}, "
+             f"pid={os.getpid()})")
 
         today_str = datetime.now().strftime("%Y-%m-%d")
         try:
@@ -183,16 +266,27 @@ class NightlyScheduler:
                     f"{e.get('label')}: {str(e.get('error'))[:120]}" for e in errs[:5]
                 ) or "未知模块失败"
                 raise RuntimeError(f"流水线内 {len(errs)} 个模块执行失败（{detail}）")
+            now = datetime.now()
+            elapsed = res.get("elapsed_seconds", 0)
             self.last_status = "SUCCESS"
-            self.last_run_date = today_str
-            self.last_finished_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            self.last_message = f"✅ 夜间流水线执行圆满成功 (耗时: {res.get('elapsed_seconds', 0)}s)！"
-            self.config["last_run_date"] = self.last_run_date
+            self.last_finished_at = now.strftime("%Y-%m-%d %H:%M:%S")
+            if catch_up and now < self._target_datetime(now):
+                # 补跑不算"今天这一批"：只记 last_catchup_date，当晚 22:00 仍要按日跑。
+                self.config["last_catchup_date"] = now.strftime("%Y-%m-%d")
+                self.last_message = (
+                    f"✅ 夜间流水线补跑成功 (耗时: {elapsed}s)；"
+                    f"当晚 {self.config.get('target_time', '22:00')} 仍将按日执行"
+                )
+            else:
+                self.last_run_date = today_str
+                self.config["last_run_date"] = self.last_run_date
+                self.last_message = f"✅ 夜间流水线执行圆满成功 (耗时: {elapsed}s)！"
             self.config["last_status"] = self.last_status
             self.config["last_message"] = self.last_message
             self.config["last_finished_at"] = self.last_finished_at
             self._save_config()
             self.recent_logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] {self.last_message}")
+            _log(self.last_message)
             return res
         except Exception as e:
             self.last_status = "FAILED"
@@ -202,6 +296,7 @@ class NightlyScheduler:
             self.config["last_finished_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             self._save_config()
             self.recent_logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] {self.last_message}")
+            _log(self.last_message, "ERROR")
             return {"status": "FAILED", "error": str(e)}
         finally:
             self.is_running_task = False
@@ -213,7 +308,8 @@ class NightlyScheduler:
             try:
                 if not self.is_running_task:
                     disk = self._load_config()
-                    for key in ("enabled", "target_time", "retry_minutes", "max_retries"):
+                    for key in ("enabled", "target_time", "retry_minutes", "max_retries",
+                                "catch_up_enabled", "catch_up_stale_hours", "last_catchup_date"):
                         if key in disk:
                             self.config[key] = disk[key]
                     self.last_run_date = disk.get("last_run_date", self.last_run_date) or ""
@@ -228,10 +324,8 @@ class NightlyScheduler:
                         self._retry_count = 0
                         self._last_attempt_at = None
 
-                    target_str = self.config.get("target_time", "22:00")
-                    th, tm = [int(x) for x in target_str.split(":")]
-                    if (self.config.get("enabled", True) and now.hour == th
-                            and now.minute >= tm and self.last_run_date != today_str):
+                    should_run, is_catch_up, reason = self._due_run(now)
+                    if should_run:
                         # 是否已有实例在跑由跨进程锁裁决（见 _execute_pipeline）；
                         # 这里只做"今天是否已完成"与失败重试节流。
                         if self._retry_count >= int(self.config.get("max_retries", 6)):
@@ -240,15 +334,17 @@ class NightlyScheduler:
                                 minutes=int(self.config.get("retry_minutes", 5))):
                             pass
                         else:
-                            print(f"\n⏰ [NightlyScheduler] 准时到达 {target_str}，自动唤醒并启动夜间全流程！\n")
+                            _log(f"⏰ [NightlyScheduler] {reason}，自动唤醒并启动夜间全流程！")
                             self._last_attempt_at = now
-                            res = self._execute_pipeline()
+                            res = self._execute_pipeline(catch_up=is_catch_up)
                             if res.get("status") == "SUCCESS":
                                 self._retry_count = 0
                             elif res.get("status") != "SKIPPED":
                                 self._retry_count += 1
+                                _log(f"❌ 本次夜间任务未成功（今日第 {self._retry_count} 次尝试）: "
+                                     f"{res.get('error') or res.get('message') or res.get('status')}", "ERROR")
             except Exception as e:
-                print(f"⚠️ 调度器轮询发生异常: {e}")
+                _log(f"⚠️ 调度器轮询发生异常: {e}", "ERROR")
 
             time.sleep(15)
 

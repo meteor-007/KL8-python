@@ -500,6 +500,37 @@
 
       </div>
 
+      <!-- 三高每路 Top12（按评分表过滤+排序推导，非独立产物） -->
+      <div class="glass-panel p-6 space-y-4 lg:col-span-12">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="text-sm font-semibold text-amber-300">🎯 三高每路 Top12</div>
+            <div class="text-[11px] text-slate-400">重号路 / 边码路 / 冷号路 / 点位命中 / 全评分 · 每格下方为模型分数</div>
+          </div>
+          <span class="text-[10px] text-amber-200/80 border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 rounded">由评分表推导</span>
+        </div>
+        <div v-for="t in triHighTop12Tracks" :key="'top12-'+t.key" class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold text-slate-200">{{ t.label }}</span>
+            <span class="text-[10px] text-slate-500 font-mono">{{ t.total }}/12</span>
+          </div>
+          <div class="grid grid-cols-6 md:grid-cols-12 gap-1.5">
+            <div
+              v-for="p in t.picks"
+              :key="'top12-'+t.key+'-'+p.num"
+              class="rounded-lg border px-1 py-1.5 text-center bg-slate-900/50"
+              :class="p.in_point ? 'border-amber-400/60' : 'border-white/10'"
+              :title="(p.tags || []).join(' / ') || '无标签'"
+            >
+              <div class="font-mono text-sm font-bold text-slate-100">{{ ('0'+p.num).slice(-2) }}</div>
+              <div class="text-[9px] text-slate-400 leading-tight">{{ p.score }}</div>
+              <div v-if="p.in_point" class="text-[8px] text-amber-300 leading-tight">点位</div>
+            </div>
+          </div>
+        </div>
+        <div class="text-[10px] text-slate-500">口径说明：后端 summary 未单独产出每路 Top12，本表由 scores_table 按 in_repeat / in_edge / in_cold / in_point 过滤后按 score 降序取前 12 推导；“点位”标记表示该号码命中当日点位池。</div>
+      </div>
+
     </div>
   </div>
 

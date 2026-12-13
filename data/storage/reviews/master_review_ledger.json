@@ -1,64 +1,45 @@
 {
   "status": "ok",
-  "audit_time": "2026-12-11T16:24:07.503552",
-  "target_period": 2026330,
-  "n_review": 5,
+  "audit_time": "2026-12-12T17:40:46.086383",
+  "target_period": 2026331,
+  "n_review": 30,
   "eval_standard": "C2整改口径: 收缩Lift=(n·lift+30)/(n+30) | 评级封顶规则: n<100期或未证显著(p>0.05)不得标🟢",
   "leaderboard": [
     {
       "id": "gold_pick2",
       "name": "黄金定胆选2搭档",
       "type": "pick2_pair",
-      "n_periods": 5,
-      "both_hits": 1,
-      "one_hits": 1,
-      "zero_hits": 3,
-      "both_rate": 20.0,
-      "one_rate": 20.0,
-      "total_win_rate": 40.0,
-      "lift": 3.29,
-      "lift_shrunk": 1.3278,
-      "lift_ci_lo": 0.5968,
-      "p_value": 0.096034,
+      "n_periods": 30,
+      "both_hits": 3,
+      "one_hits": 15,
+      "zero_hits": 12,
+      "both_rate": 10.0,
+      "one_rate": 50.0,
+      "total_win_rate": 60.0,
+      "lift": 1.65,
+      "lift_shrunk": 1.3237,
+      "lift_ci_lo": 0.57,
+      "p_value": 0.183666,
       "insufficient": true,
       "breakeven_note": "选2盈亏平衡双中率需≥10.53%(≈1.75x)",
       "status_tag": "🟡 样本不足100期·仅供观察"
     },
     {
-      "id": "point_suppression",
-      "name": "空间高压反弹与影子追踪",
+      "id": "aggregation_stable10",
+      "name": "终审共识 Stable Top 10",
       "type": "pick_set",
-      "n_periods": 5,
-      "picks_per_period": 1.0,
-      "mean_hits": 0.4,
-      "actual_rate": 40.0,
+      "n_periods": 30,
+      "picks_per_period": 10.0,
+      "mean_hits": 3.03,
+      "actual_rate": 30.3,
       "baseline_rate": 25.0,
-      "lift": 1.6,
-      "lift_shrunk": 1.0857,
-      "lift_ci_lo": 0.4705,
-      "p_value": 0.219289,
+      "lift": 1.21,
+      "lift_shrunk": 1.1067,
+      "lift_ci_lo": 1.0163,
+      "p_value": 0.016449,
       "insufficient": true,
-      "recent_5_rate": 40.0,
-      "momentum": "➖ 汇总口径(无逐期明细)",
-      "per_period_estimated": true,
-      "status_tag": "🟡 样本不足100期·仅供观察"
-    },
-    {
-      "id": "trinity_top12",
-      "name": "Trinity 三维融合 Top 12",
-      "type": "pick_set",
-      "n_periods": 5,
-      "picks_per_period": 12.0,
-      "mean_hits": 4.4,
-      "actual_rate": 36.7,
-      "baseline_rate": 25.0,
-      "lift": 1.47,
-      "lift_shrunk": 1.0667,
-      "lift_ci_lo": 1.0248,
-      "p_value": 0.018444,
-      "insufficient": true,
-      "recent_5_rate": 36.7,
-      "momentum": "⚡ 处于稳健平稳期",
+      "recent_5_rate": 32.0,
+      "momentum": "🔥 处于爆发上升期",
       "per_period_estimated": false,
       "status_tag": "🟡 样本不足100期·仅供观察"
     },
@@ -66,37 +47,37 @@
       "id": "trinity_top5",
       "name": "Trinity 三维融合 Top 5",
       "type": "pick_set",
-      "n_periods": 5,
+      "n_periods": 10,
       "picks_per_period": 5.0,
-      "mean_hits": 1.8,
-      "actual_rate": 36.0,
+      "mean_hits": 1.7,
+      "actual_rate": 34.0,
       "baseline_rate": 25.0,
-      "lift": 1.44,
-      "lift_shrunk": 1.0629,
-      "lift_ci_lo": 0.8099,
-      "p_value": 0.102012,
+      "lift": 1.36,
+      "lift_shrunk": 1.09,
+      "lift_ci_lo": 0.8975,
+      "p_value": 0.070822,
       "insufficient": true,
-      "recent_5_rate": 36.0,
-      "momentum": "⚡ 处于稳健平稳期",
+      "recent_5_rate": 40.0,
+      "momentum": "🔥 处于爆发上升期",
       "per_period_estimated": false,
       "status_tag": "🟡 样本不足100期·仅供观察"
     },
     {
-      "id": "aggregation_stable10",
-      "name": "终审共识 Stable Top 10",
+      "id": "trinity_top12",
+      "name": "Trinity 三维融合 Top 12",
       "type": "pick_set",
-      "n_periods": 5,
-      "picks_per_period": 10.0,
-      "mean_hits": 3.2,
-      "actual_rate": 32.0,
+      "n_periods": 10,
+      "picks_per_period": 12.0,
+      "mean_hits": 3.9,
+      "actual_rate": 32.5,
       "baseline_rate": 25.0,
-      "lift": 1.28,
-      "lift_shrunk": 1.04,
-      "lift_ci_lo": 0.8303,
-      "p_value": 0.1265,
+      "lift": 1.3,
+      "lift_shrunk": 1.075,
+      "lift_ci_lo": 0.991,
+      "p_value": 0.02889,
       "insufficient": true,
-      "recent_5_rate": 32.0,
-      "momentum": "⚡ 处于稳健平稳期",
+      "recent_5_rate": 40.0,
+      "momentum": "🔥 处于爆发上升期",
       "per_period_estimated": false,
       "status_tag": "🟡 样本不足100期·仅供观察"
     },
@@ -104,23 +85,372 @@
       "id": "sixteen_hot",
       "name": "16期中热号出窗进窗推演",
       "type": "pick_set",
-      "n_periods": 5,
+      "n_periods": 30,
       "picks_per_period": 3.0,
-      "mean_hits": 0.0,
-      "actual_rate": 0.0,
+      "mean_hits": 0.67,
+      "actual_rate": 22.2,
       "baseline_rate": 25.0,
-      "lift": 0.0,
-      "lift_shrunk": 0.8571,
-      "lift_ci_lo": 0.0,
+      "lift": 0.89,
+      "lift_shrunk": 0.9444,
+      "lift_ci_lo": 0.5948,
+      "p_value": 1.0,
+      "insufficient": true,
+      "recent_5_rate": 20.0,
+      "momentum": "❄️ 处于回撤防守期",
+      "per_period_estimated": false,
+      "status_tag": "🔴 熔断防御(收缩后落后于基线)"
+    },
+    {
+      "id": "point_suppression",
+      "name": "空间高压反弹与影子追踪",
+      "type": "pick_set",
+      "n_periods": 30,
+      "picks_per_period": 1.0,
+      "mean_hits": 0.1,
+      "actual_rate": 10.0,
+      "baseline_rate": 25.0,
+      "lift": 0.4,
+      "lift_shrunk": 0.7,
+      "lift_ci_lo": 0.1384,
       "p_value": 1.0,
       "insufficient": true,
       "recent_5_rate": 0.0,
-      "momentum": "🔥 处于爆发上升期",
-      "per_period_estimated": false,
+      "momentum": "➖ 汇总口径(无逐期明细)",
+      "per_period_estimated": true,
       "status_tag": "🔴 熔断防御(收缩后落后于基线)"
     }
   ],
   "detailed_ledger": [
+    {
+      "period": 2026302,
+      "actual_count": 20,
+      "modules": {
+        "trinity_top5": {
+          "picks": [
+            15,
+            32,
+            35,
+            37,
+            62
+          ],
+          "hit_balls": [
+            35,
+            37
+          ],
+          "hits": 2,
+          "total": 5
+        },
+        "trinity_top12": {
+          "picks": [
+            12,
+            15,
+            16,
+            24,
+            32,
+            35,
+            37,
+            46,
+            47,
+            59,
+            62,
+            63
+          ],
+          "hit_balls": [
+            16,
+            35,
+            37,
+            47
+          ],
+          "hits": 4,
+          "total": 12
+        },
+        "hidden_energy5": {
+          "picks": [
+            9,
+            37,
+            47,
+            55,
+            69
+          ],
+          "hit_balls": [
+            37,
+            47,
+            69
+          ],
+          "hits": 3,
+          "total": 5
+        }
+      }
+    },
+    {
+      "period": 2026303,
+      "actual_count": 20,
+      "modules": {
+        "trinity_top5": {
+          "picks": [
+            36,
+            45,
+            46,
+            52,
+            53
+          ],
+          "hit_balls": [
+            53
+          ],
+          "hits": 1,
+          "total": 5
+        },
+        "trinity_top12": {
+          "picks": [
+            12,
+            15,
+            27,
+            36,
+            38,
+            45,
+            46,
+            52,
+            53,
+            59,
+            62,
+            70
+          ],
+          "hit_balls": [
+            38,
+            53,
+            59
+          ],
+          "hits": 3,
+          "total": 12
+        },
+        "hidden_energy5": {
+          "picks": [
+            26,
+            36,
+            45,
+            52,
+            65
+          ],
+          "hit_balls": [],
+          "hits": 0,
+          "total": 5
+        }
+      }
+    },
+    {
+      "period": 2026304,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026305,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026306,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026307,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026308,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026309,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026310,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026311,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026312,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026313,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026314,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026315,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026316,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026317,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026318,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026319,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026320,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026321,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026322,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026323,
+      "actual_count": 20,
+      "modules": {}
+    },
+    {
+      "period": 2026324,
+      "actual_count": 20,
+      "modules": {
+        "trinity_top5": {
+          "picks": [
+            25,
+            27,
+            50,
+            52,
+            79
+          ],
+          "hit_balls": [
+            79
+          ],
+          "hits": 1,
+          "total": 5
+        },
+        "trinity_top12": {
+          "picks": [
+            2,
+            12,
+            16,
+            25,
+            27,
+            33,
+            35,
+            48,
+            50,
+            52,
+            67,
+            79
+          ],
+          "hit_balls": [
+            67,
+            79
+          ],
+          "hits": 2,
+          "total": 12
+        },
+        "hidden_energy5": {
+          "picks": [
+            2,
+            29,
+            39,
+            50,
+            52
+          ],
+          "hit_balls": [],
+          "hits": 0,
+          "total": 5
+        }
+      }
+    },
+    {
+      "period": 2026325,
+      "actual_count": 20,
+      "modules": {
+        "trinity_top5": {
+          "picks": [
+            22,
+            25,
+            33,
+            41,
+            45
+          ],
+          "hit_balls": [
+            22,
+            45
+          ],
+          "hits": 2,
+          "total": 5
+        },
+        "trinity_top12": {
+          "picks": [
+            2,
+            10,
+            21,
+            22,
+            25,
+            29,
+            33,
+            37,
+            41,
+            45,
+            78,
+            79
+          ],
+          "hit_balls": [
+            10,
+            22,
+            29,
+            45
+          ],
+          "hits": 4,
+          "total": 12
+        },
+        "hidden_energy5": {
+          "picks": [
+            10,
+            21,
+            37,
+            57,
+            72
+          ],
+          "hit_balls": [
+            10,
+            72
+          ],
+          "hits": 2,
+          "total": 5
+        }
+      }
+    },
     {
       "period": 2026326,
       "actual_count": 20,
@@ -420,9 +750,69 @@
           "total": 5
         }
       }
+    },
+    {
+      "period": 2026331,
+      "actual_count": 20,
+      "modules": {
+        "trinity_top5": {
+          "picks": [
+            34,
+            42,
+            58,
+            59,
+            75
+          ],
+          "hit_balls": [
+            34,
+            42
+          ],
+          "hits": 2,
+          "total": 5
+        },
+        "trinity_top12": {
+          "picks": [
+            10,
+            16,
+            25,
+            34,
+            35,
+            42,
+            43,
+            56,
+            58,
+            59,
+            60,
+            75
+          ],
+          "hit_balls": [
+            10,
+            16,
+            34,
+            42
+          ],
+          "hits": 4,
+          "total": 12
+        },
+        "hidden_energy5": {
+          "picks": [
+            1,
+            35,
+            42,
+            47,
+            56
+          ],
+          "hit_balls": [
+            42,
+            47
+          ],
+          "hits": 2,
+          "total": 5
+        }
+      }
     }
   ],
-  "detailed_ledger_total_periods": 5,
+  "detailed_ledger_total_periods": 30,
   "total_evaluated_modules": 6,
   "no_data_modules": [
     "顺口溜(复盘文件缺 mean_pair_hits 指标)"

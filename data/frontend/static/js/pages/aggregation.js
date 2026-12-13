@@ -1,4 +1,4 @@
-﻿/**
+/**
  * K8 page module: aggregation
  * Registered via K8Pages; merged into Vue setup() bindings.
  */
@@ -21,6 +21,22 @@
     const selectedAggReport = ref(null);
     const aggReportDetail = ref('');
     const aggLoading = ref(false);
+    const systemPoolLatest = ref(null);
+
+    const fetchSystemPoolLatest = async () => {
+      try {
+        const res = await fetch('/api/system_pool/latest');
+        if (res.ok) systemPoolLatest.value = await res.json();
+      } catch (err) {
+        console.error('获取全系统汇总票池失败:', err);
+      }
+    };
+
+    const aggVsSystemOverlap = computed(() => {
+      const a = (aggCockpit.value.primary_recommendation || {}).top5 || [];
+      const b = (systemPoolLatest.value || {}).top5 || [];
+      return a.filter((n) => b.includes(n));
+    });
 
     const fetchAggCockpit = async () => {
       aggLoading.value = true;
@@ -28,6 +44,7 @@
         const res = await fetch('/api/aggregation/cockpit');
         if (res.ok) {
           aggCockpit.value = await res.json();
+          fetchSystemPoolLatest();
         }
       } catch (err) {
         console.error('获取策略汇总驾驶舱失败:', err);
@@ -93,6 +110,9 @@
       selectedAggReport,
       aggReportDetail,
       aggLoading,
+      systemPoolLatest,
+      fetchSystemPoolLatest,
+      aggVsSystemOverlap,
       fetchAggCockpit,
       fetchAggHistory,
       selectAggReport,

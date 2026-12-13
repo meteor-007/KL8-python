@@ -1,4 +1,4 @@
-﻿/**
+/**
  * K8 page module: sixteen
  * Registered via K8Pages; merged into Vue setup() bindings.
  */
@@ -182,12 +182,24 @@
         const res = await fetch(`/api/sixteen/summary${force ? '?force=true' : ''}`);
         if (res.ok) {
           sixteenSummary.value = await res.json();
+          fetchArbitrageLatest();
           nextTick(() => {
             updateSixteenDistChart();
           });
         }
       } catch (err) {
         console.error('获取16期中热推演摘要失败:', err);
+      }
+    };
+
+    // 三轨仲裁：优先读夜间预计算的只读缓存，避免请求内重算（重算约 260s）
+    const arbitrageLatest = ref(null);
+    const fetchArbitrageLatest = async () => {
+      try {
+        const res = await fetch('/api/sixteen/dimension-arbitrage-latest');
+        if (res.ok) arbitrageLatest.value = await res.json();
+      } catch (err) {
+        console.error('获取三轨仲裁缓存失败:', err);
       }
     };
 
@@ -476,6 +488,13 @@
         label: { momentum: '纯动量', constrained: '动量+维度约束', rebound: '遗漏甜区回补' }[key] || key,
       }));
     });
+    const arbitrageLatestTracks = computed(() => {
+      const tracks = (arbitrageLatest.value || {}).tracks || {};
+      return Object.entries(tracks).map(([key, v]) => ({
+        key, ...v,
+        label: { momentum: '纯动量', constrained: '动量+维度约束', rebound: '遗漏甜区回补' }[key] || key,
+      }));
+    });
 
     return {
       sixteenSummary,
@@ -492,6 +511,8 @@
       arbitrageLoading,
       arbitrageTracks,
       runDimensionArbitrage,
+      arbitrageLatest,
+      arbitrageLatestTracks,
       sixteenReview,
       sixteenReviewPeriods,
       sixteenHistory,
