@@ -1,9 +1,9 @@
 {
   "stats": {
     "n_periods": 5,
-    "spear_hits": 0,
-    "spear_hit_rate": 0.0,
-    "spear_lift": 0.0,
+    "spear_hits": 2,
+    "spear_hit_rate": 40.0,
+    "spear_lift": 1.6,
     "periods_with_double_hit": 0,
     "period_win_rate": 0.0,
     "single_pair_lift": 0.0,
@@ -14,57 +14,6 @@
     "base_pair_rate": 6.01
   },
   "rows": [
-    {
-      "target_period": 2026326,
-      "anchor_period": 2026325,
-      "date": "2026-12-06",
-      "spear": 63,
-      "spear_hit": false,
-      "shields": [
-        52,
-        37,
-        39
-      ],
-      "hit_pairs": [],
-      "pairs_count": 3,
-      "has_double_win": false,
-      "at_least_one_ball": false,
-      "eval_tag": "❄️ 观望轮空"
-    },
-    {
-      "target_period": 2026327,
-      "anchor_period": 2026326,
-      "date": "2026-12-07",
-      "spear": 63,
-      "spear_hit": false,
-      "shields": [
-        37,
-        52,
-        75
-      ],
-      "hit_pairs": [],
-      "pairs_count": 3,
-      "has_double_win": false,
-      "at_least_one_ball": true,
-      "eval_tag": "🌿 守盾见号保本"
-    },
-    {
-      "target_period": 2026328,
-      "anchor_period": 2026327,
-      "date": "2026-12-08",
-      "spear": 69,
-      "spear_hit": false,
-      "shields": [
-        47,
-        37,
-        30
-      ],
-      "hit_pairs": [],
-      "pairs_count": 3,
-      "has_double_win": false,
-      "at_least_one_ball": true,
-      "eval_tag": "🌿 守盾见号保本"
-    },
     {
       "target_period": 2026329,
       "anchor_period": 2026328,
@@ -98,8 +47,59 @@
       "has_double_win": false,
       "at_least_one_ball": false,
       "eval_tag": "❄️ 观望轮空"
+    },
+    {
+      "target_period": 2026331,
+      "anchor_period": 2026330,
+      "date": "2026-12-11",
+      "spear": 47,
+      "spear_hit": true,
+      "shields": [
+        30,
+        25,
+        69
+      ],
+      "hit_pairs": [],
+      "pairs_count": 3,
+      "has_double_win": false,
+      "at_least_one_ball": true,
+      "eval_tag": "🌟 攻矛金胆命中"
+    },
+    {
+      "target_period": 2026332,
+      "anchor_period": 2026331,
+      "date": "2026-12-12",
+      "spear": 30,
+      "spear_hit": true,
+      "shields": [
+        68,
+        62,
+        65
+      ],
+      "hit_pairs": [],
+      "pairs_count": 3,
+      "has_double_win": false,
+      "at_least_one_ball": true,
+      "eval_tag": "🌟 攻矛金胆命中"
+    },
+    {
+      "target_period": 2026333,
+      "anchor_period": 2026332,
+      "date": "2026-12-13",
+      "spear": 40,
+      "spear_hit": false,
+      "shields": [
+        25,
+        68,
+        62
+      ],
+      "hit_pairs": [],
+      "pairs_count": 3,
+      "has_double_win": false,
+      "at_least_one_ball": false,
+      "eval_tag": "❄️ 观望轮空"
     }
   ],
-  "audit_timestamp": "2026-12-11T16:28:30.160494",
+  "audit_timestamp": "2026-12-14T16:40:11.487750",
   "no_lookahead_verified": true
 }

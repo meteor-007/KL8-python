@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:51:18.121001",
+  "generated_at": "2026-12-14T16:29:45.961744",
   "basis": "master_review_ledger.json(100期) + BH-FDR + 前瞻账 + last30 Lift",
   "rules": {
     "new_module_gate": "新模块须预注册+前瞻记账≥200期+BH-FDR(q<0.05)且CI下界>1.0方可投票",
@@ -17,12 +17,12 @@
       "vote_weight": 0.0,
       "evidence": {
         "n_periods": 100,
-        "lift": 1.07,
-        "lift_shrunk": 1.0538,
-        "lift_ci_lo": 0.8792,
-        "p_value": 0.252493,
+        "lift": 1.09,
+        "lift_shrunk": 1.0692,
+        "lift_ci_lo": 0.904,
+        "p_value": 0.175324,
         "insufficient": false,
-        "bh_q": 0.302992,
+        "bh_q": 0.350648,
         "bh_significant": false,
         "significant": false
       },
@@ -34,13 +34,13 @@
       },
       "preregistered": null,
       "aliases": [],
-      "auto_note": "last30 降级: lift_30=0.889<0.95 (n=30), 自动转观察仓",
-      "lift_30": 0.8889,
+      "auto_note": "last30 降级: lift_30=0.902<0.95 (n=30), 自动转观察仓",
+      "lift_30": 0.902,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
-      "gate_reason": "last30 降级: lift_30=0.889<0.95 (n=30), 自动转观察仓",
+      "gate_reason": "last30 降级: lift_30=0.902<0.95 (n=30), 自动转观察仓",
       "watermark": null,
-      "prospective_periods": 56
+      "prospective_periods": 57
     },
     "trinity_top12": {
       "id": "trinity_top12",
@@ -49,15 +49,15 @@
       "lane": "daily",
       "kind": "pick",
       "status": "votable",
-      "vote_weight": 0.089,
+      "vote_weight": 0.0797,
       "evidence": {
-        "n_periods": 33,
-        "lift": 1.17,
-        "lift_shrunk": 1.089,
-        "lift_ci_lo": 1.0011,
-        "p_value": 0.024255,
+        "n_periods": 34,
+        "lift": 1.15,
+        "lift_shrunk": 1.0797,
+        "lift_ci_lo": 0.9801,
+        "p_value": 0.043174,
         "insufficient": true,
-        "bh_q": 0.14553,
+        "bh_q": 0.241833,
         "bh_significant": false,
         "significant": false
       },
@@ -70,12 +70,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 1.1667,
+      "lift_30": 1.1111,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": null,
       "watermark": "样本不足100期",
-      "prospective_periods": 51
+      "prospective_periods": 52
     },
     "aggregation_stable10": {
       "id": "aggregation_stable10",
@@ -89,10 +89,10 @@
         "n_periods": 93,
         "lift": 1.08,
         "lift_shrunk": 1.0605,
-        "lift_ci_lo": 0.9735,
-        "p_value": 0.069878,
+        "lift_ci_lo": 0.9694,
+        "p_value": 0.080611,
         "insufficient": true,
-        "bh_q": 0.209634,
+        "bh_q": 0.241833,
         "bh_significant": false,
         "significant": false
       },
@@ -105,12 +105,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 0.9867,
+      "lift_30": 1.0,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": null,
       "watermark": "样本不足100期",
-      "prospective_periods": 51
+      "prospective_periods": 52
     },
     "trinity_top5": {
       "id": "trinity_top5",
@@ -119,15 +119,15 @@
       "lane": "daily",
       "kind": "pick",
       "status": "votable",
-      "vote_weight": 0.0471,
+      "vote_weight": 0.0319,
       "evidence": {
-        "n_periods": 33,
-        "lift": 1.09,
-        "lift_shrunk": 1.0471,
-        "lift_ci_lo": 0.8421,
-        "p_value": 0.250092,
+        "n_periods": 34,
+        "lift": 1.06,
+        "lift_shrunk": 1.0319,
+        "lift_ci_lo": 0.8165,
+        "p_value": 0.328953,
         "insufficient": true,
-        "bh_q": 0.302992,
+        "bh_q": 0.490417,
         "bh_significant": false,
         "significant": false
       },
@@ -140,12 +140,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 1.0933,
+      "lift_30": 0.9867,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": null,
       "watermark": "样本不足100期",
-      "prospective_periods": 51
+      "prospective_periods": 52
     },
     "point_suppression": {
       "id": "point_suppression",
@@ -154,15 +154,15 @@
       "lane": "daily",
       "kind": "pick",
       "status": "votable",
-      "vote_weight": 0.0923,
+      "vote_weight": 0.0308,
       "evidence": {
         "n_periods": 100,
-        "lift": 1.12,
-        "lift_shrunk": 1.0923,
-        "lift_ci_lo": 0.8056,
-        "p_value": 0.244211,
+        "lift": 1.04,
+        "lift_shrunk": 1.0308,
+        "lift_ci_lo": 0.7362,
+        "p_value": 0.408681,
         "insufficient": false,
-        "bh_q": 0.302992,
+        "bh_q": 0.490417,
         "bh_significant": false,
         "significant": false
       },
@@ -177,12 +177,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 1.625,
+      "lift_30": 1.4118,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": null,
       "watermark": null,
-      "prospective_periods": 63
+      "prospective_periods": 64
     },
     "gold_pick2": {
       "id": "gold_pick2",
@@ -212,12 +212,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": "live 降级: 收缩后 Lift 0.992<1.0 (n=100), 自动转观察仓",
-      "lift_30": 1.0,
+      "lift_30": 0.9556,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "live 降级: 收缩后 Lift 0.992<1.0 (n=100), 自动转观察仓",
       "watermark": null,
-      "prospective_periods": 43
+      "prospective_periods": 44
     },
     "formula_jingle": {
       "id": "formula_jingle",
@@ -239,12 +239,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 0.7489,
+      "lift_30": 0.7364,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "2026-12-05 操盘手要求复启展示：顺口溜引擎与90条规则库完好、可正常产出，报告需补齐当期号码；前瞻账 Lift=0.85x，故仅 observation 参与展示，暂不复投票权",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 83
+      "prospective_periods": 84
     },
     "datasource": {
       "id": "datasource",
@@ -271,7 +271,7 @@
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "日常编排舱：出号侧最优3码存档；杀号产品已退役",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 38
+      "prospective_periods": 39
     },
     "tri_high": {
       "id": "tri_high",
@@ -291,12 +291,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 0.8889,
+      "lift_30": 0.9333,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "日常舱：依赖手工三高录入，记前瞻账",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 51
+      "prospective_periods": 52
     },
     "point_omission": {
       "id": "point_omission",
@@ -316,12 +316,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 0.9231,
-      "n_30": 26,
+      "lift_30": 0.8889,
+      "n_30": 27,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "日常舱：依赖点位录入",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 26
+      "prospective_periods": 27
     },
     "multi_resonance": {
       "id": "multi_resonance",
@@ -342,13 +342,13 @@
       },
       "preregistered": null,
       "aliases": [],
-      "auto_note": "C6 门禁: 前瞻账 44/200 期且未达显著",
-      "lift_30": 1.12,
+      "auto_note": "C6 门禁: 前瞻账 45/200 期且未达显著",
+      "lift_30": 1.0933,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
-      "gate_reason": "C6 门禁: 前瞻账 44/200 期且未达显著",
+      "gate_reason": "C6 门禁: 前瞻账 45/200 期且未达显著",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 44
+      "prospective_periods": 45
     },
     "table10_shadow": {
       "id": "table10_shadow",
@@ -444,13 +444,13 @@
       "aliases": [
         "aggregation_stable10"
       ],
-      "auto_note": "last30 降级: lift_30=0.800<0.95 (n=30), 自动转观察仓",
-      "lift_30": 0.8,
+      "auto_note": "last30 降级: lift_30=0.844<0.95 (n=30), 自动转观察仓",
+      "lift_30": 0.8444,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
-      "gate_reason": "last30 降级: lift_30=0.800<0.95 (n=30), 自动转观察仓",
+      "gate_reason": "last30 降级: lift_30=0.844<0.95 (n=30), 自动转观察仓",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 51
+      "prospective_periods": 52
     },
     "lstm": {
       "id": "lstm",
@@ -505,7 +505,7 @@
       "lift_30_source": null,
       "gate_reason": "B2: 30期实测 Lift=0.96x 负贡献; docstring 宣称的 43%/1.72x 系编造, 全历史实测 23.85%/0.954 无一显著; 杀号侧另册保留",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 15
+      "prospective_periods": 16
     },
     "follow_track": {
       "id": "follow_track",
@@ -655,13 +655,13 @@
         "since": "2026-09-10"
       },
       "aliases": [],
-      "auto_note": "C6 门禁: 前瞻账 50/200 期且未达显著",
-      "lift_30": 1.2,
+      "auto_note": "C6 门禁: 前瞻账 51/200 期且未达显著",
+      "lift_30": 1.1556,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
-      "gate_reason": "C6 门禁: 前瞻账 50/200 期且未达显著",
+      "gate_reason": "C6 门禁: 前瞻账 51/200 期且未达显著",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 50
+      "prospective_periods": 51
     },
     "psychological_game": {
       "id": "psychological_game",
@@ -690,7 +690,7 @@
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "B3: 2026-09-07 上线, 零样本外验证; 信号源(大小比/分区钟摆)已被证伪; 转观察仓, 自今日起记前瞻账",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 43
+      "prospective_periods": 44
     },
     "genetic": {
       "id": "genetic",
@@ -887,12 +887,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 0.5778,
+      "lift_30": 0.5333,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "2026-12-05 操盘手要求复启展示：残差改错引擎完好、可正常产出 Top5；前瞻账 Lift=0.74x，research 舱且仅 observation 展示，不复投票权",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 46
+      "prospective_periods": 47
     },
     "consensus_straddle": {
       "id": "consensus_straddle",
@@ -919,7 +919,7 @@
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "2026-12-05 操盘手要求复启展示：三维交集共识引擎完好、可正常产出（top1/top5/选2），报告需补齐；前瞻账 Lift=0.84x，故仅 observation 展示，不复投票权",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 47
+      "prospective_periods": 48
     },
     "deep_assoc_blast5": {
       "id": "deep_assoc_blast5",
@@ -964,12 +964,12 @@
       "preregistered": null,
       "aliases": [],
       "auto_note": null,
-      "lift_30": 0.8533,
+      "lift_30": 0.8267,
       "n_30": 30,
       "lift_30_source": "module_ledger_last30",
       "gate_reason": "research 舱：不改主推来源",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
-      "prospective_periods": 35
+      "prospective_periods": 36
     }
   }
 }
