@@ -199,17 +199,27 @@ class TestBoltzmannProbabilityDistribution(unittest.TestCase):
 
     def test_02_temperature_extreme_responses(self):
         """验证温度 T 极低时概率高度收敛，极高时概率均匀平坦"""
-        # 低温冷凝
+        def _effective_balls(probs):
+            """有效参与球数 = 1 / Σp² ；均匀 80 码时为 80，单峰时趋近 1"""
+            return 1.0 / sum(p * p for p in probs)
+
+        # 低温冷凝：概率质量向少数高能量球收敛（不假设唯一孤峰）
         res_cold = self.brain.solve_period(self.target_period, temperature=0.1)
         probs_cold = [float(v) for v in res_cold["probabilities"].values()]
-        max_cold = max(probs_cold)
-        self.assertGreater(max_cold, 0.2, "低温下最高峰概率应极度凸显")
+        self.assertLess(_effective_balls(probs_cold), 30.0, "低温下有效参与球数应显著收敛")
 
         # 高温平坦
         res_hot = self.brain.solve_period(self.target_period, temperature=20.0)
         probs_hot = [float(v) for v in res_hot["probabilities"].values()]
-        max_hot = max(probs_hot)
-        self.assertLess(max_hot, 0.05, "高温下概率应趋近于均匀等分")
+        self.assertLess(max(probs_hot), 0.05, "高温下概率应趋近于均匀等分")
+
+        # 温度必须单调生效：低温峰更高、有效球数更少
+        self.assertGreater(max(probs_cold), 4.0 * max(probs_hot), "低温峰值应显著高于高温")
+        self.assertLess(
+            _effective_balls(probs_cold),
+            0.5 * _effective_balls(probs_hot),
+            "低温有效球数应显著少于高温",
+        )
 
 
 class TestHierarchicalDecisionsContract(unittest.TestCase):

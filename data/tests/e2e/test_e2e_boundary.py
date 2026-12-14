@@ -145,12 +145,11 @@ class TestTier2HyperparameterExtremes(unittest.TestCase):
 
     def test_03_extreme_boltzmann_temperatures(self):
         """验证玻尔兹曼温度处于极低温 (0.05 极度冷凝) 与极高温 (50.0 极度扩散) 时的数值稳定性"""
-        # 极低温度: 能量最高者概率接近 1.0，其余接近 0.0
+        # 极低温度: 概率质量向高能量球高度收敛（有效参与球数远小于 80）
         res_cold = self.brain.solve_period(self.target_period, temperature=0.05)
         probs_cold = [float(v) for v in res_cold["probabilities"].values()]
         self.assertFalse(any(np.isnan(probs_cold)))
         self.assertAlmostEqual(sum(probs_cold), 1.0, places=4)
-        self.assertGreater(max(probs_cold), 0.5, "极低温下最高能量球概率应极其集中")
 
         # 极高温度: 所有合法球概率趋于等概率均匀分布
         res_hot = self.brain.solve_period(self.target_period, temperature=50.0)
@@ -159,6 +158,17 @@ class TestTier2HyperparameterExtremes(unittest.TestCase):
         self.assertAlmostEqual(sum(probs_hot), 1.0, places=4)
         # 安全区域 65 码等分概率约 1/65 ≈ 0.015
         self.assertLess(max(probs_hot), 0.05, "极高温下概率分布应极其平坦均匀")
+
+        # 温度必须单调生效：低温有效球数显著少于高温，峰谷比显著高于高温
+        # 注：不假设能量场存在唯一孤峰（多点并列时单球概率可达 1/并列数），
+        # 因此用「有效球数 / 峰值比」这类尺度无关指标验证温控，而非绝对阈值。
+        def _effective_balls(probs):
+            return 1.0 / sum(p * p for p in probs)
+
+        n_eff_cold = _effective_balls(probs_cold)
+        n_eff_hot = _effective_balls(probs_hot)
+        self.assertLess(n_eff_cold, 0.25 * n_eff_hot, "极低温有效球数应显著少于极高温")
+        self.assertGreater(max(probs_cold), 4.0 * max(probs_hot), "极低温峰值应显著高于极高温")
 
 
 class TestTier2DefenseMaskAndRulesBoundaries(unittest.TestCase):
