@@ -316,7 +316,16 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
     except Exception:
         hist = {}
 
-    periods = [str(r.get("period")) for r in reversed(gold_rows) if r.get("period")]
+    # 2026-12-15 修复：期号列表原取自 16 期复盘缓存 rows，缓存滞后时会整张表漏掉最新已开期
+    # （12-15 实测表尾停在 2026333，实际 2026334 已开奖）。改为以历史开奖文件为准，
+    # 取最近 10 个已开奖期；历史文件不可用时再回落到缓存 rows。
+    settled = sorted(
+        (p for p in hist.keys() if str(p).isdigit()),
+        key=lambda x: int(x), reverse=True,
+    )
+    periods = settled[:10]
+    if not periods:
+        periods = [str(r.get("period")) for r in reversed(gold_rows) if r.get("period")]
     play_rows: List[Tuple[str, Optional[Dict[str, Tuple[List[int], int]]]]] = []
     for p in periods:
         fpath = os.path.join(proj_dir, "storage", "reports", f"全模块预测明细_{p}.md")

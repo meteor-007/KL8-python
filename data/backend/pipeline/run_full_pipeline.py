@@ -6,17 +6,12 @@
 用法：在项目 data 目录下执行 python -m backend.pipeline.run_full_pipeline
 功能：完整执行分析脚本中的所有任务，输出美观详细的控制台报告
 """
-from backend.utils.paths import (
-    get_cache_dir, get_outputs_dir, get_reports_dir, find_module_script,
-)
-import os, sys, json, re, datetime, collections, math, traceback, time, subprocess, shutil
-
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-if hasattr(sys.stderr, 'reconfigure'):
-    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+import os, sys
 
 # ── 双根引导 (Dual-Root Bootstrap) ──
+# 2026-12-15 修复：引导必须先于任何 backend.* 导入执行。此前 `from backend.utils.paths ...`
+# 写在这段引导之前，用 `python backend/pipeline/run_full_pipeline.py` 直接执行时会
+# ModuleNotFoundError: No module named 'backend'（只有 `-m backend.pipeline...` 能跑）。
 _PROJ_DIR = os.path.dirname(os.path.abspath(__file__))
 # 如果在 backend/pipeline 下运行，PROJ 指向根目录
 if os.path.basename(_PROJ_DIR) == "pipeline" and os.path.basename(os.path.dirname(_PROJ_DIR)) == "backend":
@@ -31,6 +26,16 @@ for _p in [_BACKEND_DIR, PROJ]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import json, re, datetime, collections, math, traceback, time, subprocess, shutil
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
+from backend.utils.paths import (
+    get_cache_dir, get_outputs_dir, get_reports_dir, find_module_script,
+)
 from utils.paths import data_path, get_python_runner
 
 

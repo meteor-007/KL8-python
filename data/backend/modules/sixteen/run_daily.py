@@ -217,6 +217,18 @@ def run_sixteen_pipeline(n_review: int = 30, verbose: bool = True) -> dict:
     with open(os.path.join(cache_dir, "latest_review.json"), "w", encoding="utf-8") as f:
         json.dump(review_res, f, ensure_ascii=False, indent=2)
 
+    # 2026-12-15 修复：标准研报「8.1 单胆近10期」与「8.2 主推玩法近10期」读的是
+    # latest_review_n10.json，但此前只有 API 以 n=10 调 service 时才写这个文件，
+    # 开奖后流水线从不刷新它 —— 研报复盘表会一直滞后一期（12-15 实测停在 2026333）。
+    # 这里随每日流水线一并生成 n=10 窗口缓存，失败不影响主流程。
+    try:
+        review_n10 = reviewer.run_walk_forward_review(n_periods=10)
+        with open(os.path.join(cache_dir, "latest_review_n10.json"), "w", encoding="utf-8") as f:
+            json.dump(review_n10, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        if verbose:
+            print(f"  [警告] 生成近10期复盘缓存失败: {e}")
+
     if verbose:
         gold = analysis_res["gold_dan"]
         silver = analysis_res["silver_dan"]

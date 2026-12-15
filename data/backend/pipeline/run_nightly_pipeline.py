@@ -17,6 +17,7 @@ import os
 import sys
 import time
 import json
+import re
 import traceback
 from datetime import datetime
 
@@ -34,7 +35,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
-from backend.utils.paths import get_outputs_dir, find_module_script
+from backend.utils.paths import get_outputs_dir, find_module_script, data_path
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
@@ -212,6 +213,32 @@ def task_unified_brain():
     )
     return decision
 
+def _check_draw_freshness():
+    """开奖同步新鲜度校验：历史最新一期日期不是今天时给出显式告警。
+
+    2026-12-15 新增。12-14 22:00 实况：任务 1 抓取未拿到当期号（源站尚未出号/网络失败），
+    后续复盘与汇总按旧期（2026333）静默落盘，控制台只有一行不起眼的「最新开奖 2026333」，
+    人工很难及时发现。这里补一声红字级告警，只提醒、不中断流水线。
+    """
+    try:
+        with open(data_path('kl8_history_final.txt'), 'r', encoding='utf-8') as f:
+            first = f.readline().strip()
+        m = re.search(r'date:([\d-]+),period:(\d+)', first)
+        if not m:
+            return
+        draw_date, period = m.group(1), m.group(2)
+        today = datetime.now().strftime('%Y-%m-%d')
+        if draw_date != today:
+            print()
+            print('  ' + '!' * 68)
+            print(f'  ⚠️  开奖数据未同步：历史最新 = {period}（{draw_date}），今天 = {today}')
+            print('  ⚠️  源站可能尚未出号或抓取失败 —— 本次复盘/预测将基于旧期数据落盘。')
+            print('  ⚠️  请稍后重跑 data_acquisition/fetch_kl8_history.py 或手动同步后再跑全流程。')
+            print('  ' + '!' * 68)
+            print()
+    except Exception as e:
+        print(f'  [警告] 开奖新鲜度校验失败: {e}')
+
 
 def run_nightly_pipeline(verbose: bool = True, with_research: bool = False):
     start_t = time.time()
@@ -236,6 +263,7 @@ def run_nightly_pipeline(verbose: bool = True, with_research: bool = False):
     task11_fetch()
     task12_hot_numbers()
     task13_15_sync()
+    _check_draw_freshness()
 
     # ── 阶段 2: 自动 — 经典 + 16期 + 形态（无点位） ──
     print("\n" + "─" * 70)
