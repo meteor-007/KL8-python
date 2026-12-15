@@ -1,55 +1,60 @@
 {
-  "timestamp": "2026-12-14T16:37:09.463327",
-  "latest_period": 2026333,
-  "latest_date": "2026-12-13",
-  "target_period": 2026334,
+  "timestamp": "2026-12-15T17:24:16.543163",
+  "latest_period": 2026334,
+  "latest_date": "2026-12-14",
+  "target_period": 2026335,
   "confidence": {
     "level": 3,
     "badge": "🔴 无置信 (Level 3)",
-    "description": "🔴 无置信 (Level 3) - 等权降级防守 (z=0.16)",
-    "z_score": 0.16,
+    "description": "🔴 无置信 (Level 3) - 等权降级防守 (z=0.49)",
+    "z_score": 0.49,
     "is_significant": false
   },
   "picks": {
     "order": [
-      10,
+      78,
+      13,
       22,
-      64,
-      46,
-      58,
-      16,
       6,
+      57,
+      48,
       18,
-      75,
-      70,
-      74,
-      29,
+      50,
+      16,
+      27,
       2,
+      62,
+      17,
       30,
+      42,
+      33,
       80,
-      34,
-      38,
       67,
-      65,
-      39
+      38,
+      63
     ],
     "top10_points": [
-      10,
+      78,
+      13,
       22,
-      64,
-      46,
-      58,
-      16,
       6,
+      57,
+      48,
       18,
-      75,
-      70
+      50,
+      16,
+      27
     ],
     "top_regions": [
       [
-        9,
-        10,
-        11
+        77,
+        78,
+        79
+      ],
+      [
+        12,
+        13,
+        14
       ],
       [
         21,
@@ -57,29 +62,19 @@
         23
       ],
       [
-        63,
-        64,
-        65
-      ],
-      [
-        45,
-        46,
-        47
-      ],
-      [
-        57,
-        58,
-        59
-      ],
-      [
-        15,
-        16,
-        17
-      ],
-      [
         5,
         6,
         7
+      ],
+      [
+        56,
+        57,
+        58
+      ],
+      [
+        47,
+        48,
+        49
       ],
       [
         17,
@@ -87,36 +82,62 @@
         19
       ],
       [
-        74,
-        75,
-        76
+        49,
+        50,
+        51
       ],
       [
-        69,
-        70,
-        71
+        15,
+        16,
+        17
+      ],
+      [
+        26,
+        27,
+        28
       ]
     ],
     "top10_details": [
       {
-        "point": 10,
+        "point": 78,
         "region": [
-          9,
-          10,
-          11
+          77,
+          78,
+          79
         ],
-        "score": 0.6011,
-        "p_value": 0.2341,
+        "score": 0.6033,
+        "p_value": 0.2139,
         "is_significant": false,
         "features": {
-          "gap": 3,
-          "freq": 7,
-          "reg_heat": 21,
-          "neb_heat": 24,
-          "gap_z": -0.36,
-          "freq_z": 1.06,
-          "reg_z": 1.77,
-          "neb_z": 0.98
+          "gap": 9,
+          "freq": 5,
+          "reg_heat": 17,
+          "neb_heat": 22,
+          "gap_z": 1.54,
+          "freq_z": 0.0,
+          "reg_z": 0.61,
+          "neb_z": 0.51
+        }
+      },
+      {
+        "point": 13,
+        "region": [
+          12,
+          13,
+          14
+        ],
+        "score": 0.5981,
+        "p_value": 0.2622,
+        "is_significant": false,
+        "features": {
+          "gap": 4,
+          "freq": 8,
+          "reg_heat": 19,
+          "neb_heat": 20,
+          "gap_z": 0.01,
+          "freq_z": 1.65,
+          "reg_z": 1.21,
+          "neb_z": 0.0
         }
       },
       {
@@ -126,102 +147,18 @@
           22,
           23
         ],
-        "score": 0.5927,
-        "p_value": 0.3148,
+        "score": 0.5974,
+        "p_value": 0.2689,
         "is_significant": false,
         "features": {
-          "gap": 1,
+          "gap": 2,
           "freq": 7,
           "reg_heat": 21,
           "neb_heat": 23,
-          "gap_z": -0.91,
-          "freq_z": 1.06,
-          "reg_z": 1.77,
-          "neb_z": 0.73
-        }
-      },
-      {
-        "point": 64,
-        "region": [
-          63,
-          64,
-          65
-        ],
-        "score": 0.5918,
-        "p_value": 0.3247,
-        "is_significant": false,
-        "features": {
-          "gap": 21,
-          "freq": 0,
-          "reg_heat": 9,
-          "neb_heat": 16,
-          "gap_z": 4.64,
-          "freq_z": -2.65,
-          "reg_z": -1.77,
-          "neb_z": -0.98
-        }
-      },
-      {
-        "point": 46,
-        "region": [
-          45,
-          46,
-          47
-        ],
-        "score": 0.5903,
-        "p_value": 0.3397,
-        "is_significant": false,
-        "features": {
-          "gap": 4,
-          "freq": 8,
-          "reg_heat": 16,
-          "neb_heat": 21,
-          "gap_z": -0.08,
-          "freq_z": 1.59,
-          "reg_z": 0.3,
-          "neb_z": 0.24
-        }
-      },
-      {
-        "point": 58,
-        "region": [
-          57,
-          58,
-          59
-        ],
-        "score": 0.5893,
-        "p_value": 0.3495,
-        "is_significant": false,
-        "features": {
-          "gap": 6,
-          "freq": 5,
-          "reg_heat": 16,
-          "neb_heat": 23,
-          "gap_z": 0.48,
-          "freq_z": 0.0,
-          "reg_z": 0.3,
-          "neb_z": 0.73
-        }
-      },
-      {
-        "point": 16,
-        "region": [
-          15,
-          16,
-          17
-        ],
-        "score": 0.5813,
-        "p_value": 0.4329,
-        "is_significant": false,
-        "features": {
-          "gap": 3,
-          "freq": 5,
-          "reg_heat": 17,
-          "neb_heat": 23,
-          "gap_z": -0.36,
-          "freq_z": 0.0,
-          "reg_z": 0.59,
-          "neb_z": 0.73
+          "gap_z": -0.6,
+          "freq_z": 1.1,
+          "reg_z": 1.82,
+          "neb_z": 0.76
         }
       },
       {
@@ -231,18 +168,60 @@
           6,
           7
         ],
-        "score": 0.5786,
-        "p_value": 0.4621,
+        "score": 0.5898,
+        "p_value": 0.3449,
+        "is_significant": false,
+        "features": {
+          "gap": 1,
+          "freq": 6,
+          "reg_heat": 19,
+          "neb_heat": 26,
+          "gap_z": -0.91,
+          "freq_z": 0.55,
+          "reg_z": 1.21,
+          "neb_z": 1.52
+        }
+      },
+      {
+        "point": 57,
+        "region": [
+          56,
+          57,
+          58
+        ],
+        "score": 0.5851,
+        "p_value": 0.3935,
+        "is_significant": false,
+        "features": {
+          "gap": 2,
+          "freq": 5,
+          "reg_heat": 18,
+          "neb_heat": 25,
+          "gap_z": -0.6,
+          "freq_z": 0.0,
+          "reg_z": 0.91,
+          "neb_z": 1.26
+        }
+      },
+      {
+        "point": 48,
+        "region": [
+          47,
+          48,
+          49
+        ],
+        "score": 0.5809,
+        "p_value": 0.4372,
         "is_significant": false,
         "features": {
           "gap": 3,
-          "freq": 5,
-          "reg_heat": 16,
+          "freq": 6,
+          "reg_heat": 15,
           "neb_heat": 23,
-          "gap_z": -0.36,
-          "freq_z": 0.0,
-          "reg_z": 0.3,
-          "neb_z": 0.73
+          "gap_z": -0.29,
+          "freq_z": 0.55,
+          "reg_z": 0.0,
+          "neb_z": 0.76
         }
       },
       {
@@ -252,102 +231,123 @@
           18,
           19
         ],
-        "score": 0.577,
-        "p_value": 0.4785,
-        "is_significant": false,
-        "features": {
-          "gap": 4,
-          "freq": 3,
-          "reg_heat": 17,
-          "neb_heat": 23,
-          "gap_z": -0.08,
-          "freq_z": -1.06,
-          "reg_z": 0.59,
-          "neb_z": 0.73
-        }
-      },
-      {
-        "point": 75,
-        "region": [
-          74,
-          75,
-          76
-        ],
-        "score": 0.5763,
-        "p_value": 0.4857,
+        "score": 0.5804,
+        "p_value": 0.4425,
         "is_significant": false,
         "features": {
           "gap": 5,
-          "freq": 4,
-          "reg_heat": 14,
-          "neb_heat": 23,
-          "gap_z": 0.2,
-          "freq_z": -0.53,
-          "reg_z": -0.3,
-          "neb_z": 0.73
+          "freq": 3,
+          "reg_heat": 17,
+          "neb_heat": 22,
+          "gap_z": 0.32,
+          "freq_z": -1.1,
+          "reg_z": 0.61,
+          "neb_z": 0.51
         }
       },
       {
-        "point": 70,
+        "point": 50,
         "region": [
-          69,
-          70,
-          71
+          49,
+          50,
+          51
         ],
-        "score": 0.5706,
-        "p_value": 0.4534,
+        "score": 0.575,
+        "p_value": 0.4998,
+        "is_significant": false,
+        "features": {
+          "gap": 2,
+          "freq": 6,
+          "reg_heat": 17,
+          "neb_heat": 19,
+          "gap_z": -0.6,
+          "freq_z": 0.55,
+          "reg_z": 0.61,
+          "neb_z": -0.25
+        }
+      },
+      {
+        "point": 16,
+        "region": [
+          15,
+          16,
+          17
+        ],
+        "score": 0.5729,
+        "p_value": 0.478,
         "is_significant": false,
         "features": {
           "gap": 4,
+          "freq": 4,
+          "reg_heat": 15,
+          "neb_heat": 21,
+          "gap_z": 0.01,
+          "freq_z": -0.55,
+          "reg_z": 0.0,
+          "neb_z": 0.25
+        }
+      },
+      {
+        "point": 27,
+        "region": [
+          26,
+          27,
+          28
+        ],
+        "score": 0.5677,
+        "p_value": 0.4224,
+        "is_significant": false,
+        "features": {
+          "gap": 3,
           "freq": 6,
           "reg_heat": 15,
           "neb_heat": 16,
-          "gap_z": -0.08,
-          "freq_z": 0.53,
+          "gap_z": -0.29,
+          "freq_z": 0.55,
           "reg_z": 0.0,
-          "neb_z": -0.98
+          "neb_z": -1.01
         }
       }
     ],
     "core5": [
-      64,
-      58,
-      10,
-      46,
-      75
+      78,
+      62,
+      13,
+      18,
+      22
     ],
     "ten": [
-      64,
-      58,
-      10,
-      46,
-      75,
-      29,
+      78,
+      62,
+      13,
       18,
-      16,
       22,
-      6
+      48,
+      16,
+      57,
+      6,
+      2
     ],
     "ext15": [
-      64,
-      58,
-      10,
-      46,
-      75,
-      29,
+      78,
+      62,
+      13,
       18,
-      16,
       22,
+      48,
+      16,
+      57,
       6,
-      70,
-      38,
-      80,
       2,
-      34
+      50,
+      27,
+      30,
+      42,
+      33
     ],
-    "core5_str": "64-58-10-46-75",
-    "ten_str": "64-58-10-46-75-29-18-16-22-06",
-    "ext15_str": "64-58-10-46-75-29-18-16-22-06-70-38-80-02-34",
+    "core5_str": "78-62-13-18-22",
+    "ten_str": "78-62-13-18-22-48-16-57-06-02",
+    "ext15_str": "78-62-13-18-22-48-16-57-06-02-50-27-30-42-33",
     "zone_stats": [
       {
         "zone": "01-10",
@@ -357,10 +357,10 @@
         ],
         "ten_count": 2,
         "ten_nums": [
-          10,
-          6
+          6,
+          2
         ],
-        "ext_count": 3,
+        "ext_count": 2,
         "is_covered": true
       },
       {
@@ -369,12 +369,13 @@
           11,
           20
         ],
-        "ten_count": 2,
+        "ten_count": 3,
         "ten_nums": [
+          13,
           18,
           16
         ],
-        "ext_count": 2,
+        "ext_count": 3,
         "is_covered": true
       },
       {
@@ -383,12 +384,11 @@
           21,
           30
         ],
-        "ten_count": 2,
+        "ten_count": 1,
         "ten_nums": [
-          29,
           22
         ],
-        "ext_count": 2,
+        "ext_count": 3,
         "is_covered": true
       },
       {
@@ -399,7 +399,7 @@
         ],
         "ten_count": 0,
         "ten_nums": [],
-        "ext_count": 2,
+        "ext_count": 1,
         "is_covered": false
       },
       {
@@ -410,9 +410,9 @@
         ],
         "ten_count": 1,
         "ten_nums": [
-          46
+          48
         ],
-        "ext_count": 1,
+        "ext_count": 3,
         "is_covered": true
       },
       {
@@ -423,7 +423,7 @@
         ],
         "ten_count": 1,
         "ten_nums": [
-          58
+          57
         ],
         "ext_count": 1,
         "is_covered": true
@@ -436,9 +436,9 @@
         ],
         "ten_count": 1,
         "ten_nums": [
-          64
+          62
         ],
-        "ext_count": 2,
+        "ext_count": 1,
         "is_covered": true
       },
       {
@@ -449,9 +449,9 @@
         ],
         "ten_count": 1,
         "ten_nums": [
-          75
+          78
         ],
-        "ext_count": 2,
+        "ext_count": 1,
         "is_covered": true
       }
     ],
@@ -462,76 +462,6 @@
   },
   "walk_forward": {
     "rows": [
-      {
-        "period": 2026329,
-        "date": "2026-12-09",
-        "actual_nums": [
-          1,
-          4,
-          9,
-          14,
-          16,
-          19,
-          22,
-          23,
-          26,
-          33,
-          35,
-          41,
-          42,
-          49,
-          57,
-          59,
-          63,
-          72,
-          74,
-          75
-        ],
-        "ten": [
-          41,
-          30,
-          10,
-          51,
-          33,
-          79,
-          48,
-          22,
-          55,
-          43
-        ],
-        "core5": [
-          41,
-          30,
-          10,
-          51,
-          33
-        ],
-        "ext15": [
-          41,
-          30,
-          10,
-          51,
-          33,
-          79,
-          48,
-          22,
-          55,
-          43,
-          71,
-          26,
-          36,
-          75,
-          60
-        ],
-        "ten_hits": 3,
-        "core5_hits": 2,
-        "region_hits": 6,
-        "ten_hit_rate": 0.3,
-        "core5_hit_rate": 0.4,
-        "region_hit_rate": 0.6,
-        "ten_lift": 1.2,
-        "core5_lift": 1.6
-      },
       {
         "period": 2026330,
         "date": "2026-12-10",
@@ -811,20 +741,90 @@
         "region_hit_rate": 0.3,
         "ten_lift": 0.8,
         "core5_lift": 0.0
+      },
+      {
+        "period": 2026334,
+        "date": "2026-12-14",
+        "actual_nums": [
+          4,
+          5,
+          6,
+          7,
+          12,
+          17,
+          29,
+          33,
+          37,
+          38,
+          41,
+          44,
+          61,
+          64,
+          65,
+          71,
+          74,
+          75,
+          76,
+          77
+        ],
+        "ten": [
+          64,
+          58,
+          10,
+          46,
+          75,
+          29,
+          18,
+          16,
+          22,
+          6
+        ],
+        "core5": [
+          64,
+          58,
+          10,
+          46,
+          75
+        ],
+        "ext15": [
+          64,
+          58,
+          10,
+          46,
+          75,
+          29,
+          18,
+          16,
+          22,
+          6,
+          70,
+          38,
+          80,
+          2,
+          34
+        ],
+        "ten_hits": 4,
+        "core5_hits": 2,
+        "region_hits": 6,
+        "ten_hit_rate": 0.4,
+        "core5_hit_rate": 0.4,
+        "region_hit_rate": 0.6,
+        "ten_lift": 1.6,
+        "core5_lift": 1.6
       }
     ],
     "n_count": 5,
-    "avg_ten_hits": 2.6,
+    "avg_ten_hits": 2.8,
     "avg_core5_hits": 0.8,
     "avg_region_rate": 0.6,
-    "oof_lift": 1.04,
+    "oof_lift": 1.12,
     "core5_lift": 0.64,
     "region_lift": 1.028,
     "confidence": {
       "level": 3,
       "badge": "🔴 无置信 (Level 3)",
-      "description": "🔴 无置信 (Level 3) - 等权降级防守 (z=0.16)",
-      "z_score": 0.16,
+      "description": "🔴 无置信 (Level 3) - 等权降级防守 (z=0.49)",
+      "z_score": 0.49,
       "is_significant": false
     },
     "baseline_top10": 0.25,
@@ -835,8 +835,8 @@
     "kill_conflicts": [],
     "resonance_numbers": [],
     "number_tags": {
-      "64": {
-        "num": 64,
+      "78": {
+        "num": 78,
         "tags": [
           {
             "name": "核心五码",
@@ -847,8 +847,8 @@
         "is_resonance": false,
         "action_advice": "正常配置"
       },
-      "58": {
-        "num": 58,
+      "62": {
+        "num": 62,
         "tags": [
           {
             "name": "核心五码",
@@ -859,48 +859,12 @@
         "is_resonance": false,
         "action_advice": "正常配置"
       },
-      "10": {
-        "num": 10,
+      "13": {
+        "num": 13,
         "tags": [
           {
             "name": "核心五码",
             "type": "gold"
-          }
-        ],
-        "is_risk": false,
-        "is_resonance": false,
-        "action_advice": "正常配置"
-      },
-      "46": {
-        "num": 46,
-        "tags": [
-          {
-            "name": "核心五码",
-            "type": "gold"
-          }
-        ],
-        "is_risk": false,
-        "is_resonance": false,
-        "action_advice": "正常配置"
-      },
-      "75": {
-        "num": 75,
-        "tags": [
-          {
-            "name": "核心五码",
-            "type": "gold"
-          }
-        ],
-        "is_risk": false,
-        "is_resonance": false,
-        "action_advice": "正常配置"
-      },
-      "29": {
-        "num": 29,
-        "tags": [
-          {
-            "name": "精选十码",
-            "type": "cyan"
           }
         ],
         "is_risk": false,
@@ -909,6 +873,30 @@
       },
       "18": {
         "num": 18,
+        "tags": [
+          {
+            "name": "核心五码",
+            "type": "gold"
+          }
+        ],
+        "is_risk": false,
+        "is_resonance": false,
+        "action_advice": "正常配置"
+      },
+      "22": {
+        "num": 22,
+        "tags": [
+          {
+            "name": "核心五码",
+            "type": "gold"
+          }
+        ],
+        "is_risk": false,
+        "is_resonance": false,
+        "action_advice": "正常配置"
+      },
+      "48": {
+        "num": 48,
         "tags": [
           {
             "name": "精选十码",
@@ -931,8 +919,8 @@
         "is_resonance": false,
         "action_advice": "正常配置"
       },
-      "22": {
-        "num": 22,
+      "57": {
+        "num": 57,
         "tags": [
           {
             "name": "精选十码",
@@ -955,46 +943,22 @@
         "is_resonance": false,
         "action_advice": "正常配置"
       },
-      "70": {
-        "num": 70,
-        "tags": [
-          {
-            "name": "扩展防守",
-            "type": "slate"
-          }
-        ],
-        "is_risk": false,
-        "is_resonance": false,
-        "action_advice": "正常配置"
-      },
-      "38": {
-        "num": 38,
-        "tags": [
-          {
-            "name": "扩展防守",
-            "type": "slate"
-          }
-        ],
-        "is_risk": false,
-        "is_resonance": false,
-        "action_advice": "正常配置"
-      },
-      "80": {
-        "num": 80,
-        "tags": [
-          {
-            "name": "扩展防守",
-            "type": "slate"
-          }
-        ],
-        "is_risk": false,
-        "is_resonance": false,
-        "action_advice": "正常配置"
-      },
       "2": {
         "num": 2,
         "tags": [
           {
+            "name": "精选十码",
+            "type": "cyan"
+          }
+        ],
+        "is_risk": false,
+        "is_resonance": false,
+        "action_advice": "正常配置"
+      },
+      "50": {
+        "num": 50,
+        "tags": [
+          {
             "name": "扩展防守",
             "type": "slate"
           }
@@ -1003,8 +967,44 @@
         "is_resonance": false,
         "action_advice": "正常配置"
       },
-      "34": {
-        "num": 34,
+      "27": {
+        "num": 27,
+        "tags": [
+          {
+            "name": "扩展防守",
+            "type": "slate"
+          }
+        ],
+        "is_risk": false,
+        "is_resonance": false,
+        "action_advice": "正常配置"
+      },
+      "30": {
+        "num": 30,
+        "tags": [
+          {
+            "name": "扩展防守",
+            "type": "slate"
+          }
+        ],
+        "is_risk": false,
+        "is_resonance": false,
+        "action_advice": "正常配置"
+      },
+      "42": {
+        "num": 42,
+        "tags": [
+          {
+            "name": "扩展防守",
+            "type": "slate"
+          }
+        ],
+        "is_risk": false,
+        "is_resonance": false,
+        "action_advice": "正常配置"
+      },
+      "33": {
+        "num": 33,
         "tags": [
           {
             "name": "扩展防守",
