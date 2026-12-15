@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15 17:19:55",
+  "generated_at": "2026-12-15 19:00:48",
   "base_period": 2026334,
   "n_periods": 1000,
   "baseline": {
@@ -58,7 +58,7 @@
       "min_hits": 1,
       "lift": 1.0,
       "p_value": 0.518714,
-      "bh_q": 0.829943,
+      "bh_q": 0.778071,
       "wilson_lo": 0.0434,
       "wilson_hi": 0.072,
       "significant": false
@@ -94,7 +94,7 @@
       "min_hits": 2,
       "lift": 1.0,
       "p_value": 0.309077,
-      "bh_q": 0.829943,
+      "bh_q": 0.778071,
       "wilson_lo": 0.0469,
       "wilson_hi": 0.0765,
       "significant": false
@@ -112,7 +112,7 @@
       "min_hits": 1,
       "lift": 1.0,
       "p_value": 0.518714,
-      "bh_q": 0.829943,
+      "bh_q": 0.778071,
       "wilson_lo": 0.0434,
       "wilson_hi": 0.072,
       "significant": false
@@ -130,7 +130,7 @@
       "min_hits": 0,
       "lift": 0.99,
       "p_value": 0.518714,
-      "bh_q": 0.829943,
+      "bh_q": 0.778071,
       "wilson_lo": 0.0434,
       "wilson_hi": 0.072,
       "significant": false
@@ -148,12 +148,30 @@
       "min_hits": 2,
       "lift": 1.0,
       "p_value": 0.034838,
-      "bh_q": 0.278701,
+      "bh_q": 0.313538,
       "wilson_lo": 0.0558,
       "wilson_hi": 0.0875,
+      "significant": false
+    },
+    {
+      "id": "strategy_9_coverage_opt",
+      "name": "方案 9: ≥11 码覆盖优化 Top30 大底 (Poisson-Binomial 贪心)",
+      "n_periods": 1000,
+      "mean_hits": 7.54,
+      "ge10_rate": 14.1,
+      "ge11_count": 64,
+      "ge11_rate": 6.4,
+      "ge12_rate": 1.9,
+      "max_hits": 13,
+      "min_hits": 2,
+      "lift": 1.01,
+      "p_value": 0.150929,
+      "bh_q": 0.679181,
+      "wilson_lo": 0.0504,
+      "wilson_hi": 0.0809,
       "significant": false
     }
   ],
   "recommended": "strategy_8_freq_momentum",
-  "decision_note": "按≥11码命中次数最高(70/1000)选出；BH-q=0.279 未通过 0.05 门槛，与随机基线(5.6%)差异不能排除随机波动，仅作覆盖型参考(期望命中≈7.5码)，不构成概率优势证据、不作加注依据。"
+  "decision_note": "按≥11码命中次数最高(70/1000)选出；BH-q=0.314 未通过 0.05 门槛，与随机基线(5.6%)差异不能排除随机波动，仅作覆盖型参考(期望命中≈7.5码)，不构成概率优势证据、不作加注依据。"
 }

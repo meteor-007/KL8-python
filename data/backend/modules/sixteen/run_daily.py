@@ -229,6 +229,17 @@ def run_sixteen_pipeline(n_review: int = 30, verbose: bool = True) -> dict:
         if verbose:
             print(f"  [警告] 生成近10期复盘缓存失败: {e}")
 
+    # 2026-12-15 D 项：单胆 Walk-Forward 扩大窗口（50/100 期），
+    # 为「是否显著、要不要选择性跟注」提供更长样本；失败不影响主流程。
+    for _n in (50, 100):
+        try:
+            _rv = reviewer.run_walk_forward_review(n_periods=_n)
+            with open(os.path.join(cache_dir, f"latest_review_n{_n}.json"), "w", encoding="utf-8") as f:
+                json.dump(_rv, f, ensure_ascii=False, indent=2)
+        except Exception as e:
+            if verbose:
+                print(f"  [警告] 生成近{_n}期复盘缓存失败: {e}")
+
     if verbose:
         gold = analysis_res["gold_dan"]
         silver = analysis_res["silver_dan"]

@@ -502,6 +502,19 @@ def strategy_8_freq_momentum(history: List[PeriodRecord], idx: int) -> List[int]
     return ranked[:PORTFOLIO_SIZE]
 
 
+def strategy_9_coverage_opt(history: List[PeriodRecord], idx: int) -> List[int]:
+    """方案 9: ≥11 码覆盖优化 Top30 大底 (Poisson-Binomial 贪心)。
+
+    2026-12-15 用户 C 项落地：不再按频次取 Top30，而是用近 200 期
+    Beta(2,6) 收缩概率 + 精确 Poisson-Binomial 分布，贪心 + 单点交换
+    选出使 P(命中>=11) 最大的 30 码。全程只用 idx 之前的数据。
+    """
+    from backend.core.coverage_optimizer import estimate_code_probs, select_coverage_30
+    window = history[max(0, idx - 200):idx]
+    probs = estimate_code_probs([rec.numbers for rec in window], 2.0, 6.0)
+    return select_coverage_30(probs, swaps=1)["picks"]
+
+
 # =========================================================================
 # 策略注册表: 产线引擎只允许从这里取函数对象, 保证"产线成员 = 被回测算法"单一事实源
 # =========================================================================
@@ -514,6 +527,7 @@ STRATEGY_REGISTRY: Dict[str, Tuple[str, Any]] = {
     "strategy_6_sixteen_datasource_focus": ("方案 6: 16期出窗进窗×高斯中热特供大底", strategy_6_sixteen_datasource_focus),
     "strategy_7_statistical_blend": ("方案 7: 统计因子融合×8分区约束大底", strategy_7_statistical_blend),
     "strategy_8_freq_momentum": ("方案 8: 30期频次动量 Top30 大底 (尾部型/未确证)", strategy_8_freq_momentum),
+    "strategy_9_coverage_opt": ("方案 9: ≥11 码覆盖优化 Top30 大底 (Poisson-Binomial 贪心)", strategy_9_coverage_opt),
 }
 DEFAULT_STRATEGY_ID = "strategy_5_champion_hybrid"
 

@@ -383,6 +383,44 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
         f"= {float(stats30.get('gold_hit_rate', 0)):.1f}%（Lift {float(stats30.get('gold_lift', 0)):.2f}x）"
     )
 
+    # 2026-12-15 D 项：单胆 walk-forward 扩大窗口（50/100 期）+ 选择性跟注判断。
+    def _wilson_lo(hits: int, n: int, z: float = 1.96) -> float:
+        if n <= 0:
+            return 0.0
+        p = hits / n
+        den = 1 + z * z / n
+        centre = p + z * z / (2 * n)
+        half = z * ((p * (1 - p) / n + z * z / (4.0 * n * n)) ** 0.5)
+        return max(0.0, (centre - half) / den)
+
+    def _window_line(label: str, d: Dict[str, Any]) -> str:
+        st = d.get("stats") or {}
+        n = int(st.get("n_periods", 0) or 0)
+        if n <= 0:
+            return f"- **{label}**：—（无该窗口复盘缓存）"
+        hits = int(st.get("gold_hit_count", 0) or 0)
+        lo = _wilson_lo(hits, n) * 100
+        return (f"- **{label}**：单胆命中 {hits}/{n} = {float(st.get('gold_hit_rate', 0)):.1f}%"
+                f"（Lift {float(st.get('gold_lift', 0)):.2f}x，Wilson95 下界 {lo:.1f}%）")
+
+    review50 = _load("latest_review_n50.json")
+    review100 = _load("latest_review_n100.json")
+    st100 = review100.get("stats") or {}
+    n100 = int(st100.get("n_periods", 0) or 0)
+    h100 = int(st100.get("gold_hit_count", 0) or 0)
+    lo100 = _wilson_lo(h100, n100) * 100 if n100 else 0.0
+    if n100 == 0:
+        follow_line = "- **选择性跟注**：—（无 100 期复盘缓存，暂不给出跟注结论）"
+    elif lo100 > 25.0:
+        follow_line = (f"- **选择性跟注**：✅ 通过 —— 100 期单胆 Wilson95 下界 {lo100:.1f}% > 25% 随机基线，"
+                       f"可按「每期一个单胆托底」跟注（仅单点玩法，不放大到多胆/复式）。")
+    elif (h100 / n100) * 100 >= 30.0:
+        follow_line = (f"- **选择性跟注**：⏸ 观察 —— 100 期命中 {h100}/{n100} = {h100 / n100 * 100:.1f}%，"
+                       f"点估计高于基线但 Wilson95 下界 {lo100:.1f}% 未过 25%，按规则暂停跟注、继续累积样本。")
+    else:
+        follow_line = (f"- **选择性跟注**：⏸ 暂停 —— 100 期命中 {h100}/{n100} = {h100 / n100 * 100:.1f}%，"
+                       f"未跑赢 25% 随机基线（下界 {lo100:.1f}%），不加注单胆。")
+
     lines = [
         "## 八、🧾 单胆与主推玩法命中复盘（历史成绩单 · 截至上一期开奖）",
         "",
@@ -393,6 +431,8 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
         "",
         gold10_line,
         gold30_line,
+        _window_line("近 50 期", review50),
+        _window_line("近 100 期", review100),
         "",
         *gold_table,
         "",
@@ -408,9 +448,10 @@ def build_hit_review_section(proj_dir: str, target: str) -> str:
         "",
         "### 8.3 解读",
         "",
-        "- 16 期窗口单胆是长线唯一稳定跑赢随机的指标（近 30 期 1.7x 左右），可作为单点参考；",
+        "- 16 期窗口单胆是长线唯一稳定跑赢随机的指标（近 30 期 1.7x 左右，100 期口径 1.36x），可作为单点参考；",
+        follow_line,
         "- 五胆/六码/双胆样本仅 9 期左右，单期波动很大，命中率高不等于稳定优势，不宜放大仓位；",
-        "- 完整 100 期口径见 `storage/cache/sixteen_period/latest_review_n100.json`。",
+        "- 完整分窗口口径见 `storage/cache/sixteen_period/latest_review_n100.json` / `latest_review_n50.json`。",
     ]
     return "\n".join(lines)
 
@@ -1431,6 +1472,58 @@ class StandardDailyReportEngine:
             if ranked_all else MISSING
         )
 
+        # 17. 前瞻账显著性 → 命中概率加权 (2026-12-15 B 项)
+        #     权重来自近 30 期半衰期前瞻账；只有 BH-FDR q<0.10 通过的模块按 Lift 加权，
+        #     未过门者权重固定 1.0（不放大假阳性，也不因门控把票池清零）。
+        lane_module = {
+            "16期中热 A-主": "sixteen_hot", "16期中热 方法2": "sixteen_hot",
+            "三高×点位": "tri_high", "三高 Top5": "tri_high",
+            "定金选2": "gold_pick2", "未开反弹": "point_suppression",
+            "多维共振": "multi_resonance", "残差改错": "error_correction",
+            "心理博弈": "psychological_game", "质合尾数": "prime_composite",
+            "顺口溜": "formula_jingle", "共识定胆": "consensus_straddle",
+            "Trinity": "trinity_top5", "HiddenEnergy5": "trinity_top12",
+            "数据源1×2": "datasource", "方案2爆发": "deep_assoc_consensus",
+            "跟随统计": "follow_rank", "一胆拖三盾": "spear_shield",
+            "点位012压缩": "point_road_compressor",
+        }
+        sig_stats: Dict[str, Any] = {}
+        lane_weights: Dict[str, float] = {}
+        try:
+            from backend.core.forward_significance import load_significance, weight_map
+            sig_stats = load_significance(str(target))
+            lane_weights = weight_map(sig_stats)
+        except Exception as _sig_err:
+            sig_stats, lane_weights = {}, {}
+        weighted_vote: Dict[int, float] = {}
+        for _lane, nums in lanes.items():
+            _w = float(lane_weights.get(lane_module.get(_lane, ""), 1.0))
+            for n in set(nums):
+                weighted_vote[n] = weighted_vote.get(n, 0.0) + _w
+        ranked_w = sorted(weighted_vote.items(), key=lambda kv: (-kv[1], kv[0]))
+        _passed_n = int(sig_stats.get("passed_count", 0) or 0)
+        _family_n = int(sig_stats.get("family_size", 0) or 0)
+        _gate_txt = (f"BH-FDR q<0.10 通过 {_passed_n}/{_family_n} 模块；未过门者权重 1.0"
+                     + ("（本期无模块过门，加权排序=票数排序）" if _passed_n == 0 else ""))
+
+        # 17b. 选2/选3 二元命中概率模型 (2026-12-15 C 项)
+        pair_model_lines: List[str] = []
+        triple_model_lines: List[str] = []
+        try:
+            from backend.core.pick_prob_model import rank_pairs, rank_triples
+            cand_pool = consensus_top[:12] if len(consensus_top) >= 4 \
+                else [n for n, _ in ranked_all[:10]]
+            for r in rank_pairs(cand_pool, target=str(target), top=3):
+                _pa, _pb = r["pair"]
+                pair_model_lines.append(
+                    f"{format_num(_pa)}-{format_num(_pb)} ({r['prob'] * 100:.1f}%，下界{r['prob_lo'] * 100:.1f}%)")
+            for r in rank_triples(cand_pool, target=str(target), top=2):
+                _pa, _pb, _pc = r["triple"]
+                triple_model_lines.append(
+                    f"{format_num(_pa)}-{format_num(_pb)}-{format_num(_pc)} ({r['prob'] * 100:.1f}%)")
+        except Exception as _pm_err:
+            pair_model_lines, triple_model_lines = [], []
+
         # 16b. 30 码黄金大底 (成员=被回测算法; 票池/点位仅展示排序, 见引擎 2026-10-12 整改)
         tb_res = None
         if str(target).isdigit():
@@ -1452,19 +1545,26 @@ class StandardDailyReportEngine:
 【最优3码 (票数前3)】  :  {_covers([n for n, _ in ranked_all[:3]], "无")}
 【精选5码 (票数前5)】  :  {_covers([n for n, _ in ranked_all[:5]], "无")}
 【十全防线 (票数前10)】:  {_covers([n for n, _ in ranked_all[:10]], "无")}
+【命中概率加权 Top3】  :  {_covers([n for n, _ in ranked_w[:3]], "无")}
+【命中概率加权 Top5】  :  {_covers([n for n, _ in ranked_w[:5]], "无")}
+【显著性门控】        :  {_gate_txt}
 ──────────────────────────────────────────────────────────────────────────
 【16期中热 A-主 tip3】 :  {_covers(ops_tip3, "无")}
 【三高×点位 首选号】     :  {format_num(tri_gold) if tri_gold else MISSING}
 【定金选2 搭档】       :  {f'[{pick2_top1}]' if pick2_top1 != MISSING else MISSING}
 【选2 票池首选】       :  {_covers(consensus_top[:2], "无 2 票以上共识号")}
+【选2 概率模型 Top3】  :  {' ｜ '.join(pair_model_lines) if pair_model_lines else MISSING}
+【选3 概率模型 Top2】  :  {' ｜ '.join(triple_model_lines) if triple_model_lines else MISSING}
 ──────────────────────────────────────────────────────────────────────────
 【30码黄金大底 (冲11+)】:  {_covers(tb_res.picks if tb_res else [], "三十码大底未产出")}
 ══════════════════════════════════════════════════════════════════════════"""
 
         quick_block = f"""【第 {target} 期 快乐8 实战速发票面 (全系统汇总现算)】
 👑 模块票数前3：{_covers([n for n, _ in ranked_all[:3]], "无")}
+💠 命中概率加权前3：{_covers([n for n, _ in ranked_w[:3]], "无")}
 💎 选2候选（2票以上共识号两两配对，需自行取舍）：
    - {_covers(consensus_top[:2], "无 2 票以上共识号")}
+🧮 选2 概率模型首选：{pair_model_lines[0] if pair_model_lines else MISSING}
 🛡️ 精选5码：{_covers([n for n, _ in ranked_all[:5]], "无")}
 🎯 30码黄金大底 (冲11+特供)：
    {_covers(tb_res.picks if tb_res else [], "三十码大底未产出")}
@@ -1883,6 +1983,22 @@ class StandardDailyReportEngine:
                         f.write(md_content)
         except Exception as e:
             print(f"[警告] 命中复盘段落生成跳过: {e}")
+
+        # 前瞻账显著性看板 (2026-12-15 D 项)：每个模块自动挂「通过/未通过/样本不足」，
+        # 数据来自近 30 期半衰期加权的实盘前瞻账（不做事后挑选）。
+        try:
+            from backend.core.forward_significance import (
+                dashboard_markdown,
+                write_artifacts,
+            )
+            dash = dashboard_markdown(write_artifacts(target)["stats"])
+            if dash and dash.strip():
+                md_content = md_content.rstrip() + "\n\n---\n\n" + dash.strip() + "\n"
+                for _p in (target_file, latest_file):
+                    with open(_p, "w", encoding="utf-8") as f:
+                        f.write(md_content)
+        except Exception as e:
+            print(f"[警告] 显著性看板段落生成跳过: {e}")
 
         # 触发收割器将全量预测数据封存入追加式前瞻账本
         try:
