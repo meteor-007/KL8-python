@@ -86,6 +86,20 @@ def _one_sided_p(phat: float, p0: float, n: int) -> float:
     return float(0.5 * (1.0 - math.erf(z / math.sqrt(2.0))))
 
 
+def _retired_ids() -> set:
+    """退役模块不进检验族 —— 与收割器同一地板。
+
+    历史账里仍留有 retired 模块的行 (2026-12-16 前 consensus_engine 绕过栅栏照记)，
+    把它们算进 BH-FDR 会平白多算试验、稀释真信号的 q 值，看板也会把退役票
+    当成"当期现役推荐"排在最前面。读取侧再做一次过滤，防历史脏账回流。
+    """
+    try:
+        from backend.core.module_gate import ModuleGate
+        return set(ModuleGate().retired_ids())
+    except Exception:
+        return set()
+
+
 def compute_module_stats(
     rows: Optional[List[Dict[str, Any]]] = None,
     window: int = WINDOW,
@@ -106,11 +120,14 @@ def compute_module_stats(
     age_of = {p: (len(win_periods) - 1 - i) for i, p in enumerate(win_periods)}
 
     modules: Dict[str, Dict[str, Any]] = {}
+    retired = _retired_ids()
     for r in settled:
         p = str(r.get("period"))
         if p not in age_of:
             continue
         mid = str(r.get("module") or "unknown")
+        if mid in retired:
+            continue
         picks = r.get("picks") or []
         actual = set(int(x) for x in (r.get("actual") or []))
         if not picks:

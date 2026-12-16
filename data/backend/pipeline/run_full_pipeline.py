@@ -554,9 +554,64 @@ def task2_review():
             print(c('  当前架构已科学合理，继续增加复杂度可能引入过拟合。维持现状，持续监控。', 'white'))
         else:
             print(c('  系统运行良好，当前三维架构已是最优精简版，无需调整。', 'green'))
+        _ledger_verdict()
     else:
         warn('近 10 期自学习记忆中 Trinity top5/top12 均为空表，无可信样本 —— '
              '不据此判定防守模式 (旧版曾因熔断抹零而误报 Lift=0.00x)。')
+        _ledger_verdict()
+
+
+def _ledger_verdict(window: int = 30) -> None:
+    """按前瞻账现算近 window 期池化命中率与逐个模块判决 —— 不写死结论。
+
+    旧版这节印的是固定文案 (「已是最优精简版」)，与账本实况无关；
+    这里改成读 storage/cache/paper_trading_modules.jsonl 的已结算行现算，
+    并把「有没有值得留的模块」直接摆到台面上：低于随机且样本够的列出来，
+    样本不够的明说样本不够，不许拿小样本邀功。
+    """
+    try:
+        from backend.core.forward_significance import compute_module_stats
+        from backend.core.module_gate import ModuleGate
+        stats = compute_module_stats(window=window)
+        mods = stats.get('modules') or {}
+    except Exception as e:
+        warn(f'前瞻账现算失败，跳过命中率评估: {e}')
+        return
+    if not mods:
+        info('前瞻账暂无已结算记录，无法评估。')
+        return
+
+    try:
+        retired = set(ModuleGate().retired_ids())
+    except Exception:
+        retired = set()
+
+    tot_w = tot_h = 0.0
+    for mid, s in mods.items():
+        if mid in retired:
+            continue
+        tot_w += s.get('w_trials', 0.0)
+        tot_h += s.get('w_hits', 0.0)
+    if tot_w > 0:
+        rate = tot_h / tot_w
+        print(f"  前瞻账池化 (近 {window} 期半衰期加权, 已剔除退役): "
+              f"命中率 {rate*100:.2f}%  Lift={rate/0.25:.2f}x")
+
+    passed = [m for m, s in mods.items() if s.get('passed')]
+    if passed:
+        print(c(f"  过 BH-FDR 门控的模块: {', '.join(sorted(passed))}", 'green'))
+    else:
+        print('  过 BH-FDR 门控的模块: 无（所有模块与随机基线无统计差异）')
+
+    weak = [(m, s) for m, s in mods.items()
+            if s.get('action') == '隔离' and m not in retired]
+    if weak:
+        print('  ⛔ 长期低于随机、可考虑精简的模块: '
+              + ', '.join('%s(Lift %.2f)' % (m, s.get('lift', 0)) for m, s in weak))
+    thin = [m for m, s in mods.items() if s.get('action') == '样本不足' and m not in retired]
+    if thin:
+        print(f"  … 样本不足、暂不下结论: {len(thin)} 个模块")
+    print('  📄 逐模块明细: storage/reports/significance_dashboard_<期号>.md')
 
 # ══════════════════════════════════════════════════════════
 # SECTION 3.6: 顺口溜口诀规律与组合带出分析

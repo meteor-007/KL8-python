@@ -820,14 +820,18 @@ def _save_module_ledger(rows: List[Dict]):
 
 
 def record_module_picks(target_period: int, picks_by_id: Dict[str, List[int]]):
-    """开奖前: 把每个模块当期的前瞻号码记入账 (幂等: 同期同模块不重复)。"""
+    """开奖前: 把每个模块当期的前瞻号码记入账 (幂等: 同期同模块不重复)。
+
+    退役即停账是**无条件地板**：任何调用方(收割器、汇总引擎、临时脚本)都不能借这个
+    入口把 retired 模块写回前瞻账。历史口径补录用 refresh_module_picks。
+    """
     rows = _load_module_ledger()
     existing = {(r["period"], r["module"]) for r in rows}
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     added = 0
     for mid, picks in picks_by_id.items():
         key = (str(target_period), mid)
-        if key in existing or not picks:
+        if key in existing or not picks or not is_module_active(str(mid)):
             continue
         rows.append({
             "period": str(target_period), "module": mid, "timestamp": ts,

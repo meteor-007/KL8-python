@@ -486,11 +486,18 @@ class ConsensusEngine:
         target_period = latest["period"] + 1
         picks = self.collect_subsystem_picks(target_period)
 
+        # 退役模块不得入账：这里写的是门禁过滤**之前**的原始票 (_last_raw_picks)，
+        # 2026-12-16 前直接把 retired 的 datasource_1x2_hot 每期照记进前瞻账，
+        # 绕过了 harvester 的退役地板，导致退役票被当成"当期现役推荐"陈列并计入 BH-FDR 检验族。
         try:
-            from core.module_gate import record_module_picks
-            record_module_picks(target_period, {
-                PICK_MODULE_IDS.get(k, k): sorted(v) for k, v in getattr(self, "_last_raw_picks", picks).items()
-            })
+            from core.module_gate import record_module_picks, is_module_active
+            raw = getattr(self, "_last_raw_picks", picks)
+            active = {}
+            for k, v in raw.items():
+                mid = PICK_MODULE_IDS.get(k, k)
+                if v and is_module_active(mid):
+                    active[mid] = sorted(v)
+            record_module_picks(target_period, active)
         except Exception:
             pass
 

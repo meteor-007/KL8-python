@@ -73,10 +73,18 @@ def review_period(period: Optional[str] = None, verbose: bool = True) -> Dict[st
     actual_set = set(actual)
 
     rows = _load_ledger_rows(period)
+    # 退役模块的历史账仍留在账本里 (2026-12-16 前汇总引擎绕过栅栏照记)，但复盘不能把它们
+    # 当"当期现役推荐"陈列、更不能计入池化命中率 —— 与收割器/显著性看板同一地板。
+    retired: set = set()
+    try:
+        from backend.core.module_gate import ModuleGate
+        retired = set(ModuleGate().retired_ids())
+    except Exception:
+        pass
     by_mod: Dict[str, Dict[str, Any]] = {}
     for r in rows:
         picks = [int(x) for x in (r.get("picks") or [])]
-        if not picks:
+        if not picks or str(r.get("module")) in retired:
             continue
         hits = sorted(set(picks) & actual_set)
         size = len(picks)
@@ -95,7 +103,7 @@ def review_period(period: Optional[str] = None, verbose: bool = True) -> Dict[st
 
     reviewed = sorted(by_mod.values(), key=lambda x: (-x["rate"], -x["hit_count"]))
     unreviewed = [{"id": s["id"], "name": s["name"], "lane": s["lane"]}
-                  for s in EXTRACTORS if s["id"] not in by_mod]
+                  for s in EXTRACTORS if s["id"] not in by_mod and s["id"] not in retired]
 
     # 滚动口径 (与 module_ledger_report 同源)
     rolling: Dict[str, Any] = {}
@@ -230,8 +238,10 @@ def _render_markdown(res: Dict[str, Any], name_of: Dict[str, str],
             m = roll[mid]
             # 2026-10-21 统计诚信修复 (Bug#7)：改读真正的 BH-FDR 校正位，
             # 不再把单模块未校正的 `significant` 标成「✓FDR显著」。
+            # 退役模块单独标「已退役」，否则一行历史留档会被读成"还在跟别人比、只是没赢"。
             sig = ('✓BH-FDR显著' if m.get('bh_significant')
-                   else ('样本不足' if m.get('insufficient') else '未过BH-FDR'))
+                   else ('已退役' if m.get('retired')
+                         else ('样本不足' if m.get('insufficient') else '未过BH-FDR')))
             # 2026-11-09 统计诚信修复：bh_q 为 None 表示该模块已被移出 BH-FDR 校正族
             # （退役/observation），此处曾用 `or 0` 渲染成 0.000 —— 那是"最强显著"的读数，
             # 与同一行的「未过BH-FDR」自相矛盾，且 module_gate 明令不得把不参与校正抹成 0。
