@@ -1,107 +1,112 @@
 {
   "schema_version": 1,
-  "target_period": 2026335,
-  "based_on_period": 2026334,
-  "snapshot_at": "2026-12-15 17:19:56",
+  "target_period": 2026336,
+  "based_on_period": 2026335,
+  "snapshot_at": "2026-12-16 16:20:05",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
-    57,
-    27,
-    30
+    63,
+    37,
+    7
   ],
   "a_top5": [
-    57,
-    27,
-    30
+    63,
+    37,
+    7
   ],
   "a_top12": [
-    57,
-    27,
-    30
+    63,
+    37,
+    7
   ],
   "a_rebound": {
-    "gold": 62,
-    "silver": 68,
-    "bronze": 43
+    "gold": 8,
+    "silver": 11,
+    "bronze": 62
   },
   "a_homology4": [
-    7,
+    6,
+    8,
     14,
-    30,
-    78
+    44,
+    45
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
     11,
     79,
-    43
+    3
   ],
   "b_twin_pair": [
-    71,
-    73
+    59,
+    61
   ],
-  "b_road_ratio": "4:6:10",
-  "tri_high_gold": 78,
+  "b_road_ratio": "9:5:6",
+  "tri_high_gold": 58,
   "tri_high_pair": [
-    78,
-    6
+    58,
+    68
   ],
   "tri_high_top5": [
-    78,
-    6,
-    13,
-    63,
-    5
+    58,
+    68,
+    53,
+    52,
+    78
   ],
   "tri_high_cold": [
+    58,
     78,
-    10,
-    20,
-    43
+    3,
+    11
   ],
-  "pick2_golden": 25,
+  "pick2_golden": 8,
   "pick2_hot": 71,
   "pick2_pair": [
-    25,
+    8,
     71
   ],
-  "suppression_top1": 16,
+  "suppression_top1": 18,
   "suppression_top3": [
-    16,
+    18,
     72,
-    18
+    39
   ],
   "kill_high": [],
   "kill_avg_high_rate": null,
   "kill_high_n": null,
   "bridge_shortlist": [
-    43,
-    7,
-    30
+    11,
+    62,
+    6,
+    14
   ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [
-      43
+      11,
+      62
     ],
     "homology4_x_pick4": [
-      7,
-      30
+      6,
+      14
     ]
   },
   "strategy_flags": {
     "tail0_extinct": false,
     "freq3_extreme": false,
-    "homology_ge5": false,
-    "homology_evidence_active": false,
+    "homology_ge5": true,
+    "homology_evidence_active": true,
     "road_extreme": true,
     "tactical_boost_allowed": true,
-    "stance": "normal",
-    "heavy_triggers": [],
-    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
-    "homology_count": 4
+    "stance": "heavy",
+    "heavy_triggers": [
+      "homology_ge5"
+    ],
+    "note": "加重仓触发: homology_ge5",
+    "homology_count": 5
   },
   "hits": {},
   "meta": {

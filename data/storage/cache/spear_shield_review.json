@@ -1,36 +1,19 @@
 {
   "stats": {
     "n_periods": 5,
-    "spear_hits": 2,
-    "spear_hit_rate": 40.0,
-    "spear_lift": 1.6,
-    "periods_with_double_hit": 0,
-    "period_win_rate": 0.0,
-    "single_pair_lift": 0.0,
-    "total_winning_pairs_count": 0,
-    "break_even_periods_count": 2,
-    "break_even_rate": 40.0,
+    "spear_hits": 3,
+    "spear_hit_rate": 60.0,
+    "spear_lift": 2.4,
+    "periods_with_double_hit": 1,
+    "period_win_rate": 20.0,
+    "single_pair_lift": 3.33,
+    "total_winning_pairs_count": 1,
+    "break_even_periods_count": 3,
+    "break_even_rate": 60.0,
     "base_single_rate": 25.0,
     "base_pair_rate": 6.01
   },
   "rows": [
-    {
-      "target_period": 2026330,
-      "anchor_period": 2026329,
-      "date": "2026-12-10",
-      "spear": 69,
-      "spear_hit": false,
-      "shields": [
-        47,
-        30,
-        40
-      ],
-      "hit_pairs": [],
-      "pairs_count": 3,
-      "has_double_win": false,
-      "at_least_one_ball": false,
-      "eval_tag": "❄️ 观望轮空"
-    },
     {
       "target_period": 2026331,
       "anchor_period": 2026330,
@@ -98,8 +81,27 @@
       "has_double_win": false,
       "at_least_one_ball": false,
       "eval_tag": "❄️ 观望轮空"
+    },
+    {
+      "target_period": 2026335,
+      "anchor_period": 2026334,
+      "date": "2026-12-15",
+      "spear": 68,
+      "spear_hit": true,
+      "shields": [
+        43,
+        79,
+        54
+      ],
+      "hit_pairs": [
+        "43-68"
+      ],
+      "pairs_count": 3,
+      "has_double_win": true,
+      "at_least_one_ball": true,
+      "eval_tag": "🎉 双全中大奖 (1注)"
     }
   ],
-  "audit_timestamp": "2026-12-15T19:08:21.391288",
+  "audit_timestamp": "2026-12-16T16:27:33.031630",
   "no_lookahead_verified": true
 }
