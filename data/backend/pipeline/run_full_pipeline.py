@@ -256,6 +256,35 @@ def task115_points_import():
         warn(f'点位/三高导入失败 (exit={rc})，本次不写入台账；'
              f'研报会显式标注输入缺口，点位类模块的降级情况见引擎日志')
 
+    # 1.15-B0 导入结果自检：台账必须出现「最新开奖期+1」的点位。
+    # 2026-12-17 新增：Excel 引擎 rc=0 也会在"没探测到点位图 Sheet"时静默降级，
+    # 导致研报 §十二 直接退化成降级注记而没人发现。这里显式校验并告警。
+    try:
+        from backend.utils.paths import get_project_root as _gp
+        import re as _re2
+        _hist = os.path.join(_gp(), 'storage', 'raw', 'kl8_history_final.txt')
+        _pts = os.path.join(_gp(), 'storage', 'raw', 'daily_points.txt')
+        if os.path.exists(_hist) and os.path.exists(_pts):
+            _last = ''
+            with open(_hist, encoding='utf-8', errors='replace') as _fh:
+                for _ln in _fh:
+                    _m2 = _re2.search(r'(20\d{5})', _ln)
+                    if _m2:
+                        _last = _m2.group(1)
+            _target = str(int(_last) + 1) if _last else ''
+            with open(_pts, encoding='utf-8', errors='replace') as _pf:
+                _ptxt = _pf.read()
+            if _target and f'period:{_target}' not in _ptxt:
+                warn(f'⚠️ 点位台账缺少目标期 {_target} 的点位（最新开奖 {_last}）：'
+                     f'请确认 validation/file 下 {_target} 期点位图 xls 已放入且 Sheet 名含「快乐8点位图」；'
+                     f'本次研报的点位/遗漏段落会降级')
+            elif _target:
+                ok(f'点位台账自检通过：{_target} 期点位已对齐')
+        else:
+            info('点位台账自检：历史或台账文件不存在，跳过')
+    except Exception as e:
+        warn(f'点位台账自检异常: {e}')
+
     # 1.15-B 兜底：用入库的抽取件（points_from_sources.csv）补齐台账缺口。
     # 换机/无原始 xls 时，台账靠这一步保持与抽取件一致；有 xls 时它是幂等的 no-op。
     try:
@@ -315,7 +344,9 @@ def _sync_points_sources(lookback: int = 3) -> None:
     periods = set()
     for name in os.listdir(_ep.SRC_DIR):
         m = _re.search(r'(20\d{5})', name)
-        if m and '-点位图' in name:
+        # 2026-12-17 放宽：用户下载的文件常叫 2026337.xls（无"点位图"字样）。
+        # 只要期号命中且不是胆图/统计图就纳入候选，随后用实际抽取结果校验。
+        if m and '胆图' not in name and '统计图' not in name:
             periods.add(m.group(1))
 
     added = []
@@ -324,13 +355,18 @@ def _sync_points_sources(lookback: int = 3) -> None:
             continue
         cands = sorted(_glob.glob(os.path.join(_ep.SRC_DIR, f'{p}-点位图.xls*')))
         if not cands:
-            continue
-        try:
-            row = _ep.extract(cands[0])
-        except Exception as e:
-            warn(f'  点位图抽取失败 {os.path.basename(cands[0])}: {e}')
-            continue
-        if not row.get('points'):
+            cands = [f for f in sorted(_glob.glob(os.path.join(_ep.SRC_DIR, f'{p}*.xls*')))
+                     if '胆图' not in f and '统计图' not in f][:4]
+        row = None
+        for cand in cands:
+            try:
+                row = _ep.extract(cand)
+            except Exception as e:
+                warn(f'  点位图抽取失败 {os.path.basename(cand)}: {e}')
+                continue
+            if row and row.get('points'):
+                break
+        if not row or not row.get('points'):
             continue
         rows.append({k: row.get(k, '') for k in _ep.FIELDS})
         added.append(p)

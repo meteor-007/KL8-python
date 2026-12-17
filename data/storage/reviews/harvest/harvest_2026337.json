@@ -2,20 +2,20 @@
   "status": "ok",
   "target_period": "2026337",
   "target_date": "2026-12-17",
-  "generated_at": "2026-12-17T14:54:26.145179",
-  "recorded_count": 26,
+  "generated_at": "2026-12-17T15:36:03.119151",
+  "recorded_count": 27,
   "newly_added": 0,
   "refreshed": 0,
-  "skipped_count": 11,
+  "skipped_count": 10,
   "recorded": [
     {
       "id": "sixteen_hot",
       "name": "16期中热号出窗进窗推演",
       "lane": "daily",
       "picks": [
-        22,
         59,
-        33
+        74,
+        22
       ],
       "source": "storage/outputs/reports/sixteen_analysis_report_2026337.md"
     },
@@ -63,9 +63,9 @@
       "name": "子系统汇总陈列",
       "lane": "daily",
       "picks": [
-        22,
         59,
-        33
+        74,
+        22
       ],
       "source": "storage/outputs/aggregation/aggregation_2026337.json"
     },
@@ -97,13 +97,26 @@
       "source": "storage/outputs/point_suppression/未开点位反弹分析_20261217_T2026337.md"
     },
     {
+      "id": "point_omission",
+      "name": "点位与遗漏",
+      "lane": "daily",
+      "picks": [
+        16,
+        59,
+        10,
+        14,
+        30
+      ],
+      "source": "storage/outputs/point_omission/2026-12-17/daily_report.md"
+    },
+    {
       "id": "tri_high",
       "name": "三高×点位协同",
       "lane": "daily",
       "picks": [
-        58,
-        68,
-        53
+        20,
+        39,
+        49
       ],
       "source": "storage/points/tri_high_analysis.json"
     },
@@ -221,11 +234,11 @@
       "name": "Trinity 三维融合 Top 5",
       "lane": "daily",
       "picks": [
-        16,
+        35,
         38,
         39,
         40,
-        58
+        80
       ],
       "source": "storage/reports/daily_analysis_report_20261217.md"
     },
@@ -234,8 +247,8 @@
       "name": "Trinity 三维融合 Top 12",
       "lane": "daily",
       "picks": [
-        12,
         16,
+        18,
         33,
         35,
         38,
@@ -306,9 +319,9 @@
         52,
         77,
         68,
-        59,
-        44,
-        56
+        58,
+        56,
+        44
       ],
       "source": "storage/cache/self_learning_state.json#2026337"
     },
@@ -328,10 +341,10 @@
       "lane": "daily",
       "picks": [
         11,
-        8,
-        79,
         22,
-        59
+        59,
+        74,
+        49
       ],
       "source": "storage/outputs/reports/consensus_straddle_report_2026337.md"
     },
@@ -352,9 +365,9 @@
       "name": "点位012偏态压缩",
       "lane": "daily",
       "picks": [
-        63,
-        69,
-        61
+        20,
+        58,
+        18
       ],
       "source": "storage/outputs/point_road_compressor/point_road_compressed_2026337.json"
     },
@@ -380,11 +393,6 @@
       "id": "genetic",
       "name": "遗传算法",
       "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
-    },
-    {
-      "id": "point_omission",
-      "name": "点位与遗漏",
-      "reason": "当期产物不存在 (storage/outputs/point_omission/{date}/daily_report.md)"
     },
     {
       "id": "dtw",
