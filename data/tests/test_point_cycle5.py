@@ -67,6 +67,43 @@ class TestPointCycle5(unittest.TestCase):
             html = f.read()
         self.assertIn("point_cycle5_cockpit", html)
 
+    def test_ladder_generalizes_5_to_10(self):
+        from backend.modules.point_cycle5.cycle5_engine import get_point_cycle_ladder
+
+        res = get_point_cycle_ladder()
+        self.assertEqual(res["status"], "success")
+        self.assertEqual([r["n"] for r in res["ladder"]], [5, 6, 7, 8, 9, 10])
+        for row in res["ladder"]:
+            self.assertEqual(row["status"], "success")
+            self.assertGreaterEqual(row["cycles"], 30)
+            self.assertEqual(row["unopened_periods"], row["n"] - 1)
+            self.assertIn("pos", row)
+            self.assertIn("balls", row)
+            self.assertGreaterEqual(row["any_hit_cycle_rate"], 0.0)
+            self.assertGreater(row["pos"]["total"], 0)
+        self.assertEqual(len(res["current_pools"]), 6)
+        for pool in res["current_pools"]:
+            self.assertEqual(pool["n"] - 1, pool["unopened_periods"])
+            self.assertGreaterEqual(pool["balls_count"], 0)
+
+        summary = get_point_cycle5_summary(recent_cycles=5)
+        self.assertIn("ladder_audit", summary)
+        self.assertEqual(
+            [r["n"] for r in summary["ladder_audit"]["ladder"]], [5, 6, 7, 8, 9, 10]
+        )
+
+    def test_report_renders_ladder_section(self):
+        import importlib.util
+
+        report_path = data_path("scripts", "ops", "point_cycle5_report.py")
+        spec = importlib.util.spec_from_file_location("point_cycle5_report_mod", report_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)  # type: ignore[union-attr]
+        text = "\n".join(mod.build("2026337"))
+        self.assertIn("5→10 期点位遗漏阶梯", text)
+        self.assertIn("当前各档未出点位池", text)
+        self.assertIn("| 周期N |", text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -202,8 +202,9 @@ def evaluate_cycle(
 def _aggregate_cycles(
     cycles_items: List[List[Tuple[int, str, List[int]]]],
     draws: Dict[int, Set[int]],
+    cycle_len: int = 5,
 ) -> Dict[str, Any]:
-    """汇总一组完整已开奖 5 期周期的统计指标。"""
+    """汇总一组完整已开奖 N 期周期的统计指标（cycle_len=5 即原 5 期口径）。"""
     own_stats = defaultdict(lambda: [0, 0])
     trans_stats = defaultdict(lambda: [0, 0])
     step5_pos = [0, 0]
@@ -221,7 +222,7 @@ def _aggregate_cycles(
         for key, (h, t) in ev["transitions"].items():
             trans_stats[key][0] += h
             trans_stats[key][1] += t
-        s5 = ev["steps"][4]
+        s5 = ev["steps"][cycle_len - 1]
         inc_cnt = s5["incoming_residual_count"]
         inc_open = s5["incoming_residual_opened_count"]
         step5_pos[0] += inc_open
@@ -240,7 +241,7 @@ def _aggregate_cycles(
 
     own_by_step = {
         str(k): _fmt_rate(own_stats[k][0], own_stats[k][1], POS_3_BASE)
-        for k in range(1, 6)
+        for k in range(1, cycle_len + 1)
     }
     transitions_summary = [
         {
@@ -256,9 +257,14 @@ def _aggregate_cycles(
         "period_range": f"{cycles_items[0][0][0]}..{cycles_items[-1][-1][0]}" if cycles_items else "",
         "own_by_step": own_by_step,
         "transitions": transitions_summary,
+        # 兼容旧消费方：step5_* 恒指向"周期最后一步"；新消费方用 final_step_*
         "step5_residual_pos": _fmt_rate(step5_pos[0], step5_pos[1], POS_3_BASE),
         "step5_residual_balls": _fmt_rate(step5_balls[0], step5_balls[1], BALL_1_BASE),
         "step5_any_hit_cycles": step5_any_hit_cycles,
+        "final_step": cycle_len,
+        "final_step_residual_pos": _fmt_rate(step5_pos[0], step5_pos[1], POS_3_BASE),
+        "final_step_residual_balls": _fmt_rate(step5_balls[0], step5_balls[1], BALL_1_BASE),
+        "final_step_any_hit_cycles": step5_any_hit_cycles,
         "evaluated": evaluated,
     }
 
@@ -515,6 +521,110 @@ def _topk_ladder(
     }
 
 
+def get_point_cycle_ladder(
+    cycle_lens: Tuple[int, ...] = (5, 6, 7, 8, 9, 10),
+    history_path: Optional[str] = None,
+    points_path: Optional[str] = None,
+    recent_cycles: int = TOPK_RECENT_CYCLES,
+    min_cycles: int = 10,
+) -> Dict[str, Any]:
+    """5~10 期点位遗漏阶梯：把「前 N-1 期累计未出点位在第 N 期回补」的口径从 5 期扩到 10 期。
+
+    对每个 N 给三套切法（不重叠周期 / 逐日滚动窗口 / 最近若干个不重叠周期），
+    并附「当前各档未出点位池」，供选码时按成本-覆盖取舍：
+    N 越大遗留池越大、≥1码命中率越高，但单码精度被稀释。
+    """
+    draws = _load_draws_dict(history_path)
+    pts_list = _load_ordered_points(points_path)
+    if not pts_list:
+        return {"status": "empty", "message": "daily_points 无数据"}
+    drawn_pts = [item for item in pts_list if item[0] in draws]
+
+    ladder: List[Dict[str, Any]] = []
+    for n in cycle_lens:
+        cycles: List[List[Tuple[int, str, List[int]]]] = []
+        if len(drawn_pts) >= n * 2:
+            n_non = len(drawn_pts) // n
+            cycles = [
+                drawn_pts[len(drawn_pts) - (n_non - i) * n: len(drawn_pts) - (n_non - i - 1) * n]
+                for i in range(n_non)
+            ]
+        if len(cycles) < min_cycles:
+            ladder.append({
+                "n": n,
+                "status": "insufficient",
+                "unopened_periods": n - 1,
+                "cycles": len(cycles),
+            })
+            continue
+        agg = _aggregate_cycles(cycles, draws, cycle_len=n)
+        rolling = [drawn_pts[i:i + n] for i in range(len(drawn_pts) - n + 1)]
+        r_agg = _aggregate_cycles(rolling, draws, cycle_len=n)
+        recent = cycles[-max(1, recent_cycles):]
+        rec_agg = _aggregate_cycles(recent, draws, cycle_len=n)
+        pos = agg["final_step_residual_pos"]
+        balls = agg["final_step_residual_balls"]
+        n_cyc = agg["cycles_count"]
+        ladder.append({
+            "n": n,
+            "status": "success",
+            "unopened_periods": n - 1,
+            "cycles": n_cyc,
+            "pos": pos,
+            "balls": balls,
+            "any_hit_cycles": agg["final_step_any_hit_cycles"],
+            "any_hit_cycle_rate": round(agg["final_step_any_hit_cycles"] / n_cyc, 4) if n_cyc else 0.0,
+            "rolling_cycles": r_agg["cycles_count"],
+            "rolling_lift": r_agg["final_step_residual_pos"]["lift"],
+            "rolling_ball_lift": r_agg["final_step_residual_balls"]["lift"],
+            "recent_cycles": len(recent),
+            "recent_lift": rec_agg["final_step_residual_pos"]["lift"],
+            "recent_ball_lift": rec_agg["final_step_residual_balls"]["lift"],
+        })
+
+    # 当前池：取最近 N 期窗口；最后一期已开奖则回顾"进入第N期时"的池
+    current_pools: List[Dict[str, Any]] = []
+    for n in cycle_lens:
+        if len(pts_list) < n:
+            continue
+        ev = evaluate_cycle(pts_list[-n:], draws)
+        st = ev["steps"][n - 1]
+        if st.get("is_drawn"):
+            pool = sorted({
+                b
+                for r in (st.get("incoming_opened", []) + st.get("incoming_still_unopened", []))
+                for b in r.get("balls", [])
+            })
+        else:
+            pool = list(st.get("incoming_unique_balls", []))
+        current_pools.append({
+            "n": n,
+            "unopened_periods": n - 1,
+            "cycle_range": ev.get("cycle_range", ""),
+            "target_period": st.get("period", ""),
+            "is_drawn": bool(st.get("is_drawn")),
+            "residual_count": st.get("incoming_residual_count", 0),
+            "balls_count": len(pool),
+            "balls": pool,
+            "ball_hits": st.get("incoming_unique_ball_hits", []) if st.get("is_drawn") else [],
+        })
+
+    ok = [r for r in ladder if r.get("status") == "success"]
+    best = max(ok, key=lambda r: r["pos"]["lift"]) if ok else None
+    verdict = "5~10 期阶梯实测：" + "；".join(
+        f"{r['n']}期 点位Lift={r['pos']['lift']:.3f}x 单码Lift={r['balls']['lift']:.3f}x" for r in ok
+    )
+    if best:
+        verdict += f"。点位级最高为 {best['n']} 期（Lift={best['pos']['lift']:.3f}x）"
+    verdict += "。N 越大遗留池越大，命中率与成本同升，需结合 Top-k 成本-召回阶梯取舍。"
+    return {
+        "status": "success" if ok else "empty",
+        "ladder": ladder,
+        "current_pools": current_pools,
+        "verdict": verdict,
+    }
+
+
 def get_point_cycle5_summary(
     recent_cycles: int = 10,
     history_path: Optional[str] = None,
@@ -580,6 +690,10 @@ def get_point_cycle5_summary(
     recent24_audit = _recent_window_audit(pts_list, draws, RECENT_WINDOW_DAYS)
     mc_audit = _mc_step5_significance(pts_list, draws, TOPK_RECENT_CYCLES, MC_SIMULATIONS, MC_SEED)
     topk_audit = _topk_ladder(pts_list, draws, TOPK_RECENT_CYCLES, TOPK_LADDER)
+    ladder_audit = get_point_cycle_ladder(
+        history_path=history_path,
+        points_path=points_path,
+    )
     if mc_audit.get("status") == "success":
         verdict += (
             f" 近24天窗口Lift={recent24_audit.get('incoming_daily', {}).get('lift', 0.0)}x；"
@@ -597,5 +711,6 @@ def get_point_cycle5_summary(
         "recent24_audit": recent24_audit,
         "mc_significance": mc_audit,
         "topk_ladder": topk_audit,
+        "ladder_audit": ladder_audit,
         "verdict": verdict,
     }

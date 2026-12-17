@@ -117,6 +117,37 @@ def render(
             f"- **💰 Top-k 成本召回阶梯(近{_tk.get('cycles', 0)}块s5遗留池,"
             f"按遗留频次排序)**：{_lad}"
         )
+    _la = pc5.get("ladder_audit", {}) or {}
+    _lad_rows = [r for r in (_la.get("ladder") or []) if r.get("status") == "success"]
+    if _lad_rows:
+        L.append("- **📈 5→10 期点位遗漏阶梯（同一口径：前 N-1 期累计未出点位在第 N 期回补）**：")
+        L.append("")
+        L.append("| 周期N | 完整周期 | 点位命中率 | 点位Lift | 单码命中率 | 单码Lift | ≥1码中周期 | 近12周期Lift |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for _r in _lad_rows:
+            _pos = _r.get("pos") or {}
+            _balls = _r.get("balls") or {}
+            L.append(
+                f"| {_r.get('n')}期 | {_r.get('cycles', 0)} | "
+                f"{_pos.get('hit_rate', 0) * 100:.1f}% | {_pos.get('lift', 0):.3f}x | "
+                f"{_balls.get('hit_rate', 0) * 100:.1f}% | {_balls.get('lift', 0):.3f}x | "
+                f"{_r.get('any_hit_cycle_rate', 0) * 100:.0f}% | {_r.get('recent_lift', 0):.3f}x |"
+            )
+        L.append("")
+    _pools = _la.get("current_pools") or []
+    if _pools:
+        L.append("- **🧮 当前各档未出点位池（最新窗口）**：")
+        for _p in _pools:
+            _tag = "已开奖" if _p.get("is_drawn") else "待开奖"
+            _bl = _p.get("balls") or []
+            _bl_s = " ".join(f"{int(b):02d}" for b in _bl[:30])
+            _more = "" if len(_bl) <= 30 else f" …共{len(_bl)}码"
+            L.append(
+                f"  - **{_p.get('n')}期（{_p.get('unopened_periods')}期未出）**："
+                f"点位{_p.get('residual_count', 0)}个/号码{_p.get('balls_count', 0)}码 [{_tag}]"
+                f"：`{_bl_s or '无'}{_more}`"
+            )
+        L.append("")
     L.append("")
     L.append(
         "> ⚠️ 本模块为**观察级账本**（前瞻账实测与随机基线无统计差异）："
