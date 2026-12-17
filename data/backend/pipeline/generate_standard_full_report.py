@@ -1623,7 +1623,7 @@ class StandardDailyReportEngine:
 
         # 2026-11-29 补挂: 5期点位周期遗留追踪 (观察级·只记账不投票, 与日报 4.9 节同源)
         pc5 = b.get("point_cycle5") or {}
-        _pc5_lines = ["### 17. 🔁 5期点位周期遗留追踪与滚动验证 (point_cycle5) —— 【观察级 · 只记账不投票】", ""]
+        _pc5_lines = ["### 17. 🔁 点位周期遗留追踪（7期=标准档）与滚动验证 (point_cycle5) —— 【观察级 · 只记账不投票】", ""]
         if pc5.get("status") == "success":
             _lc = pc5["latest_cycle"]
             _s5 = _lc["steps"][-1]
@@ -1637,14 +1637,6 @@ class StandardDailyReportEngine:
             _pc5_lines.append("")
             _drawn_tag = "已开奖" if _s5.get("is_drawn") else "待开奖"
             _pc5_lines.append(f"- **当前活跃 5 期周期**：`{_lc.get('cycle_range', '')}`（第5期 `{_s5.get('period', '')}` {_drawn_tag}）")
-            if not _s5.get("is_drawn"):
-                _res_str = " ".join(
-                    f"第{r.get('origin_step')}期位{r.get('pos_idx')}·{int(r.get('point', 0)):02d}"
-                    for r in _s5.get("incoming_residuals", [])
-                )
-                _pool_str = " ".join(f"{x:02d}" for x in _s5.get("incoming_unique_balls", []))
-                _pc5_lines.append(f"- **⏳ 进入第5期未开出遗留位置 ({_s5.get('incoming_residual_count', 0)}个)**：`{_res_str or '已清零'}`")
-                _pc5_lines.append(f"- **📦 遗留展开去重号码池 ({_s5.get('incoming_unique_balls_count', 0)}码)**：`{_pool_str or '无'}`")
             _pc5_lines.append(
                 f"- **📊 {_noa.get('cycles_count', 0)}个完整周期第5期收官**：点位级(三中一) `{_pos5.get('hits', 0)}/{_pos5.get('total', 0)}` (`{_pos5.get('hit_rate', 0) * 100:.1f}%`, Lift=`{_pos5.get('lift', 0):.3f}x`) "
                 f"｜ 单码 `{_bal5.get('hits', 0)}/{_bal5.get('total', 0)}` (`{_bal5.get('hit_rate', 0) * 100:.1f}%`, Lift=`{_bal5.get('lift', 0):.3f}x`) "
@@ -1680,19 +1672,41 @@ class StandardDailyReportEngine:
                         f"{_r.get('any_hit_cycle_rate', 0) * 100:.0f}% | {_r.get('recent_lift', 0):.3f}x |"
                     )
                 _pc5_lines.append("")
-            _pools = _la.get("current_pools") or []
-            if _pools:
-                _pc5_lines.append("- **🧮 当前各档未出点位池（最新窗口）**：")
-                for _pl in _pools:
-                    _t = "已开奖" if _pl.get("is_drawn") else "待开奖"
-                    if _pl.get("is_standard"):
-                        _t = f"标准档·{_t}"
-                    _bl = _pl.get("balls") or []
-                    _bl_s = " ".join(f"{int(x):02d}" for x in _bl[:30])
-                    _more = "" if len(_bl) <= 30 else f" …共{len(_bl)}码"
+            _cd = pc5.get("cycle_detail", {}) or {}
+            if _cd.get("status") == "success":
+                _pc5_lines.append(
+                    f"- **📋 标准档 {_cd.get('cycle_len')} 期逐期点位未出明细"
+                    f"（{_cd.get('cycle_range', '')}）**："
+                )
+                for _st in _cd.get("steps", []):
+                    _items = "、".join(
+                        f"位{e['pos_idx']}·{int(e['point']):02d}"
+                        + (
+                            f"(第{e['cleared_step']}期开,漏{e['misses']})"
+                            if e.get("cleared_step")
+                            else f"(仍漏{e['misses']})"
+                        )
+                        for e in (_st.get("unopened") or [])
+                    )
+                    if _st.get("is_drawn"):
+                        _head = (
+                            f"已开奖，20点位出{_st.get('own_opened_count', 0)}"
+                            f"/漏{_st.get('own_unopened_count', 0)}"
+                        )
+                    else:
+                        _head = (
+                            f"待开奖，进入本期仍有 {len(_st.get('unopened') or [])} "
+                            "个位置未销账"
+                        )
                     _pc5_lines.append(
-                        f"  - **{_pl.get('n')}期（{_pl.get('unopened_periods')}期未出）**："
-                        f"点位{_pl.get('residual_count', 0)}个/号码{_pl.get('balls_count', 0)}码 [{_t}]：`{_bl_s or '无'}{_more}`"
+                        f"  - **第{_st.get('step')}期 {_st.get('period')}**（{_head}）："
+                        f"{_items or '全部开出'}"
+                    )
+                _nm = _cd.get("number_misses") or []
+                if _nm:
+                    _pc5_lines.append(
+                        "  - **号码未出次数**（本周期内落进未出位置的期数）："
+                        + " ｜ ".join(f"{int(x['ball']):02d}×{x['miss_count']}" for x in _nm[:40])
                     )
                 _pc5_lines.append("")
             _pc5_lines.append("")

@@ -586,34 +586,6 @@ def get_point_cycle_ladder(
             "recent_ball_lift": rec_agg["final_step_residual_balls"]["lift"],
         })
 
-    # 当前池：取最近 N 期窗口；最后一期已开奖则回顾"进入第N期时"的池
-    current_pools: List[Dict[str, Any]] = []
-    for n in cycle_lens:
-        if len(pts_list) < n:
-            continue
-        ev = evaluate_cycle(pts_list[-n:], draws)
-        st = ev["steps"][n - 1]
-        if st.get("is_drawn"):
-            pool = sorted({
-                b
-                for r in (st.get("incoming_opened", []) + st.get("incoming_still_unopened", []))
-                for b in r.get("balls", [])
-            })
-        else:
-            pool = list(st.get("incoming_unique_balls", []))
-        current_pools.append({
-            "n": n,
-            "is_standard": n == STANDARD_CYCLE,
-            "unopened_periods": n - 1,
-            "cycle_range": ev.get("cycle_range", ""),
-            "target_period": st.get("period", ""),
-            "is_drawn": bool(st.get("is_drawn")),
-            "residual_count": st.get("incoming_residual_count", 0),
-            "balls_count": len(pool),
-            "balls": pool,
-            "ball_hits": st.get("incoming_unique_ball_hits", []) if st.get("is_drawn") else [],
-        })
-
     ok = [r for r in ladder if r.get("status") == "success"]
     best = max(ok, key=lambda r: r["pos"]["lift"]) if ok else None
     verdict = "5~7 期阶梯实测（7 期=标准档，8~10 期已下线）：" + "；".join(
@@ -625,9 +597,96 @@ def get_point_cycle_ladder(
     return {
         "status": "success" if ok else "empty",
         "ladder": ladder,
-        "current_pools": current_pools,
         "verdict": verdict,
         "standard_cycle": STANDARD_CYCLE,
+    }
+
+
+def get_point_cycle_detail(
+    cycle_len: int = STANDARD_CYCLE,
+    history_path: Optional[str] = None,
+    points_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """标准档周期的逐期点位未出明细（替代"一次性列出合并池号码"的粗口径）。
+
+    输出：第 1..N 期每一期自己那 20 个点位的逐条状态（出了/没出、第几期被销账、
+    累计漏了几期），以及每个号码在本周期内"落在未出位置"的期数与具体期号。
+    """
+    draws = _load_draws_dict(history_path)
+    pts_list = _load_ordered_points(points_path)
+    if len(pts_list) < cycle_len:
+        return {"status": "empty", "message": f"daily_points 不足 {cycle_len} 期"}
+
+    ev = evaluate_cycle(pts_list[-cycle_len:], draws)
+    cleared: Dict[Tuple[int, int], int] = {}
+    for st in ev["steps"]:
+        for r in st.get("incoming_opened", []):
+            cleared[(r.get("origin_step"), r.get("pos_idx"))] = st["step"]
+    drawn_steps = [st["step"] for st in ev["steps"] if st["is_drawn"]]
+    last_drawn = max(drawn_steps) if drawn_steps else 0
+
+    num_miss: Counter = Counter()
+    num_at: Dict[int, List[int]] = {}
+    steps_out: List[Dict[str, Any]] = []
+    for st in ev["steps"]:
+        items: List[Dict[str, Any]] = []
+        for e in st.get("own_unopened", []):
+            key = (e.get("origin_step"), e.get("pos_idx"))
+            c = cleared.get(key)
+            misses = (c - e["origin_step"]) if c else (last_drawn - e["origin_step"] + 1)
+            items.append({
+                "pos_idx": e.get("pos_idx"),
+                "point": e.get("point"),
+                "balls": e.get("balls", []),
+                "cleared_step": c,
+                "still_open": c is None,
+                "misses": misses,
+            })
+            for b in e.get("balls", []):
+                num_miss[b] += 1
+                num_at.setdefault(b, []).append(e["origin_step"])
+        if not st.get("is_drawn"):
+            # 待开奖期：列出"进入本期仍未销账"的位置（含来源期数），让标准档池可逐条追溯
+            for r in st.get("incoming_residuals", []):
+                origin = r.get("origin_step", 0)
+                items.append({
+                    "pos_idx": r.get("pos_idx"),
+                    "point": r.get("point"),
+                    "balls": r.get("balls", []),
+                    "origin_step": origin,
+                    "cleared_step": None,
+                    "still_open": True,
+                    "misses": (last_drawn - origin + 1) if origin else 0,
+                })
+                for b in r.get("balls", []):
+                    num_miss[b] += 1
+                    num_at.setdefault(b, []).append(origin)
+        items.sort(key=lambda x: (-x["misses"], x["pos_idx"]))
+        steps_out.append({
+            "step": st["step"],
+            "period": st.get("period"),
+            "date": st.get("date"),
+            "is_drawn": st.get("is_drawn"),
+            "own_total": st.get("own_total", 0),
+            "own_opened_count": st.get("own_opened_count", 0),
+            "own_unopened_count": st.get("own_unopened_count", 0),
+            "unopened": items,
+        })
+
+    number_misses = [
+        {"ball": b, "miss_count": c, "at_steps": num_at.get(b, [])}
+        for b, c in sorted(num_miss.items(), key=lambda kv: (-kv[1], kv[0]))
+    ]
+    return {
+        "status": "success",
+        "cycle_len": cycle_len,
+        "cycle_range": ev.get("cycle_range", ""),
+        "steps": steps_out,
+        "number_misses": number_misses,
+        "verdict": (
+            f"标准档 {cycle_len} 期逐期明细：按位置列出每期 20 个点位谁出了、谁没出、"
+            f"第几期被销账、累计漏几期；号码未出次数统计其在本周期内落进未出位置的期数。"
+        ),
     }
 
 
@@ -700,6 +759,7 @@ def get_point_cycle5_summary(
         history_path=history_path,
         points_path=points_path,
     )
+    cycle_detail = get_point_cycle_detail(history_path=history_path, points_path=points_path)
     if mc_audit.get("status") == "success":
         verdict += (
             f" 近24天窗口Lift={recent24_audit.get('incoming_daily', {}).get('lift', 0.0)}x；"
@@ -718,5 +778,6 @@ def get_point_cycle5_summary(
         "mc_significance": mc_audit,
         "topk_ladder": topk_audit,
         "ladder_audit": ladder_audit,
+        "cycle_detail": cycle_detail,
         "verdict": verdict,
     }

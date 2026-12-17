@@ -83,16 +83,22 @@ class TestPointCycle5(unittest.TestCase):
             self.assertGreaterEqual(row["any_hit_cycle_rate"], 0.0)
             self.assertGreater(row["pos"]["total"], 0)
             self.assertEqual(row["is_standard"], row["n"] == 7)
-        self.assertEqual(len(res["current_pools"]), 3)
-        for pool in res["current_pools"]:
-            self.assertEqual(pool["n"] - 1, pool["unopened_periods"])
-            self.assertGreaterEqual(pool["balls_count"], 0)
+        self.assertNotIn("current_pools", res)
 
         summary = get_point_cycle5_summary(recent_cycles=5)
         self.assertIn("ladder_audit", summary)
         self.assertEqual(
             [r["n"] for r in summary["ladder_audit"]["ladder"]], [5, 6, 7]
         )
+        cd = summary.get("cycle_detail") or {}
+        self.assertEqual(cd.get("status"), "success")
+        self.assertEqual(cd.get("cycle_len"), 7)
+        self.assertEqual(len(cd.get("steps") or []), 7)
+        for st in cd["steps"]:
+            for e in st.get("unopened") or []:
+                self.assertIn("misses", e)
+                self.assertIn("balls", e)
+        self.assertTrue(cd.get("number_misses"))
 
     def test_report_renders_ladder_section(self):
         import importlib.util
@@ -104,7 +110,10 @@ class TestPointCycle5(unittest.TestCase):
         text = "\n".join(mod.build("2026337"))
         self.assertIn("5→7 期点位遗漏阶梯", text)
         self.assertIn("★标准", text)
-        self.assertIn("当前各档未出点位池", text)
+        self.assertIn("7 期逐期点位未出明细", text)
+        self.assertIn("号码未出次数", text)
+        self.assertNotIn("累计未开出的点位", text)
+        self.assertNotIn("当前各档未出点位池", text)
         self.assertIn("| 周期N |", text)
 
 

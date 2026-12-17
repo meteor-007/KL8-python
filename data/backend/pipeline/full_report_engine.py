@@ -891,14 +891,9 @@ class FullReportEngine:
                         s5 = lc["steps"][-1]
                         noa = pc5["non_overlapping_audit"]
                         rla = pc5["rolling_audit"]
-                        f.write("### 4.9. 🔁 5期点位周期遗留追踪与滚动验证 (Point Cycle-5)\n\n")
+                        f.write("### 4.9. 🔁 点位周期遗留追踪（7期=标准档）与滚动验证 (Point Cycle-5)\n\n")
                         f.write(f"> **老派操盘手大白话提示**：{pc5['verdict']}\n\n")
                         f.write(f"- **当前活跃 5 期周期**：`{lc['cycle_range']}`（第5期 `{s5['period']}` {'已开奖' if s5['is_drawn'] else '待开奖'}）\n")
-                        if not s5["is_drawn"]:
-                            res_str = " ".join(f"第{r['origin_step']}期位{r['pos_idx']}·{r['point']:02d}" for r in s5.get("incoming_residuals", []))
-                            pool_str = " ".join(f"{x:02d}" for x in s5.get("incoming_unique_balls", []))
-                            f.write(f"- **⏳ 进入第5期未开出遗留位置 ({s5['incoming_residual_count']}个)**：`{res_str or '已清零'}`\n")
-                            f.write(f"- **📦 遗留展开去重号码池 ({s5['incoming_unique_balls_count']}码)**：`{pool_str or '无'}`\n")
                         pos5 = noa.get("step5_residual_pos", {})
                         bal5 = noa.get("step5_residual_balls", {})
                         rpos5 = rla.get("step5_residual_pos", {})
