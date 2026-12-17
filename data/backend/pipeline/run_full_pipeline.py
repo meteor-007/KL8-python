@@ -265,12 +265,14 @@ def task115_points_import():
         _hist = os.path.join(_gp(), 'storage', 'raw', 'kl8_history_final.txt')
         _pts = os.path.join(_gp(), 'storage', 'raw', 'daily_points.txt')
         if os.path.exists(_hist) and os.path.exists(_pts):
+            # 历史文件按"新→旧"排列，逐行取最后一期会拿到 2020001 这种老期号；
+            # 必须取全部行里的最大期号。
             _last = ''
             with open(_hist, encoding='utf-8', errors='replace') as _fh:
                 for _ln in _fh:
-                    _m2 = _re2.search(r'(20\d{5})', _ln)
-                    if _m2:
-                        _last = _m2.group(1)
+                    for _m2 in _re2.finditer(r'(20\d{5})', _ln):
+                        if _m2.group(1) > _last:
+                            _last = _m2.group(1)
             _target = str(int(_last) + 1) if _last else ''
             with open(_pts, encoding='utf-8', errors='replace') as _pf:
                 _ptxt = _pf.read()
