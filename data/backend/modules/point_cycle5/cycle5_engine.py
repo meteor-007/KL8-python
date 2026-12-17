@@ -34,6 +34,9 @@ MC_SIMULATIONS = 20000           # 蒙特卡洛置换检验次数(3D项目同款
 MC_SEED = 42                     # 固定种子保证可复现
 TOPK_LADDER = (5, 8, 10, 12, 15, 20)  # s5遗留池 Top-k 成本-召回阶梯
 TOPK_RECENT_CYCLES = 12          # 阶梯统计的最近非重叠周期数
+# 2026-12-17 用户拍板：以「7 期」为标准档（Lift 最高 1.031x），8/9/10 期下线不做
+STANDARD_CYCLE = 7
+LADDER_CYCLE_LENS = (5, 6, STANDARD_CYCLE)
 
 
 def point_neighborhood(p: int) -> List[int]:
@@ -522,7 +525,7 @@ def _topk_ladder(
 
 
 def get_point_cycle_ladder(
-    cycle_lens: Tuple[int, ...] = (5, 6, 7, 8, 9, 10),
+    cycle_lens: Tuple[int, ...] = LADDER_CYCLE_LENS,
     history_path: Optional[str] = None,
     points_path: Optional[str] = None,
     recent_cycles: int = TOPK_RECENT_CYCLES,
@@ -568,6 +571,7 @@ def get_point_cycle_ladder(
         ladder.append({
             "n": n,
             "status": "success",
+            "is_standard": n == STANDARD_CYCLE,
             "unopened_periods": n - 1,
             "cycles": n_cyc,
             "pos": pos,
@@ -599,6 +603,7 @@ def get_point_cycle_ladder(
             pool = list(st.get("incoming_unique_balls", []))
         current_pools.append({
             "n": n,
+            "is_standard": n == STANDARD_CYCLE,
             "unopened_periods": n - 1,
             "cycle_range": ev.get("cycle_range", ""),
             "target_period": st.get("period", ""),
@@ -611,17 +616,18 @@ def get_point_cycle_ladder(
 
     ok = [r for r in ladder if r.get("status") == "success"]
     best = max(ok, key=lambda r: r["pos"]["lift"]) if ok else None
-    verdict = "5~10 期阶梯实测：" + "；".join(
+    verdict = "5~7 期阶梯实测（7 期=标准档，8~10 期已下线）：" + "；".join(
         f"{r['n']}期 点位Lift={r['pos']['lift']:.3f}x 单码Lift={r['balls']['lift']:.3f}x" for r in ok
     )
     if best:
         verdict += f"。点位级最高为 {best['n']} 期（Lift={best['pos']['lift']:.3f}x）"
-    verdict += "。N 越大遗留池越大，命中率与成本同升，需结合 Top-k 成本-召回阶梯取舍。"
+    verdict += "。标准档取 7 期：前 6 期累计未出点位在第 7 期回补，作为选码过滤账本使用。"
     return {
         "status": "success" if ok else "empty",
         "ladder": ladder,
         "current_pools": current_pools,
         "verdict": verdict,
+        "standard_cycle": STANDARD_CYCLE,
     }
 
 

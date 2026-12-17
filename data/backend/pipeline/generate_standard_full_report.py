@@ -1665,15 +1665,16 @@ class StandardDailyReportEngine:
             _la = pc5.get("ladder_audit", {}) or {}
             _lad_rows = [r for r in (_la.get("ladder") or []) if r.get("status") == "success"]
             if _lad_rows:
-                _pc5_lines.append("- **📈 5→10 期点位遗漏阶梯（同一口径：前 N-1 期累计未出点位在第 N 期回补）**：")
+                _pc5_lines.append("- **📈 5→7 期点位遗漏阶梯（同一口径：前 N-1 期累计未出点位在第 N 期回补｜7期=标准档）**：")
                 _pc5_lines.append("")
                 _pc5_lines.append("| 周期N | 完整周期 | 点位命中率 | 点位Lift | 单码命中率 | 单码Lift | ≥1码中周期 | 近12周期Lift |")
                 _pc5_lines.append("|---|---|---|---|---|---|---|---|")
                 for _r in _lad_rows:
                     _p = _r.get("pos") or {}
                     _bs = _r.get("balls") or {}
+                    _n_label = f"{_r.get('n')}期 ★标准" if _r.get("is_standard") else f"{_r.get('n')}期"
                     _pc5_lines.append(
-                        f"| {_r.get('n')}期 | {_r.get('cycles', 0)} | "
+                        f"| {_n_label} | {_r.get('cycles', 0)} | "
                         f"{_p.get('hit_rate', 0) * 100:.1f}% | {_p.get('lift', 0):.3f}x | "
                         f"{_bs.get('hit_rate', 0) * 100:.1f}% | {_bs.get('lift', 0):.3f}x | "
                         f"{_r.get('any_hit_cycle_rate', 0) * 100:.0f}% | {_r.get('recent_lift', 0):.3f}x |"
@@ -1684,6 +1685,8 @@ class StandardDailyReportEngine:
                 _pc5_lines.append("- **🧮 当前各档未出点位池（最新窗口）**：")
                 for _pl in _pools:
                     _t = "已开奖" if _pl.get("is_drawn") else "待开奖"
+                    if _pl.get("is_standard"):
+                        _t = f"标准档·{_t}"
                     _bl = _pl.get("balls") or []
                     _bl_s = " ".join(f"{int(x):02d}" for x in _bl[:30])
                     _more = "" if len(_bl) <= 30 else f" …共{len(_bl)}码"

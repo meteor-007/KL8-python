@@ -67,12 +67,13 @@ class TestPointCycle5(unittest.TestCase):
             html = f.read()
         self.assertIn("point_cycle5_cockpit", html)
 
-    def test_ladder_generalizes_5_to_10(self):
+    def test_ladder_5_to_7_with_7_standard(self):
         from backend.modules.point_cycle5.cycle5_engine import get_point_cycle_ladder
 
         res = get_point_cycle_ladder()
         self.assertEqual(res["status"], "success")
-        self.assertEqual([r["n"] for r in res["ladder"]], [5, 6, 7, 8, 9, 10])
+        self.assertEqual(res["standard_cycle"], 7)
+        self.assertEqual([r["n"] for r in res["ladder"]], [5, 6, 7])
         for row in res["ladder"]:
             self.assertEqual(row["status"], "success")
             self.assertGreaterEqual(row["cycles"], 30)
@@ -81,7 +82,8 @@ class TestPointCycle5(unittest.TestCase):
             self.assertIn("balls", row)
             self.assertGreaterEqual(row["any_hit_cycle_rate"], 0.0)
             self.assertGreater(row["pos"]["total"], 0)
-        self.assertEqual(len(res["current_pools"]), 6)
+            self.assertEqual(row["is_standard"], row["n"] == 7)
+        self.assertEqual(len(res["current_pools"]), 3)
         for pool in res["current_pools"]:
             self.assertEqual(pool["n"] - 1, pool["unopened_periods"])
             self.assertGreaterEqual(pool["balls_count"], 0)
@@ -89,7 +91,7 @@ class TestPointCycle5(unittest.TestCase):
         summary = get_point_cycle5_summary(recent_cycles=5)
         self.assertIn("ladder_audit", summary)
         self.assertEqual(
-            [r["n"] for r in summary["ladder_audit"]["ladder"]], [5, 6, 7, 8, 9, 10]
+            [r["n"] for r in summary["ladder_audit"]["ladder"]], [5, 6, 7]
         )
 
     def test_report_renders_ladder_section(self):
@@ -100,7 +102,8 @@ class TestPointCycle5(unittest.TestCase):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)  # type: ignore[union-attr]
         text = "\n".join(mod.build("2026337"))
-        self.assertIn("5→10 期点位遗漏阶梯", text)
+        self.assertIn("5→7 期点位遗漏阶梯", text)
+        self.assertIn("★标准", text)
         self.assertIn("当前各档未出点位池", text)
         self.assertIn("| 周期N |", text)
 
