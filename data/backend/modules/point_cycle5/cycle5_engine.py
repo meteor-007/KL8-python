@@ -647,7 +647,12 @@ def get_point_cycle_detail(
                 num_at.setdefault(b, []).append(e["origin_step"])
         if not st.get("is_drawn"):
             # 待开奖期：列出"进入本期仍未销账"的位置（含来源期数），让标准档池可逐条追溯
+            _seen = {(e.get("pos_idx"), e.get("point")) for e in items}
             for r in st.get("incoming_residuals", []):
+                _key = (r.get("pos_idx"), r.get("point"))
+                if _key in _seen:
+                    continue
+                _seen.add(_key)
                 origin = r.get("origin_step", 0)
                 items.append({
                     "pos_idx": r.get("pos_idx"),
