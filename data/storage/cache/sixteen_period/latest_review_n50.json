@@ -1,6 +1,6 @@
 {
   "no_lookahead": true,
-  "latest_period": 2026335,
+  "latest_period": 2026336,
   "evidence_note": "Walk-Forward：目标期 T 仅使用截止 T-1 的 16 期滑动窗推演梯队/选2/操盘简报，再与 T 真实开奖对账；绝不读取 T 及之后数据。操盘轨 ops_pts_v4：×1.15仅频3~5∩点位且非刚开；tip3优先点位∩精选；Kill达标仅边缘缩水。附带 raw_v3_contrast 便于消融对照。频4双轨：出窗同源 vs 动量精选（同源作结构旁证，count≥5 才激活）。",
   "stats": {
     "n_periods": 50,
@@ -10,8 +10,8 @@
     "silver_hit_count": 7,
     "silver_hit_rate": 14.0,
     "silver_lift": 0.56,
-    "top5_avg_hits": 1.2,
-    "top5_lift": 0.96,
+    "top5_avg_hits": 1.22,
+    "top5_lift": 0.98,
     "ops_top5_avg_hits": 0.68,
     "ops_top5_basket_size": 3.0,
     "ops_top5_lift": 0.91,
@@ -22,18 +22,18 @@
     "ops_tip3_basket_size": 3.0,
     "ops_tip3_lift": 0.91,
     "ops_pts_v3_contrast": {
-      "tip3_avg_hits": 0.8,
-      "top5_avg_hits": 0.8,
+      "tip3_avg_hits": 0.76,
+      "top5_avg_hits": 0.76,
       "n": 50,
       "note": "近窗 v3 vs v4 tip3/top5 均命中对照（来自 scoring_contrast.raw_v3_contrast）"
     },
-    "freq4_edge_avg_hits": 1.0,
-    "freq4_edge_hit_rate": 23.36,
-    "freq4_midhot_avg_hits": 1.68,
-    "freq4_midhot_hit_rate": 24.0,
+    "freq4_edge_avg_hits": 0.96,
+    "freq4_edge_hit_rate": 22.54,
+    "freq4_midhot_avg_hits": 1.66,
+    "freq4_midhot_hit_rate": 23.71,
     "freq4_edge_conc_periods": 19,
-    "freq4_edge_conc_avg_hits": 1.37,
-    "freq4_edge_conc_hit_rate": 22.61,
+    "freq4_edge_conc_avg_hits": 1.26,
+    "freq4_edge_conc_hit_rate": 21.05,
     "top10_avg_hits": 2.44,
     "top10_lift": 0.98,
     "top1_both_count": 3,
@@ -43,19 +43,146 @@
     "top1_one_rate": 52.0,
     "top1_pair_eval_periods": 50,
     "top1_pair_missing_periods": 0,
-    "med_pool_hit_rate": 23.73,
+    "med_pool_hit_rate": 23.4,
     "transition_top5_avg_hits": 0.86,
     "transition_top5_lift": 0.69,
     "transition_pair_both_rate": 14.0,
     "transition_pair_both_lift": 2.33,
-    "transition_pair_one_rate": 50.0,
+    "transition_pair_one_rate": 52.0,
     "transition_pair_eval_periods": 50,
     "ice_pick_hit_rate": 25.5,
-    "gold_rush_pick_hit_rate": 24.0,
+    "gold_rush_pick_hit_rate": 23.67,
     "base_single_rate": 25.0,
     "base_pair_rate": 6.01
   },
   "rows": [
+    {
+      "period": 2026336,
+      "target_period": 2026336,
+      "anchor_period": 2026335,
+      "date": "2026-12-16",
+      "gold": 8,
+      "gold_hit": false,
+      "silver": 11,
+      "silver_hit": false,
+      "top5": [
+        59,
+        17,
+        57,
+        19,
+        21
+      ],
+      "top5_hits": 3,
+      "ops_top5": [
+        63,
+        37,
+        7
+      ],
+      "ops_top5_hits": 1,
+      "ops_top12": [
+        63,
+        37,
+        7
+      ],
+      "ops_top12_hits": 1,
+      "ops_tip3": [
+        63,
+        37,
+        7
+      ],
+      "ops_tip3_hits": 1,
+      "ops_gold": 8,
+      "ops_gold_hit": false,
+      "top10": [
+        59,
+        17,
+        57,
+        19,
+        21,
+        56,
+        74,
+        27,
+        32,
+        53
+      ],
+      "top10_hits": 4,
+      "top1_str": "17-59",
+      "top1_both": false,
+      "top1_one": true,
+      "transition_top5": [
+        59,
+        17,
+        57
+      ],
+      "transition_top5_hits": 2,
+      "ice_picks": [
+        62,
+        69,
+        64
+      ],
+      "ice_hits": 0,
+      "gold_rush_picks": [
+        3,
+        72,
+        18,
+        16,
+        63,
+        30
+      ],
+      "gold_rush_hits": 1,
+      "transition_pair_str": "03-62",
+      "transition_pair": [
+        3,
+        62
+      ],
+      "transition_pair_both": false,
+      "transition_pair_one": true,
+      "med_pool_hits": 6,
+      "med_pool_size": 30,
+      "freq4_edge_nums": [
+        6,
+        8,
+        14,
+        44,
+        45
+      ],
+      "freq4_edge_hits": 0,
+      "freq4_edge_n": 5,
+      "freq4_midhot_nums": [
+        36,
+        73,
+        6,
+        33,
+        55,
+        29,
+        14
+      ],
+      "freq4_midhot_hits": 1,
+      "freq4_midhot_n": 7,
+      "actual_nums": [
+        3,
+        4,
+        5,
+        12,
+        17,
+        19,
+        20,
+        25,
+        31,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        49,
+        56,
+        57,
+        78,
+        80
+      ],
+      "no_lookahead": true
+    },
     {
       "period": 2026335,
       "target_period": 2026335,
@@ -6238,134 +6365,6 @@
         76,
         77,
         79
-      ],
-      "no_lookahead": true
-    },
-    {
-      "period": 2026286,
-      "target_period": 2026286,
-      "anchor_period": 2026285,
-      "date": "2026-10-27",
-      "gold": 46,
-      "gold_hit": false,
-      "silver": 64,
-      "silver_hit": false,
-      "top5": [
-        1,
-        71,
-        72,
-        61,
-        15
-      ],
-      "top5_hits": 2,
-      "ops_top5": [
-        29,
-        74,
-        5
-      ],
-      "ops_top5_hits": 1,
-      "ops_top12": [
-        29,
-        74,
-        5
-      ],
-      "ops_top12_hits": 1,
-      "ops_tip3": [
-        29,
-        74,
-        5
-      ],
-      "ops_tip3_hits": 1,
-      "ops_gold": 46,
-      "ops_gold_hit": false,
-      "top10": [
-        1,
-        71,
-        72,
-        61,
-        15,
-        70,
-        7,
-        52,
-        58,
-        8
-      ],
-      "top10_hits": 4,
-      "top1_str": "01-71",
-      "top1_both": false,
-      "top1_one": true,
-      "transition_top5": [
-        1,
-        71,
-        72
-      ],
-      "transition_top5_hits": 2,
-      "ice_picks": [
-        46,
-        57,
-        77
-      ],
-      "ice_hits": 0,
-      "gold_rush_picks": [
-        64,
-        45,
-        49,
-        19,
-        5,
-        69
-      ],
-      "gold_rush_hits": 2,
-      "transition_pair_str": "46-64",
-      "transition_pair": [
-        46,
-        64
-      ],
-      "transition_pair_both": false,
-      "transition_pair_one": false,
-      "med_pool_hits": 11,
-      "med_pool_size": 30,
-      "freq4_edge_nums": [
-        6,
-        16,
-        54,
-        65,
-        68,
-        75
-      ],
-      "freq4_edge_hits": 2,
-      "freq4_edge_n": 6,
-      "freq4_midhot_nums": [
-        34,
-        75,
-        80,
-        53,
-        29,
-        74,
-        6
-      ],
-      "freq4_midhot_hits": 2,
-      "freq4_midhot_n": 7,
-      "actual_nums": [
-        1,
-        3,
-        5,
-        9,
-        17,
-        22,
-        27,
-        30,
-        37,
-        47,
-        51,
-        52,
-        55,
-        56,
-        58,
-        68,
-        69,
-        72,
-        75,
-        80
       ],
       "no_lookahead": true
     }
