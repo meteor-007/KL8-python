@@ -38,7 +38,7 @@ def _mk_forecast(period: str = "2026329") -> str:
             lines.append("#### 6.1 五码核心：`01 02 03 04 05`")
             lines.append("#### 6.2 两码备防：`06 07`")
         elif prefix.startswith("十三、5期点位周期遗留追踪"):
-            lines.append("### 5期点位周期遗留追踪与滚动验证（point_cycle5）—— 测试")
+            lines.append("### 点位周期遗留追踪（7期=标准档）与滚动验证（point_cycle5）—— 测试")
             lines.append("- **📦 遗留展开去重号码池 (2码)**：`01 02`")
         lines.append("")
     return "\n".join(lines)
@@ -74,9 +74,9 @@ def test_duplicate_multidim_is_flagged():
 
 
 def test_missing_cycle5_is_flagged():
-    txt = _mk_forecast().replace("### 5期点位周期遗留追踪与滚动验证（point_cycle5）—— 测试", "")
+    txt = _mk_forecast().replace("### 点位周期遗留追踪（7期=标准档）与滚动验证（point_cycle5）—— 测试", "")
     issues = rc.validate_text("forecast", txt, "2026329")
-    assert any("5期点位周期遗留" in i for i in issues)
+    assert any("点位周期遗留追踪" in i for i in issues)
 
 
 def test_point_omission_digest_keeps_recommendation():

@@ -189,7 +189,14 @@ def task11_fetch():
     banner('任务1.1：双源抓取最新开奖历史')
     script = _resolve_backend_script('data_acquisition', 'fetch_kl8_history.py')
     if os.path.exists(script):
-        run_py_checked(script, label='开奖数据抓取')
+        # 抓取脚本抓完会联动重算一次 16 期流水线（Excel16窗/分桶看板，约 6 分钟）；
+        # 本流水线任务 3.94 稍后还会完整再跑一遍同一套 → 每天重复算两次。
+        # 这里让抓取端的联动跳过，只保留 3.94 那一次（产物完全一致，实测省 ~6 分钟）。
+        os.environ['KL8_SKIP_SIXTEEN_LINKAGE'] = '1'
+        try:
+            run_py_checked(script, label='开奖数据抓取')
+        finally:
+            os.environ.pop('KL8_SKIP_SIXTEEN_LINKAGE', None)
     else:
         raise FileNotFoundError('fetch_kl8_history.py 未找到，无法同步开奖数据')
     
@@ -587,11 +594,13 @@ def task2_review():
         print(c('  🔍 深度优化方案评估', 'yellow', 'bold'))
         print(c('  ────────────────────────────────────', 'gray'))
         if lift12 < 1.0:
-            print(c('  当前架构已精简到 EF/RW/FO 三维，处于大盘混沌期。', 'white'))
-            print(c('  经统计检验，当前命中率未显著优于随机基线，不建议增加新优化方案。', 'white'))
-            print(c('  当前架构已科学合理，继续增加复杂度可能引入过拟合。维持现状，持续监控。', 'white'))
+            print(c('  近10期 Top12 低于随机基线，属大盘混沌期：不建议增加新优化方案。', 'white'))
+            print(c('  继续叠加复杂度易过拟合，维持现状、持续监控。', 'white'))
         else:
-            print(c('  系统运行良好，当前三维架构已是最优精简版，无需调整。', 'green'))
+            # 2026-12-18 修复：原版这里写死「三维架构已是最优精简版，无需调整」，
+            # 与下方前瞻账「0 个模块过 BH-FDR」自相矛盾。10 期小样本不足以下这种结论。
+            print(c(f'  近10期 Top12 高于随机基线 (Lift={lift12:.2f}x)，但仅 10 期样本，不足以下"架构最优"结论。', 'white'))
+            print(c('  是否调整只看下方前瞻账/显著性门控：没过 BH-FDR 的模块不得宣称有优势。', 'white'))
         _ledger_verdict()
     else:
         warn('近 10 期自学习记忆中 Trinity top5/top12 均为空表，无可信样本 —— '

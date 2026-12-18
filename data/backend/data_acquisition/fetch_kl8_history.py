@@ -450,10 +450,15 @@ def fetch_history():
 
     # ── 新开奖入库后自动刷新 16期分桶/维度看板 ──
     try:
-        from backend.modules.sixteen.run_daily import run_sixteen_pipeline
-        print("[联动] 刷新 16期中热操盘简报与分桶维度看板...")
-        run_sixteen_pipeline(verbose=False)
-        print("[联动] ✅ 16期模块已按最新开奖重算")
+        if os.environ.get("KL8_SKIP_SIXTEEN_LINKAGE") == "1":
+            # 全流程 run_full_pipeline 会置该变量：任务3.94 稍后完整重跑一次 16 期流水线，
+            # 这里再算一遍纯属重复（每天多花约 6 分钟，产物完全一样）。
+            print("[联动] 跳过 16期模块重算（全流程任务3.94 会以最新开奖完整重跑）")
+        else:
+            from backend.modules.sixteen.run_daily import run_sixteen_pipeline
+            print("[联动] 刷新 16期中热操盘简报与分桶维度看板...")
+            run_sixteen_pipeline(verbose=False)
+            print("[联动] ✅ 16期模块已按最新开奖重算")
     except Exception as e:
         logger.warning(f"[16期模块联动] 刷新异常: {e}")
 

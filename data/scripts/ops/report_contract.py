@@ -86,7 +86,12 @@ FORBIDDEN: dict[str, list[tuple[str, str]]] = {
     ],
 }
 
-CYCLE5_MARK = "5期点位周期遗留追踪与滚动验证"
+# 2026-12-18 修复：e080a0c 起内容块标题改成「点位周期遗留追踪（7期=标准档）与滚动验证」，
+# 旧死字符串「5期点位周期遗留追踪与滚动验证」再也匹配不上，契约从 2026337 起天天假红
+# （研报里数据其实齐全）。改成结构匹配：同一行内「点位周期遗留追踪 … 与滚动验证」，
+# 5期/7期口径变化都能认出来，仍然只认 1 个内容块、多余的照样报重复。
+CYCLE5_PAT = re.compile(r"点位周期遗留追踪[^\n]{0,40}与滚动验证")
+CYCLE5_MARK = "5期/7期点位周期遗留追踪…与滚动验证"
 
 
 def _read(path: Path) -> str:
@@ -257,10 +262,10 @@ def validate_text(key: str, text: str, period: str | None = None) -> list[str]:
                 if kw not in body:
                     issues.append(f"{label}「{prefix}」缺关键内容「{kw}」")
 
-    # 5期点位周期遗留：必须出现，且只出现一次内容块
-    c5 = text.count(CYCLE5_MARK)
+    # 5期/7期点位周期遗留：必须出现，且只出现一次内容块
+    c5 = len(CYCLE5_PAT.findall(text))
     if c5 == 0:
-        issues.append(f"{label} 缺「{CYCLE5_MARK}」（point_cycle5 详细数据）")
+        issues.append(f"{label} 缺「{CYCLE5_MARK}」内容块（point_cycle5 详细数据）")
     elif c5 > 1:
         issues.append(f"{label}「{CYCLE5_MARK}」出现 {c5} 次（应只出现 1 次）")
 
