@@ -219,13 +219,18 @@ def _check_draw_freshness():
     2026-12-15 新增。12-14 22:00 实况：任务 1 抓取未拿到当期号（源站尚未出号/网络失败），
     后续复盘与汇总按旧期（2026333）静默落盘，控制台只有一行不起眼的「最新开奖 2026333」，
     人工很难及时发现。这里补一声红字级告警，只提醒、不中断流水线。
+
+    2026-12-19 升级：只告警不再够用。12-18 22:00 夜跑再次"成功"但只抓到 2026337
+    （CWL 当晚开奖发布晚于 22:00），报告与账本整体落后一期。现在返回 (fresh, draw_date, period)：
+    触发点之后若仍不是今天的数据，调用方判 PENDING_DATA 让调度器 5 分钟后重试，
+    而不是把旧期结果当成"今日成功"。
     """
     try:
         with open(data_path('kl8_history_final.txt'), 'r', encoding='utf-8') as f:
             first = f.readline().strip()
         m = re.search(r'date:([\d-]+),period:(\d+)', first)
         if not m:
-            return
+            return False, '', ''
         draw_date, period = m.group(1), m.group(2)
         today = datetime.now().strftime('%Y-%m-%d')
         if draw_date != today:
@@ -236,8 +241,27 @@ def _check_draw_freshness():
             print('  ⚠️  请稍后重跑 data_acquisition/fetch_kl8_history.py 或手动同步后再跑全流程。')
             print('  ' + '!' * 68)
             print()
+            return False, draw_date, period
+        return True, draw_date, period
     except Exception as e:
         print(f'  [警告] 开奖新鲜度校验失败: {e}')
+        return False, '', ''
+
+
+def _data_pending_gate(fresh: bool, latest_period: str) -> bool:
+    """触发点之后、当天开奖数据还没到 → 返回 True（本次应判 PENDING_DATA）。
+
+    只对"22:00 之后的夜跑"生效：白天手动跑全流程时当天开奖本就还没开，
+    不能因为数据不是今天就把正常的人工预测拦截掉。
+    """
+    if fresh:
+        return False
+    try:
+        now = datetime.now()
+        target = now.replace(hour=22, minute=0, second=0, microsecond=0)
+        return now >= target
+    except Exception:
+        return False
 
 
 def run_nightly_pipeline(verbose: bool = True, with_research: bool = False):
@@ -263,7 +287,30 @@ def run_nightly_pipeline(verbose: bool = True, with_research: bool = False):
     task11_fetch()
     task12_hot_numbers()
     task13_15_sync()
-    _check_draw_freshness()
+    _fresh, _draw_date, _latest_period = _check_draw_freshness()
+    if _data_pending_gate(_fresh, _latest_period):
+        msg = (f'开奖数据尚未发布：历史最新 {_latest_period}（{_draw_date}），'
+               f'今日 {datetime.now().strftime("%Y-%m-%d")} 的开奖号还没到。'
+               f'已中止本次流水线（不写旧期报告），5 分钟后自动重试，最多 12 次。')
+        print()
+        print('  ' + '─' * 68)
+        print(f'  ⏳ {msg}')
+        print('  ' + '─' * 68)
+        print()
+        return {
+            'status': 'PENDING_DATA',
+            'message': msg,
+            'latest_period': _latest_period,
+            'draw_date': _draw_date,
+            'finished_at': datetime.now().isoformat(),
+            'elapsed_seconds': round(time.time() - start_t, 1),
+            'ok_count': 0,
+            'error_count': 0,
+            'errors': [],
+            'auto_results': auto_results,
+            'skipped_manual_points': skipped_manual,
+            'policy': 'draw_sync_then_auto_non_points_predictors',
+        }
 
     # ── 阶段 2: 自动 — 经典 + 16期 + 形态（无点位） ──
     print("\n" + "─" * 70)
@@ -390,4 +437,5 @@ if __name__ == "__main__":
     )
     _args = _ap.parse_args()
     _res = run_nightly_pipeline(verbose=True, with_research=_args.with_research)
-    sys.exit(0 if str(_res.get("status", "")).upper() == "SUCCESS" else 1)
+    _status = str(_res.get("status", "")).upper()
+    sys.exit(0 if _status == "SUCCESS" else (2 if _status == "PENDING_DATA" else 1))

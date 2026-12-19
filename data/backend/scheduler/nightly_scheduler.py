@@ -260,6 +260,18 @@ class NightlyScheduler:
         try:
             from backend.pipeline.run_nightly_pipeline import run_nightly_pipeline
             res = run_nightly_pipeline(verbose=True)
+            if str(res.get("status", "")).upper() == "PENDING_DATA":
+                # 开奖号还没发布：不算成功（不写 last_run_date），由 _loop 按 retry_minutes 重试。
+                # 单独记状态，避免被误读成"模块执行失败"。
+                self.last_status = "PENDING_DATA"
+                self.last_message = str(res.get("message") or "开奖数据尚未发布，等待重试")
+                self.config["last_status"] = self.last_status
+                self.config["last_message"] = self.last_message
+                self.config["last_finished_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                self._save_config()
+                self.recent_logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] ⏳ {self.last_message}")
+                _log(f"⏳ {self.last_message}", "WARN")
+                return res
             if str(res.get("status", "")).upper() != "SUCCESS":
                 errs = res.get("errors") or []
                 detail = "; ".join(
