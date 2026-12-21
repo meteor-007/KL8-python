@@ -1,47 +1,49 @@
 {
   "schema_version": 1,
-  "target_period": 2026340,
-  "based_on_period": 2026339,
-  "snapshot_at": "2026-12-20 17:08:20",
+  "target_period": 2026341,
+  "based_on_period": 2026340,
+  "snapshot_at": "2026-12-20 22:06:28",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
+    33,
     37,
-    48,
     12
   ],
   "a_top5": [
+    33,
     37,
-    48,
     12
   ],
   "a_top12": [
+    33,
     37,
-    48,
     12
   ],
   "a_rebound": {
-    "gold": 70,
-    "silver": 46,
-    "bronze": 69
+    "gold": 46,
+    "silver": 1,
+    "bronze": 22
   },
   "a_homology4": [
-    20,
-    21,
-    34
+    10,
+    29,
+    44,
+    72,
+    74
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
-    11,
     53,
-    59
+    59,
+    5
   ],
   "b_twin_pair": [
-    71,
-    73
+    59,
+    61
   ],
-  "b_road_ratio": "6:6:8",
+  "b_road_ratio": "6:7:7",
   "tri_high_gold": 52,
   "tri_high_pair": [
     52,
@@ -58,11 +60,11 @@
     6,
     66
   ],
-  "pick2_golden": 70,
-  "pick2_hot": 25,
+  "pick2_golden": 21,
+  "pick2_hot": 44,
   "pick2_pair": [
-    25,
-    70
+    21,
+    44
   ],
   "suppression_top1": 3,
   "suppression_top3": [
@@ -74,26 +76,28 @@
   "kill_avg_high_rate": null,
   "kill_high_n": null,
   "bridge_shortlist": [
-    34
+    44
   ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [],
     "homology4_x_pick4": [
-      34
+      44
     ]
   },
   "strategy_flags": {
     "tail0_extinct": false,
     "freq3_extreme": false,
-    "homology_ge5": false,
-    "homology_evidence_active": false,
+    "homology_ge5": true,
+    "homology_evidence_active": true,
     "road_extreme": false,
     "tactical_boost_allowed": false,
-    "stance": "normal",
-    "heavy_triggers": [],
-    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
-    "homology_count": 3
+    "stance": "heavy",
+    "heavy_triggers": [
+      "homology_ge5"
+    ],
+    "note": "加重仓触发: homology_ge5",
+    "homology_count": 5
   },
   "hits": {},
   "meta": {
