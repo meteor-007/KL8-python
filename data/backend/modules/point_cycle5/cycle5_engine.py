@@ -626,14 +626,26 @@ def get_point_cycle_detail(
     last_drawn = max(drawn_steps) if drawn_steps else 0
 
     num_miss: Counter = Counter()
+    # 2026-12-21 用户质疑"02 前几天开过，为什么记 6 次"：
+    # 原口径 num_miss 统计的是「该号码作为邻域成员（P-1/P/P+1）落进未出位置的槽位次数」，
+    # 同一期可被 01、02、03 三个位置各计一次，待开期残留还会再计一次 —— 与标签
+    # "落进未出位置的期数"不符。这里拆成两个口径：
+    #   num_miss   = 邻域卷入次数（沿用旧值，遗留池 Top-k 排序仍用它，不改历史口径）
+    #   num_own    = 该号码自己就是该位置点位、且该位置未兑现的期数
+    #   num_steps  = 卷入过未出位置的**不重复期数**
+    num_own: Counter = Counter()
+    _own_keys: Dict[int, set] = {}
+    num_steps: Dict[int, set] = {}
     num_at: Dict[int, List[int]] = {}
     steps_out: List[Dict[str, Any]] = []
     for st in ev["steps"]:
         items: List[Dict[str, Any]] = []
+        _own_now: set = set()
         for e in st.get("own_unopened", []):
             key = (e.get("origin_step"), e.get("pos_idx"))
             c = cleared.get(key)
             misses = (c - e["origin_step"]) if c else (last_drawn - e["origin_step"] + 1)
+            _pt = e.get("point")
             items.append({
                 "pos_idx": e.get("pos_idx"),
                 "point": e.get("point"),
@@ -644,7 +656,13 @@ def get_point_cycle_detail(
             })
             for b in e.get("balls", []):
                 num_miss[b] += 1
+                num_steps.setdefault(b, set()).add(st.get("period") or st.get("step"))
                 num_at.setdefault(b, []).append(e["origin_step"])
+                if _pt is not None and int(b) == int(_pt):
+                    _k = (e.get("origin_step"), e.get("pos_idx"))
+                    if _k not in _own_keys.setdefault(b, set()):
+                        _own_keys[b].add(_k)
+                        num_own[b] += 1
         if not st.get("is_drawn"):
             # 待开奖期：列出"进入本期仍未销账"的位置（含来源期数），让标准档池可逐条追溯
             _seen = {(e.get("pos_idx"), e.get("point")) for e in items}
@@ -665,7 +683,13 @@ def get_point_cycle_detail(
                 })
                 for b in r.get("balls", []):
                     num_miss[b] += 1
+                    num_steps.setdefault(b, set()).add(st.get("period") or st.get("step"))
                     num_at.setdefault(b, []).append(origin)
+                    if r.get("point") is not None and int(b) == int(r.get("point")):
+                        _k = (origin, r.get("pos_idx"))
+                        if _k not in _own_keys.setdefault(b, set()):
+                            _own_keys[b].add(_k)
+                            num_own[b] += 1
         items.sort(key=lambda x: (-x["misses"], x["pos_idx"]))
         steps_out.append({
             "step": st["step"],
@@ -679,7 +703,13 @@ def get_point_cycle_detail(
         })
 
     number_misses = [
-        {"ball": b, "miss_count": c, "at_steps": num_at.get(b, [])}
+        {
+            "ball": b,
+            "miss_count": c,
+            "own_miss_count": num_own.get(b, 0),
+            "miss_periods": len(num_steps.get(b, ())),
+            "at_steps": num_at.get(b, []),
+        }
         for b, c in sorted(num_miss.items(), key=lambda kv: (-kv[1], kv[0]))
     ]
     return {
@@ -690,7 +720,8 @@ def get_point_cycle_detail(
         "number_misses": number_misses,
         "verdict": (
             f"标准档 {cycle_len} 期逐期明细：按位置列出每期 20 个点位谁出了、谁没出、"
-            f"第几期被销账、累计漏几期；号码未出次数统计其在本周期内落进未出位置的期数。"
+            f"第几期被销账、累计漏几期；号码未出次数=该号码自己作为点位且该位置未兑现的期数，"
+            f"邻域卷入次数=它仅作为 P±1 邻域成员被顺带计入的槽位次数（会重复，不代表本号遗漏）。"
         ),
     }
 

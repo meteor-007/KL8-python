@@ -1704,8 +1704,16 @@ class StandardDailyReportEngine:
                     )
                 _nm = _cd.get("number_misses") or []
                 if _nm:
+                    _own = " ｜ ".join(
+                        f"{int(x['ball']):02d}×{x.get('own_miss_count', 0)}"
+                        for x in sorted(_nm, key=lambda y: (-y.get("own_miss_count", 0), y["ball"]))
+                        if x.get("own_miss_count", 0) > 0
+                    )
                     _pc5_lines.append(
-                        "  - **号码未出次数**（本周期内落进未出位置的期数）："
+                        "  - **号码未出次数**（本号自己就是点位、该位置未兑现的期数，去重计期）："
+                        + (_own or "无")
+                        + "；**邻域卷入次数**（仅作为 P±1 邻域成员被顺带计入的槽位次数，"
+                          "同一期可被多个位置重复计入，≠ 本号遗漏）："
                         + " ｜ ".join(f"{int(x['ball']):02d}×{x['miss_count']}" for x in _nm[:40])
                     )
                 _pc5_lines.append("")
