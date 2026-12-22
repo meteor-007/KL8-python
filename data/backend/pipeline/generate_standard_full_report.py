@@ -1653,7 +1653,7 @@ class StandardDailyReportEngine:
                     f"Top{x['k']}:`{x['hit_balls']}/{x['stake']}`(Lift=`{x['lift']}x`,≥1中`{x['any_hit_block_rate'] * 100:.0f}%`)"
                     for x in _tk["ladder"]
                 )
-                _pc5_lines.append(f"- **💰 Top-k 成本召回阶梯(近{_tk.get('cycles', 0)}块s5遗留池,按遗留频次排序)**：{_lad}")
+                _pc5_lines.append(f"- **💰 Top-k 成本召回阶梯(近{_tk.get('cycles', 0)}块 s5 遗留点位号池，按点位未销账期数排序)**：{_lad}")
             _la = pc5.get("ladder_audit", {}) or {}
             _lad_rows = [r for r in (_la.get("ladder") or []) if r.get("status") == "success"]
             if _lad_rows:

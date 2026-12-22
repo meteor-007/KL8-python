@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-13T13:33:49.623975",
-  "key": "nightly_recovered",
-  "level": "info",
-  "title": "夜间流水线已恢复",
-  "content": "夜间自动流水线恢复正常。\n- 最近状态：`RUNNING`\n- 最近成功：`2026-12-10 22:05:57`\n- 已恢复至阈值内（0.0h ≤ 26h）"
+  "at": "2026-12-21T22:00:16.637158",
+  "key": "nightly_failed",
+  "level": "critical",
+  "title": "夜间流水线执行失败",
+  "content": "夜间全自动流水线在执行中抛出异常。\n\n**异常类型**：`RuntimeError`\n**异常信息**：流水线内 0 个模块执行失败（未知模块失败）\n\n**调用栈尾部**\n```\nTraceback (most recent call last):\n  File \"C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\backend\\pipeline\\run_nightly_daily.py\", line 192, in <module>\n    raise RuntimeError(f\"流水线内 {len(_errs)} 个模块执行失败（{_detail}）\")\nRuntimeError: 流水线内 0 个模块执行失败（未知模块失败）\n\n```"
 }

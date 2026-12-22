@@ -171,7 +171,21 @@ def evaluate_cycle(
                 "carrying_residual_count": len(residuals),
             })
         else:
-            # 待开奖期：展示等待本期开奖核验的遗留点位与展平号码池
+            # 待开奖期：遗留点位号（号码=点位本身，按"欠账期数"=不同 origin_step 数排序）
+            _pt_origins: Dict[int, set] = {}
+            for _r in residuals:
+                _p = _r.get("point")
+                if _p is None:
+                    continue
+                _pt_origins.setdefault(int(_p), set()).add(_r.get("origin_step"))
+            residual_points = sorted(
+                [
+                    {"ball": p, "owed_periods": len(o), "origins": sorted(x for x in o if x is not None)}
+                    for p, o in _pt_origins.items()
+                ],
+                key=lambda x: (-x["owed_periods"], x["ball"]),
+            )
+            # 邻域波及号码（仅作观察：P±1 成员被顺带卷入的槽位次数，非本号遗漏）
             ranked_balls = sorted(
                 [{"ball": b, "residual_hits": cnt} for b, cnt in ball_freq.items()],
                 key=lambda x: (-x["residual_hits"], x["ball"]),
@@ -188,6 +202,7 @@ def evaluate_cycle(
                 "incoming_residuals": [dict(r) for r in residuals],
                 "incoming_unique_balls": incoming_balls,
                 "incoming_unique_balls_count": len(incoming_balls),
+                "incoming_point_priority": residual_points,
                 "incoming_ball_priority": ranked_balls,
             })
 
@@ -282,6 +297,25 @@ def _s5_residue_pool(ev: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Set[int]
         for b in r.get("balls", []):
             freq[b] += 1
     return residues, caught, freq
+
+
+def _s5_residue_point_pool(ev: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Set[int], Counter]:
+    """s5 遗留点位号池：池内元素是**点位号本身**（去重），频次=该号在本周期内未销账的不同期数。
+
+    与 `_s5_residue_pool` 的区别：后者把每个位置的邻域（P-1/P/P+1）全部展平成号码池，
+    一个号会被相邻位置重复计入；本函数只按"位置是否兑现"记账，语义与报告里的
+    「号码未出次数」一致。
+    """
+    s5 = ev["steps"][4]
+    residues = list(s5.get("incoming_opened", [])) + list(s5.get("incoming_still_unopened", []))
+    origins: Dict[int, set] = {}
+    for r in residues:
+        p = r.get("point")
+        if p is None:
+            continue
+        origins.setdefault(int(p), set()).add(r.get("origin_step"))
+    freq = Counter({p: len(o) for p, o in origins.items()})
+    return residues, set(origins), freq
 
 
 def _recent_window_audit(
@@ -476,7 +510,7 @@ def _topk_ladder(
     recent_cycles: int = TOPK_RECENT_CYCLES,
     ks: Tuple[int, ...] = TOPK_LADDER,
 ) -> Dict[str, Any]:
-    """借鉴 3D「成本-召回阶梯」：s5 遗留展开号码按遗留频次降序取 Top-k，实测单码精度与≥1中占比。"""
+    """借鉴 3D「成本-召回阶梯」：s5 **遗留点位号池**按未销账期数降序取 Top-k，实测单码精度与≥1中占比。"""
     drawn_pts = [item for item in pts_list if item[0] in draws]
     n_no = len(drawn_pts) // 5
     if n_no < 1:
@@ -490,7 +524,7 @@ def _topk_ladder(
     pool_caught_total = 0
     for items in cycles:
         ev = evaluate_cycle(items, draws)
-        _res, caught, freq = _s5_residue_pool(ev)
+        _res, caught, freq = _s5_residue_point_pool(ev)
         ranked = [b for b, _c in sorted(freq.items(), key=lambda x: (-x[1], x[0]))]
         draw_set = set(ev["steps"][4]["draw_numbers"])
         pool_caught_total += len(caught)
@@ -520,7 +554,8 @@ def _topk_ladder(
         "period_range": f"{cycles[0][0][0]}..{cycles[-1][-1][0]}" if cycles else "",
         "ladder": ladder,
         "avg_pool_caught_balls": round(pool_caught_total / n_cyc, 1) if n_cyc else 0.0,
-        "note": "借鉴3D成本-召回阶梯：Top-k 按遗留频次降序，k 越大覆盖越高但单码精度被稀释；只审计不投票。",
+        "note": "借鉴3D成本-召回阶梯：Top-k 按遗留点位号（点位本身）未销账期数降序，"
+                "k 越大覆盖越高但单码精度被稀释；邻域展开池另见 _s5_residue_pool；只审计不投票。",
     }
 
 
