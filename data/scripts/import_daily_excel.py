@@ -16,6 +16,7 @@ import argparse
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _PROJ_DIR = os.path.dirname(_HERE) if os.path.basename(_HERE) == "scripts" else _HERE
 PS_SCRIPT = os.path.join(_HERE, "import_daily_excel.ps1")
+PY_FALLBACK = os.path.join(_HERE, "import_daily_excel_py.py")
 
 def run_excel_import(file_path: str = None, file_dir: str = None, check_only: bool = False, quiet: bool = False) -> int:
     """调用系统 PowerShell + COM 高性能双轨引擎执行解析"""
@@ -34,7 +35,18 @@ def run_excel_import(file_path: str = None, file_dir: str = None, check_only: bo
         cmd.append("-Quiet")
         
     res = subprocess.run(cmd)
-    return res.returncode
+    rc = res.returncode
+    # 2026-12-22：本机 Excel/WPS COM 注册失效（REGDB_E_CLASSNOTREG）时，
+    # PS1 直接 exit 1。这里兜底切到 xlrd 纯 Python 通道（口径与 PS1 对齐）。
+    if rc == 1 and not os.environ.get("KL8_SKIP_PY_FALLBACK"):
+        print("[fallback] Excel COM 通道失败，切换到 xlrd 解析通道 …")
+        fb = [sys.executable, PY_FALLBACK]
+        if file_path:
+            fb.extend(["--file", file_path])
+        if check_only:
+            fb.append("--check")
+        return subprocess.run(fb).returncode
+    return rc
 
 def main():
     parser = argparse.ArgumentParser(description="快乐8 最新点位与三高特征 Excel 自动解析终端")
