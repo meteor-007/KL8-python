@@ -137,6 +137,15 @@ def render(
                 )
                 for e in (_st.get("unopened") or [])
             )
+            # 2026-12-22 用户要求：逐期直接输出"没有出的点位号码"清单
+            _miss_nums = sorted(
+                {int(e["point"]) for e in (_st.get("unopened") or [])
+                 if e.get("point") is not None}
+            )
+            _miss_txt = (
+                " ｜未出号码：`" + " ".join(f"{n:02d}" for n in _miss_nums) + "`"
+                if _miss_nums else ""
+            )
             if _st.get("is_drawn"):
                 _head = (
                     f"已开奖，20点位出{_st.get('own_opened_count', 0)}"
@@ -149,7 +158,7 @@ def render(
                 )
             L.append(
                 f"  - **第{_st.get('step')}期 {_st.get('period')}**（{_head}）："
-                f"{_items or '全部开出'}"
+                f"{_items or '全部开出'}{_miss_txt}"
             )
         _nm = _cd.get("number_misses") or []
         if _nm:
