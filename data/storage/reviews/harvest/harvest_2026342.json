@@ -2,20 +2,20 @@
   "status": "ok",
   "target_period": "2026342",
   "target_date": "2026-12-22",
-  "generated_at": "2026-12-22T14:55:38.537655",
-  "recorded_count": 25,
+  "generated_at": "2026-12-22T15:08:55.499174",
+  "recorded_count": 26,
   "newly_added": 0,
   "refreshed": 0,
-  "skipped_count": 12,
+  "skipped_count": 11,
   "recorded": [
     {
       "id": "sixteen_hot",
       "name": "16期中热号出窗进窗推演",
       "lane": "daily",
       "picks": [
-        33,
-        12,
-        80
+        28,
+        40,
+        52
       ],
       "source": "storage/outputs/reports/sixteen_analysis_report_2026342.md"
     },
@@ -63,9 +63,9 @@
       "name": "子系统汇总陈列",
       "lane": "daily",
       "picks": [
-        33,
-        12,
-        80
+        28,
+        40,
+        52
       ],
       "source": "storage/outputs/aggregation/aggregation_2026342.json"
     },
@@ -97,13 +97,26 @@
       "source": "storage/outputs/point_suppression/未开点位反弹分析_20261222_T2026342.md"
     },
     {
+      "id": "point_omission",
+      "name": "点位与遗漏",
+      "lane": "daily",
+      "picks": [
+        30,
+        16,
+        36,
+        28,
+        15
+      ],
+      "source": "storage/outputs/point_omission/2026-12-22/daily_report.md"
+    },
+    {
       "id": "tri_high",
       "name": "三高×点位协同",
       "lane": "daily",
       "picks": [
-        76,
-        50,
-        59
+        21,
+        43,
+        69
       ],
       "source": "storage/points/tri_high_analysis.json"
     },
@@ -221,10 +234,10 @@
       "name": "Trinity 三维融合 Top 5",
       "lane": "daily",
       "picks": [
+        23,
+        27,
         44,
-        47,
         54,
-        58,
         76
       ],
       "source": "storage/reports/daily_analysis_report_20261222.md"
@@ -235,13 +248,13 @@
       "lane": "daily",
       "picks": [
         10,
+        16,
         23,
+        25,
         27,
         44,
         47,
-        50,
         54,
-        58,
         63,
         68,
         72,
@@ -254,8 +267,8 @@
       "name": "极简选2 黄金搭档(全场唯一推荐)",
       "lane": "daily",
       "picks": [
-        58,
-        76
+        1,
+        11
       ],
       "source": "storage/cache/self_learning_state.json#2026342"
     },
@@ -299,16 +312,16 @@
       "picks": [
         62,
         50,
-        5,
+        11,
         44,
+        25,
         35,
         26,
-        75,
-        58,
         42,
+        63,
         37,
         68,
-        63
+        23
       ],
       "source": "storage/cache/self_learning_state.json#2026342"
     },
@@ -318,10 +331,10 @@
       "lane": "daily",
       "picks": [
         46,
-        12,
-        48,
-        76,
-        33
+        5,
+        80,
+        52,
+        76
       ],
       "source": "storage/outputs/reports/consensus_straddle_report_2026342.md"
     },
@@ -342,9 +355,9 @@
       "name": "点位012偏态压缩",
       "lane": "daily",
       "picks": [
-        2,
-        45,
-        49
+        21,
+        43,
+        52
       ],
       "source": "storage/outputs/point_road_compressor/point_road_compressed_2026342.json"
     },
@@ -370,11 +383,6 @@
       "id": "genetic",
       "name": "遗传算法",
       "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
-    },
-    {
-      "id": "point_omission",
-      "name": "点位与遗漏",
-      "reason": "当期产物不存在 (storage/outputs/point_omission/{date}/daily_report.md)"
     },
     {
       "id": "dtw",
