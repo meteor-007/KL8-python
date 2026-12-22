@@ -1,17 +1,179 @@
 {
   "status": "success",
   "module_name": "ai_math_consensus",
-  "latest_period": 2026340,
+  "latest_period": 2026341,
   "n_periods": 30,
   "stats": {
     "avg_top3_hit": 1.0,
     "avg_top5_hit": 1.0,
     "avg_top12_hit": 1.0,
-    "gold_hit_rate": 40.0,
-    "pair_double_rate": 10.0,
+    "gold_hit_rate": 30.0,
+    "pair_double_rate": 6.7,
     "total_periods": 30
   },
   "records": [
+    {
+      "period": 2026341,
+      "draw_date": "2026-12-21",
+      "actual_draw": [
+        9,
+        10,
+        12,
+        17,
+        21,
+        22,
+        24,
+        26,
+        34,
+        43,
+        44,
+        47,
+        53,
+        57,
+        58,
+        63,
+        69,
+        72,
+        76,
+        80
+      ],
+      "top3": [
+        49,
+        44,
+        17
+      ],
+      "top3_hits": 2,
+      "top3_hit_nums": [
+        17,
+        44
+      ],
+      "top3_details": [
+        {
+          "ball": 49,
+          "score": 6.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 44,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "SVD",
+            "TDA"
+          ],
+          "is_hit": true
+        },
+        {
+          "ball": 17,
+          "score": 5.15,
+          "vote_count": 2,
+          "sources": [
+            "GA",
+            "SVD"
+          ],
+          "is_hit": true
+        }
+      ],
+      "top5": [
+        49,
+        44,
+        17
+      ],
+      "top5_hits": 2,
+      "top5_hit_nums": [
+        17,
+        44
+      ],
+      "top5_details": [
+        {
+          "ball": 49,
+          "score": 6.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 44,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "SVD",
+            "TDA"
+          ],
+          "is_hit": true
+        },
+        {
+          "ball": 17,
+          "score": 5.15,
+          "vote_count": 2,
+          "sources": [
+            "GA",
+            "SVD"
+          ],
+          "is_hit": true
+        }
+      ],
+      "top12": [
+        49,
+        44,
+        17
+      ],
+      "top12_hits": 2,
+      "top12_hit_nums": [
+        17,
+        44
+      ],
+      "top12_details": [
+        {
+          "ball": 49,
+          "score": 6.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 44,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "SVD",
+            "TDA"
+          ],
+          "is_hit": true
+        },
+        {
+          "ball": 17,
+          "score": 5.15,
+          "vote_count": 2,
+          "sources": [
+            "GA",
+            "SVD"
+          ],
+          "is_hit": true
+        }
+      ],
+      "gold_core": 49,
+      "gold_hit": false,
+      "gold_pair": [
+        49,
+        44
+      ],
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        44
+      ]
+    },
     {
       "period": 2026340,
       "draw_date": "2026-12-20",
@@ -39,7 +201,7 @@
       ],
       "top3": [
         17,
-        5,
+        9,
         33
       ],
       "top3_hits": 1,
@@ -59,11 +221,11 @@
           "is_hit": true
         },
         {
-          "ball": 5,
+          "ball": 9,
           "score": 6.0,
           "vote_count": 2,
           "sources": [
-            "DTW",
+            "SVD",
             "TDA"
           ],
           "is_hit": false
@@ -81,7 +243,7 @@
       ],
       "top5": [
         17,
-        5,
+        9,
         33
       ],
       "top5_hits": 1,
@@ -101,11 +263,11 @@
           "is_hit": true
         },
         {
-          "ball": 5,
+          "ball": 9,
           "score": 6.0,
           "vote_count": 2,
           "sources": [
-            "DTW",
+            "SVD",
             "TDA"
           ],
           "is_hit": false
@@ -123,7 +285,7 @@
       ],
       "top12": [
         17,
-        5,
+        9,
         33
       ],
       "top12_hits": 1,
@@ -143,11 +305,11 @@
           "is_hit": true
         },
         {
-          "ball": 5,
+          "ball": 9,
           "score": 6.0,
           "vote_count": 2,
           "sources": [
-            "DTW",
+            "SVD",
             "TDA"
           ],
           "is_hit": false
@@ -167,7 +329,7 @@
       "gold_hit": true,
       "gold_pair": [
         17,
-        5
+        9
       ],
       "gold_pair_hits": 1,
       "gold_pair_hit_nums": [
@@ -200,8 +362,8 @@
         75
       ],
       "top3": [
-        9,
         13,
+        9,
         4
       ],
       "top3_hits": 1,
@@ -210,22 +372,24 @@
       ],
       "top3_details": [
         {
+          "ball": 13,
+          "score": 10.62,
+          "vote_count": 4,
+          "sources": [
+            "GA",
+            "TRANS",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 9,
           "score": 5.15,
           "vote_count": 2,
           "sources": [
             "GA",
             "SVD"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 13,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "TRANS",
-            "MP"
           ],
           "is_hit": false
         },
@@ -240,8 +404,8 @@
         }
       ],
       "top5": [
-        9,
         13,
+        9,
         4
       ],
       "top5_hits": 1,
@@ -250,22 +414,24 @@
       ],
       "top5_details": [
         {
+          "ball": 13,
+          "score": 10.62,
+          "vote_count": 4,
+          "sources": [
+            "GA",
+            "TRANS",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 9,
           "score": 5.15,
           "vote_count": 2,
           "sources": [
             "GA",
             "SVD"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 13,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "TRANS",
-            "MP"
           ],
           "is_hit": false
         },
@@ -280,8 +446,8 @@
         }
       ],
       "top12": [
-        9,
         13,
+        9,
         4
       ],
       "top12_hits": 1,
@@ -290,22 +456,24 @@
       ],
       "top12_details": [
         {
+          "ball": 13,
+          "score": 10.62,
+          "vote_count": 4,
+          "sources": [
+            "GA",
+            "TRANS",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 9,
           "score": 5.15,
           "vote_count": 2,
           "sources": [
             "GA",
             "SVD"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 13,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "TRANS",
-            "MP"
           ],
           "is_hit": false
         },
@@ -319,11 +487,11 @@
           "is_hit": true
         }
       ],
-      "gold_core": 9,
+      "gold_core": 13,
       "gold_hit": false,
       "gold_pair": [
-        9,
-        13
+        13,
+        9
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": []
@@ -355,8 +523,8 @@
       ],
       "top3": [
         9,
-        5,
-        77
+        77,
+        56
       ],
       "top3_hits": 2,
       "top3_hit_nums": [
@@ -376,30 +544,32 @@
           "is_hit": true
         },
         {
-          "ball": 5,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "TDA"
-          ],
-          "is_hit": false
-        },
-        {
           "ball": 77,
-          "score": 5.0,
-          "vote_count": 2,
+          "score": 7.0,
+          "vote_count": 3,
           "sources": [
             "TRANS",
-            "MP"
+            "MP",
+            "TDA"
           ],
           "is_hit": true
+        },
+        {
+          "ball": 56,
+          "score": 6.5,
+          "vote_count": 3,
+          "sources": [
+            "SVD",
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
         }
       ],
       "top5": [
         9,
-        5,
-        77
+        77,
+        56
       ],
       "top5_hits": 2,
       "top5_hit_nums": [
@@ -419,30 +589,32 @@
           "is_hit": true
         },
         {
-          "ball": 5,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "TDA"
-          ],
-          "is_hit": false
-        },
-        {
           "ball": 77,
-          "score": 5.0,
-          "vote_count": 2,
+          "score": 7.0,
+          "vote_count": 3,
           "sources": [
             "TRANS",
-            "MP"
+            "MP",
+            "TDA"
           ],
           "is_hit": true
+        },
+        {
+          "ball": 56,
+          "score": 6.5,
+          "vote_count": 3,
+          "sources": [
+            "SVD",
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
         }
       ],
       "top12": [
         9,
-        5,
-        77
+        77,
+        56
       ],
       "top12_hits": 2,
       "top12_hit_nums": [
@@ -462,35 +634,38 @@
           "is_hit": true
         },
         {
-          "ball": 5,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "TDA"
-          ],
-          "is_hit": false
-        },
-        {
           "ball": 77,
-          "score": 5.0,
-          "vote_count": 2,
+          "score": 7.0,
+          "vote_count": 3,
           "sources": [
             "TRANS",
-            "MP"
+            "MP",
+            "TDA"
           ],
           "is_hit": true
+        },
+        {
+          "ball": 56,
+          "score": 6.5,
+          "vote_count": 3,
+          "sources": [
+            "SVD",
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
         }
       ],
       "gold_core": 9,
       "gold_hit": true,
       "gold_pair": [
         9,
-        5
+        77
       ],
-      "gold_pair_hits": 1,
+      "gold_pair_hits": 2,
       "gold_pair_hit_nums": [
-        9
+        9,
+        77
       ]
     },
     {
@@ -520,18 +695,18 @@
       ],
       "top3": [
         9,
-        17,
-        57
+        7,
+        49
       ],
       "top3_hits": 2,
       "top3_hit_nums": [
-        9,
-        57
+        7,
+        9
       ],
       "top3_details": [
         {
           "ball": 9,
-          "score": 7.5,
+          "score": 9.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -541,39 +716,40 @@
           "is_hit": true
         },
         {
-          "ball": 17,
-          "score": 4.1,
+          "ball": 7,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": true
+        },
+        {
+          "ball": 49,
+          "score": 4.6,
           "vote_count": 2,
           "sources": [
             "GA",
-            "MP"
+            "DTW"
           ],
           "is_hit": false
-        },
-        {
-          "ball": 57,
-          "score": 3.15,
-          "vote_count": 1,
-          "sources": [
-            "GA"
-          ],
-          "is_hit": true
         }
       ],
       "top5": [
         9,
-        17,
-        57
+        7,
+        49
       ],
       "top5_hits": 2,
       "top5_hit_nums": [
-        9,
-        57
+        7,
+        9
       ],
       "top5_details": [
         {
           "ball": 9,
-          "score": 7.5,
+          "score": 9.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -583,39 +759,40 @@
           "is_hit": true
         },
         {
-          "ball": 17,
-          "score": 4.1,
+          "ball": 7,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": true
+        },
+        {
+          "ball": 49,
+          "score": 4.6,
           "vote_count": 2,
           "sources": [
             "GA",
-            "MP"
+            "DTW"
           ],
           "is_hit": false
-        },
-        {
-          "ball": 57,
-          "score": 3.15,
-          "vote_count": 1,
-          "sources": [
-            "GA"
-          ],
-          "is_hit": true
         }
       ],
       "top12": [
         9,
-        17,
-        57
+        7,
+        49
       ],
       "top12_hits": 2,
       "top12_hit_nums": [
-        9,
-        57
+        7,
+        9
       ],
       "top12_details": [
         {
           "ball": 9,
-          "score": 7.5,
+          "score": 9.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -625,33 +802,35 @@
           "is_hit": true
         },
         {
-          "ball": 17,
-          "score": 4.1,
+          "ball": 7,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": true
+        },
+        {
+          "ball": 49,
+          "score": 4.6,
           "vote_count": 2,
           "sources": [
             "GA",
-            "MP"
+            "DTW"
           ],
           "is_hit": false
-        },
-        {
-          "ball": 57,
-          "score": 3.15,
-          "vote_count": 1,
-          "sources": [
-            "GA"
-          ],
-          "is_hit": true
         }
       ],
       "gold_core": 9,
       "gold_hit": true,
       "gold_pair": [
         9,
-        17
+        7
       ],
-      "gold_pair_hits": 1,
+      "gold_pair_hits": 2,
       "gold_pair_hit_nums": [
+        7,
         9
       ]
     },
@@ -682,18 +861,17 @@
       ],
       "top3": [
         9,
-        17,
-        80
+        16,
+        5
       ],
-      "top3_hits": 2,
+      "top3_hits": 1,
       "top3_hit_nums": [
-        17,
-        80
+        5
       ],
       "top3_details": [
         {
           "ball": 9,
-          "score": 8.62,
+          "score": 9.15,
           "vote_count": 3,
           "sources": [
             "GA",
@@ -703,40 +881,39 @@
           "is_hit": false
         },
         {
-          "ball": 17,
-          "score": 4.6,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 80,
+          "ball": 16,
           "score": 4.5,
           "vote_count": 2,
           "sources": [
             "DTW",
             "MP"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 5,
+          "score": 4.1,
+          "vote_count": 2,
+          "sources": [
+            "GA",
+            "TDA"
           ],
           "is_hit": true
         }
       ],
       "top5": [
         9,
-        17,
-        80
+        16,
+        5
       ],
-      "top5_hits": 2,
+      "top5_hits": 1,
       "top5_hit_nums": [
-        17,
-        80
+        5
       ],
       "top5_details": [
         {
           "ball": 9,
-          "score": 8.62,
+          "score": 9.15,
           "vote_count": 3,
           "sources": [
             "GA",
@@ -746,40 +923,39 @@
           "is_hit": false
         },
         {
-          "ball": 17,
-          "score": 4.6,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 80,
+          "ball": 16,
           "score": 4.5,
           "vote_count": 2,
           "sources": [
             "DTW",
             "MP"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 5,
+          "score": 4.1,
+          "vote_count": 2,
+          "sources": [
+            "GA",
+            "TDA"
           ],
           "is_hit": true
         }
       ],
       "top12": [
         9,
-        17,
-        80
+        16,
+        5
       ],
-      "top12_hits": 2,
+      "top12_hits": 1,
       "top12_hit_nums": [
-        17,
-        80
+        5
       ],
       "top12_details": [
         {
           "ball": 9,
-          "score": 8.62,
+          "score": 9.15,
           "vote_count": 3,
           "sources": [
             "GA",
@@ -789,22 +965,22 @@
           "is_hit": false
         },
         {
-          "ball": 17,
-          "score": 4.6,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 80,
+          "ball": 16,
           "score": 4.5,
           "vote_count": 2,
           "sources": [
             "DTW",
             "MP"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 5,
+          "score": 4.1,
+          "vote_count": 2,
+          "sources": [
+            "GA",
+            "TDA"
           ],
           "is_hit": true
         }
@@ -813,12 +989,10 @@
       "gold_hit": false,
       "gold_pair": [
         9,
-        17
+        16
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        17
-      ]
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": []
     },
     {
       "period": 2026335,
@@ -857,7 +1031,7 @@
       "top3_details": [
         {
           "ball": 77,
-          "score": 11.62,
+          "score": 11.1,
           "vote_count": 4,
           "sources": [
             "GA",
@@ -900,7 +1074,7 @@
       "top5_details": [
         {
           "ball": 77,
-          "score": 11.62,
+          "score": 11.1,
           "vote_count": 4,
           "sources": [
             "GA",
@@ -943,7 +1117,7 @@
       "top12_details": [
         {
           "ball": 77,
-          "score": 11.62,
+          "score": 11.1,
           "vote_count": 4,
           "sources": [
             "GA",
@@ -1013,14 +1187,16 @@
       "top3": [
         9,
         63,
-        57
+        17
       ],
-      "top3_hits": 0,
-      "top3_hit_nums": [],
+      "top3_hits": 1,
+      "top3_hit_nums": [
+        17
+      ],
       "top3_details": [
         {
           "ball": 9,
-          "score": 8.5,
+          "score": 8.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -1031,7 +1207,7 @@
         },
         {
           "ball": 63,
-          "score": 7.5,
+          "score": 8.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -1041,26 +1217,29 @@
           "is_hit": false
         },
         {
-          "ball": 57,
-          "score": 3.15,
-          "vote_count": 1,
+          "ball": 17,
+          "score": 5.15,
+          "vote_count": 2,
           "sources": [
-            "GA"
+            "GA",
+            "DTW"
           ],
-          "is_hit": false
+          "is_hit": true
         }
       ],
       "top5": [
         9,
         63,
-        57
+        17
       ],
-      "top5_hits": 0,
-      "top5_hit_nums": [],
+      "top5_hits": 1,
+      "top5_hit_nums": [
+        17
+      ],
       "top5_details": [
         {
           "ball": 9,
-          "score": 8.5,
+          "score": 8.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -1071,7 +1250,7 @@
         },
         {
           "ball": 63,
-          "score": 7.5,
+          "score": 8.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -1081,26 +1260,29 @@
           "is_hit": false
         },
         {
-          "ball": 57,
-          "score": 3.15,
-          "vote_count": 1,
+          "ball": 17,
+          "score": 5.15,
+          "vote_count": 2,
           "sources": [
-            "GA"
+            "GA",
+            "DTW"
           ],
-          "is_hit": false
+          "is_hit": true
         }
       ],
       "top12": [
         9,
         63,
-        57
+        17
       ],
-      "top12_hits": 0,
-      "top12_hit_nums": [],
+      "top12_hits": 1,
+      "top12_hit_nums": [
+        17
+      ],
       "top12_details": [
         {
           "ball": 9,
-          "score": 8.5,
+          "score": 8.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -1111,7 +1293,7 @@
         },
         {
           "ball": 63,
-          "score": 7.5,
+          "score": 8.0,
           "vote_count": 3,
           "sources": [
             "SVD",
@@ -1121,13 +1303,14 @@
           "is_hit": false
         },
         {
-          "ball": 57,
-          "score": 3.15,
-          "vote_count": 1,
+          "ball": 17,
+          "score": 5.15,
+          "vote_count": 2,
           "sources": [
-            "GA"
+            "GA",
+            "DTW"
           ],
-          "is_hit": false
+          "is_hit": true
         }
       ],
       "gold_core": 9,
@@ -1322,24 +1505,15 @@
         73
       ],
       "top3": [
-        9,
         77,
-        25
+        25,
+        17
       ],
-      "top3_hits": 0,
-      "top3_hit_nums": [],
+      "top3_hits": 1,
+      "top3_hit_nums": [
+        17
+      ],
       "top3_details": [
-        {
-          "ball": 9,
-          "score": 7.1,
-          "vote_count": 3,
-          "sources": [
-            "GA",
-            "SVD",
-            "TDA"
-          ],
-          "is_hit": false
-        },
         {
           "ball": 77,
           "score": 6.15,
@@ -1359,27 +1533,28 @@
             "MP"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 17,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": true
         }
       ],
       "top5": [
-        9,
         77,
-        25
+        25,
+        17
       ],
-      "top5_hits": 0,
-      "top5_hit_nums": [],
+      "top5_hits": 1,
+      "top5_hit_nums": [
+        17
+      ],
       "top5_details": [
-        {
-          "ball": 9,
-          "score": 7.1,
-          "vote_count": 3,
-          "sources": [
-            "GA",
-            "SVD",
-            "TDA"
-          ],
-          "is_hit": false
-        },
         {
           "ball": 77,
           "score": 6.15,
@@ -1399,27 +1574,28 @@
             "MP"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 17,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": true
         }
       ],
       "top12": [
-        9,
         77,
-        25
+        25,
+        17
       ],
-      "top12_hits": 0,
-      "top12_hit_nums": [],
+      "top12_hits": 1,
+      "top12_hit_nums": [
+        17
+      ],
       "top12_details": [
-        {
-          "ball": 9,
-          "score": 7.1,
-          "vote_count": 3,
-          "sources": [
-            "GA",
-            "SVD",
-            "TDA"
-          ],
-          "is_hit": false
-        },
         {
           "ball": 77,
           "score": 6.15,
@@ -1439,13 +1615,23 @@
             "MP"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 17,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": true
         }
       ],
-      "gold_core": 9,
+      "gold_core": 77,
       "gold_hit": false,
       "gold_pair": [
-        9,
-        77
+        77,
+        25
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": []
@@ -1478,7 +1664,7 @@
       "top3": [
         9,
         50,
-        58
+        35
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -1487,11 +1673,12 @@
       "top3_details": [
         {
           "ball": 9,
-          "score": 6.15,
-          "vote_count": 2,
+          "score": 7.62,
+          "vote_count": 3,
           "sources": [
             "GA",
-            "SVD"
+            "SVD",
+            "TDA"
           ],
           "is_hit": true
         },
@@ -1506,11 +1693,11 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 3.0,
+          "ball": 35,
+          "score": 3.15,
           "vote_count": 1,
           "sources": [
-            "TDA"
+            "GA"
           ],
           "is_hit": false
         }
@@ -1518,7 +1705,7 @@
       "top5": [
         9,
         50,
-        58
+        35
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -1527,11 +1714,12 @@
       "top5_details": [
         {
           "ball": 9,
-          "score": 6.15,
-          "vote_count": 2,
+          "score": 7.62,
+          "vote_count": 3,
           "sources": [
             "GA",
-            "SVD"
+            "SVD",
+            "TDA"
           ],
           "is_hit": true
         },
@@ -1546,11 +1734,11 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 3.0,
+          "ball": 35,
+          "score": 3.15,
           "vote_count": 1,
           "sources": [
-            "TDA"
+            "GA"
           ],
           "is_hit": false
         }
@@ -1558,7 +1746,7 @@
       "top12": [
         9,
         50,
-        58
+        35
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -1567,11 +1755,12 @@
       "top12_details": [
         {
           "ball": 9,
-          "score": 6.15,
-          "vote_count": 2,
+          "score": 7.62,
+          "vote_count": 3,
           "sources": [
             "GA",
-            "SVD"
+            "SVD",
+            "TDA"
           ],
           "is_hit": true
         },
@@ -1586,11 +1775,11 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 3.0,
+          "ball": 35,
+          "score": 3.15,
           "vote_count": 1,
           "sources": [
-            "TDA"
+            "GA"
           ],
           "is_hit": false
         }
@@ -1632,144 +1821,134 @@
         80
       ],
       "top3": [
-        59,
         9,
-        16
+        16,
+        23
       ],
-      "top3_hits": 2,
+      "top3_hits": 1,
       "top3_hit_nums": [
-        9,
-        59
+        9
       ],
       "top3_details": [
         {
-          "ball": 59,
-          "score": 7.5,
+          "ball": 9,
+          "score": 8.15,
           "vote_count": 3,
           "sources": [
-            "DTW",
-            "MP",
+            "GA",
+            "SVD",
             "TDA"
           ],
           "is_hit": true
         },
         {
-          "ball": 9,
-          "score": 6.15,
-          "vote_count": 2,
+          "ball": 16,
+          "score": 3.0,
+          "vote_count": 1,
           "sources": [
-            "GA",
-            "SVD"
+            "DTW"
           ],
-          "is_hit": true
+          "is_hit": false
         },
         {
-          "ball": 16,
-          "score": 4.5,
-          "vote_count": 2,
+          "ball": 23,
+          "score": 3.0,
+          "vote_count": 1,
           "sources": [
-            "DTW",
             "TDA"
           ],
           "is_hit": false
         }
       ],
       "top5": [
-        59,
         9,
-        16
+        16,
+        23
       ],
-      "top5_hits": 2,
+      "top5_hits": 1,
       "top5_hit_nums": [
-        9,
-        59
+        9
       ],
       "top5_details": [
         {
-          "ball": 59,
-          "score": 7.5,
+          "ball": 9,
+          "score": 8.15,
           "vote_count": 3,
           "sources": [
-            "DTW",
-            "MP",
+            "GA",
+            "SVD",
             "TDA"
           ],
           "is_hit": true
         },
         {
-          "ball": 9,
-          "score": 6.15,
-          "vote_count": 2,
+          "ball": 16,
+          "score": 3.0,
+          "vote_count": 1,
           "sources": [
-            "GA",
-            "SVD"
+            "DTW"
           ],
-          "is_hit": true
+          "is_hit": false
         },
         {
-          "ball": 16,
-          "score": 4.5,
-          "vote_count": 2,
+          "ball": 23,
+          "score": 3.0,
+          "vote_count": 1,
           "sources": [
-            "DTW",
             "TDA"
           ],
           "is_hit": false
         }
       ],
       "top12": [
-        59,
         9,
-        16
+        16,
+        23
       ],
-      "top12_hits": 2,
+      "top12_hits": 1,
       "top12_hit_nums": [
-        9,
-        59
+        9
       ],
       "top12_details": [
         {
-          "ball": 59,
-          "score": 7.5,
+          "ball": 9,
+          "score": 8.15,
           "vote_count": 3,
           "sources": [
-            "DTW",
-            "MP",
-            "TDA"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 9,
-          "score": 6.15,
-          "vote_count": 2,
-          "sources": [
             "GA",
-            "SVD"
+            "SVD",
+            "TDA"
           ],
           "is_hit": true
         },
         {
           "ball": 16,
-          "score": 4.5,
-          "vote_count": 2,
+          "score": 3.0,
+          "vote_count": 1,
           "sources": [
-            "DTW",
+            "DTW"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 23,
+          "score": 3.0,
+          "vote_count": 1,
+          "sources": [
             "TDA"
           ],
           "is_hit": false
         }
       ],
-      "gold_core": 59,
+      "gold_core": 9,
       "gold_hit": true,
       "gold_pair": [
-        59,
-        9
-      ],
-      "gold_pair_hits": 2,
-      "gold_pair_hit_nums": [
         9,
-        59
+        16
+      ],
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        9
       ]
     },
     {
@@ -1798,9 +1977,9 @@
         75
       ],
       "top3": [
-        58,
+        9,
         3,
-        9
+        25
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -1808,18 +1987,19 @@
       ],
       "top3_details": [
         {
-          "ball": 58,
-          "score": 6.15,
-          "vote_count": 2,
+          "ball": 9,
+          "score": 7.1,
+          "vote_count": 3,
           "sources": [
             "GA",
+            "SVD",
             "TDA"
           ],
-          "is_hit": false
+          "is_hit": true
         },
         {
           "ball": 3,
-          "score": 5.5,
+          "score": 6.0,
           "vote_count": 2,
           "sources": [
             "DTW",
@@ -1828,20 +2008,20 @@
           "is_hit": false
         },
         {
-          "ball": 9,
-          "score": 5.1,
+          "ball": 25,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
-            "GA",
-            "SVD"
+            "DTW",
+            "MP"
           ],
-          "is_hit": true
+          "is_hit": false
         }
       ],
       "top5": [
-        58,
+        9,
         3,
-        9
+        25
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -1849,18 +2029,19 @@
       ],
       "top5_details": [
         {
-          "ball": 58,
-          "score": 6.15,
-          "vote_count": 2,
+          "ball": 9,
+          "score": 7.1,
+          "vote_count": 3,
           "sources": [
             "GA",
+            "SVD",
             "TDA"
           ],
-          "is_hit": false
+          "is_hit": true
         },
         {
           "ball": 3,
-          "score": 5.5,
+          "score": 6.0,
           "vote_count": 2,
           "sources": [
             "DTW",
@@ -1869,20 +2050,20 @@
           "is_hit": false
         },
         {
-          "ball": 9,
-          "score": 5.1,
+          "ball": 25,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
-            "GA",
-            "SVD"
+            "DTW",
+            "MP"
           ],
-          "is_hit": true
+          "is_hit": false
         }
       ],
       "top12": [
-        58,
+        9,
         3,
-        9
+        25
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -1890,18 +2071,19 @@
       ],
       "top12_details": [
         {
-          "ball": 58,
-          "score": 6.15,
-          "vote_count": 2,
+          "ball": 9,
+          "score": 7.1,
+          "vote_count": 3,
           "sources": [
             "GA",
+            "SVD",
             "TDA"
           ],
-          "is_hit": false
+          "is_hit": true
         },
         {
           "ball": 3,
-          "score": 5.5,
+          "score": 6.0,
           "vote_count": 2,
           "sources": [
             "DTW",
@@ -1910,24 +2092,26 @@
           "is_hit": false
         },
         {
-          "ball": 9,
-          "score": 5.1,
+          "ball": 25,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
-            "GA",
-            "SVD"
+            "DTW",
+            "MP"
           ],
-          "is_hit": true
+          "is_hit": false
         }
       ],
-      "gold_core": 58,
-      "gold_hit": false,
+      "gold_core": 9,
+      "gold_hit": true,
       "gold_pair": [
-        58,
+        9,
         3
       ],
-      "gold_pair_hits": 0,
-      "gold_pair_hit_nums": []
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        9
+      ]
     },
     {
       "period": 2026328,
@@ -1957,11 +2141,11 @@
       "top3": [
         78,
         77,
-        58
+        75
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
-        58
+        75
       ],
       "top3_details": [
         {
@@ -1977,7 +2161,7 @@
         },
         {
           "ball": 77,
-          "score": 6.15,
+          "score": 5.65,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -1986,11 +2170,11 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 5.1,
+          "ball": 75,
+          "score": 4.0,
           "vote_count": 2,
           "sources": [
-            "GA",
+            "MP",
             "TDA"
           ],
           "is_hit": true
@@ -1999,11 +2183,11 @@
       "top5": [
         78,
         77,
-        58
+        75
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
-        58
+        75
       ],
       "top5_details": [
         {
@@ -2019,7 +2203,7 @@
         },
         {
           "ball": 77,
-          "score": 6.15,
+          "score": 5.65,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -2028,11 +2212,11 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 5.1,
+          "ball": 75,
+          "score": 4.0,
           "vote_count": 2,
           "sources": [
-            "GA",
+            "MP",
             "TDA"
           ],
           "is_hit": true
@@ -2041,11 +2225,11 @@
       "top12": [
         78,
         77,
-        58
+        75
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
-        58
+        75
       ],
       "top12_details": [
         {
@@ -2061,7 +2245,7 @@
         },
         {
           "ball": 77,
-          "score": 6.15,
+          "score": 5.65,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -2070,11 +2254,11 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 5.1,
+          "ball": 75,
+          "score": 4.0,
           "vote_count": 2,
           "sources": [
-            "GA",
+            "MP",
             "TDA"
           ],
           "is_hit": true
@@ -2117,7 +2301,7 @@
       "top3": [
         77,
         45,
-        78
+        35
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -2146,12 +2330,12 @@
           "is_hit": false
         },
         {
-          "ball": 78,
-          "score": 4.5,
+          "ball": 35,
+          "score": 4.62,
           "vote_count": 2,
           "sources": [
-            "SVD",
-            "MP"
+            "GA",
+            "TDA"
           ],
           "is_hit": false
         }
@@ -2159,7 +2343,7 @@
       "top5": [
         77,
         45,
-        78
+        35
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -2188,12 +2372,12 @@
           "is_hit": false
         },
         {
-          "ball": 78,
-          "score": 4.5,
+          "ball": 35,
+          "score": 4.62,
           "vote_count": 2,
           "sources": [
-            "SVD",
-            "MP"
+            "GA",
+            "TDA"
           ],
           "is_hit": false
         }
@@ -2201,7 +2385,7 @@
       "top12": [
         77,
         45,
-        78
+        35
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -2230,12 +2414,12 @@
           "is_hit": false
         },
         {
-          "ball": 78,
-          "score": 4.5,
+          "ball": 35,
+          "score": 4.62,
           "vote_count": 2,
           "sources": [
-            "SVD",
-            "MP"
+            "GA",
+            "TDA"
           ],
           "is_hit": false
         }
@@ -2301,7 +2485,7 @@
         },
         {
           "ball": 77,
-          "score": 8.0,
+          "score": 7.5,
           "vote_count": 3,
           "sources": [
             "DTW",
@@ -2346,7 +2530,7 @@
         },
         {
           "ball": 77,
-          "score": 8.0,
+          "score": 7.5,
           "vote_count": 3,
           "sources": [
             "DTW",
@@ -2391,7 +2575,7 @@
         },
         {
           "ball": 77,
-          "score": 8.0,
+          "score": 7.5,
           "vote_count": 3,
           "sources": [
             "DTW",
@@ -2604,7 +2788,7 @@
         79
       ],
       "top3": [
-        25,
+        50,
         23,
         49
       ],
@@ -2614,11 +2798,11 @@
       ],
       "top3_details": [
         {
-          "ball": 25,
-          "score": 5.65,
+          "ball": 50,
+          "score": 5.5,
           "vote_count": 2,
           "sources": [
-            "GA",
+            "SVD",
             "TDA"
           ],
           "is_hit": false
@@ -2645,7 +2829,7 @@
         }
       ],
       "top5": [
-        25,
+        50,
         23,
         49
       ],
@@ -2655,11 +2839,11 @@
       ],
       "top5_details": [
         {
-          "ball": 25,
-          "score": 5.65,
+          "ball": 50,
+          "score": 5.5,
           "vote_count": 2,
           "sources": [
-            "GA",
+            "SVD",
             "TDA"
           ],
           "is_hit": false
@@ -2686,7 +2870,7 @@
         }
       ],
       "top12": [
-        25,
+        50,
         23,
         49
       ],
@@ -2696,11 +2880,11 @@
       ],
       "top12_details": [
         {
-          "ball": 25,
-          "score": 5.65,
+          "ball": 50,
+          "score": 5.5,
           "vote_count": 2,
           "sources": [
-            "GA",
+            "SVD",
             "TDA"
           ],
           "is_hit": false
@@ -2726,10 +2910,10 @@
           "is_hit": false
         }
       ],
-      "gold_core": 25,
+      "gold_core": 50,
       "gold_hit": false,
       "gold_pair": [
-        25,
+        50,
         23
       ],
       "gold_pair_hits": 1,
@@ -2763,7 +2947,7 @@
         68
       ],
       "top3": [
-        77,
+        58,
         25,
         44
       ],
@@ -2771,18 +2955,18 @@
       "top3_hit_nums": [],
       "top3_details": [
         {
-          "ball": 77,
-          "score": 5.65,
+          "ball": 58,
+          "score": 5.62,
           "vote_count": 2,
           "sources": [
             "GA",
-            "TRANS"
+            "TDA"
           ],
           "is_hit": false
         },
         {
           "ball": 25,
-          "score": 5.12,
+          "score": 5.15,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -2802,7 +2986,7 @@
         }
       ],
       "top5": [
-        77,
+        58,
         25,
         44
       ],
@@ -2810,18 +2994,18 @@
       "top5_hit_nums": [],
       "top5_details": [
         {
-          "ball": 77,
-          "score": 5.65,
+          "ball": 58,
+          "score": 5.62,
           "vote_count": 2,
           "sources": [
             "GA",
-            "TRANS"
+            "TDA"
           ],
           "is_hit": false
         },
         {
           "ball": 25,
-          "score": 5.12,
+          "score": 5.15,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -2841,7 +3025,7 @@
         }
       ],
       "top12": [
-        77,
+        58,
         25,
         44
       ],
@@ -2849,18 +3033,18 @@
       "top12_hit_nums": [],
       "top12_details": [
         {
-          "ball": 77,
-          "score": 5.65,
+          "ball": 58,
+          "score": 5.62,
           "vote_count": 2,
           "sources": [
             "GA",
-            "TRANS"
+            "TDA"
           ],
           "is_hit": false
         },
         {
           "ball": 25,
-          "score": 5.12,
+          "score": 5.15,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -2879,10 +3063,10 @@
           "is_hit": false
         }
       ],
-      "gold_core": 77,
+      "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        77,
+        58,
         25
       ],
       "gold_pair_hits": 0,
@@ -2915,8 +3099,8 @@
       ],
       "top3": [
         56,
-        58,
-        44
+        44,
+        58
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -2935,16 +3119,6 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 5.5,
-          "vote_count": 2,
-          "sources": [
-            "MP",
-            "TDA"
-          ],
-          "is_hit": true
-        },
-        {
           "ball": 44,
           "score": 5.1,
           "vote_count": 2,
@@ -2953,12 +3127,22 @@
             "SVD"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 58,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "MP",
+            "TDA"
+          ],
+          "is_hit": true
         }
       ],
       "top5": [
         56,
-        58,
-        44
+        44,
+        58
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -2977,16 +3161,6 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 5.5,
-          "vote_count": 2,
-          "sources": [
-            "MP",
-            "TDA"
-          ],
-          "is_hit": true
-        },
-        {
           "ball": 44,
           "score": 5.1,
           "vote_count": 2,
@@ -2995,12 +3169,22 @@
             "SVD"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 58,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "MP",
+            "TDA"
+          ],
+          "is_hit": true
         }
       ],
       "top12": [
         56,
-        58,
-        44
+        44,
+        58
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -3019,16 +3203,6 @@
           "is_hit": false
         },
         {
-          "ball": 58,
-          "score": 5.5,
-          "vote_count": 2,
-          "sources": [
-            "MP",
-            "TDA"
-          ],
-          "is_hit": true
-        },
-        {
           "ball": 44,
           "score": 5.1,
           "vote_count": 2,
@@ -3037,18 +3211,26 @@
             "SVD"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 58,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
+            "MP",
+            "TDA"
+          ],
+          "is_hit": true
         }
       ],
       "gold_core": 56,
       "gold_hit": false,
       "gold_pair": [
         56,
-        58
+        44
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        58
-      ]
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": []
     },
     {
       "period": 2026321,
@@ -3076,9 +3258,9 @@
         78
       ],
       "top3": [
-        44,
+        77,
         14,
-        77
+        44
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -3086,6 +3268,28 @@
       ],
       "top3_details": [
         {
+          "ball": 77,
+          "score": 7.62,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "DTW",
+            "TRANS"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 14,
+          "score": 7.6,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 44,
           "score": 5.5,
           "vote_count": 2,
@@ -3094,32 +3298,12 @@
             "MP"
           ],
           "is_hit": true
-        },
-        {
-          "ball": 14,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "MP"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 77,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "DTW",
-            "TRANS"
-          ],
-          "is_hit": false
         }
       ],
       "top5": [
-        44,
+        77,
         14,
-        77
+        44
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -3127,6 +3311,28 @@
       ],
       "top5_details": [
         {
+          "ball": 77,
+          "score": 7.62,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "DTW",
+            "TRANS"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 14,
+          "score": 7.6,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 44,
           "score": 5.5,
           "vote_count": 2,
@@ -3135,32 +3341,12 @@
             "MP"
           ],
           "is_hit": true
-        },
-        {
-          "ball": 14,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "MP"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 77,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "DTW",
-            "TRANS"
-          ],
-          "is_hit": false
         }
       ],
       "top12": [
-        44,
+        77,
         14,
-        77
+        44
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -3168,6 +3354,28 @@
       ],
       "top12_details": [
         {
+          "ball": 77,
+          "score": 7.62,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "DTW",
+            "TRANS"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 14,
+          "score": 7.6,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 44,
           "score": 5.5,
           "vote_count": 2,
@@ -3176,38 +3384,16 @@
             "MP"
           ],
           "is_hit": true
-        },
-        {
-          "ball": 14,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "MP"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 77,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "DTW",
-            "TRANS"
-          ],
-          "is_hit": false
         }
       ],
-      "gold_core": 44,
-      "gold_hit": true,
+      "gold_core": 77,
+      "gold_hit": false,
       "gold_pair": [
-        44,
+        77,
         14
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        44
-      ]
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": []
     },
     {
       "period": 2026320,
@@ -3235,9 +3421,9 @@
         78
       ],
       "top3": [
+        7,
         44,
-        17,
-        9
+        17
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -3245,11 +3431,21 @@
       ],
       "top3_details": [
         {
-          "ball": 44,
+          "ball": 7,
           "score": 7.1,
           "vote_count": 3,
           "sources": [
             "GA",
+            "SVD",
+            "DTW"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 44,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
             "SVD",
             "MP"
           ],
@@ -3257,28 +3453,18 @@
         },
         {
           "ball": 17,
-          "score": 5.15,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "DTW"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 9,
-          "score": 3.0,
+          "score": 3.15,
           "vote_count": 1,
           "sources": [
-            "MP"
+            "GA"
           ],
           "is_hit": false
         }
       ],
       "top5": [
+        7,
         44,
-        17,
-        9
+        17
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -3286,11 +3472,21 @@
       ],
       "top5_details": [
         {
-          "ball": 44,
+          "ball": 7,
           "score": 7.1,
           "vote_count": 3,
           "sources": [
             "GA",
+            "SVD",
+            "DTW"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 44,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
             "SVD",
             "MP"
           ],
@@ -3298,28 +3494,18 @@
         },
         {
           "ball": 17,
-          "score": 5.15,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "DTW"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 9,
-          "score": 3.0,
+          "score": 3.15,
           "vote_count": 1,
           "sources": [
-            "MP"
+            "GA"
           ],
           "is_hit": false
         }
       ],
       "top12": [
+        7,
         44,
-        17,
-        9
+        17
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -3327,11 +3513,21 @@
       ],
       "top12_details": [
         {
-          "ball": 44,
+          "ball": 7,
           "score": 7.1,
           "vote_count": 3,
           "sources": [
             "GA",
+            "SVD",
+            "DTW"
+          ],
+          "is_hit": false
+        },
+        {
+          "ball": 44,
+          "score": 5.0,
+          "vote_count": 2,
+          "sources": [
             "SVD",
             "MP"
           ],
@@ -3339,29 +3535,19 @@
         },
         {
           "ball": 17,
-          "score": 5.15,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "DTW"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 9,
-          "score": 3.0,
+          "score": 3.15,
           "vote_count": 1,
           "sources": [
-            "MP"
+            "GA"
           ],
           "is_hit": false
         }
       ],
-      "gold_core": 44,
-      "gold_hit": true,
+      "gold_core": 7,
+      "gold_hit": false,
       "gold_pair": [
-        44,
-        17
+        7,
+        44
       ],
       "gold_pair_hits": 1,
       "gold_pair_hit_nums": [
@@ -3395,8 +3581,8 @@
       ],
       "top3": [
         35,
-        9,
-        5
+        5,
+        9
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
@@ -3413,22 +3599,21 @@
           "is_hit": false
         },
         {
-          "ball": 9,
-          "score": 6.6,
-          "vote_count": 3,
+          "ball": 5,
+          "score": 5.0,
+          "vote_count": 2,
           "sources": [
-            "GA",
-            "SVD",
+            "DTW",
             "MP"
           ],
           "is_hit": false
         },
         {
-          "ball": 5,
-          "score": 5.5,
+          "ball": 9,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
-            "DTW",
+            "SVD",
             "MP"
           ],
           "is_hit": false
@@ -3436,8 +3621,8 @@
       ],
       "top5": [
         35,
-        9,
-        5
+        5,
+        9
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
@@ -3454,22 +3639,21 @@
           "is_hit": false
         },
         {
-          "ball": 9,
-          "score": 6.6,
-          "vote_count": 3,
+          "ball": 5,
+          "score": 5.0,
+          "vote_count": 2,
           "sources": [
-            "GA",
-            "SVD",
+            "DTW",
             "MP"
           ],
           "is_hit": false
         },
         {
-          "ball": 5,
-          "score": 5.5,
+          "ball": 9,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
-            "DTW",
+            "SVD",
             "MP"
           ],
           "is_hit": false
@@ -3477,8 +3661,8 @@
       ],
       "top12": [
         35,
-        9,
-        5
+        5,
+        9
       ],
       "top12_hits": 0,
       "top12_hit_nums": [],
@@ -3495,22 +3679,21 @@
           "is_hit": false
         },
         {
-          "ball": 9,
-          "score": 6.6,
-          "vote_count": 3,
+          "ball": 5,
+          "score": 5.0,
+          "vote_count": 2,
           "sources": [
-            "GA",
-            "SVD",
+            "DTW",
             "MP"
           ],
           "is_hit": false
         },
         {
-          "ball": 5,
-          "score": 5.5,
+          "ball": 9,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
-            "DTW",
+            "SVD",
             "MP"
           ],
           "is_hit": false
@@ -3520,7 +3703,7 @@
       "gold_hit": false,
       "gold_pair": [
         35,
-        9
+        5
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": []
@@ -3574,7 +3757,7 @@
         },
         {
           "ball": 16,
-          "score": 5.5,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
             "MP",
@@ -3617,7 +3800,7 @@
         },
         {
           "ball": 16,
-          "score": 5.5,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
             "MP",
@@ -3660,7 +3843,7 @@
         },
         {
           "ball": 16,
-          "score": 5.5,
+          "score": 5.0,
           "vote_count": 2,
           "sources": [
             "MP",
@@ -3717,8 +3900,8 @@
       ],
       "top3": [
         34,
-        7,
-        35
+        35,
+        7
       ],
       "top3_hits": 2,
       "top3_hit_nums": [
@@ -3728,7 +3911,7 @@
       "top3_details": [
         {
           "ball": 34,
-          "score": 7.0,
+          "score": 7.5,
           "vote_count": 3,
           "sources": [
             "DTW",
@@ -3736,6 +3919,17 @@
             "MP"
           ],
           "is_hit": true
+        },
+        {
+          "ball": 35,
+          "score": 7.1,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "SVD",
+            "TDA"
+          ],
+          "is_hit": false
         },
         {
           "ball": 7,
@@ -3746,22 +3940,12 @@
             "MP"
           ],
           "is_hit": true
-        },
-        {
-          "ball": 35,
-          "score": 4.6,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": false
         }
       ],
       "top5": [
         34,
-        7,
-        35
+        35,
+        7
       ],
       "top5_hits": 2,
       "top5_hit_nums": [
@@ -3771,7 +3955,7 @@
       "top5_details": [
         {
           "ball": 34,
-          "score": 7.0,
+          "score": 7.5,
           "vote_count": 3,
           "sources": [
             "DTW",
@@ -3779,6 +3963,17 @@
             "MP"
           ],
           "is_hit": true
+        },
+        {
+          "ball": 35,
+          "score": 7.1,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "SVD",
+            "TDA"
+          ],
+          "is_hit": false
         },
         {
           "ball": 7,
@@ -3789,22 +3984,12 @@
             "MP"
           ],
           "is_hit": true
-        },
-        {
-          "ball": 35,
-          "score": 4.6,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": false
         }
       ],
       "top12": [
         34,
-        7,
-        35
+        35,
+        7
       ],
       "top12_hits": 2,
       "top12_hit_nums": [
@@ -3814,7 +3999,7 @@
       "top12_details": [
         {
           "ball": 34,
-          "score": 7.0,
+          "score": 7.5,
           "vote_count": 3,
           "sources": [
             "DTW",
@@ -3822,6 +4007,17 @@
             "MP"
           ],
           "is_hit": true
+        },
+        {
+          "ball": 35,
+          "score": 7.1,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "SVD",
+            "TDA"
+          ],
+          "is_hit": false
         },
         {
           "ball": 7,
@@ -3832,27 +4028,16 @@
             "MP"
           ],
           "is_hit": true
-        },
-        {
-          "ball": 35,
-          "score": 4.6,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": false
         }
       ],
       "gold_core": 34,
       "gold_hit": true,
       "gold_pair": [
         34,
-        7
+        35
       ],
-      "gold_pair_hits": 2,
+      "gold_pair_hits": 1,
       "gold_pair_hit_nums": [
-        7,
         34
       ]
     },
@@ -3882,8 +4067,8 @@
         80
       ],
       "top3": [
-        73,
         58,
+        43,
         44
       ],
       "top3_hits": 1,
@@ -3891,17 +4076,6 @@
         44
       ],
       "top3_details": [
-        {
-          "ball": 73,
-          "score": 6.5,
-          "vote_count": 3,
-          "sources": [
-            "SVD",
-            "DTW",
-            "MP"
-          ],
-          "is_hit": false
-        },
         {
           "ball": 58,
           "score": 5.62,
@@ -3913,8 +4087,18 @@
           "is_hit": false
         },
         {
+          "ball": 43,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 44,
-          "score": 5.0,
+          "score": 5.5,
           "vote_count": 2,
           "sources": [
             "DTW",
@@ -3924,8 +4108,8 @@
         }
       ],
       "top5": [
-        73,
         58,
+        43,
         44
       ],
       "top5_hits": 1,
@@ -3933,17 +4117,6 @@
         44
       ],
       "top5_details": [
-        {
-          "ball": 73,
-          "score": 6.5,
-          "vote_count": 3,
-          "sources": [
-            "SVD",
-            "DTW",
-            "MP"
-          ],
-          "is_hit": false
-        },
         {
           "ball": 58,
           "score": 5.62,
@@ -3955,8 +4128,18 @@
           "is_hit": false
         },
         {
+          "ball": 43,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 44,
-          "score": 5.0,
+          "score": 5.5,
           "vote_count": 2,
           "sources": [
             "DTW",
@@ -3966,8 +4149,8 @@
         }
       ],
       "top12": [
-        73,
         58,
+        43,
         44
       ],
       "top12_hits": 1,
@@ -3975,17 +4158,6 @@
         44
       ],
       "top12_details": [
-        {
-          "ball": 73,
-          "score": 6.5,
-          "vote_count": 3,
-          "sources": [
-            "SVD",
-            "DTW",
-            "MP"
-          ],
-          "is_hit": false
-        },
         {
           "ball": 58,
           "score": 5.62,
@@ -3997,8 +4169,18 @@
           "is_hit": false
         },
         {
+          "ball": 43,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 44,
-          "score": 5.0,
+          "score": 5.5,
           "vote_count": 2,
           "sources": [
             "DTW",
@@ -4007,11 +4189,11 @@
           "is_hit": true
         }
       ],
-      "gold_core": 73,
+      "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        73,
-        58
+        58,
+        43
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": []
@@ -4043,8 +4225,8 @@
       ],
       "top3": [
         25,
-        5,
-        9
+        9,
+        5
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
@@ -4060,16 +4242,6 @@
           "is_hit": false
         },
         {
-          "ball": 5,
-          "score": 6.0,
-          "vote_count": 2,
-          "sources": [
-            "DTW",
-            "MP"
-          ],
-          "is_hit": false
-        },
-        {
           "ball": 9,
           "score": 5.62,
           "vote_count": 2,
@@ -4078,12 +4250,22 @@
             "SVD"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 5,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
         }
       ],
       "top5": [
         25,
-        5,
-        9
+        9,
+        5
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
@@ -4099,16 +4281,6 @@
           "is_hit": false
         },
         {
-          "ball": 5,
-          "score": 6.0,
-          "vote_count": 2,
-          "sources": [
-            "DTW",
-            "MP"
-          ],
-          "is_hit": false
-        },
-        {
           "ball": 9,
           "score": 5.62,
           "vote_count": 2,
@@ -4117,12 +4289,22 @@
             "SVD"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 5,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
         }
       ],
       "top12": [
         25,
-        5,
-        9
+        9,
+        5
       ],
       "top12_hits": 0,
       "top12_hit_nums": [],
@@ -4138,16 +4320,6 @@
           "is_hit": false
         },
         {
-          "ball": 5,
-          "score": 6.0,
-          "vote_count": 2,
-          "sources": [
-            "DTW",
-            "MP"
-          ],
-          "is_hit": false
-        },
-        {
           "ball": 9,
           "score": 5.62,
           "vote_count": 2,
@@ -4156,13 +4328,23 @@
             "SVD"
           ],
           "is_hit": false
+        },
+        {
+          "ball": 5,
+          "score": 5.5,
+          "vote_count": 2,
+          "sources": [
+            "DTW",
+            "MP"
+          ],
+          "is_hit": false
         }
       ],
       "gold_core": 25,
       "gold_hit": false,
       "gold_pair": [
         25,
-        5
+        9
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": []
@@ -4193,9 +4375,9 @@
         79
       ],
       "top3": [
+        50,
         25,
-        64,
-        75
+        58
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -4203,6 +4385,17 @@
       ],
       "top3_details": [
         {
+          "ball": 50,
+          "score": 6.62,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 25,
           "score": 6.15,
           "vote_count": 2,
@@ -4213,30 +4406,20 @@
           "is_hit": true
         },
         {
-          "ball": 64,
+          "ball": 58,
           "score": 5.5,
           "vote_count": 2,
           "sources": [
-            "MP",
-            "TDA"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 75,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "SVD",
-            "TDA"
+            "DTW",
+            "MP"
           ],
           "is_hit": false
         }
       ],
       "top5": [
+        50,
         25,
-        64,
-        75
+        58
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -4244,6 +4427,17 @@
       ],
       "top5_details": [
         {
+          "ball": 50,
+          "score": 6.62,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 25,
           "score": 6.15,
           "vote_count": 2,
@@ -4254,30 +4448,20 @@
           "is_hit": true
         },
         {
-          "ball": 64,
+          "ball": 58,
           "score": 5.5,
           "vote_count": 2,
           "sources": [
-            "MP",
-            "TDA"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 75,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "SVD",
-            "TDA"
+            "DTW",
+            "MP"
           ],
           "is_hit": false
         }
       ],
       "top12": [
+        50,
         25,
-        64,
-        75
+        58
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -4285,6 +4469,17 @@
       ],
       "top12_details": [
         {
+          "ball": 50,
+          "score": 6.62,
+          "vote_count": 3,
+          "sources": [
+            "GA",
+            "MP",
+            "TDA"
+          ],
+          "is_hit": false
+        },
+        {
           "ball": 25,
           "score": 6.15,
           "vote_count": 2,
@@ -4295,31 +4490,21 @@
           "is_hit": true
         },
         {
-          "ball": 64,
+          "ball": 58,
           "score": 5.5,
           "vote_count": 2,
           "sources": [
-            "MP",
-            "TDA"
-          ],
-          "is_hit": false
-        },
-        {
-          "ball": 75,
-          "score": 5.0,
-          "vote_count": 2,
-          "sources": [
-            "SVD",
-            "TDA"
+            "DTW",
+            "MP"
           ],
           "is_hit": false
         }
       ],
-      "gold_core": 25,
-      "gold_hit": true,
+      "gold_core": 50,
+      "gold_hit": false,
       "gold_pair": [
-        25,
-        64
+        50,
+        25
       ],
       "gold_pair_hits": 1,
       "gold_pair_hit_nums": [
@@ -4503,16 +4688,16 @@
         79
       ],
       "top3": [
-        58,
+        16,
         25,
-        16
+        35
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
       "top3_details": [
         {
-          "ball": 58,
-          "score": 7.62,
+          "ball": 16,
+          "score": 8.62,
           "vote_count": 3,
           "sources": [
             "GA",
@@ -4523,7 +4708,7 @@
         },
         {
           "ball": 25,
-          "score": 6.15,
+          "score": 5.65,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -4532,27 +4717,27 @@
           "is_hit": false
         },
         {
-          "ball": 16,
-          "score": 6.0,
+          "ball": 35,
+          "score": 5.1,
           "vote_count": 2,
           "sources": [
-            "DTW",
-            "MP"
+            "GA",
+            "SVD"
           ],
           "is_hit": false
         }
       ],
       "top5": [
-        58,
+        16,
         25,
-        16
+        35
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
       "top5_details": [
         {
-          "ball": 58,
-          "score": 7.62,
+          "ball": 16,
+          "score": 8.62,
           "vote_count": 3,
           "sources": [
             "GA",
@@ -4563,7 +4748,7 @@
         },
         {
           "ball": 25,
-          "score": 6.15,
+          "score": 5.65,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -4572,27 +4757,27 @@
           "is_hit": false
         },
         {
-          "ball": 16,
-          "score": 6.0,
+          "ball": 35,
+          "score": 5.1,
           "vote_count": 2,
           "sources": [
-            "DTW",
-            "MP"
+            "GA",
+            "SVD"
           ],
           "is_hit": false
         }
       ],
       "top12": [
-        58,
+        16,
         25,
-        16
+        35
       ],
       "top12_hits": 0,
       "top12_hit_nums": [],
       "top12_details": [
         {
-          "ball": 58,
-          "score": 7.62,
+          "ball": 16,
+          "score": 8.62,
           "vote_count": 3,
           "sources": [
             "GA",
@@ -4603,7 +4788,7 @@
         },
         {
           "ball": 25,
-          "score": 6.15,
+          "score": 5.65,
           "vote_count": 2,
           "sources": [
             "GA",
@@ -4612,188 +4797,25 @@
           "is_hit": false
         },
         {
-          "ball": 16,
-          "score": 6.0,
+          "ball": 35,
+          "score": 5.1,
           "vote_count": 2,
           "sources": [
-            "DTW",
-            "MP"
+            "GA",
+            "SVD"
           ],
           "is_hit": false
         }
       ],
-      "gold_core": 58,
+      "gold_core": 16,
       "gold_hit": false,
       "gold_pair": [
-        58,
+        16,
         25
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": []
-    },
-    {
-      "period": 2026311,
-      "draw_date": "2026-11-21",
-      "actual_draw": [
-        1,
-        5,
-        9,
-        10,
-        14,
-        16,
-        17,
-        25,
-        29,
-        33,
-        35,
-        40,
-        54,
-        57,
-        58,
-        59,
-        62,
-        64,
-        66,
-        67
-      ],
-      "top3": [
-        25,
-        35,
-        24
-      ],
-      "top3_hits": 2,
-      "top3_hit_nums": [
-        25,
-        35
-      ],
-      "top3_details": [
-        {
-          "ball": 25,
-          "score": 8.15,
-          "vote_count": 3,
-          "sources": [
-            "GA",
-            "SVD",
-            "TDA"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 35,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 24,
-          "score": 3.0,
-          "vote_count": 1,
-          "sources": [
-            "DTW"
-          ],
-          "is_hit": false
-        }
-      ],
-      "top5": [
-        25,
-        35,
-        24
-      ],
-      "top5_hits": 2,
-      "top5_hit_nums": [
-        25,
-        35
-      ],
-      "top5_details": [
-        {
-          "ball": 25,
-          "score": 8.15,
-          "vote_count": 3,
-          "sources": [
-            "GA",
-            "SVD",
-            "TDA"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 35,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 24,
-          "score": 3.0,
-          "vote_count": 1,
-          "sources": [
-            "DTW"
-          ],
-          "is_hit": false
-        }
-      ],
-      "top12": [
-        25,
-        35,
-        24
-      ],
-      "top12_hits": 2,
-      "top12_hit_nums": [
-        25,
-        35
-      ],
-      "top12_details": [
-        {
-          "ball": 25,
-          "score": 8.15,
-          "vote_count": 3,
-          "sources": [
-            "GA",
-            "SVD",
-            "TDA"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 35,
-          "score": 5.1,
-          "vote_count": 2,
-          "sources": [
-            "GA",
-            "SVD"
-          ],
-          "is_hit": true
-        },
-        {
-          "ball": 24,
-          "score": 3.0,
-          "vote_count": 1,
-          "sources": [
-            "DTW"
-          ],
-          "is_hit": false
-        }
-      ],
-      "gold_core": 25,
-      "gold_hit": true,
-      "gold_pair": [
-        25,
-        35
-      ],
-      "gold_pair_hits": 2,
-      "gold_pair_hit_nums": [
-        25,
-        35
-      ]
     }
   ],
-  "updated_at": "2026-12-21 18:53:20"
+  "updated_at": "2026-12-22 15:17:21"
 }
