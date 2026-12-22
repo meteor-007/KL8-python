@@ -28,7 +28,9 @@
   "subsystems_count": 3,
   "subsystems_detail": {
     "点位反弹": [
-      58
+      8,
+      16,
+      20
     ],
     "顺口溜": [
       9,
@@ -52,7 +54,15 @@
     ]
   },
   "pick2_gallery": {},
-  "excluded_by_gate": [],
+  "excluded_by_gate": [
+    {
+      "module": "深层关联",
+      "id": "datasource_1x2_hot",
+      "status": "retired",
+      "weight": 0.0,
+      "reason": "B2: 30期实测 Lift=0.96x 负贡献; docstring 宣称的 43%/1.72x 系编造, 全历史实测 23.85%/0.954 无一显著; 杀号侧另册保留"
+    }
+  ],
   "meta_gold": {
     "mode": "gallery",
     "supreme_gold": 33,
@@ -78,33 +88,33 @@
         "id": "sixteen_hot",
         "gold": 33,
         "note": "主看·最优3码之首(tip3[0])",
-        "audit_lift_weight": 0.0385
+        "audit_lift_weight": 0.0538
       },
       {
         "module": "16期中热·次席",
         "id": "sixteen_hot_silver",
         "gold": 12,
         "note": "并列展示·tip3次席",
-        "audit_lift_weight": 0.0385
+        "audit_lift_weight": 0.0538
       },
       {
         "module": "16期中热·回补",
         "id": "sixteen_hot_rebound",
         "gold": 46,
         "note": "遗漏甜区回补·非主推",
-        "audit_lift_weight": 0.0385
+        "audit_lift_weight": 0.0538
       },
       {
         "module": "定金选2",
         "id": "gold_pick2",
         "gold": 59,
         "note": "选2舱独立·不进单码主推",
-        "audit_lift_weight": 0.0
+        "audit_lift_weight": 0.1154
       },
       {
         "module": "点位反弹",
         "id": "point_suppression",
-        "gold": 58,
+        "gold": 8,
         "note": "独立引擎并列",
         "audit_lift_weight": 0.0
       },
@@ -142,7 +152,7 @@
           "定金选2(选2舱独立·不进单码主推)"
         ]
       },
-      "58": {
+      "08": {
         "score": 0.0,
         "sources": [
           "点位反弹(独立引擎并列)"
@@ -183,6 +193,11 @@
       "weight": 0.0
     },
     {
+      "num": 8,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
       "num": 9,
       "heads": 1,
       "weight": 0.0
@@ -194,6 +209,16 @@
     },
     {
       "num": 14,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 16,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 20,
       "heads": 1,
       "weight": 0.0
     },
@@ -224,11 +249,6 @@
     },
     {
       "num": 57,
-      "heads": 1,
-      "weight": 0.0
-    },
-    {
-      "num": 58,
       "heads": 1,
       "weight": 0.0
     },
@@ -369,6 +389,6 @@
     "eval_standard": "Walk-Forward ≥30期, Lift CI下界>1.0 且 BH-FDR q<0.05 方为有效信号; <100期挂'样本不足'水印"
   },
   "gate_note": "独立宪法: 主推荐=sixteen 最优3码；module_gate 只过滤 retired 与展示审计 Lift；禁止票权加权出号",
-  "generated_at": "2026-12-22 00:06:12",
+  "generated_at": "2026-12-22 14:55:02",
   "report_file": "汇总复盘_2026342.txt"
 }
