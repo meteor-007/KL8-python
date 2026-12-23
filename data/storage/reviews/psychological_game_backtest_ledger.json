@@ -1,15 +1,15 @@
 {
   "meta": {
     "engine_name": "Psychological Game Theory & Contrarian Reversion Engine",
-    "generated_at": "2026-12-22 15:05:01",
-    "total_history_draws": 2162,
+    "generated_at": "2026-12-23 00:05:41",
+    "total_history_draws": 2163,
     "protocol": "Walk-Forward Out-of-Sample Rolling Test (Zero Future Leakage)"
   },
   "multi_window_summary": {
     "last_30": {
       "n_tests": 30,
-      "start_issue": "2026312",
-      "end_issue": "2026341",
+      "start_issue": "2026313",
+      "end_issue": "2026342",
       "avg_pool_size_top5": 3.0,
       "avg_pool_size_top12": 3.0,
       "denominator_note": "口径已改为池化命中率 = Σ命中 / Σ实际推荐码数。引擎主口径为「最优3码」，top5_assault/top12_balanced 仅为其兼容别名(长度恒 3)，故 top5/top12 两栏实测为同一组号码、同一口径，非两个独立产品。",
@@ -20,30 +20,30 @@
       "rate12_pct": 28.89,
       "lift12": 1.156,
       "top5_win2_rate_pct": 20.0,
-      "avg_cold4": 1.27,
-      "avg_rep4": 1.03
+      "avg_cold4": 1.23,
+      "avg_rep4": 1.07
     },
     "last_50": {
       "n_tests": 50,
-      "start_issue": "2026292",
-      "end_issue": "2026341",
+      "start_issue": "2026293",
+      "end_issue": "2026342",
       "avg_pool_size_top5": 3.0,
       "avg_pool_size_top12": 3.0,
       "denominator_note": "口径已改为池化命中率 = Σ命中 / Σ实际推荐码数。引擎主口径为「最优3码」，top5_assault/top12_balanced 仅为其兼容别名(长度恒 3)，故 top5/top12 两栏实测为同一组号码、同一口径，非两个独立产品。",
-      "avg_h5": 0.82,
-      "rate5_pct": 27.33,
-      "lift5": 1.093,
-      "avg_h12": 0.82,
-      "rate12_pct": 27.33,
-      "lift12": 1.093,
+      "avg_h5": 0.8,
+      "rate5_pct": 26.67,
+      "lift5": 1.067,
+      "avg_h12": 0.8,
+      "rate12_pct": 26.67,
+      "lift12": 1.067,
       "top5_win2_rate_pct": 16.0,
-      "avg_cold4": 1.16,
-      "avg_rep4": 0.98
+      "avg_cold4": 1.14,
+      "avg_rep4": 1.0
     },
     "last_100": {
       "n_tests": 100,
-      "start_issue": "2026242",
-      "end_issue": "2026341",
+      "start_issue": "2026243",
+      "end_issue": "2026342",
       "avg_pool_size_top5": 3.0,
       "avg_pool_size_top12": 3.0,
       "denominator_note": "口径已改为池化命中率 = Σ命中 / Σ实际推荐码数。引擎主口径为「最优3码」，top5_assault/top12_balanced 仅为其兼容别名(长度恒 3)，故 top5/top12 两栏实测为同一组号码、同一口径，非两个独立产品。",
@@ -54,13 +54,13 @@
       "rate12_pct": 25.33,
       "lift12": 1.013,
       "top5_win2_rate_pct": 14.0,
-      "avg_cold4": 0.99,
-      "avg_rep4": 0.9
+      "avg_cold4": 0.98,
+      "avg_rep4": 0.91
     },
     "last_200": {
       "n_tests": 200,
-      "start_issue": "2026142",
-      "end_issue": "2026341",
+      "start_issue": "2026143",
+      "end_issue": "2026342",
       "avg_pool_size_top5": 3.0,
       "avg_pool_size_top12": 3.0,
       "denominator_note": "口径已改为池化命中率 = Σ命中 / Σ实际推荐码数。引擎主口径为「最优3码」，top5_assault/top12_balanced 仅为其兼容别名(长度恒 3)，故 top5/top12 两栏实测为同一组号码、同一口径，非两个独立产品。",
@@ -72,72 +72,10 @@
       "lift12": 1.08,
       "top5_win2_rate_pct": 16.0,
       "avg_cold4": 1.06,
-      "avg_rep4": 0.97
+      "avg_rep4": 0.98
     }
   },
   "detailed_100_records": [
-    {
-      "issue": "2026242",
-      "date": "2026-09-09",
-      "target_numbers": [
-        4,
-        20,
-        28,
-        32,
-        35,
-        37,
-        39,
-        44,
-        48,
-        50,
-        52,
-        53,
-        55,
-        56,
-        57,
-        63,
-        71,
-        72,
-        76,
-        77
-      ],
-      "top5": [
-        49,
-        59,
-        42
-      ],
-      "top5_size": 3,
-      "top5_hits": [],
-      "top5_hit_count": 0,
-      "top12": [
-        49,
-        59,
-        42
-      ],
-      "top12_size": 3,
-      "top12_hits": [],
-      "top12_hit_count": 0,
-      "cold4": [
-        49,
-        59,
-        71,
-        5
-      ],
-      "cold4_hits": [
-        71
-      ],
-      "cold4_hit_count": 1,
-      "repeats4": [
-        7,
-        9,
-        40,
-        60
-      ],
-      "repeats4_hits": [],
-      "repeats4_hit_count": 0,
-      "predicted_size_bias": "大小均衡对冲",
-      "actual_size_ratio": "7:13 (小:大)"
-    },
     {
       "issue": "2026243",
       "date": "2026-09-10",
@@ -6672,6 +6610,68 @@
       "repeats4_hit_count": 2,
       "predicted_size_bias": "小号强力回补 (重兵布防 1-40)",
       "actual_size_ratio": "9:11 (小:大)"
+    },
+    {
+      "issue": "2026342",
+      "date": "2026-12-22",
+      "target_numbers": [
+        5,
+        10,
+        14,
+        17,
+        20,
+        25,
+        28,
+        43,
+        49,
+        51,
+        54,
+        59,
+        61,
+        64,
+        67,
+        72,
+        74,
+        75,
+        76,
+        77
+      ],
+      "top5": [
+        1,
+        66,
+        46
+      ],
+      "top5_size": 3,
+      "top5_hits": [],
+      "top5_hit_count": 0,
+      "top12": [
+        1,
+        66,
+        46
+      ],
+      "top12_size": 3,
+      "top12_hits": [],
+      "top12_hit_count": 0,
+      "cold4": [
+        1,
+        46,
+        60,
+        66
+      ],
+      "cold4_hits": [],
+      "cold4_hit_count": 0,
+      "repeats4": [
+        12,
+        17,
+        24,
+        26
+      ],
+      "repeats4_hits": [
+        17
+      ],
+      "repeats4_hit_count": 1,
+      "predicted_size_bias": "大小均衡对冲",
+      "actual_size_ratio": "7:13 (小:大)"
     }
   ]
 }
