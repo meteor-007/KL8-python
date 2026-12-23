@@ -1,25 +1,19 @@
 {
   "status": "ok",
-  "target_period": "2026342",
-  "base_period": "2026342",
-  "latest_draw_period": "2026341",
-  "history_periods_count": 190,
-  "daily_points_period": "2026342",
+  "target_period": "2026343",
+  "base_period": "2026343",
+  "latest_draw_period": "2026342",
+  "history_periods_count": 191,
+  "daily_points_period": "2026343",
   "daily_points_count": 20,
   "input_target_info": {
-    "suggested_period": "2026342",
-    "suggested_date": "2026-12-22",
-    "suggested_label": "第 342 期 (今晚预测·已录入)",
-    "latest_recorded_period": "2026342",
-    "latest_draw_period": "2026341",
-    "latest_draw_date": "2026-12-21",
+    "suggested_period": "2026343",
+    "suggested_date": "2026-12-23",
+    "suggested_label": "第 343 期 (今晚预测·已录入)",
+    "latest_recorded_period": "2026343",
+    "latest_draw_period": "2026342",
+    "latest_draw_date": "2026-12-22",
     "quick_options": [
-      {
-        "period": "2026339",
-        "date": "2026-12-19",
-        "label": "339期 (已录入)",
-        "is_recorded": true
-      },
       {
         "period": "2026340",
         "date": "2026-12-20",
@@ -40,14 +34,20 @@
       },
       {
         "period": "2026343",
-        "date": "2026-12-22",
-        "label": "343期 (待录入)",
-        "is_recorded": false
+        "date": "2026-12-23",
+        "label": "343期 (已录入)",
+        "is_recorded": true
       },
       {
         "period": "2026344",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "label": "344期 (待录入)",
+        "is_recorded": false
+      },
+      {
+        "period": "2026345",
+        "date": "2026-12-23",
+        "label": "345期 (待录入)",
         "is_recorded": false
       }
     ]
@@ -59,78 +59,58 @@
     "avg_union_hits": 4.88
   },
   "recommendations": {
-    "resonance_gold_single": 21,
+    "resonance_gold_single": 75,
     "gold_pair": [
-      21,
-      43
+      75,
+      48
     ],
     "top3_gold": [
-      21,
-      43,
-      69
-    ],
-    "top5": [
-      21,
-      43,
-      69,
-      11,
+      75,
+      48,
       52
     ],
-    "top12": [
-      21,
-      43,
-      69,
-      11,
+    "top5": [
+      75,
+      48,
       52,
-      15,
-      41,
-      59,
-      5,
-      23,
-      28,
-      30
+      53,
+      68
+    ],
+    "top12": [
+      75,
+      48,
+      52,
+      53,
+      68,
+      8,
+      10,
+      12,
+      13,
+      27,
+      37,
+      38
     ],
     "repeat_picks": [
-      21,
-      43,
-      69,
-      9
+      75,
+      5,
+      20,
+      25
     ],
     "edge_picks": [
-      11,
+      48,
       52,
-      59,
-      8
+      53,
+      4
     ],
     "cold_strikes": [
-      15,
-      41,
-      59,
-      4
+      68,
+      30,
+      33,
+      42
     ]
   },
   "scores_table": {
     "4": {
-      "score": 25.0,
-      "tags": [
-        "冷高"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": true,
-      "in_point": false
-    },
-    "5": {
-      "score": 40.0,
-      "tags": [
-        "每日点位"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": false,
-      "in_point": true
-    },
-    "8": {
       "score": 30.0,
       "tags": [
         "边高"
@@ -140,7 +120,7 @@
       "in_cold": false,
       "in_point": false
     },
-    "9": {
+    "5": {
       "score": 35.0,
       "tags": [
         "重复高"
@@ -149,61 +129,38 @@
       "in_edge": false,
       "in_cold": false,
       "in_point": false
+    },
+    "8": {
+      "score": 40.0,
+      "tags": [
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": true
     },
     "10": {
-      "score": 35.0,
+      "score": 40.0,
       "tags": [
-        "重复高"
+        "每日点位"
       ],
-      "in_repeat": true,
+      "in_repeat": false,
       "in_edge": false,
       "in_cold": false,
-      "in_point": false
+      "in_point": true
     },
     "11": {
-      "score": 70.0,
+      "score": 30.0,
       "tags": [
-        "边高",
-        "每日点位"
+        "边高"
       ],
       "in_repeat": false,
       "in_edge": true,
       "in_cold": false,
-      "in_point": true
-    },
-    "13": {
-      "score": 25.0,
-      "tags": [
-        "冷高"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": true,
       "in_point": false
     },
-    "15": {
-      "score": 65.0,
-      "tags": [
-        "冷高",
-        "每日点位"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": true,
-      "in_point": true
-    },
-    "21": {
-      "score": 75.0,
-      "tags": [
-        "重复高",
-        "每日点位"
-      ],
-      "in_repeat": true,
-      "in_edge": false,
-      "in_cold": false,
-      "in_point": true
-    },
-    "23": {
+    "12": {
       "score": 40.0,
       "tags": [
         "每日点位"
@@ -213,7 +170,27 @@
       "in_cold": false,
       "in_point": true
     },
-    "24": {
+    "13": {
+      "score": 40.0,
+      "tags": [
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": true
+    },
+    "15": {
+      "score": 30.0,
+      "tags": [
+        "边高"
+      ],
+      "in_repeat": false,
+      "in_edge": true,
+      "in_cold": false,
+      "in_point": false
+    },
+    "20": {
       "score": 35.0,
       "tags": [
         "重复高"
@@ -223,7 +200,17 @@
       "in_cold": false,
       "in_point": false
     },
-    "28": {
+    "25": {
+      "score": 35.0,
+      "tags": [
+        "重复高"
+      ],
+      "in_repeat": true,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": false
+    },
+    "27": {
       "score": 40.0,
       "tags": [
         "每日点位"
@@ -233,7 +220,17 @@
       "in_cold": false,
       "in_point": true
     },
-    "29": {
+    "28": {
+      "score": 35.0,
+      "tags": [
+        "重复高"
+      ],
+      "in_repeat": true,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": false
+    },
+    "30": {
       "score": 25.0,
       "tags": [
         "冷高"
@@ -243,7 +240,17 @@
       "in_cold": true,
       "in_point": false
     },
-    "30": {
+    "33": {
+      "score": 25.0,
+      "tags": [
+        "冷高"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": true,
+      "in_point": false
+    },
+    "37": {
       "score": 40.0,
       "tags": [
         "每日点位"
@@ -253,7 +260,7 @@
       "in_cold": false,
       "in_point": true
     },
-    "36": {
+    "38": {
       "score": 40.0,
       "tags": [
         "每日点位"
@@ -273,29 +280,48 @@
       "in_cold": false,
       "in_point": true
     },
-    "41": {
-      "score": 65.0,
+    "42": {
+      "score": 25.0,
       "tags": [
-        "冷高",
-        "每日点位"
+        "冷高"
       ],
       "in_repeat": false,
       "in_edge": false,
       "in_cold": true,
-      "in_point": true
+      "in_point": false
     },
     "43": {
-      "score": 75.0,
+      "score": 40.0,
       "tags": [
-        "重复高",
         "每日点位"
       ],
-      "in_repeat": true,
+      "in_repeat": false,
       "in_edge": false,
       "in_cold": false,
       "in_point": true
     },
-    "45": {
+    "48": {
+      "score": 70.0,
+      "tags": [
+        "边高",
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": true,
+      "in_cold": false,
+      "in_point": true
+    },
+    "49": {
+      "score": 35.0,
+      "tags": [
+        "重复高"
+      ],
+      "in_repeat": true,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": false
+    },
+    "50": {
       "score": 30.0,
       "tags": [
         "边高"
@@ -305,25 +331,15 @@
       "in_cold": false,
       "in_point": false
     },
-    "46": {
-      "score": 40.0,
-      "tags": [
-        "每日点位"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": false,
-      "in_point": true
-    },
     "51": {
-      "score": 40.0,
+      "score": 35.0,
       "tags": [
-        "每日点位"
+        "重复高"
       ],
-      "in_repeat": false,
+      "in_repeat": true,
       "in_edge": false,
       "in_cold": false,
-      "in_point": true
+      "in_point": false
     },
     "52": {
       "score": 70.0,
@@ -337,24 +353,15 @@
       "in_point": true
     },
     "53": {
-      "score": 35.0,
+      "score": 70.0,
       "tags": [
-        "重复高"
-      ],
-      "in_repeat": true,
-      "in_edge": false,
-      "in_cold": false,
-      "in_point": false
-    },
-    "54": {
-      "score": 30.0,
-      "tags": [
-        "边高"
+        "边高",
+        "每日点位"
       ],
       "in_repeat": false,
       "in_edge": true,
       "in_cold": false,
-      "in_point": false
+      "in_point": true
     },
     "55": {
       "score": 40.0,
@@ -366,48 +373,17 @@
       "in_cold": false,
       "in_point": true
     },
-    "56": {
-      "score": 30.0,
-      "tags": [
-        "边高"
-      ],
-      "in_repeat": false,
-      "in_edge": true,
-      "in_cold": false,
-      "in_point": false
-    },
-    "58": {
-      "score": 30.0,
-      "tags": [
-        "边高"
-      ],
-      "in_repeat": false,
-      "in_edge": true,
-      "in_cold": false,
-      "in_point": false
-    },
     "59": {
-      "score": 55.0,
+      "score": 35.0,
       "tags": [
-        "边高",
-        "冷高"
+        "重复高"
       ],
-      "in_repeat": false,
-      "in_edge": true,
-      "in_cold": true,
+      "in_repeat": true,
+      "in_edge": false,
+      "in_cold": false,
       "in_point": false
     },
     "60": {
-      "score": 25.0,
-      "tags": [
-        "冷高"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": true,
-      "in_point": false
-    },
-    "61": {
       "score": 40.0,
       "tags": [
         "每日点位"
@@ -417,7 +393,78 @@
       "in_cold": false,
       "in_point": true
     },
+    "61": {
+      "score": 35.0,
+      "tags": [
+        "重复高"
+      ],
+      "in_repeat": true,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": false
+    },
+    "62": {
+      "score": 40.0,
+      "tags": [
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": true
+    },
+    "63": {
+      "score": 30.0,
+      "tags": [
+        "边高"
+      ],
+      "in_repeat": false,
+      "in_edge": true,
+      "in_cold": false,
+      "in_point": false
+    },
+    "68": {
+      "score": 65.0,
+      "tags": [
+        "冷高",
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": true,
+      "in_point": true
+    },
     "69": {
+      "score": 40.0,
+      "tags": [
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": true
+    },
+    "72": {
+      "score": 40.0,
+      "tags": [
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": true
+    },
+    "73": {
+      "score": 40.0,
+      "tags": [
+        "每日点位"
+      ],
+      "in_repeat": false,
+      "in_edge": false,
+      "in_cold": false,
+      "in_point": true
+    },
+    "75": {
       "score": 75.0,
       "tags": [
         "重复高",
@@ -428,47 +475,7 @@
       "in_cold": false,
       "in_point": true
     },
-    "74": {
-      "score": 25.0,
-      "tags": [
-        "冷高"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": true,
-      "in_point": false
-    },
-    "75": {
-      "score": 40.0,
-      "tags": [
-        "每日点位"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": false,
-      "in_point": true
-    },
-    "76": {
-      "score": 40.0,
-      "tags": [
-        "每日点位"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": false,
-      "in_point": true
-    },
-    "78": {
-      "score": 40.0,
-      "tags": [
-        "每日点位"
-      ],
-      "in_repeat": false,
-      "in_edge": false,
-      "in_cold": false,
-      "in_point": true
-    },
-    "80": {
+    "77": {
       "score": 35.0,
       "tags": [
         "重复高"

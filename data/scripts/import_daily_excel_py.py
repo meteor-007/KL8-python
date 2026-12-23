@@ -28,6 +28,13 @@ import re
 import shutil
 import sys
 
+# 控制台编码兜底：GBK 控制台下 emoji/中文 print 会抛 UnicodeEncodeError
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _DATA = os.path.dirname(_HERE)
 sys.path.insert(0, _DATA)
