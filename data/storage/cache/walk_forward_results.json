@@ -1,24 +1,24 @@
 {
   "status": "OK",
-  "n_folds": 207,
+  "n_folds": 211,
   "train_window": 50,
   "val_window": 10,
   "step": 10,
-  "global_avg_hit_rate": 0.247,
-  "global_avg_lift": 0.9881,
+  "global_avg_hit_rate": 0.2474,
+  "global_avg_lift": 0.9898,
   "global_std_hit_rate": 0.0764,
-  "ci_lift_lo": 0.9671,
-  "ci_lift_hi": 1.0091,
-  "ci_rate_lo": 0.2418,
-  "ci_rate_hi": 0.2523,
+  "ci_lift_lo": 0.9689,
+  "ci_lift_hi": 1.0106,
+  "ci_rate_lo": 0.2422,
+  "ci_rate_hi": 0.2527,
   "ci_z": 1.96,
-  "n_folds_used": 207,
+  "n_folds_used": 211,
   "stability": 0.8901,
   "trend": "STABLE",
   "baseline_rate": 0.25,
-  "excess_over_baseline": -0.003,
-  "first_half_avg": 0.2488,
-  "second_half_avg": 0.2453,
+  "excess_over_baseline": -0.0026,
+  "first_half_avg": 0.2487,
+  "second_half_avg": 0.2462,
   "per_fold_summary": [
     {
       "fold_id": 1,
@@ -1261,6 +1261,30 @@
       "avg_hit_rate": 0.25,
       "avg_lift": 1.0,
       "std_hit_rate": 0.1
+    },
+    {
+      "fold_id": 208,
+      "avg_hit_rate": 0.275,
+      "avg_lift": 1.1,
+      "std_hit_rate": 0.0642
+    },
+    {
+      "fold_id": 209,
+      "avg_hit_rate": 0.28,
+      "avg_lift": 1.12,
+      "std_hit_rate": 0.0714
+    },
+    {
+      "fold_id": 210,
+      "avg_hit_rate": 0.235,
+      "avg_lift": 0.94,
+      "std_hit_rate": 0.0743
+    },
+    {
+      "fold_id": 211,
+      "avg_hit_rate": 0.285,
+      "avg_lift": 1.14,
+      "std_hit_rate": 0.095
     }
   ],
   "pipeline_mode": "trinity_fusion_ef_rw_fo",
@@ -1276,10 +1300,10 @@
         "EF"
       ],
       "status": "OK",
-      "n_folds": 207,
-      "global_avg_lift": 0.9997,
-      "ci_lift_lo": 0.9798,
-      "ci_lift_hi": 1.0197,
+      "n_folds": 211,
+      "global_avg_lift": 1.0009,
+      "ci_lift_lo": 0.9812,
+      "ci_lift_hi": 1.0207,
       "trend": "STABLE"
     },
     "RW": {
@@ -1288,10 +1312,10 @@
         "RW"
       ],
       "status": "OK",
-      "n_folds": 207,
-      "global_avg_lift": 1.0037,
-      "ci_lift_lo": 0.9817,
-      "ci_lift_hi": 1.0256,
+      "n_folds": 211,
+      "global_avg_lift": 1.0045,
+      "ci_lift_lo": 0.9829,
+      "ci_lift_hi": 1.0261,
       "trend": "STABLE"
     },
     "FO": {
@@ -1300,10 +1324,10 @@
         "FO"
       ],
       "status": "OK",
-      "n_folds": 207,
-      "global_avg_lift": 0.986,
-      "ci_lift_lo": 0.9642,
-      "ci_lift_hi": 1.0078,
+      "n_folds": 211,
+      "global_avg_lift": 0.9866,
+      "ci_lift_lo": 0.965,
+      "ci_lift_hi": 1.0082,
       "trend": "STABLE"
     }
   },
