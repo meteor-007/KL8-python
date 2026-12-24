@@ -124,5 +124,43 @@
   "total_adaptations": 0,
   "successful_adaptations": 0,
   "created_at": "2026-11-11 17:25:16",
-  "updated_at": null
+  "updated_at": null,
+  "last_channel_reports": {
+    "EF": {
+      "pipeline_mode": "ef_single_channel",
+      "primary_channels": [
+        "EF"
+      ],
+      "status": "OK",
+      "n_folds": 211,
+      "global_avg_lift": 1.0009,
+      "ci_lift_lo": 0.9812,
+      "ci_lift_hi": 1.0207,
+      "trend": "STABLE"
+    },
+    "RW": {
+      "pipeline_mode": "rw_single_channel",
+      "primary_channels": [
+        "RW"
+      ],
+      "status": "OK",
+      "n_folds": 211,
+      "global_avg_lift": 1.0045,
+      "ci_lift_lo": 0.9829,
+      "ci_lift_hi": 1.0261,
+      "trend": "STABLE"
+    },
+    "FO": {
+      "pipeline_mode": "fo_single_channel",
+      "primary_channels": [
+        "FO"
+      ],
+      "status": "OK",
+      "n_folds": 211,
+      "global_avg_lift": 0.9866,
+      "ci_lift_lo": 0.965,
+      "ci_lift_hi": 1.0082,
+      "trend": "STABLE"
+    }
+  }
 }
