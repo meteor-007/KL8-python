@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-23 22:00:25",
+  "generated_at": "2026-12-24 19:11:30",
   "latest_period": 2026343,
   "latest_date": "2026-12-23",
   "target_period": 2026344,
@@ -11947,7 +11947,7 @@
         "freq_if_hit": 4,
         "freq_if_miss": 3,
         "transition_desc": "常规号(开则升为4,不开保持3)",
-        "pred_tag": "—"
+        "pred_tag": "▲金胆"
       },
       {
         "number": 7,
@@ -12031,7 +12031,7 @@
         "freq_if_hit": 7,
         "freq_if_miss": 6,
         "transition_desc": "常规号(开则升为7,不开保持6)",
-        "pred_tag": "★动量3码 👑重号金选"
+        "pred_tag": "👑重号金选"
       },
       {
         "number": 13,
@@ -12045,7 +12045,7 @@
         "freq_if_hit": 5,
         "freq_if_miss": 4,
         "transition_desc": "常规号(开则升为5,不开保持4)",
-        "pred_tag": "—"
+        "pred_tag": "★动量3码"
       },
       {
         "number": 14,
@@ -12143,7 +12143,7 @@
         "freq_if_hit": 4,
         "freq_if_miss": 3,
         "transition_desc": "常规号(开则升为4,不开保持3)",
-        "pred_tag": "—"
+        "pred_tag": "★动量3码"
       },
       {
         "number": 21,
@@ -12451,7 +12451,7 @@
         "freq_if_hit": 7,
         "freq_if_miss": 6,
         "transition_desc": "常规号(开则升为7,不开保持6)",
-        "pred_tag": "▲铜胆"
+        "pred_tag": "—"
       },
       {
         "number": 43,
@@ -12479,7 +12479,7 @@
         "freq_if_hit": 6,
         "freq_if_miss": 5,
         "transition_desc": "常规号(开则升为6,不开保持5)",
-        "pred_tag": "★动量3码 👑重号金选"
+        "pred_tag": "👑重号金选"
       },
       {
         "number": 45,
@@ -12563,7 +12563,7 @@
         "freq_if_hit": 2,
         "freq_if_miss": 1,
         "transition_desc": "常规号(开则升为2,不开保持1)",
-        "pred_tag": "▲金胆"
+        "pred_tag": "▲银胆"
       },
       {
         "number": 51,
@@ -12703,7 +12703,7 @@
         "freq_if_hit": 2,
         "freq_if_miss": 1,
         "transition_desc": "出窗号(开则保持2,不开降为1)",
-        "pred_tag": "▲银胆"
+        "pred_tag": "▲铜胆"
       },
       {
         "number": 61,
@@ -13470,7 +13470,7 @@
     "target_period": 2026344,
     "latest_period": 2026343,
     "outgoing_period": 2026328,
-    "generated_at": "2026-12-23 22:00:23",
+    "generated_at": "2026-12-24 19:11:28",
     "pool_sizes": {
       "0": 0,
       "1": 6,
@@ -13919,36 +13919,41 @@
   "daily_ops_brief": {
     "target_period": 2026344,
     "latest_period": 2026343,
-    "generated_at": "2026-12-23 22:00:23",
+    "generated_at": "2026-12-24 19:11:28",
     "rule_note": "双轨：方法1=中热频3~6×ops_pts_v4最优3码(主)；方法2=微信桶频3/4/5确定性混剪六码(辅，不吃点位、不改tip3)。",
     "scoring_version": "ops_pts_v4",
     "scoring_contrast": {
       "raw_v3_contrast": {
         "tip3": [
-          12,
           10,
-          44
+          48,
+          76
         ],
         "top5": [
-          12,
           10,
-          44
+          48,
+          76
         ],
         "note": "同日 ops_pts_v3 口径对照；主口径已统一为最优3码"
       },
       "v4": {
         "tip3": [
-          12,
           10,
-          44
+          13,
+          20
         ],
         "top5": [
-          12,
           10,
-          44
+          13,
+          20
         ]
       },
-      "diff_tip3": [],
+      "diff_tip3": [
+        13,
+        20,
+        48,
+        76
+      ],
       "diff_top5": [],
       "method2_six": [
         10,
@@ -13979,34 +13984,33 @@
     ],
     "wechat_text": "0个8。剩余4个：57，17，09，04\n2个7：22，05。剩余2个：56，19\n1个6：12。剩余6个：63，48，76，73，75，42\n3个5：10，44，24。剩余10个：80，49，67，72，31，34，27，33，37，59\n7个4：25，26，47，28，40，07，13。剩余11个：52，14，77，32，23，35，53，39，21，74，36\n5个3：20，54，58，43，38。剩余10个：71，51，61，01，30，65，02，16，55，06\n0个2。剩余13个：60，29，41，15，45，18，70，46，08，69，66，78，64\n0个1。剩余6个：50，68，03，79，62，11\n出窗同源5个4：21，23，36，39，53",
     "points": {
-      "period": 2026343,
-      "date": "2026-12-23",
+      "period": 2026344,
+      "date": "2026-12-24",
       "points": [
-        8,
+        6,
         10,
-        12,
         13,
-        27,
-        37,
-        38,
-        40,
-        43,
+        16,
+        20,
+        30,
+        35,
+        36,
+        41,
+        46,
         48,
-        52,
-        53,
+        51,
         55,
-        60,
+        58,
         62,
-        68,
-        69,
-        72,
-        73,
-        75
+        65,
+        70,
+        71,
+        76,
+        78
       ],
-      "matched": false,
-      "source": "latest_fallback",
-      "note": "目标期 2026344 无点位，暂用最新 2026343",
-      "points_applied": false
+      "matched": true,
+      "source": "target_period",
+      "points_applied": true
     },
     "killseeker": {
       "available": false,
@@ -14047,9 +14051,10 @@
         "points_boost": 1.0,
         "tags": [
           "精选",
+          "点位",
           "刚开"
         ],
-        "in_points": false,
+        "in_points": true,
         "in_picks": true,
         "just_opened": true,
         "kill_level": null
@@ -14176,9 +14181,10 @@
         "adj_score": 0.6694,
         "points_boost": 1.0,
         "tags": [
-          "剩余"
+          "剩余",
+          "点位"
         ],
-        "in_points": false,
+        "in_points": true,
         "in_picks": false,
         "just_opened": false,
         "kill_level": null
@@ -14242,9 +14248,10 @@
         "adj_score": 0.6508,
         "points_boost": 1.0,
         "tags": [
-          "剩余"
+          "剩余",
+          "点位"
         ],
-        "in_points": false,
+        "in_points": true,
         "in_picks": false,
         "just_opened": false,
         "kill_level": null
@@ -14261,6 +14268,23 @@
           "精选"
         ],
         "in_points": false,
+        "in_picks": true,
+        "just_opened": false,
+        "kill_level": null
+      },
+      {
+        "number": 13,
+        "freq_16": 4,
+        "omission": 3,
+        "recent_8": 2,
+        "midhot_score": 0.5416,
+        "adj_score": 0.6228,
+        "points_boost": 1.15,
+        "tags": [
+          "精选",
+          "点位"
+        ],
+        "in_points": true,
         "in_picks": true,
         "just_opened": false,
         "kill_level": null
@@ -14409,49 +14433,45 @@
         "in_picks": false,
         "just_opened": false,
         "kill_level": null
-      },
-      {
-        "number": 7,
-        "freq_16": 4,
-        "omission": 3,
-        "recent_8": 2,
-        "midhot_score": 0.5416,
-        "adj_score": 0.5416,
-        "points_boost": 1.0,
-        "tags": [
-          "精选"
-        ],
-        "in_points": false,
-        "in_picks": true,
-        "just_opened": false,
-        "kill_level": null
       }
     ],
     "tip3": [
-      12,
       10,
-      44
+      13,
+      20
     ],
     "top3_gold": [
-      12,
       10,
-      44
+      13,
+      20
     ],
     "top5": [
-      12,
       10,
-      44
+      13,
+      20
     ],
     "top12": [
-      12,
       10,
-      44
+      13,
+      20
     ],
     "rebound": {
-      "gold": 50,
-      "silver": 60,
-      "bronze": 42,
+      "gold": 6,
+      "silver": 50,
+      "bronze": 60,
       "candidates": [
+        {
+          "number": 6,
+          "omission": 9,
+          "freq_16": 3,
+          "rebound_score": 0.9159,
+          "tags": [
+            "剩余",
+            "点位"
+          ],
+          "in_points": true,
+          "kill_level": null
+        },
         {
           "number": 50,
           "omission": 10,
@@ -14486,17 +14506,6 @@
           "kill_level": null
         },
         {
-          "number": 6,
-          "omission": 9,
-          "freq_16": 3,
-          "rebound_score": 0.9159,
-          "tags": [
-            "剩余"
-          ],
-          "in_points": false,
-          "kill_level": null
-        },
-        {
           "number": 29,
           "omission": 9,
           "freq_16": 2,
@@ -14512,33 +14521,33 @@
     "pairs": [
       {
         "pair": [
-          12,
-          50
+          6,
+          10
         ],
-        "pair_str": "12-50",
+        "pair_str": "06-10",
         "kind": "中热×回补",
         "cooccur": 0,
-        "desc": "尖刀12 × 回补50"
+        "desc": "尖刀10 × 回补06"
       },
       {
         "pair": [
           10,
-          12
+          13
         ],
-        "pair_str": "10-12",
+        "pair_str": "10-13",
         "kind": "双中热",
-        "cooccur": 2,
-        "desc": "尖刀轴 10-12"
+        "cooccur": 1,
+        "desc": "尖刀轴 10-13"
       },
       {
         "pair": [
           10,
-          60
+          13
         ],
-        "pair_str": "10-60",
-        "kind": "中热×回补银",
-        "cooccur": 0,
-        "desc": "次核 × 银胆60"
+        "pair_str": "10-13",
+        "kind": "精选×点位",
+        "cooccur": 1,
+        "desc": "双精选且有点位"
       }
     ],
     "demoted": [
@@ -14569,9 +14578,10 @@
         "points_boost": 1.0,
         "tags": [
           "精选",
+          "点位",
           "刚开"
         ],
-        "in_points": false,
+        "in_points": true,
         "in_picks": true,
         "just_opened": true,
         "kill_level": null
@@ -14671,9 +14681,10 @@
         "points_boost": 1.0,
         "tags": [
           "剩余",
+          "点位",
           "刚开"
         ],
-        "in_points": false,
+        "in_points": true,
         "in_picks": false,
         "just_opened": true,
         "kill_level": null
@@ -14722,9 +14733,10 @@
         "points_boost": 1.0,
         "tags": [
           "剩余",
+          "点位",
           "刚开"
         ],
-        "in_points": false,
+        "in_points": true,
         "in_picks": false,
         "just_opened": true,
         "kill_level": null
@@ -14739,9 +14751,10 @@
         "points_boost": 1.0,
         "tags": [
           "剩余",
+          "点位",
           "刚开"
         ],
-        "in_points": false,
+        "in_points": true,
         "in_picks": false,
         "just_opened": true,
         "kill_level": null
@@ -14887,12 +14900,12 @@
       ],
       "playbook": "方法2六码 10 49 25 23 35 71；选2 23-49 / 25-71 / 10-35；确定性混剪·不吃点位·不改 tip3。"
     },
-    "playbook": "【方法1】最优3码 12 10 44；回补 50/60/42；点位未录入·本期仅按动量排序（回落点位仅展示不加权）。 【方法2】方法2六码 10 49 25 23 35 71；选2 23-49 / 25-71 / 10-35；确定性混剪·不吃点位·不改 tip3。",
+    "playbook": "【方法1】最优3码 10 13 20；回补 6/50/60；点位×1.15仅频3~5且非刚开·已对齐目标期。 【方法2】方法2六码 10 49 25 23 35 71；选2 23-49 / 25-71 / 10-35；确定性混剪·不吃点位·不改 tip3。",
     "bucket_dimension_board": {
       "target_period": 2026344,
       "latest_period": 2026343,
       "outgoing_period": 2026328,
-      "generated_at": "2026-12-23 22:00:23",
+      "generated_at": "2026-12-24 19:11:28",
       "pool_sizes": {
         "0": 0,
         "1": 6,
@@ -15339,12 +15352,12 @@
       "forward_audit": null
     },
     "bridge_shortlist": [
-      42
+      50
     ],
     "bridge_details": {
       "ops_x_vip": [],
       "rebound_x_cold_high": [
-        42
+        50
       ],
       "homology4_x_pick4": []
     },
@@ -15364,20 +15377,20 @@
     },
     "b_vip_top5": [
       29,
-      3,
-      31
+      41,
+      3
     ],
     "b_twin_pair": [
-      29,
-      31
+      41,
+      43
     ]
   },
   "predictions": {
     "target_period": 2026344,
     "method1_tip3": [
-      12,
       10,
-      44
+      13,
+      20
     ],
     "method1_desc": "【方法1】动量先锋最优3码 (主推)",
     "method2_six": [
@@ -15480,13 +15493,13 @@
         "is_outgoing": false
       }
     ],
-    "method3_gold": 50,
-    "method3_silver": 60,
-    "method3_bronze": 42,
+    "method3_gold": 6,
+    "method3_silver": 50,
+    "method3_bronze": 60,
     "method3_dans": [
+      6,
       50,
-      60,
-      42
+      60
     ],
     "method3_desc": "【方法3】高斯遗漏回补3胆 (金/银/铜胆)",
     "method4_pairs": [
@@ -15538,17 +15551,17 @@
     "a_main": {
       "name": "A-主 · 算法死答案 (ops tip3)",
       "tip3": [
-        12,
         10,
-        44
+        13,
+        20
       ],
-      "tip3_str": "12 10 44",
+      "tip3_str": "10 13 20",
       "rebound_dans": [
+        6,
         50,
-        60,
-        42
+        60
       ],
-      "rebound_str": "金50 银60 铜42",
+      "rebound_str": "金06 银50 铜60",
       "pairs": [
         {
           "pair": [
@@ -15702,22 +15715,22 @@
       "name": "B-主 · AI 深析研判 (相对 A-主 偏差票)",
       "attitude": "强化主核 · 部分修正",
       "core": [
-        12,
         10,
-        44
+        13,
+        20
       ],
-      "core_str": "12 10 44",
-      "rebound": 50,
-      "rebound_str": "50",
+      "core_str": "10 13 20",
+      "rebound": 6,
+      "rebound_str": "06",
       "pairs": [
-        "12-10",
-        "44-12"
+        "10-13",
+        "20-10"
       ],
-      "pairs_str": "12-10 / 44-12",
+      "pairs_str": "10-13 / 20-10",
       "deviations": [
-        "相对算法A-主，保留点位重合度最高的核心金胆 12 与 10；",
-        "将混剪首选 10（频次动量前列）升格入核，替换防守配码 44；",
-        "回补防线锁定首席遗漏金胆 50（绝地回补临界点）。"
+        "相对算法A-主，保留点位重合度最高的核心金胆 10 与 13；",
+        "将混剪首选 10（频次动量前列）升格入核，替换防守配码 20；",
+        "回补防线锁定首席遗漏金胆 06（绝地回补临界点）。"
       ]
     },
     "b_sub": {
@@ -15749,7 +15762,7 @@
         "席位⑥(71) 处于频3蓄水深水区，建议降权为观察席。"
       ]
     },
-    "playbook": "默认主跟 B-主(12 10 44) ｜ 辅观察 B-辅核心(10 49 25) ｜ 纯算法对照 A-主/A-辅"
+    "playbook": "默认主跟 B-主(10 13 20) ｜ 辅观察 B-辅核心(10 49 25) ｜ 纯算法对照 A-主/A-辅"
   },
   "repeat_analysis": {
     "last_period": 2026343,
