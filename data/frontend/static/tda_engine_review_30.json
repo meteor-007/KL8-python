@@ -1,25 +1,263 @@
 {
   "status": "success",
   "module_name": "tda_engine",
-  "latest_period": 2026341,
+  "latest_period": 2026344,
   "n_periods": 30,
   "history_buffer": 35,
   "cache_tag": null,
   "stats": {
-    "avg_top3_hit": 0.77,
-    "avg_top5_hit": 0.77,
-    "avg_top12_hit": 0.77,
-    "gold_hit_rate": 23.3,
-    "pair_double_rate": 3.3,
-    "pair1_double_rate": 3.3,
+    "avg_top3_hit": 0.8,
+    "avg_top5_hit": 0.8,
+    "avg_top12_hit": 0.8,
+    "gold_hit_rate": 26.7,
+    "pair_double_rate": 13.3,
+    "pair1_double_rate": 13.3,
     "pair2_double_rate": 6.7,
-    "any_pair_double_rate": 10.0,
+    "any_pair_double_rate": 20.0,
     "both_pairs_double_rate": 0.0,
-    "pair1_single_rate": 43.3,
-    "pair2_single_rate": 46.7,
+    "pair1_single_rate": 46.7,
+    "pair2_single_rate": 40.0,
     "total_periods": 30
   },
   "records": [
+    {
+      "period": 2026344,
+      "draw_date": "2026-12-24",
+      "actual_draw": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        16,
+        17,
+        27,
+        35,
+        44,
+        48,
+        61,
+        62,
+        65,
+        72,
+        75,
+        78,
+        79,
+        80
+      ],
+      "top3": [
+        9,
+        58,
+        5
+      ],
+      "top3_hits": 2,
+      "top3_hit_nums": [
+        5,
+        9
+      ],
+      "top5": [
+        9,
+        58,
+        5
+      ],
+      "top5_hits": 2,
+      "top5_hit_nums": [
+        5,
+        9
+      ],
+      "top12": [
+        9,
+        58,
+        5
+      ],
+      "top12_hits": 2,
+      "top12_hit_nums": [
+        5,
+        9
+      ],
+      "gold_core": 9,
+      "gold_hit": true,
+      "gold_pair": [
+        9,
+        58
+      ],
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        9
+      ],
+      "pair1": [
+        9,
+        58
+      ],
+      "pair1_hits": 1,
+      "pair1_double": false,
+      "pair2": [
+        5,
+        9
+      ],
+      "pair2_hits": 2,
+      "pair2_double": true,
+      "any_pair_double": true,
+      "both_pairs_double": false
+    },
+    {
+      "period": 2026343,
+      "draw_date": "2026-12-23",
+      "actual_draw": [
+        1,
+        4,
+        8,
+        10,
+        12,
+        19,
+        22,
+        23,
+        30,
+        31,
+        34,
+        35,
+        40,
+        44,
+        46,
+        53,
+        56,
+        65,
+        66,
+        78
+      ],
+      "top3": [
+        9,
+        23,
+        13
+      ],
+      "top3_hits": 1,
+      "top3_hit_nums": [
+        23
+      ],
+      "top5": [
+        9,
+        23,
+        13
+      ],
+      "top5_hits": 1,
+      "top5_hit_nums": [
+        23
+      ],
+      "top12": [
+        9,
+        23,
+        13
+      ],
+      "top12_hits": 1,
+      "top12_hit_nums": [
+        23
+      ],
+      "gold_core": 9,
+      "gold_hit": false,
+      "gold_pair": [
+        9,
+        23
+      ],
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        23
+      ],
+      "pair1": [
+        9,
+        23
+      ],
+      "pair1_hits": 1,
+      "pair1_double": false,
+      "pair2": [
+        9,
+        13
+      ],
+      "pair2_hits": 0,
+      "pair2_double": false,
+      "any_pair_double": false,
+      "both_pairs_double": false
+    },
+    {
+      "period": 2026342,
+      "draw_date": "2026-12-22",
+      "actual_draw": [
+        5,
+        10,
+        14,
+        17,
+        20,
+        25,
+        28,
+        43,
+        49,
+        51,
+        54,
+        59,
+        61,
+        64,
+        67,
+        72,
+        74,
+        75,
+        76,
+        77
+      ],
+      "top3": [
+        5,
+        17,
+        23
+      ],
+      "top3_hits": 2,
+      "top3_hit_nums": [
+        5,
+        17
+      ],
+      "top5": [
+        5,
+        17,
+        23
+      ],
+      "top5_hits": 2,
+      "top5_hit_nums": [
+        5,
+        17
+      ],
+      "top12": [
+        5,
+        17,
+        23
+      ],
+      "top12_hits": 2,
+      "top12_hit_nums": [
+        5,
+        17
+      ],
+      "gold_core": 5,
+      "gold_hit": true,
+      "gold_pair": [
+        5,
+        17
+      ],
+      "gold_pair_hits": 2,
+      "gold_pair_hit_nums": [
+        5,
+        17
+      ],
+      "pair1": [
+        5,
+        17
+      ],
+      "pair1_hits": 2,
+      "pair1_double": true,
+      "pair2": [
+        5,
+        23
+      ],
+      "pair2_hits": 1,
+      "pair2_double": false,
+      "any_pair_double": true,
+      "both_pairs_double": false
+    },
     {
       "period": 2026341,
       "draw_date": "2026-12-21",
@@ -46,53 +284,45 @@
         80
       ],
       "top3": [
-        44,
         13,
-        23
+        5,
+        73
       ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        44
-      ],
+      "top3_hits": 0,
+      "top3_hit_nums": [],
       "top5": [
-        44,
         13,
-        23
+        5,
+        73
       ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        44
-      ],
+      "top5_hits": 0,
+      "top5_hit_nums": [],
       "top12": [
-        44,
         13,
-        23
+        5,
+        73
       ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        44
-      ],
-      "gold_core": 44,
-      "gold_hit": true,
+      "top12_hits": 0,
+      "top12_hit_nums": [],
+      "gold_core": 13,
+      "gold_hit": false,
       "gold_pair": [
-        13,
-        44
+        5,
+        13
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        44
-      ],
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": [],
       "pair1": [
-        13,
-        44
+        5,
+        13
       ],
-      "pair1_hits": 1,
+      "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        23,
-        44
+        13,
+        73
       ],
-      "pair2_hits": 1,
+      "pair2_hits": 0,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -123,55 +353,59 @@
         76
       ],
       "top3": [
-        9,
-        44,
+        13,
+        17,
         23
       ],
-      "top3_hits": 1,
+      "top3_hits": 2,
       "top3_hit_nums": [
-        44
+        13,
+        17
       ],
       "top5": [
-        9,
-        44,
+        13,
+        17,
         23
       ],
-      "top5_hits": 1,
+      "top5_hits": 2,
       "top5_hit_nums": [
-        44
+        13,
+        17
       ],
       "top12": [
-        9,
-        44,
+        13,
+        17,
         23
       ],
-      "top12_hits": 1,
+      "top12_hits": 2,
       "top12_hit_nums": [
-        44
+        13,
+        17
       ],
-      "gold_core": 9,
-      "gold_hit": false,
+      "gold_core": 13,
+      "gold_hit": true,
       "gold_pair": [
-        9,
-        44
+        13,
+        17
       ],
-      "gold_pair_hits": 1,
+      "gold_pair_hits": 2,
       "gold_pair_hit_nums": [
-        44
+        13,
+        17
       ],
       "pair1": [
-        9,
-        44
+        13,
+        17
       ],
-      "pair1_hits": 1,
-      "pair1_double": false,
+      "pair1_hits": 2,
+      "pair1_double": true,
       "pair2": [
-        9,
+        13,
         23
       ],
-      "pair2_hits": 0,
+      "pair2_hits": 1,
       "pair2_double": false,
-      "any_pair_double": false,
+      "any_pair_double": true,
       "both_pairs_double": false
     },
     {
@@ -200,51 +434,43 @@
         75
       ],
       "top3": [
-        13,
-        23,
-        53
+        9,
+        58,
+        5
       ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        23
-      ],
+      "top3_hits": 0,
+      "top3_hit_nums": [],
       "top5": [
-        13,
-        23,
-        53
+        9,
+        58,
+        5
       ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        23
-      ],
+      "top5_hits": 0,
+      "top5_hit_nums": [],
       "top12": [
-        13,
-        23,
-        53
+        9,
+        58,
+        5
       ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        23
-      ],
-      "gold_core": 13,
+      "top12_hits": 0,
+      "top12_hit_nums": [],
+      "gold_core": 9,
       "gold_hit": false,
       "gold_pair": [
-        13,
-        23
+        9,
+        58
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        23
-      ],
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": [],
       "pair1": [
-        13,
-        23
+        9,
+        58
       ],
-      "pair1_hits": 1,
+      "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        13,
-        53
+        5,
+        9
       ],
       "pair2_hits": 0,
       "pair2_double": false,
@@ -277,54 +503,49 @@
         77
       ],
       "top3": [
+        58,
         5,
-        9,
-        77
+        9
       ],
-      "top3_hits": 2,
+      "top3_hits": 1,
       "top3_hit_nums": [
-        9,
-        77
+        9
       ],
       "top5": [
+        58,
         5,
-        9,
-        77
+        9
       ],
-      "top5_hits": 2,
+      "top5_hits": 1,
       "top5_hit_nums": [
-        9,
-        77
+        9
       ],
       "top12": [
+        58,
         5,
-        9,
-        77
+        9
       ],
-      "top12_hits": 2,
+      "top12_hits": 1,
       "top12_hit_nums": [
-        9,
-        77
+        9
       ],
-      "gold_core": 5,
+      "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
         5,
-        9
+        58
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        9
-      ],
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": [],
       "pair1": [
         5,
-        9
+        58
       ],
-      "pair1_hits": 1,
+      "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        5,
-        77
+        9,
+        58
       ],
       "pair2_hits": 1,
       "pair2_double": false,
@@ -357,59 +578,55 @@
         80
       ],
       "top3": [
-        9,
-        58,
-        75
+        5,
+        75,
+        53
       ],
-      "top3_hits": 2,
+      "top3_hits": 1,
       "top3_hit_nums": [
-        9,
-        58
+        5
       ],
       "top5": [
-        9,
-        58,
-        75
+        5,
+        75,
+        53
       ],
-      "top5_hits": 2,
+      "top5_hits": 1,
       "top5_hit_nums": [
-        9,
-        58
+        5
       ],
       "top12": [
-        9,
-        58,
-        75
+        5,
+        75,
+        53
       ],
-      "top12_hits": 2,
+      "top12_hits": 1,
       "top12_hit_nums": [
-        9,
-        58
+        5
       ],
-      "gold_core": 9,
+      "gold_core": 5,
       "gold_hit": true,
       "gold_pair": [
-        9,
-        58
+        5,
+        75
       ],
-      "gold_pair_hits": 2,
+      "gold_pair_hits": 1,
       "gold_pair_hit_nums": [
-        9,
-        58
+        5
       ],
       "pair1": [
-        9,
-        58
-      ],
-      "pair1_hits": 2,
-      "pair1_double": true,
-      "pair2": [
-        9,
+        5,
         75
+      ],
+      "pair1_hits": 1,
+      "pair1_double": false,
+      "pair2": [
+        5,
+        53
       ],
       "pair2_hits": 1,
       "pair2_double": false,
-      "any_pair_double": true,
+      "any_pair_double": false,
       "both_pairs_double": false
     },
     {
@@ -438,51 +655,45 @@
         80
       ],
       "top3": [
-        9,
+        13,
         58,
-        5
+        50
       ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        5
-      ],
+      "top3_hits": 0,
+      "top3_hit_nums": [],
       "top5": [
-        9,
+        13,
         58,
-        5
+        50
       ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        5
-      ],
+      "top5_hits": 0,
+      "top5_hit_nums": [],
       "top12": [
-        9,
+        13,
         58,
-        5
+        50
       ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        5
-      ],
-      "gold_core": 9,
+      "top12_hits": 0,
+      "top12_hit_nums": [],
+      "gold_core": 13,
       "gold_hit": false,
       "gold_pair": [
-        9,
+        13,
         58
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        9,
+        13,
         58
       ],
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        5,
-        9
+        13,
+        50
       ],
-      "pair2_hits": 1,
+      "pair2_hits": 0,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -513,55 +724,58 @@
         80
       ],
       "top3": [
-        9,
+        5,
         58,
-        16
+        75
       ],
-      "top3_hits": 1,
+      "top3_hits": 2,
       "top3_hit_nums": [
-        9
+        5,
+        75
       ],
       "top5": [
-        9,
+        5,
         58,
-        16
+        75
       ],
-      "top5_hits": 1,
+      "top5_hits": 2,
       "top5_hit_nums": [
-        9
+        5,
+        75
       ],
       "top12": [
-        9,
+        5,
         58,
-        16
+        75
       ],
-      "top12_hits": 1,
+      "top12_hits": 2,
       "top12_hit_nums": [
-        9
+        5,
+        75
       ],
-      "gold_core": 9,
+      "gold_core": 5,
       "gold_hit": true,
       "gold_pair": [
-        9,
+        5,
         58
       ],
       "gold_pair_hits": 1,
       "gold_pair_hit_nums": [
-        9
+        5
       ],
       "pair1": [
-        9,
+        5,
         58
       ],
       "pair1_hits": 1,
       "pair1_double": false,
       "pair2": [
-        9,
-        16
+        5,
+        75
       ],
-      "pair2_hits": 1,
-      "pair2_double": false,
-      "any_pair_double": false,
+      "pair2_hits": 2,
+      "pair2_double": true,
+      "any_pair_double": true,
       "both_pairs_double": false
     },
     {
@@ -591,44 +805,50 @@
       ],
       "top3": [
         58,
-        9,
-        59
+        53,
+        75
       ],
-      "top3_hits": 0,
-      "top3_hit_nums": [],
+      "top3_hits": 1,
+      "top3_hit_nums": [
+        75
+      ],
       "top5": [
         58,
-        9,
-        59
+        53,
+        75
       ],
-      "top5_hits": 0,
-      "top5_hit_nums": [],
+      "top5_hits": 1,
+      "top5_hit_nums": [
+        75
+      ],
       "top12": [
         58,
-        9,
-        59
+        53,
+        75
       ],
-      "top12_hits": 0,
-      "top12_hit_nums": [],
+      "top12_hits": 1,
+      "top12_hit_nums": [
+        75
+      ],
       "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        9,
+        53,
         58
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        9,
+        53,
         58
       ],
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
         58,
-        59
+        75
       ],
-      "pair2_hits": 0,
+      "pair2_hits": 1,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -660,21 +880,21 @@
       ],
       "top3": [
         58,
-        9,
+        16,
         35
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
       "top5": [
         58,
-        9,
+        16,
         35
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
       "top12": [
         58,
-        9,
+        16,
         35
       ],
       "top12_hits": 0,
@@ -682,13 +902,13 @@
       "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        9,
+        16,
         58
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        9,
+        16,
         58
       ],
       "pair1_hits": 0,
@@ -798,50 +1018,52 @@
       ],
       "top3": [
         58,
-        59,
-        9
+        16,
+        35
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
-        9
+        16
       ],
       "top5": [
         58,
-        59,
-        9
+        16,
+        35
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
-        9
+        16
       ],
       "top12": [
         58,
-        59,
-        9
+        16,
+        35
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
-        9
+        16
       ],
       "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        58,
-        59
-      ],
-      "gold_pair_hits": 0,
-      "gold_pair_hit_nums": [],
-      "pair1": [
-        58,
-        59
-      ],
-      "pair1_hits": 0,
-      "pair1_double": false,
-      "pair2": [
-        9,
+        16,
         58
       ],
-      "pair2_hits": 1,
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        16
+      ],
+      "pair1": [
+        16,
+        58
+      ],
+      "pair1_hits": 1,
+      "pair1_double": false,
+      "pair2": [
+        35,
+        58
+      ],
+      "pair2_hits": 0,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -872,51 +1094,45 @@
         80
       ],
       "top3": [
-        23,
         58,
-        9
+        16,
+        26
       ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        9
-      ],
+      "top3_hits": 0,
+      "top3_hit_nums": [],
       "top5": [
-        23,
         58,
-        9
+        16,
+        26
       ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        9
-      ],
+      "top5_hits": 0,
+      "top5_hit_nums": [],
       "top12": [
-        23,
         58,
-        9
+        16,
+        26
       ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        9
-      ],
-      "gold_core": 23,
+      "top12_hits": 0,
+      "top12_hit_nums": [],
+      "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        23,
+        16,
         58
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        23,
+        16,
         58
       ],
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        9,
-        23
+        26,
+        58
       ],
-      "pair2_hits": 1,
+      "pair2_hits": 0,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -949,30 +1165,24 @@
       "top3": [
         58,
         61,
-        9
+        53
       ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        9
-      ],
+      "top3_hits": 0,
+      "top3_hit_nums": [],
       "top5": [
         58,
         61,
-        9
+        53
       ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        9
-      ],
+      "top5_hits": 0,
+      "top5_hit_nums": [],
       "top12": [
         58,
         61,
-        9
+        53
       ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        9
-      ],
+      "top12_hits": 0,
+      "top12_hit_nums": [],
       "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
@@ -988,10 +1198,10 @@
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        9,
+        53,
         58
       ],
-      "pair2_hits": 1,
+      "pair2_hits": 0,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -1023,56 +1233,57 @@
       ],
       "top3": [
         58,
-        16,
-        75
+        61,
+        25
       ],
       "top3_hits": 2,
       "top3_hit_nums": [
         58,
-        75
+        61
       ],
       "top5": [
         58,
-        16,
-        75
+        61,
+        25
       ],
       "top5_hits": 2,
       "top5_hit_nums": [
         58,
-        75
+        61
       ],
       "top12": [
         58,
-        16,
-        75
+        61,
+        25
       ],
       "top12_hits": 2,
       "top12_hit_nums": [
         58,
-        75
+        61
       ],
       "gold_core": 58,
       "gold_hit": true,
       "gold_pair": [
-        16,
-        58
+        58,
+        61
       ],
-      "gold_pair_hits": 1,
+      "gold_pair_hits": 2,
       "gold_pair_hit_nums": [
-        58
+        58,
+        61
       ],
       "pair1": [
-        16,
+        58,
+        61
+      ],
+      "pair1_hits": 2,
+      "pair1_double": true,
+      "pair2": [
+        25,
         58
       ],
-      "pair1_hits": 1,
-      "pair1_double": false,
-      "pair2": [
-        58,
-        75
-      ],
-      "pair2_hits": 2,
-      "pair2_double": true,
+      "pair2_hits": 1,
+      "pair2_double": false,
       "any_pair_double": true,
       "both_pairs_double": false
     },
@@ -1104,7 +1315,7 @@
       "top3": [
         25,
         58,
-        35
+        16
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
@@ -1113,7 +1324,7 @@
       "top5": [
         25,
         58,
-        35
+        16
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
@@ -1122,7 +1333,7 @@
       "top12": [
         25,
         58,
-        35
+        16
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
@@ -1145,8 +1356,8 @@
       "pair1_hits": 1,
       "pair1_double": false,
       "pair2": [
-        25,
-        35
+        16,
+        25
       ],
       "pair2_hits": 0,
       "pair2_double": false,
@@ -1179,45 +1390,56 @@
         78
       ],
       "top3": [
-        44,
         25,
-        61
+        35,
+        58
       ],
-      "top3_hits": 0,
-      "top3_hit_nums": [],
+      "top3_hits": 2,
+      "top3_hit_nums": [
+        35,
+        58
+      ],
       "top5": [
-        44,
         25,
-        61
+        35,
+        58
       ],
-      "top5_hits": 0,
-      "top5_hit_nums": [],
+      "top5_hits": 2,
+      "top5_hit_nums": [
+        35,
+        58
+      ],
       "top12": [
-        44,
         25,
-        61
+        35,
+        58
       ],
-      "top12_hits": 0,
-      "top12_hit_nums": [],
-      "gold_core": 44,
+      "top12_hits": 2,
+      "top12_hit_nums": [
+        35,
+        58
+      ],
+      "gold_core": 25,
       "gold_hit": false,
       "gold_pair": [
         25,
-        44
+        35
       ],
-      "gold_pair_hits": 0,
-      "gold_pair_hit_nums": [],
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        35
+      ],
       "pair1": [
         25,
-        44
+        35
       ],
-      "pair1_hits": 0,
+      "pair1_hits": 1,
       "pair1_double": false,
       "pair2": [
-        44,
-        61
+        25,
+        58
       ],
-      "pair2_hits": 0,
+      "pair2_hits": 1,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -1248,43 +1470,51 @@
         76
       ],
       "top3": [
-        58,
         25,
-        16
+        45,
+        43
       ],
-      "top3_hits": 0,
-      "top3_hit_nums": [],
+      "top3_hits": 1,
+      "top3_hit_nums": [
+        45
+      ],
       "top5": [
-        58,
         25,
-        16
+        45,
+        43
       ],
-      "top5_hits": 0,
-      "top5_hit_nums": [],
+      "top5_hits": 1,
+      "top5_hit_nums": [
+        45
+      ],
       "top12": [
-        58,
         25,
-        16
+        45,
+        43
       ],
-      "top12_hits": 0,
-      "top12_hit_nums": [],
-      "gold_core": 58,
+      "top12_hits": 1,
+      "top12_hit_nums": [
+        45
+      ],
+      "gold_core": 25,
       "gold_hit": false,
       "gold_pair": [
         25,
-        58
+        45
       ],
-      "gold_pair_hits": 0,
-      "gold_pair_hit_nums": [],
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        45
+      ],
       "pair1": [
         25,
-        58
+        45
       ],
-      "pair1_hits": 0,
+      "pair1_hits": 1,
       "pair1_double": false,
       "pair2": [
-        16,
-        58
+        25,
+        43
       ],
       "pair2_hits": 0,
       "pair2_double": false,
@@ -1318,21 +1548,21 @@
       ],
       "top3": [
         58,
-        50,
+        35,
         53
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
       "top5": [
         58,
-        50,
+        35,
         53
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
       "top12": [
         58,
-        50,
+        35,
         53
       ],
       "top12_hits": 0,
@@ -1340,13 +1570,13 @@
       "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        50,
+        35,
         58
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        50,
+        35,
         58
       ],
       "pair1_hits": 0,
@@ -1387,42 +1617,42 @@
       ],
       "top3": [
         58,
-        16,
-        25
+        77,
+        75
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
       "top5": [
         58,
-        16,
-        25
+        77,
+        75
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
       "top12": [
         58,
-        16,
-        25
+        77,
+        75
       ],
       "top12_hits": 0,
       "top12_hit_nums": [],
       "gold_core": 58,
       "gold_hit": false,
       "gold_pair": [
-        16,
-        58
+        58,
+        77
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        16,
-        58
+        58,
+        77
       ],
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        25,
-        58
+        58,
+        75
       ],
       "pair2_hits": 0,
       "pair2_double": false,
@@ -1455,37 +1685,34 @@
         80
       ],
       "top3": [
-        61,
         58,
-        16
+        61,
+        14
       ],
-      "top3_hits": 2,
+      "top3_hits": 1,
       "top3_hit_nums": [
-        16,
         58
       ],
       "top5": [
-        61,
         58,
-        16
+        61,
+        14
       ],
-      "top5_hits": 2,
+      "top5_hits": 1,
       "top5_hit_nums": [
-        16,
         58
       ],
       "top12": [
-        61,
         58,
-        16
+        61,
+        14
       ],
-      "top12_hits": 2,
+      "top12_hits": 1,
       "top12_hit_nums": [
-        16,
         58
       ],
-      "gold_core": 61,
-      "gold_hit": false,
+      "gold_core": 58,
+      "gold_hit": true,
       "gold_pair": [
         58,
         61
@@ -1501,8 +1728,8 @@
       "pair1_hits": 1,
       "pair1_double": false,
       "pair2": [
-        16,
-        61
+        14,
+        58
       ],
       "pair2_hits": 1,
       "pair2_double": false,
@@ -1535,53 +1762,45 @@
         78
       ],
       "top3": [
-        61,
+        35,
         14,
-        16
+        58
       ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        61
-      ],
+      "top3_hits": 0,
+      "top3_hit_nums": [],
       "top5": [
-        61,
+        35,
         14,
-        16
+        58
       ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        61
-      ],
+      "top5_hits": 0,
+      "top5_hit_nums": [],
       "top12": [
-        61,
+        35,
         14,
-        16
+        58
       ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        61
-      ],
-      "gold_core": 61,
-      "gold_hit": true,
+      "top12_hits": 0,
+      "top12_hit_nums": [],
+      "gold_core": 35,
+      "gold_hit": false,
       "gold_pair": [
         14,
-        61
+        35
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        61
-      ],
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": [],
       "pair1": [
         14,
-        61
+        35
       ],
-      "pair1_hits": 1,
+      "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        16,
-        61
+        35,
+        58
       ],
-      "pair2_hits": 1,
+      "pair2_hits": 0,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -1612,43 +1831,43 @@
         78
       ],
       "top3": [
+        35,
         58,
-        16,
-        61
+        36
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
       "top5": [
+        35,
         58,
-        16,
-        61
+        36
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
       "top12": [
+        35,
         58,
-        16,
-        61
+        36
       ],
       "top12_hits": 0,
       "top12_hit_nums": [],
-      "gold_core": 58,
+      "gold_core": 35,
       "gold_hit": false,
       "gold_pair": [
-        16,
+        35,
         58
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        16,
+        35,
         58
       ],
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        58,
-        61
+        35,
+        36
       ],
       "pair2_hits": 0,
       "pair2_double": false,
@@ -1681,43 +1900,43 @@
         79
       ],
       "top3": [
-        16,
-        58,
-        35
+        35,
+        25,
+        58
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
       "top5": [
-        16,
-        58,
-        35
+        35,
+        25,
+        58
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
       "top12": [
-        16,
-        58,
-        35
+        35,
+        25,
+        58
       ],
       "top12_hits": 0,
       "top12_hit_nums": [],
-      "gold_core": 16,
+      "gold_core": 35,
       "gold_hit": false,
       "gold_pair": [
-        16,
-        58
+        25,
+        35
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        16,
-        58
+        25,
+        35
       ],
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        16,
-        35
+        35,
+        58
       ],
       "pair2_hits": 0,
       "pair2_double": false,
@@ -1750,51 +1969,53 @@
         80
       ],
       "top3": [
-        58,
-        16,
-        35
+        5,
+        35,
+        75
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
         35
       ],
       "top5": [
-        58,
-        16,
-        35
+        5,
+        35,
+        75
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
         35
       ],
       "top12": [
-        58,
-        16,
-        35
+        5,
+        35,
+        75
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
         35
       ],
-      "gold_core": 58,
+      "gold_core": 5,
       "gold_hit": false,
       "gold_pair": [
-        16,
-        58
+        5,
+        35
       ],
-      "gold_pair_hits": 0,
-      "gold_pair_hit_nums": [],
+      "gold_pair_hits": 1,
+      "gold_pair_hit_nums": [
+        35
+      ],
       "pair1": [
-        16,
-        58
+        5,
+        35
       ],
-      "pair1_hits": 0,
+      "pair1_hits": 1,
       "pair1_double": false,
       "pair2": [
-        35,
-        58
+        5,
+        75
       ],
-      "pair2_hits": 1,
+      "pair2_hits": 0,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
@@ -1825,43 +2046,43 @@
         69
       ],
       "top3": [
-        58,
         35,
-        25
+        25,
+        75
       ],
       "top3_hits": 0,
       "top3_hit_nums": [],
       "top5": [
-        58,
         35,
-        25
+        25,
+        75
       ],
       "top5_hits": 0,
       "top5_hit_nums": [],
       "top12": [
-        58,
         35,
-        25
+        25,
+        75
       ],
       "top12_hits": 0,
       "top12_hit_nums": [],
-      "gold_core": 58,
+      "gold_core": 35,
       "gold_hit": false,
       "gold_pair": [
-        35,
-        58
+        25,
+        35
       ],
       "gold_pair_hits": 0,
       "gold_pair_hit_nums": [],
       "pair1": [
-        35,
-        58
+        25,
+        35
       ],
       "pair1_hits": 0,
       "pair1_double": false,
       "pair2": [
-        25,
-        58
+        35,
+        75
       ],
       "pair2_hits": 0,
       "pair2_double": false,
@@ -1894,47 +2115,59 @@
         80
       ],
       "top3": [
-        58,
-        50,
-        5
+        25,
+        35,
+        64
       ],
-      "top3_hits": 0,
-      "top3_hit_nums": [],
+      "top3_hits": 2,
+      "top3_hit_nums": [
+        25,
+        35
+      ],
       "top5": [
-        58,
-        50,
-        5
+        25,
+        35,
+        64
       ],
-      "top5_hits": 0,
-      "top5_hit_nums": [],
+      "top5_hits": 2,
+      "top5_hit_nums": [
+        25,
+        35
+      ],
       "top12": [
-        58,
-        50,
-        5
+        25,
+        35,
+        64
       ],
-      "top12_hits": 0,
-      "top12_hit_nums": [],
-      "gold_core": 58,
-      "gold_hit": false,
+      "top12_hits": 2,
+      "top12_hit_nums": [
+        25,
+        35
+      ],
+      "gold_core": 25,
+      "gold_hit": true,
       "gold_pair": [
-        50,
-        58
+        25,
+        35
       ],
-      "gold_pair_hits": 0,
-      "gold_pair_hit_nums": [],
+      "gold_pair_hits": 2,
+      "gold_pair_hit_nums": [
+        25,
+        35
+      ],
       "pair1": [
-        50,
-        58
+        25,
+        35
       ],
-      "pair1_hits": 0,
-      "pair1_double": false,
+      "pair1_hits": 2,
+      "pair1_double": true,
       "pair2": [
-        5,
-        58
+        25,
+        64
       ],
-      "pair2_hits": 0,
+      "pair2_hits": 1,
       "pair2_double": false,
-      "any_pair_double": false,
+      "any_pair_double": true,
       "both_pairs_double": false
     },
     {
@@ -1963,283 +2196,55 @@
         78
       ],
       "top3": [
+        35,
         25,
-        58,
-        64
+        58
       ],
       "top3_hits": 1,
       "top3_hit_nums": [
         58
       ],
       "top5": [
+        35,
         25,
-        58,
-        64
+        58
       ],
       "top5_hits": 1,
       "top5_hit_nums": [
         58
       ],
       "top12": [
+        35,
         25,
-        58,
-        64
+        58
       ],
       "top12_hits": 1,
       "top12_hit_nums": [
         58
       ],
-      "gold_core": 25,
+      "gold_core": 35,
       "gold_hit": false,
       "gold_pair": [
         25,
-        58
+        35
       ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        58
-      ],
+      "gold_pair_hits": 0,
+      "gold_pair_hit_nums": [],
       "pair1": [
         25,
+        35
+      ],
+      "pair1_hits": 0,
+      "pair1_double": false,
+      "pair2": [
+        35,
         58
-      ],
-      "pair1_hits": 1,
-      "pair1_double": false,
-      "pair2": [
-        25,
-        64
-      ],
-      "pair2_hits": 0,
-      "pair2_double": false,
-      "any_pair_double": false,
-      "both_pairs_double": false
-    },
-    {
-      "period": 2026314,
-      "draw_date": "2026-11-24",
-      "actual_draw": [
-        9,
-        12,
-        14,
-        15,
-        16,
-        17,
-        25,
-        30,
-        37,
-        49,
-        55,
-        56,
-        61,
-        63,
-        65,
-        69,
-        71,
-        72,
-        74,
-        79
-      ],
-      "top3": [
-        25,
-        64,
-        50
-      ],
-      "top3_hits": 1,
-      "top3_hit_nums": [
-        25
-      ],
-      "top5": [
-        25,
-        64,
-        50
-      ],
-      "top5_hits": 1,
-      "top5_hit_nums": [
-        25
-      ],
-      "top12": [
-        25,
-        64,
-        50
-      ],
-      "top12_hits": 1,
-      "top12_hit_nums": [
-        25
-      ],
-      "gold_core": 25,
-      "gold_hit": true,
-      "gold_pair": [
-        25,
-        64
-      ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        25
-      ],
-      "pair1": [
-        25,
-        64
-      ],
-      "pair1_hits": 1,
-      "pair1_double": false,
-      "pair2": [
-        25,
-        50
       ],
       "pair2_hits": 1,
       "pair2_double": false,
       "any_pair_double": false,
       "both_pairs_double": false
-    },
-    {
-      "period": 2026313,
-      "draw_date": "2026-11-23",
-      "actual_draw": [
-        3,
-        19,
-        20,
-        22,
-        25,
-        27,
-        28,
-        35,
-        36,
-        40,
-        50,
-        52,
-        53,
-        56,
-        57,
-        64,
-        67,
-        69,
-        75,
-        77
-      ],
-      "top3": [
-        25,
-        5,
-        75
-      ],
-      "top3_hits": 2,
-      "top3_hit_nums": [
-        25,
-        75
-      ],
-      "top5": [
-        25,
-        5,
-        75
-      ],
-      "top5_hits": 2,
-      "top5_hit_nums": [
-        25,
-        75
-      ],
-      "top12": [
-        25,
-        5,
-        75
-      ],
-      "top12_hits": 2,
-      "top12_hit_nums": [
-        25,
-        75
-      ],
-      "gold_core": 25,
-      "gold_hit": true,
-      "gold_pair": [
-        5,
-        25
-      ],
-      "gold_pair_hits": 1,
-      "gold_pair_hit_nums": [
-        25
-      ],
-      "pair1": [
-        5,
-        25
-      ],
-      "pair1_hits": 1,
-      "pair1_double": false,
-      "pair2": [
-        25,
-        75
-      ],
-      "pair2_hits": 2,
-      "pair2_double": true,
-      "any_pair_double": true,
-      "both_pairs_double": false
-    },
-    {
-      "period": 2026312,
-      "draw_date": "2026-11-22",
-      "actual_draw": [
-        6,
-        7,
-        9,
-        11,
-        15,
-        17,
-        19,
-        28,
-        30,
-        31,
-        33,
-        36,
-        42,
-        43,
-        44,
-        51,
-        59,
-        62,
-        63,
-        79
-      ],
-      "top3": [
-        23,
-        25,
-        66
-      ],
-      "top3_hits": 0,
-      "top3_hit_nums": [],
-      "top5": [
-        23,
-        25,
-        66
-      ],
-      "top5_hits": 0,
-      "top5_hit_nums": [],
-      "top12": [
-        23,
-        25,
-        66
-      ],
-      "top12_hits": 0,
-      "top12_hit_nums": [],
-      "gold_core": 23,
-      "gold_hit": false,
-      "gold_pair": [
-        23,
-        25
-      ],
-      "gold_pair_hits": 0,
-      "gold_pair_hit_nums": [],
-      "pair1": [
-        23,
-        25
-      ],
-      "pair1_hits": 0,
-      "pair1_double": false,
-      "pair2": [
-        23,
-        66
-      ],
-      "pair2_hits": 0,
-      "pair2_double": false,
-      "any_pair_double": false,
-      "both_pairs_double": false
     }
   ],
-  "updated_at": "2026-12-22 15:17:20"
+  "updated_at": "2026-12-25 10:41:05"
 }

@@ -1,37 +1,37 @@
 {
   "schema_version": 1,
-  "target_period": 2026344,
-  "based_on_period": 2026343,
-  "snapshot_at": "2026-12-24 19:21:18",
+  "target_period": 2026345,
+  "based_on_period": 2026344,
+  "snapshot_at": "2026-12-25 19:19:57",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
-    10,
-    13,
-    20
+    27,
+    80,
+    33
   ],
   "a_top5": [
-    10,
-    13,
-    20
+    27,
+    80,
+    33
   ],
   "a_top12": [
-    10,
-    13,
-    20
+    27,
+    80,
+    33
   ],
   "a_rebound": {
-    "gold": 6,
-    "silver": 50,
-    "bronze": 60
+    "gold": 42,
+    "silver": 60,
+    "bronze": 50
   },
   "a_homology4": [
-    21,
-    23,
-    36,
-    39,
-    53
+    14,
+    16,
+    26,
+    49,
+    74
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
@@ -43,55 +43,66 @@
     41,
     43
   ],
-  "b_road_ratio": "4:9:7",
-  "tri_high_gold": 46,
+  "b_road_ratio": "7:5:8",
+  "tri_high_gold": 27,
   "tri_high_pair": [
-    46,
-    6
+    27,
+    48
   ],
   "tri_high_top5": [
-    46,
-    6,
-    10,
-    13,
-    16
+    27,
+    48,
+    62,
+    75,
+    80
   ],
   "tri_high_cold": [
-    3,
-    50
+    33,
+    42,
+    60,
+    15
   ],
   "pick2_golden": 50,
-  "pick2_hot": 53,
+  "pick2_hot": 6,
   "pick2_pair": [
-    50,
-    53
+    6,
+    50
   ],
-  "suppression_top1": 11,
+  "suppression_top1": 18,
   "suppression_top3": [
-    11,
-    52,
-    13
+    18,
+    7,
+    26
   ],
   "kill_high": [],
   "kill_avg_high_rate": null,
   "kill_high_n": null,
   "bridge_shortlist": [
-    50
+    42,
+    60,
+    14,
+    26,
+    49
   ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [
-      50
+      42,
+      60
     ],
-    "homology4_x_pick4": []
+    "homology4_x_pick4": [
+      14,
+      26,
+      49
+    ]
   },
   "strategy_flags": {
     "tail0_extinct": false,
     "freq3_extreme": false,
     "homology_ge5": true,
     "homology_evidence_active": true,
-    "road_extreme": true,
-    "tactical_boost_allowed": true,
+    "road_extreme": false,
+    "tactical_boost_allowed": false,
     "stance": "heavy",
     "heavy_triggers": [
       "homology_ge5"
