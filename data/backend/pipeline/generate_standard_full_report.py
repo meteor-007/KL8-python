@@ -1713,17 +1713,27 @@ class StandardDailyReportEngine:
                     )
                 _nm = _cd.get("number_misses") or []
                 if _nm:
-                    _own = " ｜ ".join(
-                        f"{int(x['ball']):02d}×{x.get('own_miss_count', 0)}"
-                        for x in sorted(_nm, key=lambda y: (-y.get("own_miss_count", 0), y["ball"]))
-                        if x.get("own_miss_count", 0) > 0
+                    # 2026-12-25 用户要求：号码清单按次数从高到低排序后输出
+                    _own_items = sorted(
+                        [(int(x["ball"]), int(x.get("own_miss_count", 0))) for x in _nm
+                         if int(x.get("own_miss_count", 0)) > 0],
+                        key=lambda t: (-t[1], t[0]),
+                    )
+                    _slot_items = sorted(
+                        [(int(x["ball"]), int(x.get("miss_count", 0))) for x in _nm
+                         if int(x.get("miss_count", 0)) > 0],
+                        key=lambda t: (-t[1], t[0]),
+                    )
+                    _own = " ｜ ".join(f"{b:02d}×{c}" for b, c in _own_items)
+                    _slot = " ｜ ".join(f"{b:02d}×{c}" for b, c in _slot_items)
+                    _pc5_lines.append(
+                        "  - **号码未出次数（高→低）**（本号自己就是点位、该位置未兑现的期数，去重计期）："
+                        + (_own or "无")
                     )
                     _pc5_lines.append(
-                        "  - **号码未出次数**（本号自己就是点位、该位置未兑现的期数，去重计期）："
-                        + (_own or "无")
-                        + "；**邻域卷入次数**（仅作为 P±1 邻域成员被顺带计入的槽位次数，"
-                          "同一期可被多个位置重复计入，≠ 本号遗漏）："
-                        + " ｜ ".join(f"{int(x['ball']):02d}×{x['miss_count']}" for x in _nm[:40])
+                        "  - **邻域卷入次数（高→低）**（仅作为 P±1 邻域成员被顺带计入的槽位次数，"
+                        "同一期可被多个位置重复计入，≠ 本号遗漏）："
+                        + (_slot or "无")
                     )
                 _pc5_lines.append("")
             _pc5_lines.append("")
