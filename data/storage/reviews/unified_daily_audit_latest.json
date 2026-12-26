@@ -1,114 +1,109 @@
 {
   "schema_version": 1,
-  "target_period": 2026345,
-  "based_on_period": 2026344,
-  "snapshot_at": "2026-12-25 19:19:57",
+  "target_period": 2026346,
+  "based_on_period": 2026345,
+  "snapshot_at": "2026-12-26 18:44:17",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
-    27,
-    80,
-    33
+    26,
+    55,
+    74
   ],
   "a_top5": [
-    27,
-    80,
-    33
+    26,
+    55,
+    74
   ],
   "a_top12": [
-    27,
-    80,
-    33
+    26,
+    55,
+    74
   ],
   "a_rebound": {
-    "gold": 42,
-    "silver": 60,
-    "bronze": 50
+    "gold": 60,
+    "silver": 29,
+    "bronze": 41
   },
   "a_homology4": [
-    14,
-    16,
-    26,
-    49,
+    6,
+    55,
+    59,
     74
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
     29,
-    41,
-    3
+    3,
+    2
   ],
   "b_twin_pair": [
     41,
     43
   ],
-  "b_road_ratio": "7:5:8",
-  "tri_high_gold": 27,
+  "b_road_ratio": "4:7:9",
+  "tri_high_gold": 55,
   "tri_high_pair": [
-    27,
-    48
+    55,
+    11
   ],
   "tri_high_top5": [
-    27,
-    48,
-    62,
-    75,
-    80
+    55,
+    11,
+    23,
+    64,
+    8
   ],
   "tri_high_cold": [
-    33,
-    42,
-    60,
-    15
-  ],
-  "pick2_golden": 50,
-  "pick2_hot": 6,
-  "pick2_pair": [
-    6,
+    3,
+    7,
+    41,
     50
   ],
-  "suppression_top1": 18,
+  "pick2_golden": 41,
+  "pick2_hot": 47,
+  "pick2_pair": [
+    41,
+    47
+  ],
+  "suppression_top1": 64,
   "suppression_top3": [
-    18,
-    7,
-    26
+    64,
+    77,
+    43
   ],
   "kill_high": [],
   "kill_avg_high_rate": null,
   "kill_high_n": null,
   "bridge_shortlist": [
-    42,
-    60,
-    14,
-    26,
-    49
+    41,
+    55,
+    74
   ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [
-      42,
-      60
+      41
     ],
     "homology4_x_pick4": [
-      14,
-      26,
-      49
+      55,
+      74
     ]
   },
   "strategy_flags": {
     "tail0_extinct": false,
-    "freq3_extreme": false,
-    "homology_ge5": true,
-    "homology_evidence_active": true,
-    "road_extreme": false,
-    "tactical_boost_allowed": false,
+    "freq3_extreme": true,
+    "homology_ge5": false,
+    "homology_evidence_active": false,
+    "road_extreme": true,
+    "tactical_boost_allowed": true,
     "stance": "heavy",
     "heavy_triggers": [
-      "homology_ge5"
+      "freq3_extreme"
     ],
-    "note": "加重仓触发: homology_ge5",
-    "homology_count": 5
+    "note": "加重仓触发: freq3_extreme",
+    "homology_count": 4
   },
   "hits": {},
   "meta": {

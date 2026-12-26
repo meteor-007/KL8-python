@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "audit_time": "2026-12-24T22:06:26.495610",
-  "target_period": 2026344,
+  "audit_time": "2026-12-25T22:06:25.404134",
+  "target_period": 2026345,
   "n_review": 100,
   "eval_standard": "C2整改口径: 收缩Lift=(n·lift+30)/(n+30) | 评级封顶规则: n<100期或未证显著(p>0.05)不得标🟢",
   "leaderboard": [
@@ -28,18 +28,18 @@
       "id": "trinity_top12",
       "name": "Trinity 三维融合 Top 12",
       "type": "pick_set",
-      "n_periods": 45,
+      "n_periods": 46,
       "picks_per_period": 12.0,
-      "mean_hits": 3.49,
-      "actual_rate": 29.1,
+      "mean_hits": 3.46,
+      "actual_rate": 28.8,
       "baseline_rate": 25.0,
-      "lift": 1.16,
-      "lift_shrunk": 1.0978,
-      "lift_ci_lo": 1.0161,
-      "p_value": 0.014394,
+      "lift": 1.15,
+      "lift_shrunk": 1.0921,
+      "lift_ci_lo": 1.0073,
+      "p_value": 0.0195,
       "insufficient": true,
-      "recent_5_rate": 33.3,
-      "momentum": "🔥 处于爆发上升期",
+      "recent_5_rate": 30.0,
+      "momentum": "⚡ 处于稳健平稳期",
       "per_period_estimated": false,
       "status_tag": "🟡 样本不足100期·仅供观察"
     },
@@ -47,38 +47,19 @@
       "id": "trinity_top5",
       "name": "Trinity 三维融合 Top 5",
       "type": "pick_set",
-      "n_periods": 45,
+      "n_periods": 46,
       "picks_per_period": 5.0,
-      "mean_hits": 1.42,
-      "actual_rate": 28.4,
+      "mean_hits": 1.43,
+      "actual_rate": 28.7,
       "baseline_rate": 25.0,
-      "lift": 1.14,
-      "lift_shrunk": 1.0827,
-      "lift_ci_lo": 0.918,
-      "p_value": 0.116397,
+      "lift": 1.15,
+      "lift_shrunk": 1.0895,
+      "lift_ci_lo": 0.9295,
+      "p_value": 0.097771,
       "insufficient": true,
-      "recent_5_rate": 48.0,
+      "recent_5_rate": 52.0,
       "momentum": "🔥 处于爆发上升期",
       "per_period_estimated": false,
-      "status_tag": "🟡 样本不足100期·仅供观察"
-    },
-    {
-      "id": "aggregation_stable10",
-      "name": "终审共识 Stable Top 10",
-      "type": "pick_set",
-      "n_periods": 93,
-      "picks_per_period": 10.0,
-      "mean_hits": 2.71,
-      "actual_rate": 27.1,
-      "baseline_rate": 25.0,
-      "lift": 1.08,
-      "lift_shrunk": 1.0634,
-      "lift_ci_lo": 0.9735,
-      "p_value": 0.069878,
-      "insufficient": true,
-      "recent_5_rate": 28.0,
-      "momentum": "➖ 汇总口径(无逐期明细)",
-      "per_period_estimated": true,
       "status_tag": "🟡 样本不足100期·仅供观察"
     },
     {
@@ -101,6 +82,25 @@
       "status_tag": "🟡 稳健达标(未证显著)"
     },
     {
+      "id": "aggregation_stable10",
+      "name": "终审共识 Stable Top 10",
+      "type": "pick_set",
+      "n_periods": 93,
+      "picks_per_period": 10.0,
+      "mean_hits": 2.7,
+      "actual_rate": 27.0,
+      "baseline_rate": 25.0,
+      "lift": 1.08,
+      "lift_shrunk": 1.0602,
+      "lift_ci_lo": 0.9694,
+      "p_value": 0.080611,
+      "insufficient": true,
+      "recent_5_rate": 26.0,
+      "momentum": "➖ 汇总口径(无逐期明细)",
+      "per_period_estimated": true,
+      "status_tag": "🟡 样本不足100期·仅供观察"
+    },
+    {
       "id": "sixteen_hot",
       "name": "16期中热号出窗进窗推演",
       "type": "pick_set",
@@ -121,11 +121,6 @@
     }
   ],
   "detailed_ledger": [
-    {
-      "period": 2026305,
-      "actual_count": 20,
-      "modules": {}
-    },
     {
       "period": 2026306,
       "actual_count": 20,
@@ -1438,6 +1433,63 @@
           ],
           "hit_balls": [],
           "hits": 0,
+          "total": 5
+        }
+      }
+    },
+    {
+      "period": 2026345,
+      "actual_count": 20,
+      "modules": {
+        "trinity_top5": {
+          "picks": [
+            3,
+            43,
+            65,
+            66,
+            76
+          ],
+          "hit_balls": [
+            65,
+            76
+          ],
+          "hits": 2,
+          "total": 5
+        },
+        "trinity_top12": {
+          "picks": [
+            3,
+            6,
+            7,
+            12,
+            43,
+            45,
+            56,
+            64,
+            65,
+            66,
+            76,
+            78
+          ],
+          "hit_balls": [
+            65,
+            76
+          ],
+          "hits": 2,
+          "total": 12
+        },
+        "hidden_energy5": {
+          "picks": [
+            3,
+            29,
+            41,
+            65,
+            78
+          ],
+          "hit_balls": [
+            65
+          ],
+          "hits": 1,
           "total": 5
         }
       }
