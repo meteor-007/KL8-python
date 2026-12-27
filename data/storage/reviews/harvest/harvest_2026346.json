@@ -1,12 +1,12 @@
 {
   "status": "ok",
   "target_period": "2026346",
-  "target_date": "2026-12-26",
-  "generated_at": "2026-12-26T18:44:23.270005",
-  "recorded_count": 27,
+  "target_date": "2026-12-27",
+  "generated_at": "2026-12-27T10:47:54.951017",
+  "recorded_count": 23,
   "newly_added": 0,
   "refreshed": 0,
-  "skipped_count": 10,
+  "skipped_count": 14,
   "recorded": [
     {
       "id": "sixteen_hot",
@@ -88,28 +88,6 @@
       "source": "storage/outputs/aggregation/aggregation_2026346.json"
     },
     {
-      "id": "point_suppression",
-      "name": "空间高压反弹与影子追踪",
-      "lane": "daily",
-      "picks": [
-        64
-      ],
-      "source": "storage/outputs/point_suppression/未开点位反弹分析_20261226_T2026346.md"
-    },
-    {
-      "id": "point_omission",
-      "name": "点位与遗漏",
-      "lane": "daily",
-      "picks": [
-        19,
-        25,
-        49,
-        16,
-        56
-      ],
-      "source": "storage/outputs/point_omission/2026-12-26/daily_report.md"
-    },
-    {
       "id": "tri_high",
       "name": "三高×点位协同",
       "lane": "daily",
@@ -119,28 +97,6 @@
         23
       ],
       "source": "storage/points/tri_high_analysis.json"
-    },
-    {
-      "id": "prime_composite",
-      "name": "质合数与尾数香农熵推演",
-      "lane": "daily",
-      "picks": [
-        29,
-        3,
-        2
-      ],
-      "source": "storage/stats/prime_tail_entropy_analysis.json"
-    },
-    {
-      "id": "psychological_game",
-      "name": "心理博弈论逆向推演",
-      "lane": "daily",
-      "picks": [
-        60,
-        50,
-        41
-      ],
-      "source": "storage/stats/psychological_game_analysis.json"
     },
     {
       "id": "multi_resonance",
@@ -394,6 +350,26 @@
       "id": "genetic",
       "name": "遗传算法",
       "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "point_suppression",
+      "name": "空间高压反弹与影子追踪",
+      "reason": "当期产物不存在 (storage/outputs/point_suppression/未开点位反弹分析_{date_c}_T{period}.md)"
+    },
+    {
+      "id": "point_omission",
+      "name": "点位与遗漏",
+      "reason": "当期产物不存在 (storage/outputs/point_omission/{date}/daily_report.md)"
+    },
+    {
+      "id": "prime_composite",
+      "name": "质合数与尾数香农熵推演",
+      "reason": "产物目标期=2026347, 与本期 2026346 不符(未刷新)"
+    },
+    {
+      "id": "psychological_game",
+      "name": "心理博弈论逆向推演",
+      "reason": "产物目标期=2026347, 与本期 2026346 不符(未刷新)"
     },
     {
       "id": "dtw",

@@ -201,8 +201,6 @@ def load_system_pool(period: Optional[str] = None) -> Dict[str, Any]:
 
     lines = md.splitlines()
     sections = {
-        "probability": _slice(lines, lambda l: l.startswith("## ⚠️ 概率事实"),
-                              lambda l: l.startswith("## ")),
         "budget": _slice(lines, lambda l: l.startswith("## 💰 预算与期望回报"),
                          lambda l: l.startswith("## ")),
         "summary": _slice(lines, lambda l: l.startswith("## 四、"),
