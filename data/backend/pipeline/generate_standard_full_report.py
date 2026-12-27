@@ -952,22 +952,6 @@ class StandardDailyReportEngine:
         else:
             j_h_line = "本期末人工口诀未触发（或当期产物缺失）"
         j_h_detail_str = "\n".join(f"  {d}" for d in j_h_items) or "  - 本期末人工口诀未触发"
-        # 近30期复盘对账（引擎产物内嵌，未接入时留空）
-        _rv_lines, _rv_on = [], False
-        for _ln in jingle_txt.splitlines():
-            _t = _ln.strip()
-            if _t.startswith("◎ 人工口诀·近") and "复盘对账" in _t:
-                _rv_on = True
-                _rv_lines.append(_t)
-                continue
-            if _rv_on:
-                if _t.startswith("◎") or _t.startswith("════"):
-                    break
-                if _t:
-                    _rv_lines.append(_t)
-        j_h_review_str = "\n".join(f"> {x}" for x in _rv_lines)
-        j_h_review_block = (f"- **📊 近30期复盘对账（引擎产物原文）**：\n{j_h_review_str}\n"
-                            if j_h_review_str else "")
         if _h_bt:
             j_h_bt_str = (f"样本外自检 {_h_bt.group(1)}：触发 `{_h_bt.group(2)}` 条 → 全中 "
                           f"`{_h_bt.group(3)}` 条（{_h_bt.group(4)}%），按各条自身随机基线 Lift≈`{_h_bt.group(5)}x`")
@@ -1684,11 +1668,6 @@ class StandardDailyReportEngine:
 ### 1. 📜 顺口溜口诀规律与组合带出 (formula_jingle) —— 【三轨全息展开】
 {note_jingle}
 
-> **操盘手大白话说明**：顺口溜绝不仅仅是背口诀，本系统采用**三引擎驱动**：
-> - **第一轨（基于规则库 Rule-Based）**：90 条经过多重统计检验与样本外检验的固定精英规则；
-> - **第二轨（基于历史大数据关联 Data-Driven）**：根据上期 20 码在历史大数据中的实际带出频次、条件共现概率计算的纯数据引力；
-> - **第三轨（基于 60 条人工原文）**：操盘手线下口诀原文逐条结构化，含链式/隔空/隔两空与 2~3 期偏移，仅展示不投票。
-
 #### 🔹 轨道一：基于 90 条精英口诀规则库
 - **触发口诀数**：今日触发 `{j_cnt}` 条精英口诀（至少一中理论期望 {j_base}，取自当期顺口溜产物）
 - **核心触发口诀明细（前5条）**：
@@ -1703,15 +1682,11 @@ class StandardDailyReportEngine:
 - **触发情况**：本期触发 `{j_h_cnt}` 条人工口诀（规则库 60 条，编号含历史缺口属正常）
 {j_h_detail_str}
 - **{j_h_line}**
-- **📉 口径声明**：{j_h_bt_str}；该轨道权重来自规则类型置信度（0.65~0.85），未经 BH-FDR 与样本外筛选，**只展示、不并入主推码、不参与融合投票**。
-{j_h_review_block}
 
 ---
 
 ### 2. 🧬 三维交集共识定胆系统与选2冷热对冲 (consensus_straddle)
 {note_straddle}
-
-> **操盘手大白话说明**：三个裁判（16窗中热冠军底座、三高点位共振、冷热对冲配对）同时举手才算数！拒绝单兵作战，专打胜率对冲。
 
 - 👑 **共识第一首选号**：**`{cs_gold}`**
 - 🥈 **次席共识银胆**：**`{cs_silver}`** ｜ 🥉 **三席共识铜胆**：**`{cs_bronze}`**
@@ -1723,8 +1698,6 @@ class StandardDailyReportEngine:
 ---
 
 ### 3. 🎯 16 期中热与双轨 4 法推演 (sixteen)
-
-> **操盘手大白话说明**：过去 16 期开出 3~6 次的中热活跃号是出号主阵地。
 
 - **【A-主 · 算法死答案 (ops tip3)】**：最优3码 **`{_covers(ops_tip3, "16期产物缺失")}`** ｜ 回补金银铜：`{_covers(ops_rb, "无")}` ｜ 选2：`{' / '.join(ops_pairs) or MISSING}`
 - **【A-辅 · 微信桶频3/4/5 确定性混剪六码】**：**`{_covers(ops_a_aux, "16期产物缺失")}`**
@@ -1819,8 +1792,6 @@ class StandardDailyReportEngine:
 
 ### 14. 🧭 点位012偏态压缩器 (point_road_compressor) —— 【点位锚定 + 半径扩张 + 偏态剪枝】
 
-> **操盘手大白话说明**：以今日 20 个点位为绝对重心锚点，向外扩散正负 2 划定热力半径，并根据全盘 012 路饱和偏态与局部拥挤度精准剪枝剔除，打造最高纯度的首选组合。
-
 - 🎯 **最优 3 码**：**`{_covers(prc_top3, "点位压缩器产物缺失")}`**
 - 🛡️ **精选 5 码**：`{_covers(prc_top5, "点位压缩器产物缺失")}`
 - ✂️ **偏态剪枝过滤（典型防守样本）**：`{prc_pruned_str}`
@@ -1829,8 +1800,6 @@ class StandardDailyReportEngine:
 ---
 
 ### 15. 🌲 决策树 012路 × 质合多梯度智能缩水系统 (road_prime_shrink / TPRD v2.0) —— 【AI 海选团 + 规则透视 + 多梯度矩阵】
-
-> **操盘手大白话说明**：利用决策树提取最管用的出号规则，配合 50 棵随机森林（AI 海选团）对 80 码逐一打分，并引入 100 期共现亲和矩阵加权，实现高共现选2搭档与 20/25/30 码三级金字塔式正交缩水！
 
 - 🎯 **突击首选号 Top 3**：**`{_covers(rps_top3, "决策树缩水器产物缺失")}`**
 - 🛡️ **主力精选 Top 5**：`{_covers(rps_top5, "决策树缩水器产物缺失")}`
@@ -1842,8 +1811,6 @@ class StandardDailyReportEngine:
 ---
 
 ### 16. 🎯 点位 + 遗漏号深度推演 (point_omission)
-
-> **操盘手大白话说明**：以今日 20 个点位为底仓，叠加 7 维特征（热度/遗漏反弹/集群/周期/共现/马尔可夫/熵）打分，挑出点位里最可能开的号。
 
 - 🎯 **Top 3 首选号**：**`{_covers(po_top3, po_note or "无")}`**
 - 🛡️ **Top 5 精选**：`{_covers(po_top5, po_note or "无")}`
