@@ -167,6 +167,11 @@ MODULE_SEED: Dict[str, Dict[str, Any]] = {
         "decree": {"status": "observation", "date": "2026-12-28",
                    "reason": "口径C=同数值∩今日点位：195期回测27.97%/Lift1.12x(前向测试1.10x)，未过多重校正，冻结口径前向验证中，只记账不投票"},
     },
+    "coverage_design": {
+        "name": "覆盖设计注单引擎", "cohort": "registered", "lane": "daily",
+        "decree": {"status": "observation", "date": "2026-12-28",
+                   "reason": "不是预测器：按超几何解析确定性优化注单结构(方差/P(≥k))，期望恒=25%；只出注单模板不参与投票"},
+    },
     "kline_pick2": {
         "name": "选二K线形态与反向排雷", "cohort": "registered", "lane": "daily",
         "decree": {"status": "observation", "date": "2026-11-28",

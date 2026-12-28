@@ -1673,6 +1673,26 @@ class StandardDailyReportEngine:
         _t10_lines.append("")
         t10_block = "\n".join(_t10_lines)
 
+        # 19. 覆盖设计注单模板（选十·10注；解析最优结构，非预测）
+        _cov_lines = ["### 19. 🎫 覆盖设计注单模板（选十 · 10 注）—— 结构优化，非预测", ""]
+        try:
+            from backend.modules.coverage_design.service import build_design as _bd
+            _bl = _bd("balanced", 10, 10, seed=int(target))
+            _cov_lines.append("> 期望恒为 25 中/10注（100 码位×25%）；差别只在方差与「至少中几注」的形态。"
+                              "平衡覆盖=方差最低（var≈2.9 vs 随机 18.4），互不相交=每期至少中 1 注 ≥6 的概率最高（13.0% vs 12.4%）。")
+            _cov_lines.append("")
+            _cov_lines.append("| 注 | 号码（平衡覆盖·默认） |")
+            _cov_lines.append("|---:|---|")
+            for _i, _t in enumerate(_bl, 1):
+                _cov_lines.append(f"| {_i} | `{' '.join(f'{x:02d}' for x in _t)}` |")
+            _cov_lines.append("")
+            _cov_lines.append("> 其他结构（互不相交/20码集中/分层）见 `storage/reports/coverage_design_*.md`；"
+                              "全部为观察级注单模板，不参与融合投票。")
+        except Exception as _e19:
+            _cov_lines.append(f"> 覆盖设计本次输出异常: {_e19}")
+        _cov_lines.append("")
+        coverage_block = "\n".join(_cov_lines)
+
         doc = f"""# 快乐8 全模块独立预测明细 + 全系统汇总标准研报 (目标期 {target})
 
 > 📅 **生成时间**：{now_str} ｜ **开奖基准**：第 `{l_issue}` 期 ｜ **执行引擎**：标准全模块推演引擎 v1.0
@@ -1856,6 +1876,9 @@ class StandardDailyReportEngine:
 ---
 
 {t10_block}
+---
+
+{coverage_block}
 ---
 
 ## 二、research 研究舱 · 各前沿模型独立预测明细
