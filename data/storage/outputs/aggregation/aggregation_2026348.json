@@ -9,17 +9,17 @@
     "source_name": "16期中热",
     "top3_gold": [
       10,
-      72,
-      44
+      26,
+      35
     ],
     "top5": [
       10,
-      72,
-      44
+      26,
+      35
     ],
     "gold": 10,
-    "silver": 72,
-    "rebound_gold": 33,
+    "silver": 26,
+    "rebound_gold": 36,
     "rebound_silver": 15,
     "missing": false,
     "source_path": "C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\storage\\reports\\sixteen_analysis_report_2026348.md",
@@ -28,7 +28,9 @@
   "subsystems_count": 3,
   "subsystems_detail": {
     "点位反弹": [
-      66
+      62,
+      66,
+      75
     ],
     "顺口溜": [
       2,
@@ -52,7 +54,15 @@
     ]
   },
   "pick2_gallery": {},
-  "excluded_by_gate": [],
+  "excluded_by_gate": [
+    {
+      "module": "深层关联",
+      "id": "datasource_1x2_hot",
+      "status": "retired",
+      "weight": 0.0,
+      "reason": "B2: 30期实测 Lift=0.96x 负贡献; docstring 宣称的 43%/1.72x 系编造, 全历史实测 23.85%/0.954 无一显著; 杀号侧另册保留"
+    }
+  ],
   "meta_gold": {
     "mode": "gallery",
     "supreme_gold": 10,
@@ -63,13 +73,13 @@
     ],
     "top3_gold": [
       10,
-      72,
-      44
+      26,
+      35
     ],
     "meta_gold_top5": [
       10,
-      72,
-      44
+      26,
+      35
     ],
     "meta_gold_top5_padded": false,
     "gold_gallery": [
@@ -78,21 +88,21 @@
         "id": "sixteen_hot",
         "gold": 10,
         "note": "主看·最优3码之首(tip3[0])",
-        "audit_lift_weight": 0.0538
+        "audit_lift_weight": 0.0385
       },
       {
         "module": "16期中热·次席",
         "id": "sixteen_hot_silver",
-        "gold": 72,
+        "gold": 26,
         "note": "并列展示·tip3次席",
-        "audit_lift_weight": 0.0538
+        "audit_lift_weight": 0.0385
       },
       {
         "module": "16期中热·回补",
         "id": "sixteen_hot_rebound",
-        "gold": 33,
+        "gold": 36,
         "note": "遗漏甜区回补·非主推",
-        "audit_lift_weight": 0.0538
+        "audit_lift_weight": 0.0385
       },
       {
         "module": "定金选2",
@@ -104,7 +114,7 @@
       {
         "module": "点位反弹",
         "id": "point_suppression",
-        "gold": 66,
+        "gold": 75,
         "note": "独立引擎并列",
         "audit_lift_weight": 0.0
       },
@@ -124,16 +134,10 @@
           "16期中热(主看·最优3码之首(tip3[0]))"
         ]
       },
-      "72": {
+      "26": {
         "score": 0.0,
         "sources": [
           "16期中热·次席(并列展示·tip3次席)"
-        ]
-      },
-      "33": {
-        "score": 0.0,
-        "sources": [
-          "16期中热·回补(遗漏甜区回补·非主推)"
         ]
       },
       "36": {
@@ -142,7 +146,7 @@
           "定金选2(选2舱独立·不进单码主推)"
         ]
       },
-      "66": {
+      "75": {
         "score": 0.0,
         "sources": [
           "点位反弹(独立引擎并列)"
@@ -158,15 +162,20 @@
   },
   "top3_gold": [
     10,
-    72,
-    44
+    26,
+    35
   ],
   "consensus_dan_pool": [
     10,
-    72,
-    44
+    26,
+    35
   ],
   "votes_rank": [
+    {
+      "num": 62,
+      "heads": 2,
+      "weight": 0.0
+    },
     {
       "num": 2,
       "heads": 1,
@@ -233,17 +242,17 @@
       "weight": 0.0
     },
     {
-      "num": 62,
-      "heads": 1,
-      "weight": 0.0
-    },
-    {
       "num": 66,
       "heads": 1,
       "weight": 0.0
     },
     {
       "num": 72,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
+      "num": 75,
       "heads": 1,
       "weight": 0.0
     },
@@ -281,10 +290,10 @@
     "full_coverage": false,
     "miss_zones": [
       "11-20",
-      "21-30",
-      "31-40",
+      "41-50",
       "51-60",
-      "61-70"
+      "61-70",
+      "71-80"
     ],
     "note": "仅诊断，不回填改写主推荐"
   },
@@ -379,6 +388,6 @@
     "eval_standard": "Walk-Forward ≥30期, Lift CI下界>1.0 且 BH-FDR q<0.05 方为有效信号; <100期挂'样本不足'水印"
   },
   "gate_note": "独立宪法: 主推荐=sixteen 最优3码；module_gate 只过滤 retired 与展示审计 Lift；禁止票权加权出号",
-  "generated_at": "2026-12-28 00:06:17",
+  "generated_at": "2026-12-28 18:40:02",
   "report_file": "汇总复盘_2026348.txt"
 }
