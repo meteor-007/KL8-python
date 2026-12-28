@@ -1693,6 +1693,33 @@ class StandardDailyReportEngine:
         _cov_lines.append("")
         coverage_block = "\n".join(_cov_lines)
 
+        # 20. 形态锚点发散推演（观察级）
+        _df_lines = ["### 20. 🧭 形态锚点发散推演（divergent_forecast）—— 【观察级 · 只记账不投票】", ""]
+        try:
+            from backend.modules.divergent_forecast.service import forecast as _df
+            _r = _df(int(target))
+            if _r.get("status") == "success":
+                _fmt = lambda xs: " ".join(f"{x:02d}" for x in xs)
+                _df_lines.append(f"- **本期锚点（上期形态）**：{_r.get('anchor_label')} ｜ 历史同形态样本 `{_r.get('matched')}` 期")
+                _df_lines.append(f"- **轻档（频率前16）**：`{_fmt(_r.get('light') or [])}`")
+                _df_lines.append(f"- **重档（频率前4）**：`{_fmt(_r.get('heavy') or [])}`")
+                _df_lines.append(f"- **同锁（与上期号码共现≥50%）**：`{_fmt(_r.get('lock') or [])}`")
+                _w = (_r.get("walk_forward") or {}).get("tiers") or {}
+                if _w:
+                    _df_lines.append(
+                        f"- **walk-forward（{(_r.get('walk_forward') or {}).get('periods')} 期）**："
+                        f"轻档 `{_w['light']['rate']}%`(Lift `{_w['light']['lift']}x`) ｜ "
+                        f"重档 `{_w['heavy']['rate']}%`(Lift `{_w['heavy']['lift']}x`) ｜ "
+                        f"同锁 `{_w['lock']['rate']}%`(Lift `{_w['lock']['lift']}x`, z=`{_w['lock']['z']}`)")
+                _df_lines.append("")
+                _df_lines.append("> 锚点条件在全历史上无统计结构（形态锚点检验 p=0.200），三档仅作条件分布展示与记账，不参与融合。")
+            else:
+                _df_lines.append(f"> 形态锚点本次不可用：{_r.get('status')}")
+        except Exception as _e20:
+            _df_lines.append(f"> 形态锚点本次输出异常: {_e20}")
+        _df_lines.append("")
+        divergent_block = "\n".join(_df_lines)
+
         doc = f"""# 快乐8 全模块独立预测明细 + 全系统汇总标准研报 (目标期 {target})
 
 > 📅 **生成时间**：{now_str} ｜ **开奖基准**：第 `{l_issue}` 期 ｜ **执行引擎**：标准全模块推演引擎 v1.0
@@ -1879,6 +1906,9 @@ class StandardDailyReportEngine:
 ---
 
 {coverage_block}
+---
+
+{divergent_block}
 ---
 
 ## 二、research 研究舱 · 各前沿模型独立预测明细

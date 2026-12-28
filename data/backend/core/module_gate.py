@@ -172,6 +172,11 @@ MODULE_SEED: Dict[str, Dict[str, Any]] = {
         "decree": {"status": "observation", "date": "2026-12-28",
                    "reason": "不是预测器：按超几何解析确定性优化注单结构(方差/P(≥k))，期望恒=25%；只出注单模板不参与投票"},
     },
+    "divergent_forecast": {
+        "name": "形态锚点发散推演", "cohort": "registered", "lane": "daily",
+        "decree": {"status": "observation", "date": "2026-12-28",
+                   "reason": "锚点=上期(和值五分位×奇数个数×连号)，历史同形态→轻/重/同锁三档；36期walk-forward 重档0.81x/同锁1.07x(z=0.63)，无优势，只记账不投票"},
+    },
     "kline_pick2": {
         "name": "选二K线形态与反向排雷", "cohort": "registered", "lane": "daily",
         "decree": {"status": "observation", "date": "2026-11-28",

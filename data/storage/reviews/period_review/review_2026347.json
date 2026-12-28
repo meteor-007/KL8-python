@@ -24,10 +24,10 @@
     73,
     76
   ],
-  "generated_at": "2026-12-28T19:10:10.489357",
+  "generated_at": "2026-12-28T19:37:15.556454",
   "baseline": 0.25,
   "modules_reviewed": 29,
-  "modules_unreviewed": 0,
+  "modules_unreviewed": 1,
   "total_picks": 168,
   "total_hits": 38,
   "pooled_rate": 0.2261904761904762,
@@ -607,7 +607,13 @@
       "settled": true
     }
   ],
-  "unreviewed": [],
+  "unreviewed": [
+    {
+      "id": "divergent_forecast",
+      "name": "形态锚点发散推演(重档)",
+      "lane": "research"
+    }
+  ],
   "rolling": {
     "point_suppression": {
       "name": "空间高压反弹与影子追踪",
@@ -786,8 +792,8 @@
       "insufficient": false,
       "gate_progress": "42/200",
       "retired": false,
-      "recorded": 43,
-      "pending": 1
+      "recorded": 44,
+      "pending": 2
     },
     "prime_composite": {
       "name": "质合数与尾数香农熵推演",
@@ -1126,8 +1132,8 @@
       "insufficient": false,
       "gate_progress": "58/200",
       "retired": false,
-      "recorded": 59,
-      "pending": 1
+      "recorded": 60,
+      "pending": 2
     },
     "road_prime_shrink": {
       "name": "road_prime_shrink",
@@ -1166,8 +1172,8 @@
       "insufficient": false,
       "gate_progress": "195/200",
       "retired": false,
-      "recorded": 196,
-      "pending": 1
+      "recorded": 197,
+      "pending": 2
     },
     "table10_resonance": {
       "name": "表10同数值×点位共振",
@@ -1419,6 +1425,23 @@
       "gate_progress": "41/200",
       "recorded": 41,
       "pending": 0
+    },
+    "divergent_forecast": {
+      "name": "形态锚点发散推演",
+      "n_periods": 0,
+      "total_picks": 0,
+      "total_hits": 0,
+      "pooled_rate": null,
+      "lift": null,
+      "lift_ci_lo": null,
+      "p_value": null,
+      "bh_q": null,
+      "significant": false,
+      "insufficient": true,
+      "gate_progress": "0/200",
+      "retired": false,
+      "recorded": 1,
+      "pending": 1
     }
   },
   "report_file": "C:\\D-pan\\Dpanqianyi\\Python-Project\\data\\storage\\reports\\复盘明细_2026347.md"

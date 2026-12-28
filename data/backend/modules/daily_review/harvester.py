@@ -263,6 +263,15 @@ def _compute_table10_resonance(period: str) -> List[int]:
     return sorted(set(nums))
 
 
+def _compute_divergent_forecast(period: str) -> List[int]:
+    """形态锚点发散推演 —— 重档(历史同形态下期频率前4码)，观察级只记账。"""
+    from backend.modules.divergent_forecast.service import forecast
+    st = forecast(int(period))
+    if st.get("status") != "success":
+        return []
+    return sorted({int(x) for x in st.get("heavy") or [] if 1 <= int(x) <= 80})
+
+
 # 每个条目的字段含义:
 #   id        前瞻账模块 id (尽量对齐 backend/config/module_vote_registry.json)
 #   name      中文名 (报告里显示)
@@ -395,6 +404,9 @@ EXTRACTORS: List[Dict[str, Any]] = [
     dict(id='table10_resonance', name='表10同数值×点位共振', lane='research',
          finder=('computed', ''), compute=_compute_table10_resonance,
          source_label='computed:table10_shadow/chart3.rf_point_resonance'),
+    dict(id='divergent_forecast', name='形态锚点发散推演(重档)', lane='research',
+         finder=('computed', ''), compute=_compute_divergent_forecast,
+         source_label='computed:divergent_forecast/heavy'),
 ]
 
 
