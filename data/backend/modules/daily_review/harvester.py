@@ -247,6 +247,22 @@ def _compute_table10_shadow(period: str) -> List[int]:
     return sorted(set(nums))
 
 
+def _compute_table10_resonance(period: str) -> List[int]:
+    """口径C = 同数值(并用池) ∩ 今日点位 —— 冻结候选信号, 只记账不投票。
+
+    195 期回测 27.97% / Lift 1.12x (前 130 期 1.13x、后 65 期 1.10x), 单侧 p≈0.05,
+    未通过 8 变体的多重校正, 因此**不转正投票**, 以前向账继续验证。
+    开奖后同样拒绝入账, 口径与实验脚本 experiment_table10_variants.py 完全一致。
+    """
+    from backend.modules.table10_shadow.service import compute_table10_for_period
+    res = compute_table10_for_period(int(period))
+    if res.get("status") != "success" or res.get("is_drawn"):
+        return []
+    nums = [int(x) for x in (res.get("chart3", {}).get("rf_point_resonance") or [])
+            if isinstance(x, (int, float)) and 1 <= int(x) <= 80]
+    return sorted(set(nums))
+
+
 # 每个条目的字段含义:
 #   id        前瞻账模块 id (尽量对齐 backend/config/module_vote_registry.json)
 #   name      中文名 (报告里显示)
@@ -376,6 +392,9 @@ EXTRACTORS: List[Dict[str, Any]] = [
     # ── 影子观察舱: 无产物文件, 口径B 同数值池由服务现算 (只记账不投票) ──
     dict(id='table10_shadow', name='表10同数值影子观察', lane='research',
          finder=('computed', ''), compute=_compute_table10_shadow),
+    dict(id='table10_resonance', name='表10同数值×点位共振', lane='research',
+         finder=('computed', ''), compute=_compute_table10_resonance,
+         source_label='computed:table10_shadow/chart3.rf_point_resonance'),
 ]
 
 
@@ -458,10 +477,11 @@ def harvest(target_period: Optional[str] = None, target_date: Optional[str] = No
                 continue
             if not picks:
                 skipped.append({'id': spec['id'], 'name': spec['name'],
-                                'reason': '口径B同数值池为空或目标期已开奖'})
+                                'reason': '号码池为空或目标期已开奖'})
                 continue
             recorded.append({'id': spec['id'], 'name': spec['name'], 'lane': spec['lane'],
-                             'picks': picks, 'source': 'computed:table10_shadow/chart3.rf_numbers'})
+                             'picks': picks,
+                             'source': spec.get('source_label') or 'computed:%s' % spec['id']})
             continue
         path: Optional[str] = None
         payload: Dict[str, Any] = {}

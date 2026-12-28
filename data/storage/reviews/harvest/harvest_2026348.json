@@ -2,9 +2,9 @@
   "status": "ok",
   "target_period": "2026348",
   "target_date": "2026-12-28",
-  "generated_at": "2026-12-28T19:00:33.270007",
-  "recorded_count": 28,
-  "newly_added": 0,
+  "generated_at": "2026-12-28T19:09:48.093849",
+  "recorded_count": 29,
+  "newly_added": 1,
   "refreshed": 0,
   "skipped_count": 10,
   "recorded": [
@@ -395,7 +395,16 @@
         59,
         73
       ],
-      "source": "computed:table10_shadow/chart3.rf_numbers"
+      "source": "computed:table10_shadow"
+    },
+    {
+      "id": "table10_resonance",
+      "name": "表10同数值×点位共振",
+      "lane": "research",
+      "picks": [
+        25
+      ],
+      "source": "computed:table10_shadow/chart3.rf_point_resonance"
     }
   ],
   "skipped": [

@@ -162,6 +162,11 @@ MODULE_SEED: Dict[str, Dict[str, Any]] = {
         "decree": {"status": "observation", "date": "2026-11-28",
                    "reason": "影子观察舱：只记账不投票，待纯净样本≥15期且Lift≥1.12x再评估转正"},
     },
+    "table10_resonance": {
+        "name": "表10同数值×点位共振", "cohort": "registered", "lane": "daily",
+        "decree": {"status": "observation", "date": "2026-12-28",
+                   "reason": "口径C=同数值∩今日点位：195期回测27.97%/Lift1.12x(前向测试1.10x)，未过多重校正，冻结口径前向验证中，只记账不投票"},
+    },
     "kline_pick2": {
         "name": "选二K线形态与反向排雷", "cohort": "registered", "lane": "daily",
         "decree": {"status": "observation", "date": "2026-11-28",

@@ -839,7 +839,8 @@ class FullReportEngine:
                         if ct.get("chart3", {}).get("rf_numbers"):
                             c3_str = " ".join(f"{x:02d}" for x in ct["chart3"]["rf_numbers"])
                             c3_pt = " ".join(f"{x:02d}" for x in ct["chart3"].get("rf_point_resonance", [])) or "无"
-                            f.write(f"- **🔥 自动计算·口径B(图表3遗漏层同数值)**：`{c3_str}`（∩ 今日点位：`{c3_pt}`）\n")
+                            f.write(f"- **🔥 自动计算·口径B(图表3遗漏层同数值)**：`{c3_str}`（∩ 今日点位：`{c3_pt}`；"
+                                    f"该交集即口径C 共振信号，195 期回测 27.97%/Lift=1.12x，前向累积验证中，只记账不投票）\n")
                         if lat.get("cross_overlap"):
                             f.write(f"- **🔀 左右榜单交叉号**：`{' '.join(f'{x:02d}' for x in lat['cross_overlap'])}`\n")
                         if lat.get("double_resonance"):
