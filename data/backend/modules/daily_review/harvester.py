@@ -231,6 +231,22 @@ def _extract_omission_top5(text: str, d: Dict[str, Any]) -> List[int]:
     return [int(x) for x in re.findall(r'\|\s*\*\*(\d{1,2})\*\*\s*\|', m.group(1))][:5]
 
 
+def _compute_table10_shadow(period: str) -> List[int]:
+    """表10「同数值」口径B(图表3·遗漏层并列) —— 影子观察舱, 只记账不投票。
+
+    没有任何按期产物文件: 由 table10_shadow 服务按开奖历史自动计算。
+    无未来函数保证: compute_table10_for_period 只迭代目标期**之前**已开奖的期。
+    若目标期已开奖(说明收割发生在开奖后), 直接放弃, 防止事后补账污染前瞻性。
+    """
+    from backend.modules.table10_shadow.service import compute_table10_for_period
+    res = compute_table10_for_period(int(period))
+    if res.get("status") != "success" or res.get("is_drawn"):
+        return []
+    nums = [int(x) for x in (res.get("chart3", {}).get("rf_numbers") or [])
+            if isinstance(x, (int, float)) and 1 <= int(x) <= 80]
+    return sorted(set(nums))
+
+
 # 每个条目的字段含义:
 #   id        前瞻账模块 id (尽量对齐 backend/config/module_vote_registry.json)
 #   name      中文名 (报告里显示)
@@ -357,6 +373,9 @@ EXTRACTORS: List[Dict[str, Any]] = [
     dict(id='road_prime_shrink', name='决策树012路质合多梯度缩水', lane='daily',
          finder=('json_period', 'storage/outputs/road_prime_shrink/road_prime_shrink_{period}.json'),
          require_target_json=True, extract=_extract_json_dated(['top3_gold'], take=3)),
+    # ── 影子观察舱: 无产物文件, 口径B 同数值池由服务现算 (只记账不投票) ──
+    dict(id='table10_shadow', name='表10同数值影子观察', lane='research',
+         finder=('computed', ''), compute=_compute_table10_shadow),
 ]
 
 
@@ -429,6 +448,21 @@ def harvest(target_period: Optional[str] = None, target_date: Optional[str] = No
             continue
 
         finder_kind, template = spec['finder']
+        # 现算型模块(如 table10_shadow): 没有产物文件, 号码由服务按历史算出
+        if finder_kind == 'computed':
+            try:
+                picks = list(spec['compute'](target_period) or [])
+            except Exception as e:
+                skipped.append({'id': spec['id'], 'name': spec['name'],
+                                'reason': '现算异常: %s' % e})
+                continue
+            if not picks:
+                skipped.append({'id': spec['id'], 'name': spec['name'],
+                                'reason': '口径B同数值池为空或目标期已开奖'})
+                continue
+            recorded.append({'id': spec['id'], 'name': spec['name'], 'lane': spec['lane'],
+                             'picks': picks, 'source': 'computed:table10_shadow/chart3.rf_numbers'})
+            continue
         path: Optional[str] = None
         payload: Dict[str, Any] = {}
         err = ''
