@@ -557,6 +557,13 @@ class StandardDailyReportEngine:
         except Exception:
             bundle["point_cycle5"] = {}
 
+        # 表10「同数值」双口径 (口径B 全池 / 口径C 共振) —— 观察级, 与前瞻账同源
+        try:
+            from backend.modules.table10_shadow.service import get_shadow_summary as _get_t10
+            bundle["table10_shadow"] = _get_t10()
+        except Exception:
+            bundle["table10_shadow"] = {}
+
         # 1. 16期中热与微信分桶
         sixteen_json = os.path.join(self.proj_dir, "storage", "cache", "sixteen_period", "excel_window_latest.json")
         if os.path.exists(sixteen_json):
@@ -1639,6 +1646,33 @@ class StandardDailyReportEngine:
             _pc5_lines.append("")
         pc5_block = "\n".join(_pc5_lines)
 
+        # 表10「同数值」双口径 (观察级): 口径B 全池 / 口径C 共振
+        _t10 = b.get("table10_shadow") or {}
+        _t10_lines = ["### 18. 🔭 表10「同数值」双口径（口径B 全池 / 口径C 共振）—— 【观察级 · 只记账不投票】", ""]
+        try:
+            _ct10 = _t10.get("computed_target") or {}
+            _c3 = _ct10.get("chart3") or {}
+            _rf = _c3.get("rf_numbers") or []
+            _rfr = _c3.get("rf_point_resonance") or []
+            _fmt10 = lambda xs: " ".join(f"{int(x):02d}" for x in xs) if xs else "无"
+            _t10_lines.append(f"- **口径B 全池（各遗漏层极值并列号全集）**：`{_fmt10(_rf)}`")
+            _t10_lines.append(
+                f"- **🎯 口径C 共振池（口径B ∩ 今日点位，主信号）**：`{_fmt10(_rfr)}`"
+                f"（195期回测 27.97% / Lift 1.12x，前向累积验证中）")
+            _w60 = ((_t10.get("oos_audit") or {}).get("windows") or {}).get("60") or {}
+            _c3_60 = _w60.get("chart3_rf") or {}
+            if _c3_60.get("total"):
+                _t10_lines.append(
+                    f"- **📊 近60期自动回测（口径B·图表3）**：`{_c3_60.get('hits', 0)}/{_c3_60.get('total', 0)}`"
+                    f" (`{_c3_60.get('hit_rate', 0) * 100:.1f}%`, Lift=`{_c3_60.get('lift', 0):.2f}x`)"
+                    f"；口径C 前向账见 `复盘明细` 的 table10_resonance 行")
+        except Exception as _e10:
+            _t10_lines.append(f"> 表10 同数值本次输出异常: {_e10}")
+        _t10_lines.append("")
+        _t10_lines.append("> ⚠️ 观察级账本：只记账、不投票、不参与融合；口径C 转正以 100 期前向样本 + BH-FDR 为准（见 docs/table10_resonance_20261228.md）。")
+        _t10_lines.append("")
+        t10_block = "\n".join(_t10_lines)
+
         doc = f"""# 快乐8 全模块独立预测明细 + 全系统汇总标准研报 (目标期 {target})
 
 > 📅 **生成时间**：{now_str} ｜ **开奖基准**：第 `{l_issue}` 期 ｜ **执行引擎**：标准全模块推演引擎 v1.0
@@ -1819,6 +1853,9 @@ class StandardDailyReportEngine:
 ---
 
 {pc5_block}
+---
+
+{t10_block}
 ---
 
 ## 二、research 研究舱 · 各前沿模型独立预测明细
