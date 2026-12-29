@@ -131,6 +131,7 @@ def extract(path: str) -> dict:
             break
     if period_row < 0:
         return {"sheet": sh.name, "note": "A 列无 7 位期号"}
+    hit_period = found  # 自下而上命中的行（可能是本期行，也可能是"下期占位"行）
 
     # 2026-12-10 修正（对齐 ps1 与本文档第 13 行口径）：一块点位块的 A 列会相邻贴两行期号
     # （本期 X / 下期占位 X+1），20 码属于「块首行」那一期。自下而上命中的是占位行，
@@ -204,6 +205,14 @@ def extract(path: str) -> dict:
             resolved = min(hits, key=lambda p: abs(int(p) - int(found)))
         if resolved != found:
             note = (note + "; " if note else "") + f"期号按点位校准 {found}->{resolved}"
+        else:
+            # 台账冲突自愈：块首行期号在 daily_points 里已有**不同**点位 → 说明这一块矩阵
+            # 其实属于自下而上命中的本期行（相邻两行是 上一期/本期，而不是 本期/下期占位）。
+            _led = load_daily_points().get(str(found))
+            _lnums = {int(x) for x in (_led or "").split() if x.isdigit()}
+            if _lnums and _lnums != set(pts) and hit_period != found:
+                resolved = hit_period
+                note = (note + "; " if note else "") + f"期号按台账冲突修正 {found}->{resolved}"
     return {
         "period": resolved,
         "name_period": m.group(1) if m else "",

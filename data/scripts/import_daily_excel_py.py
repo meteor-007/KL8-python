@@ -154,6 +154,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default="")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--force-period", type=int, default=0,
+                    help="人工确认后强制指定期号（当表内标签行有歧义时使用）")
     args = ap.parse_args()
 
     extractor = _load_extractor()
@@ -161,10 +163,14 @@ def main() -> int:
 
     if args.file:
         r = extractor.extract(args.file)
-        if r.get("note"):
-            raise SystemExit(f"❌ 该文件无可用点位块: {r['note']}")
+        if not r.get("points"):
+            raise SystemExit(f"❌ 该文件无可用点位块: {r.get('note')}")
     else:
         r = _pick(extractor)
+
+    if args.force_period:
+        print(f"⚠️ 人工指定期号 {args.force_period}（表内解析为 {r['period']}）")
+        r["period"] = args.force_period
 
     period = int(r["period"])
     diff = period - last_period
