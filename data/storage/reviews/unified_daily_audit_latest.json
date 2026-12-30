@@ -1,45 +1,50 @@
 {
   "schema_version": 1,
-  "target_period": 2026349,
-  "based_on_period": 2026348,
-  "snapshot_at": "2026-12-29 20:57:56",
+  "target_period": 2026350,
+  "based_on_period": 2026349,
+  "snapshot_at": "2026-12-29 22:06:44",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
-    35,
-    43,
-    28
+    8,
+    72,
+    35
   ],
   "a_top5": [
-    35,
-    43,
-    28
+    8,
+    72,
+    35
   ],
   "a_top12": [
-    35,
-    43,
-    28
+    8,
+    72,
+    35
   ],
   "a_rebound": {
-    "gold": 2,
-    "silver": 15,
-    "bronze": 33
+    "gold": 33,
+    "silver": 2,
+    "bronze": 69
   },
   "a_homology4": [
-    53
+    7,
+    33,
+    37,
+    38,
+    61,
+    74
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
     2,
-    7,
-    17
+    17,
+    11
   ],
   "b_twin_pair": [
-    71,
-    73
+    29,
+    31
   ],
-  "b_road_ratio": "2:8:10",
+  "b_road_ratio": "5:8:7",
   "tri_high_gold": 10,
   "tri_high_pair": [
     10,
@@ -58,11 +63,11 @@
     46,
     66
   ],
-  "pick2_golden": 57,
-  "pick2_hot": 70,
+  "pick2_golden": 2,
+  "pick2_hot": 71,
   "pick2_pair": [
-    57,
-    70
+    2,
+    71
   ],
   "suppression_top1": 66,
   "suppression_top3": [
@@ -74,26 +79,30 @@
   "kill_avg_high_rate": null,
   "kill_high_n": null,
   "bridge_shortlist": [
-    53
+    61,
+    74
   ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [],
     "homology4_x_pick4": [
-      53
+      61,
+      74
     ]
   },
   "strategy_flags": {
     "tail0_extinct": false,
     "freq3_extreme": false,
-    "homology_ge5": false,
-    "homology_evidence_active": false,
+    "homology_ge5": true,
+    "homology_evidence_active": true,
     "road_extreme": true,
     "tactical_boost_allowed": true,
-    "stance": "normal",
-    "heavy_triggers": [],
-    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
-    "homology_count": 1
+    "stance": "heavy",
+    "heavy_triggers": [
+      "homology_ge5"
+    ],
+    "note": "加重仓触发: homology_ge5",
+    "homology_count": 6
   },
   "hits": {},
   "meta": {
