@@ -883,53 +883,18 @@ class FullReportEngine:
                 except Exception as kle:
                     logger.warning(f"选二K线形态模块报告输出异常: {kle}")
 
-                # 4.9 5期点位周期遗留追踪与滚动验证
+                # 4.9 点位周期遗留追踪（2026-12-30 用户要求：只输出 7 行「未出号码」清单）
                 try:
                     from backend.modules.point_cycle5.cycle5_engine import get_point_cycle5_summary as _get_pc5
                     pc5 = _get_pc5(recent_cycles=10)
                     if pc5.get("status") == "success":
-                        lc = pc5["latest_cycle"]
-                        s5 = lc["steps"][-1]
-                        noa = pc5["non_overlapping_audit"]
-                        rla = pc5["rolling_audit"]
+                        cd7 = pc5.get("cycle_detail", {}) or {}
                         f.write("### 4.9. 🔁 点位周期遗留追踪（7期=标准档）与滚动验证 (Point Cycle-5)\n\n")
-                        f.write(f"> **老派操盘手大白话提示**：{pc5['verdict']}\n\n")
-                        f.write(f"- **当前活跃 5 期周期**：`{lc['cycle_range']}`（第5期 `{s5['period']}` {'已开奖' if s5['is_drawn'] else '待开奖'}）\n")
-                        pos5 = noa.get("step5_residual_pos", {})
-                        bal5 = noa.get("step5_residual_balls", {})
-                        rpos5 = rla.get("step5_residual_pos", {})
-                        f.write(
-                            f"- **📊 {noa.get('cycles_count', 0)}个完整周期第5期收官**：点位级(三中一) `{pos5.get('hits',0)}/{pos5.get('total',0)}` (`{pos5.get('hit_rate',0)*100:.1f}%`, Lift=`{pos5.get('lift',0):.3f}x`) "
-                            f"｜ 单码 `{bal5.get('hits',0)}/{bal5.get('total',0)}` (`{bal5.get('hit_rate',0)*100:.1f}%`, Lift=`{bal5.get('lift',0):.3f}x`) "
-                            f"｜ {rla.get('cycles_count',0)}个滚动窗Lift=`{rpos5.get('lift',0):.3f}x`\n\n"
-                        )
-                        # 借鉴3D分析-gemini：近24天窗口审计 + MC置换检验 + Top-k 成本召回阶梯
-                        r24 = pc5.get("recent24_audit", {})
-                        mc = pc5.get("mc_significance", {})
-                        tk = pc5.get("topk_ladder", {})
-                        if r24.get("status") == "success" and r24.get("days"):
-                            inc24 = r24.get("incoming_daily", {})
-                            own24 = r24.get("own_daily", {})
-                            f.write(
-                                f"- **🪟 近{r24.get('window_days', 24)}天窗口(`{r24.get('period_range','')}`)审计**：当日点位 `{own24.get('hits',0)}/{own24.get('total',0)}` (Lift=`{own24.get('lift',0)}x`) "
-                                f"｜ 遗留销账 `{inc24.get('hits',0)}/{inc24.get('total',0)}` (Lift=`{inc24.get('lift',0)}x`) "
-                                f"｜ 号码池 `{r24.get('pool_daily',{}).get('hits',0)}/{r24.get('pool_daily',{}).get('total',0)}` (Lift=`{r24.get('pool_daily',{}).get('lift',0)}x`) "
-                                f"｜ {r24.get('complete_blocks',0)}个完整块s5销账 `{r24.get('step5_pos',{}).get('hits',0)}/{r24.get('step5_pos',{}).get('total',0)}`\n"
-                            )
-                        if mc.get("status") == "success":
-                            f.write(
-                                f"- **🧪 MC置换检验(近{mc.get('cycles',0)}块, 固定遗留池×随机开奖{mc.get('n_sim',0)}次)**：实测 `{mc.get('real_hits',0)}/{mc.get('monitored_positions',0)}` vs null `{mc.get('null_mean',0)}±{mc.get('null_std',0)}` "
-                                f"｜ z=`{mc.get('z',0)}` 双尾p=`{mc.get('p_two_sided',1)}` → **{mc.get('verdict','')}**\n"
-                            )
-                        if tk.get("status") == "success" and tk.get("ladder"):
-                            lad = " ｜ ".join(
-                                f"Top{x['k']}:`{x['hit_balls']}/{x['stake']}`(Lift=`{x['lift']}x`,≥1中`{x['any_hit_block_rate']*100:.0f}%`)"
-                                for x in tk["ladder"]
-                            )
-                            f.write(
-                                f"- **💰 Top-k 成本召回阶梯(近{tk.get('cycles',0)}块s5遗留池,按遗留频次排序)**：{lad} "
-                                f"｜ 全池平均被命中 `{tk.get('avg_pool_caught_balls',0)}`码/块\n\n"
-                            )
+                        for _st in (cd7.get("steps") or []):
+                            _mn = sorted({int(e["point"]) for e in (_st.get("unopened") or [])
+                                          if e.get("point") is not None})
+                            f.write("未出号码：" + (" ".join(f"{n:02d}" for n in _mn) if _mn else "无") + "\n")
+                        f.write("\n")
                 except Exception as pc5e:
                     logger.warning(f"5期点位周期模块报告输出异常: {pc5e}")
 
