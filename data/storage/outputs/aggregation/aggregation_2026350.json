@@ -8,17 +8,17 @@
     "source_id": "sixteen_hot",
     "source_name": "16期中热",
     "top3_gold": [
-      8,
-      72,
-      35
+      70,
+      18,
+      6
     ],
     "top5": [
-      8,
-      72,
-      35
+      70,
+      18,
+      6
     ],
-    "gold": 8,
-    "silver": 72,
+    "gold": 70,
+    "silver": 18,
     "rebound_gold": 33,
     "rebound_silver": 2,
     "missing": false,
@@ -28,7 +28,9 @@
   "subsystems_count": 3,
   "subsystems_detail": {
     "点位反弹": [
-      66
+      11,
+      27,
+      55
     ],
     "顺口溜": [
       1,
@@ -55,38 +57,46 @@
     ]
   },
   "pick2_gallery": {},
-  "excluded_by_gate": [],
+  "excluded_by_gate": [
+    {
+      "module": "深层关联",
+      "id": "datasource_1x2_hot",
+      "status": "retired",
+      "weight": 0.0,
+      "reason": "B2: 30期实测 Lift=0.96x 负贡献; docstring 宣称的 43%/1.72x 系编造, 全历史实测 23.85%/0.954 无一显著; 杀号侧另册保留"
+    }
+  ],
   "meta_gold": {
     "mode": "gallery",
-    "supreme_gold": 8,
+    "supreme_gold": 70,
     "supreme_gold_missing": false,
     "supreme_gold_score": 1.0,
     "supreme_gold_sources": [
       "16期中热"
     ],
     "top3_gold": [
-      8,
-      72,
-      35
+      70,
+      18,
+      6
     ],
     "meta_gold_top5": [
-      8,
-      72,
-      35
+      70,
+      18,
+      6
     ],
     "meta_gold_top5_padded": false,
     "gold_gallery": [
       {
         "module": "16期中热",
         "id": "sixteen_hot",
-        "gold": 8,
+        "gold": 70,
         "note": "主看·最优3码之首(tip3[0])",
         "audit_lift_weight": 0.0385
       },
       {
         "module": "16期中热·次席",
         "id": "sixteen_hot_silver",
-        "gold": 72,
+        "gold": 18,
         "note": "并列展示·tip3次席",
         "audit_lift_weight": 0.0385
       },
@@ -102,12 +112,12 @@
         "id": "gold_pick2",
         "gold": 2,
         "note": "选2舱独立·不进单码主推",
-        "audit_lift_weight": 0.2462
+        "audit_lift_weight": 0.3692
       },
       {
         "module": "点位反弹",
         "id": "point_suppression",
-        "gold": 66,
+        "gold": 27,
         "note": "独立引擎并列",
         "audit_lift_weight": 0.0
       },
@@ -121,13 +131,13 @@
     ],
     "weights_note": "独立宪法(2026-09-11): 禁止模块间票权熔炉；supreme/主推荐 = 16期中热最优3码；其余仅对照陈列；audit_lift_weight 仅展示，不参与排序",
     "gold_votes_detail": {
-      "08": {
+      "70": {
         "score": 0.0,
         "sources": [
           "16期中热(主看·最优3码之首(tip3[0]))"
         ]
       },
-      "72": {
+      "18": {
         "score": 0.0,
         "sources": [
           "16期中热·次席(并列展示·tip3次席)"
@@ -145,7 +155,7 @@
           "定金选2(选2舱独立·不进单码主推)"
         ]
       },
-      "66": {
+      "27": {
         "score": 0.0,
         "sources": [
           "点位反弹(独立引擎并列)"
@@ -160,16 +170,21 @@
     }
   },
   "top3_gold": [
-    8,
-    72,
-    35
+    70,
+    18,
+    6
   ],
   "consensus_dan_pool": [
-    8,
-    72,
-    35
+    70,
+    18,
+    6
   ],
   "votes_rank": [
+    {
+      "num": 11,
+      "heads": 2,
+      "weight": 0.0
+    },
     {
       "num": 33,
       "heads": 2,
@@ -196,7 +211,7 @@
       "weight": 0.0
     },
     {
-      "num": 11,
+      "num": 27,
       "heads": 1,
       "weight": 0.0
     },
@@ -226,6 +241,11 @@
       "weight": 0.0
     },
     {
+      "num": 55,
+      "heads": 1,
+      "weight": 0.0
+    },
+    {
       "num": 58,
       "heads": 1,
       "weight": 0.0
@@ -242,11 +262,6 @@
     },
     {
       "num": 64,
-      "heads": 1,
-      "weight": 0.0
-    },
-    {
-      "num": 66,
       "heads": 1,
       "weight": 0.0
     },
@@ -293,11 +308,11 @@
   "eight_zones_status": {
     "full_coverage": false,
     "miss_zones": [
-      "11-20",
       "21-30",
+      "31-40",
       "41-50",
       "51-60",
-      "61-70"
+      "71-80"
     ],
     "note": "仅诊断，不回填改写主推荐"
   },
@@ -392,6 +407,6 @@
     "eval_standard": "Walk-Forward ≥30期, Lift CI下界>1.0 且 BH-FDR q<0.05 方为有效信号; <100期挂'样本不足'水印"
   },
   "gate_note": "独立宪法: 主推荐=sixteen 最优3码；module_gate 只过滤 retired 与展示审计 Lift；禁止票权加权出号",
-  "generated_at": "2026-12-29 22:06:35",
+  "generated_at": "2026-12-30 18:40:16",
   "report_file": "汇总复盘_2026350.txt"
 }
