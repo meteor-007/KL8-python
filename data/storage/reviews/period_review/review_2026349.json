@@ -24,14 +24,14 @@
     76,
     80
   ],
-  "generated_at": "2026-12-30T18:40:47.201717",
+  "generated_at": "2026-12-30T19:33:55.426107",
   "baseline": 0.25,
   "modules_reviewed": 29,
   "modules_unreviewed": 1,
   "total_picks": 171,
-  "total_hits": 52,
-  "pooled_rate": 0.30409356725146197,
-  "pooled_lift": 1.2163742690058479,
+  "total_hits": 54,
+  "pooled_rate": 0.3157894736842105,
+  "pooled_lift": 1.263157894736842,
   "reviewed": [
     {
       "module": "optimal_pick2",
@@ -122,6 +122,27 @@
       "rate": 0.6666666666666666,
       "lift": 2.6666666666666665,
       "recorded_at": "2026-12-29 20:57:27",
+      "settled": true
+    },
+    {
+      "module": "point_omission",
+      "picks": [
+        48,
+        16,
+        11,
+        34,
+        15
+      ],
+      "size": 5,
+      "hits": [
+        15,
+        16,
+        34
+      ],
+      "hit_count": 3,
+      "rate": 0.6,
+      "lift": 2.4,
+      "recorded_at": "2026-12-28 19:34:14",
       "settled": true
     },
     {
@@ -406,25 +427,6 @@
       "hit_count": 8,
       "rate": 0.26666666666666666,
       "lift": 1.0666666666666667,
-      "recorded_at": "2026-12-28 19:34:14",
-      "settled": true
-    },
-    {
-      "module": "point_omission",
-      "picks": [
-        48,
-        17,
-        10,
-        62,
-        15
-      ],
-      "size": 5,
-      "hits": [
-        15
-      ],
-      "hit_count": 1,
-      "rate": 0.2,
-      "lift": 0.8,
       "recorded_at": "2026-12-28 19:34:14",
       "settled": true
     },
@@ -800,10 +802,10 @@
       "name": "点位与遗漏",
       "n_periods": 44,
       "total_picks": 220,
-      "total_hits": 46,
-      "pooled_rate": 0.2091,
-      "lift": 0.8364,
-      "lift_ci_lo": 0.6423,
+      "total_hits": 48,
+      "pooled_rate": 0.2182,
+      "lift": 0.8727,
+      "lift_ci_lo": 0.6748,
       "p_value": 1.0,
       "bh_q": 1.0,
       "significant": false,

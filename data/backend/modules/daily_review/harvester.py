@@ -143,6 +143,22 @@ def _json_target(d: Dict[str, Any]) -> Optional[str]:
     return None
 
 
+def _text_target(text: str) -> Optional[str]:
+    """从 Markdown/TXT 产物正文里识别它自称的目标期号。
+
+    用于按日期定位的产物(如 point_omission 的 daily_report.md): 文件名只带日期,
+    若当天产物没刷新, 按日期会抓到前一期的报告, 必须再核对正文期号。
+    """
+    if not text:
+        return None
+    for pat in (r'第\s*(\d{5,7})\s*期', r'目标期\s*[:：]?\s*(\d{5,7})',
+                r'"period"\s*:\s*"?(\d{5,7})'):
+        m = re.search(pat, text[:4000])
+        if m:
+            return m.group(1)
+    return None
+
+
 def _extract_json_dated(keys: List[str], take: Optional[int] = None,
                         listify: bool = False) -> Callable[[str, Dict], List[int]]:
     """从已核对目标期号的 JSON 里按键取值 (支持 `a.b.c` 嵌套路径)。
@@ -311,6 +327,7 @@ EXTRACTORS: List[Dict[str, Any]] = [
          extract=_extract_suppression_top3),
     dict(id='point_omission', name='点位与遗漏', lane='daily',
          finder=('omission_date', 'storage/outputs/point_omission/{date}/daily_report.md'),
+         require_target_text=True,
          extract=_extract_omission_top5),
     # ── daily 舱: 覆盖式落盘, 必须核对内部目标期号 ──
     dict(id='tri_high', name='三高×点位协同', lane='daily',
@@ -547,6 +564,14 @@ def harvest(target_period: Optional[str] = None, target_date: Optional[str] = No
             else:
                 text = open(path, encoding='utf-8', errors='replace').read()
                 src_label = os.path.relpath(path, _PROJ_DIR).replace('\\', '/')
+                # 按日期定位的产物必须核对正文自称的目标期, 防止上一期报告被当本期收进来
+                if spec.get('require_target_text'):
+                    claimed_text = _text_target(text)
+                    if claimed_text and claimed_text != target_period:
+                        skipped.append({'id': spec['id'], 'name': spec['name'],
+                                        'reason': '产物正文目标期=%s, 与本期 %s 不符(未刷新)'
+                                                  % (claimed_text, target_period)})
+                        continue
         except Exception as e:
             skipped.append({'id': spec['id'], 'name': spec['name'], 'reason': '读取失败: %s' % e})
             continue

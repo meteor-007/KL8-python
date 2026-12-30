@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 19:04:34",
+  "generated_at": "2026-12-30 19:33:30",
   "window": 30,
   "half_life": 15.0,
   "alpha": 0.1,
@@ -403,6 +403,24 @@
       "action": "观察",
       "name": "point_road_compressor"
     },
+    "point_omission": {
+      "w_hits": 19.844533240217512,
+      "w_trials": 81.38973561529255,
+      "hits": 31,
+      "trials": 135,
+      "n_periods": 27,
+      "weighted_rate": 0.24382108001944247,
+      "window_rate": 0.22962962962962963,
+      "lift": 0.9752843200777699,
+      "lift_ci_lo": 0.6539174880553067,
+      "p_value": 0.7408522896226941,
+      "insufficient": false,
+      "bh_q": 0.8263352461176203,
+      "passed": false,
+      "weight": 1.0,
+      "action": "观察",
+      "name": "point_omission"
+    },
     "error_correction": {
       "w_hits": 11.632520819907084,
       "w_trials": 47.88890058175438,
@@ -487,29 +505,11 @@
       "lift_ci_lo": 0.5752520608816692,
       "p_value": 0.7816499846386212,
       "insufficient": false,
-      "bh_q": 0.871840367481539,
+      "bh_q": 0.8395499835007413,
       "passed": false,
       "weight": 1.0,
       "action": "观察",
       "name": "spear_shield"
-    },
-    "point_omission": {
-      "w_hits": 17.844533240217512,
-      "w_trials": 81.38973561529255,
-      "hits": 29,
-      "trials": 135,
-      "n_periods": 27,
-      "weighted_rate": 0.21924795682546303,
-      "window_rate": 0.21481481481481482,
-      "lift": 0.8769918273018521,
-      "lift_ci_lo": 0.5726307955050925,
-      "p_value": 0.8516412368389699,
-      "insufficient": false,
-      "bh_q": 0.9077387910661415,
-      "passed": false,
-      "weight": 1.0,
-      "action": "观察",
-      "name": "point_omission"
     },
     "point_suppression": {
       "w_hits": 3.5663790627525955,
