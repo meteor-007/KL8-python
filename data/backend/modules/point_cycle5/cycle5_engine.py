@@ -88,6 +88,26 @@ def _load_ordered_points(points_path: Optional[str] = None) -> List[Tuple[int, s
     return rows
 
 
+def latest_settled_missing_lists(n: int = 7) -> List[Tuple[int, List[int]]]:
+    """最近 n 个**已开奖**期各自点位中，截至最新已开奖仍未开出的号码。
+
+    只统计已开奖期（不含当天的未开奖目标期），返回 [(period, [nums...])] 升序。
+    """
+    draws = _load_draws_dict()
+    if not draws:
+        return []
+    latest = max(draws)
+    ordered = [r for r in _load_ordered_points() if r[0] <= latest]
+    out: List[Tuple[int, List[int]]] = []
+    for issue, _dt, pts in ordered[-n:]:
+        seen: Set[int] = set()
+        for q, nums in draws.items():
+            if q >= issue:
+                seen |= nums
+        out.append((issue, sorted(set(pts) - seen)))
+    return out
+
+
 def evaluate_cycle(
     cycle_items: List[Tuple[int, str, List[int]]],
     draws: Dict[int, Set[int]],

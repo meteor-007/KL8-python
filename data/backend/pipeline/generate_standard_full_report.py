@@ -1644,16 +1644,14 @@ class StandardDailyReportEngine:
         else:
             _pc5_lines.append(f"{MISSING}(5期点位周期引擎本次输出异常/缺失)")
             _pc5_lines.append("")
-        # 2026-12-30 用户要求：本节只保留 7 行「未出号码」清单，统计口径与阶梯表不再输出
+        # 2026-12-30 用户要求：只输出「最近 7 个已开奖期」各自的未出号码（不含当天未开奖期）
         if pc5.get("status") == "success":
-            _cd7 = pc5.get("cycle_detail", {}) or {}
+            from backend.modules.point_cycle5.cycle5_engine import latest_settled_missing_lists as _latest7
             _compact = [
                 "### 17. 🔁 点位周期遗留追踪（7期=标准档）与滚动验证 (point_cycle5) —— 【观察级 · 只记账不投票】",
                 "",
             ]
-            for _st in (_cd7.get("steps") or []):
-                _mn = sorted({int(e["point"]) for e in (_st.get("unopened") or [])
-                              if e.get("point") is not None})
+            for _p7, _mn in _latest7(7):
                 _compact.append("未出号码：" + (" ".join(f"{n:02d}" for n in _mn) if _mn else "无"))
             _compact.append("")
             _pc5_lines = _compact

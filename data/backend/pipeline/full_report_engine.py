@@ -888,11 +888,9 @@ class FullReportEngine:
                     from backend.modules.point_cycle5.cycle5_engine import get_point_cycle5_summary as _get_pc5
                     pc5 = _get_pc5(recent_cycles=10)
                     if pc5.get("status") == "success":
-                        cd7 = pc5.get("cycle_detail", {}) or {}
+                        from backend.modules.point_cycle5.cycle5_engine import latest_settled_missing_lists as _latest7
                         f.write("### 4.9. 🔁 点位周期遗留追踪（7期=标准档）与滚动验证 (Point Cycle-5)\n\n")
-                        for _st in (cd7.get("steps") or []):
-                            _mn = sorted({int(e["point"]) for e in (_st.get("unopened") or [])
-                                          if e.get("point") is not None})
+                        for _p7, _mn in _latest7(7):
                             f.write("未出号码：" + (" ".join(f"{n:02d}" for n in _mn) if _mn else "无") + "\n")
                         f.write("\n")
                 except Exception as pc5e:

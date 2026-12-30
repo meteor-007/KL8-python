@@ -62,10 +62,8 @@ def render(
         L.append(f"{missing_marker}(5期点位周期引擎本次输出异常/缺失)")
         L.append("")
         return L
-    cd = pc5.get("cycle_detail", {}) or {}
-    for st in (cd.get("steps") or []):
-        nums = sorted({int(e["point"]) for e in (st.get("unopened") or [])
-                       if e.get("point") is not None})
+    from backend.modules.point_cycle5.cycle5_engine import latest_settled_missing_lists as _latest7
+    for _p7, nums in _latest7(7):
         L.append("未出号码：" + (" ".join(f"{n:02d}" for n in nums) if nums else "无"))
     L.append("")
     return L
