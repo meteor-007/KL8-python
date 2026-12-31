@@ -1,38 +1,36 @@
 {
   "schema_version": 1,
-  "target_period": 2026350,
-  "based_on_period": 2026349,
-  "snapshot_at": "2026-12-30 18:40:47",
+  "target_period": 2026351,
+  "based_on_period": 2026350,
+  "snapshot_at": "2026-12-30 22:06:26",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
-    70,
-    18,
-    6
+    8,
+    68,
+    35
   ],
   "a_top5": [
-    70,
-    18,
-    6
+    8,
+    68,
+    35
   ],
   "a_top12": [
-    70,
-    18,
-    6
+    8,
+    68,
+    35
   ],
   "a_rebound": {
-    "gold": 33,
-    "silver": 2,
-    "bronze": 69
+    "gold": 2,
+    "silver": 25,
+    "bronze": 14
   },
   "a_homology4": [
-    7,
     33,
-    37,
-    38,
-    61,
-    74
+    40,
+    71,
+    75
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
@@ -41,10 +39,10 @@
     11
   ],
   "b_twin_pair": [
-    29,
-    31
+    5,
+    7
   ],
-  "b_road_ratio": "5:8:7",
+  "b_road_ratio": "5:9:6",
   "tri_high_gold": 80,
   "tri_high_pair": [
     80,
@@ -63,11 +61,11 @@
     20,
     37
   ],
-  "pick2_golden": 2,
-  "pick2_hot": 71,
+  "pick2_golden": 25,
+  "pick2_hot": 70,
   "pick2_pair": [
-    2,
-    71
+    25,
+    70
   ],
   "suppression_top1": 27,
   "suppression_top3": [
@@ -80,32 +78,30 @@
   "kill_high_n": null,
   "bridge_shortlist": [
     2,
-    61,
-    74
+    14,
+    71
   ],
   "bridge_details": {
     "ops_x_vip": [],
     "rebound_x_cold_high": [
-      2
+      2,
+      14
     ],
     "homology4_x_pick4": [
-      61,
-      74
+      71
     ]
   },
   "strategy_flags": {
     "tail0_extinct": false,
     "freq3_extreme": false,
-    "homology_ge5": true,
-    "homology_evidence_active": true,
+    "homology_ge5": false,
+    "homology_evidence_active": false,
     "road_extreme": false,
     "tactical_boost_allowed": false,
-    "stance": "heavy",
-    "heavy_triggers": [
-      "homology_ge5"
-    ],
-    "note": "加重仓触发: homology_ge5",
-    "homology_count": 6
+    "stance": "normal",
+    "heavy_triggers": [],
+    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
+    "homology_count": 4
   },
   "hits": {},
   "meta": {
