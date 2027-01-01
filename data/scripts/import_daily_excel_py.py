@@ -57,6 +57,16 @@ def _load_extractor():
     return mod
 
 
+def _period_of(d: _dt.date) -> int:
+    """期号编码：YYYY*1000 + 当年第几天（如 2027001 = 2027-01-01）。"""
+    return d.year * 1000 + int(d.strftime("%j"))
+
+
+def _date_of_period(period: int) -> _dt.date:
+    year, doy = divmod(int(period), 1000)
+    return _dt.date(year, 1, 1) + _dt.timedelta(days=doy - 1)
+
+
 def _read_last_period() -> tuple[int, _dt.date]:
     with open(HISTORY, encoding="utf-8", errors="replace") as fh:
         first = fh.readline().strip()
@@ -178,14 +188,18 @@ def main() -> int:
     print(f"📌 选中文件: {os.path.basename(r['filename'])} → sheet [{r['sheet']}] 块首行 {r['block_row']}")
     print(f"📌 抓到期号: {period} (开奖库最新 {last_period})，点位: {' '.join(pts)}")
 
-    if diff < 1:
+    # 期号是「YYYY + 当年第几天」，跨年时数字差会跳变（2026351 → 2027001 差 650），
+    # 因此不能用 period - last_period 判断先后，一律换算成日期比较。
+    expected = _period_of(last_date + _dt.timedelta(days=1))
+    if period < expected:
         print(f"⏭️ 点位块 {period} 不晚于开奖库最新期 {last_period}，判定旧文件 (exit 2)")
         return 2
-    if diff > 1:
-        print(f"❌ 点位块 {period} 超前开奖库 {diff} 期，拒绝写入 (exit 3)")
+    if period > expected:
+        ahead = (_date_of_period(period) - last_date).days
+        print(f"❌ 点位块 {period} 超前开奖库 {ahead} 天，拒绝写入 (exit 3)")
         return 3
 
-    target_date = (last_date + _dt.timedelta(days=diff)).isoformat()
+    target_date = _date_of_period(period).isoformat()
     if args.check:
         print("🔎 CheckOnly：解析完成，不落盘")
         return 0
