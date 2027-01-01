@@ -19,6 +19,7 @@ from datetime import datetime
 import numpy as np
 
 from backend.utils.paths import get_project_root, get_outputs_dir
+from backend.utils.periods import next_period as _np
 from backend.utils.history_loader import load_history
 from backend.modules.markov_line.feature_extractor import FeatureExtractor
 from backend.modules.markov_line.state_space import StateSpace
@@ -83,7 +84,7 @@ def run_markov_line_pipeline(limit: Optional[int] = None) -> Dict[str, Any]:
 
     # 计算目标期号 (如 2026252 -> 2026253)
     try:
-        target_issue = str(int(latest_issue) + 1)
+        target_issue = _np(str(int(latest_issue)))
     except Exception:
         target_issue = f"{latest_issue}_next"
 

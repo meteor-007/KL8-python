@@ -24,11 +24,13 @@
 """
 from __future__ import annotations
 
+from datetime import date as _date
 from typing import Any, Dict, Iterable, List, Optional
 
 __all__ = [
     "PeriodError",
     "latest_period",
+    "next_period",
     "next_target_period",
     "target_period_or_none",
 ]
@@ -78,9 +80,42 @@ def latest_period(history: Optional[Iterable[Dict[str, Any]]]) -> int:
     return max(candidates)
 
 
-def next_target_period(history: Optional[Iterable[Dict[str, Any]]]) -> int:
-    """返回**下一目标期号** = 最新已开期 + 1。语义见 `latest_period`。"""
-    return latest_period(history) + 1
+def next_period(latest: int, ref_date: Optional[_date] = None) -> int:
+    """返回**下一期号**：跨年时 2026351 的下一期是 2027001，而不是 2026352。
+
+    期号 = 年份 * 1000 + 当年第 N 期（休市不占号），所以不能对期号裸 +1。
+    裁判日期默认取今天（流水线在开奖次日运行，今天就是下一期开奖日）。
+    """
+    p = int(latest)
+    # 首选：点位台账里的目标期（当天已导入，最权威，跨年也不会错）
+    dp = _points_target_period()
+    if dp and dp > p and (dp // 1000 == p // 1000 or dp % 1000 == 1):
+        return dp
+    ref = ref_date or _date.today()
+    if ref.year != p // 1000 and p % 1000 >= 348:  # 上一年最后几期 → 新年第 1 期
+        return ref.year * 1000 + 1
+    return p + 1
+
+
+def _points_target_period() -> Optional[int]:
+    """读 storage/raw/daily_points.txt 首行的 period；失败返回 None。"""
+    try:
+        from backend.utils.paths import get_project_root
+        path = get_project_root() / "storage" / "raw" / "daily_points.txt"
+        with open(path, encoding="utf-8") as f:
+            head = f.readline().strip()
+        for kv in head.split(","):
+            if kv.startswith("period:"):
+                return _to_int_period(kv.split(":", 1)[1])
+    except Exception:
+        return None
+    return None
+
+
+def next_target_period(history: Optional[Iterable[Dict[str, Any]]],
+                       ref_date: Optional[_date] = None) -> int:
+    """返回**下一目标期号**；语义与跨年处理见 `next_period`。"""
+    return next_period(latest_period(history), ref_date)
 
 
 def target_period_or_none(history: Optional[Iterable[Dict[str, Any]]]) -> Optional[int]:

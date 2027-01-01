@@ -26,6 +26,7 @@
 """
 
 from backend.utils.paths import get_outputs_dir
+from backend.utils.periods import next_period as _np
 import os
 import sys
 import json
@@ -375,7 +376,7 @@ class PsychologicalGameEngine:
         latest_issue = str(latest_draw.get("issue") or latest_draw.get("period") or "")
         if offset == 0:
             try:
-                target_issue = str(int(latest_issue) + 1)
+                target_issue = str(_np(latest_issue))
             except Exception:
                 target_issue = "最新推演"
         else:

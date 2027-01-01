@@ -59,7 +59,8 @@ def update_tprd_cache(backtest_periods: int = 30) -> Dict[str, Any]:
 
     last_draw = draws[-1]
     last_period = int(last_draw['period'])
-    target_period = last_period + 1
+    from backend.utils.periods import next_period as _np
+    target_period = _np(last_period)
 
     # 特征工程与回测
     X, road_counts, prime_counts = build_features(B)

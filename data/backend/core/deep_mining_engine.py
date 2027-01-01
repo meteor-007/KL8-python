@@ -350,7 +350,8 @@ def analyze_point_resonance(history, points):
 
     # 当前期点位
     latest_issue = history[0]['issue']
-    target_issue = str(int(latest_issue) + 1)
+    from backend.utils.periods import next_period as _np
+    target_issue = str(_np(latest_issue))
     current_points = points.get(target_issue, set())
 
     return point_hit_rate, point_total, point_triggers, current_points
@@ -473,7 +474,8 @@ def final_synthesis(history, cooccur_lifts, cond_probs, omission_data,
     5. 共现网络中心度（Layer 1）— 与其他号码有强共现 +10%
     """
     latest_issue = history[0]['issue']
-    target_issue = str(int(latest_issue) + 1)
+    from backend.utils.periods import next_period as _np
+    target_issue = str(_np(latest_issue))
 
     # 获取当前期星号
     current_stars = set(stars_by_issue.get(target_issue, []))
@@ -569,7 +571,8 @@ def generate_report(history, points, stars_by_issue,
     """生成完整的深层关联挖掘报告"""
     lines = []
     latest_issue = history[0]['issue']
-    target_issue = str(int(latest_issue) + 1)
+    from backend.utils.periods import next_period as _np
+    target_issue = str(_np(latest_issue))
 
     lines.append("# 号码深层关联挖掘报告")
     lines.append(f"**分析期号：** {target_issue}")

@@ -200,9 +200,11 @@ def get_next_target_info() -> Dict[str, Any]:
     
     # 3. 推断目标期号
     if latest_hist_period > 0:
-        target_period = latest_hist_period + 1
+        from backend.utils.periods import next_period as _np
+        target_period = _np(latest_hist_period)
     elif latest_pts_period > 0:
-        target_period = latest_pts_period + 1
+        from backend.utils.periods import next_period as _np
+        target_period = _np(latest_pts_period)
     else:
         target_period = 2026001
     

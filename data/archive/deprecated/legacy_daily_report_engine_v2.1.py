@@ -10,6 +10,7 @@ v2.1 修复清单:
   4. [Enhancement] generate_report() 完成后自动触发闭环学习
 """
 import os
+from backend.utils.periods import next_period as _np
 import sys
 
 # ── 项目根路径（数据文件所在目录） ──
@@ -511,7 +512,7 @@ class PredictorEngine:
         """
         data2 = self.dc.data2
         latest_issue = self.dc.latest_issue
-        target_issue = str(int(latest_issue) + 1)
+        target_issue = _np(str(int(latest_issue)))
         points_by_issue = self.dc.points
         target_points = points_by_issue.get(target_issue, set())
 
@@ -626,7 +627,7 @@ class PredictorEngine:
 
             today = datetime.datetime.now().strftime("%Y%m%d")
             latest_issue = self.dc.latest_issue
-            target_issue = str(int(latest_issue) + 1)
+            target_issue = _np(str(int(latest_issue)))
             report_path = os.path.join(_PROJ, 'reports', f"daily_analysis_report_{today}.md")
 
             conf = res['strat']['conf_score']

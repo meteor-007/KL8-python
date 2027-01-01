@@ -60,7 +60,8 @@ def get_latest_draw_and_target() -> Tuple[Dict[str, Any], str, str]:
         raise RuntimeError(
             f"最新开奖记录期号非法 (issue={latest_period!r})，拒绝用编造期号生成研报。"
         )
-    target_period = str(int(latest_period) + 1)
+    from backend.utils.periods import next_period as _np
+    target_period = str(_np(latest_period))
     target_date = datetime.now().strftime("%Y-%m-%d")
     return latest, target_period, target_date
 

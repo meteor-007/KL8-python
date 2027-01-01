@@ -17,6 +17,7 @@ Gemini 选2预测 K8-Quant 快乐8 核心算法引擎 v3.0 (主系统整合版)
 - 今日物理异象提取 (Anomalies)
 """
 import json
+from backend.utils.periods import next_period as _np
 import math
 import os
 import re
@@ -371,7 +372,7 @@ def get_latest_summary(history_file: Optional[Path | str] = None) -> Dict[str, A
 
     m = len(draws)
     latest = draws[-1]
-    target = latest["period"] + 1
+    target = _np(latest["period"])
 
     # 生成预测
     p = daily_picks(draws, m)
@@ -547,7 +548,7 @@ def run_daily_pipeline(history_file: Optional[Path | str] = None, n_review: int 
 
     m = len(draws)
     latest = draws[-1]
-    target = latest["period"] + 1
+    target = _np(latest["period"])
 
     today = daily_picks(draws, m)
     st = oof_stats(draws, n_review)

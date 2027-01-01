@@ -48,6 +48,7 @@ for _p in [_BACKEND_DIR, _PROJ_DIR]:
 PROJ_DIR = _PROJ_DIR
 
 from backend.utils.paths import get_cache_dir, get_reports_dir, get_outputs_dir
+from backend.utils.periods import next_period as _np
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -92,7 +93,7 @@ def run_sixteen_pipeline(n_review: int = 30, verbose: bool = True) -> dict:
 
     m = len(draws)
     latest_draw = draws[-1]
-    target_period = latest_draw["period"] + 1
+    target_period = _np(latest_draw["period"])
 
     if verbose:
         banner("🔥 16期中热号频次动态推演与组合决策引擎 (K8-Quant Modular Edition)")

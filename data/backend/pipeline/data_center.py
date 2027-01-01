@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """日报数据管线 — Excel + 历史 + 点位加载"""
 import glob
+from backend.utils.periods import next_period as _np
 import logging
 import os
 import re
@@ -208,7 +209,7 @@ class DataCenter:
 
         # 目标期跟随数据必须已进 DataCenter
         try:
-            target_issue = str(int(self.latest_issue) + 1)
+            target_issue = _np(str(int(self.latest_issue)))
         except (ValueError, TypeError):
             target_issue = None
         if target_issue and target_issue not in self.data1:

@@ -138,7 +138,8 @@ def compute_ball_profiles(draws: List[Dict[str, Any]], target_idx: int) -> List[
 
     与 analyze_at_index 的窗口口径完全一致：
       window = draws[target_idx-15 : target_idx+1]
-      target_period = draws[target_idx].period + 1
+      from backend.utils.periods import next_period as _np
+      target_period = _np(draws[target_idx].period)
     """
     if target_idx < WINDOW_SIZE - 1:
         raise ValueError(f"至少需要 {WINDOW_SIZE} 期历史数据")

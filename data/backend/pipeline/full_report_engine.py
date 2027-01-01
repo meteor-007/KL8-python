@@ -6,6 +6,7 @@
 从 legacy_daily_report_engine_v2.1 回迁，供 auto_generate_daily_report 主报告调用。
 """
 from backend.utils.paths import get_cache_dir, get_reports_dir
+from backend.utils.periods import next_period as _np
 import os
 import sys
 
@@ -118,7 +119,7 @@ class FullReportEngine:
         """
         data2 = self.dc.data2
         latest_issue = self.dc.latest_issue
-        target_issue = str(int(latest_issue) + 1)
+        target_issue = _np(str(int(latest_issue)))
         points_by_issue = self.dc.points
         target_points = points_by_issue.get(target_issue, set())
 
@@ -299,7 +300,7 @@ class FullReportEngine:
             # 支持回补：KL8_REPORT_DATE=YYYYMMDD 时按指定日写报告名（避免断档补跑全挤到今天）
             today = os.environ.get("KL8_REPORT_DATE") or datetime.datetime.now().strftime("%Y%m%d")
             latest_issue = self.dc.latest_issue
-            target_issue = str(int(latest_issue) + 1)
+            target_issue = _np(str(int(latest_issue)))
             report_path = os.path.join(get_reports_dir(), f"daily_analysis_report_{today}.md")
 
             conf = res['strat']['conf_score']

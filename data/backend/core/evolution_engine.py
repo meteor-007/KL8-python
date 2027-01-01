@@ -15,6 +15,7 @@ evolution_engine.py — 快乐8 纯物理共振与门禁自进化引擎 (Zero-We
   5. 记录进化代数 (Generation N) 与传承总账本。
 """
 from backend.utils.paths import get_outputs_dir
+from backend.utils.periods import next_period as _np
 import os
 import sys
 import json
@@ -107,7 +108,7 @@ class MetaEvolutionEngine:
         from utils.history_loader import load_history
         _latest_hist = load_history(limit=1)
         if _latest_hist and "issue" in _latest_hist[0]:
-            target_period = int(_latest_hist[0]["issue"]) + 1
+            target_period = _np(int(_latest_hist[0]["issue"]))
         else:
             target_period = review_res.get("target_period", 2026236) + 1
 

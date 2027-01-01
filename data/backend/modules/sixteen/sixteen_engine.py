@@ -1453,7 +1453,8 @@ class SixteenPeriodEngine:
         outgoing_period = outgoing_draw["period"]
         outgoing_nums = outgoing_draw["nums"]
 
-        target_period = latest_period + 1
+        from backend.utils.periods import next_period as _np
+        target_period = _np(latest_period)
 
         freq_16 = Counter()
         for d in window_draws:

@@ -24,6 +24,7 @@
 """
 
 from backend.utils.paths import get_cache_dir, get_outputs_dir
+from backend.utils.periods import next_period as _np
 import os
 import sys
 import math
@@ -849,7 +850,7 @@ class PrimeCompositeTailEngine:
 
         # 步骤 4: 获取下一期核心模型共振信标
         latest_issue = str(latest_draw.get("issue") or latest_draw.get("period") or "")
-        target_issue = str(int(latest_issue) + 1) if latest_issue.isdigit() else ""
+        target_issue = str(_np(latest_issue)) if latest_issue.isdigit() else ""
         res_info = self.self_learning_map.get(target_issue, {}) or self.self_learning_map.get(latest_issue, {})
 
         # 步骤 5: 012路各路好码综合评估函数 (实战温热动能 + 隔期重号 + 模型共振)
@@ -994,7 +995,7 @@ class PrimeCompositeTailEngine:
         import re
         date_m = re.search(r"(\d{4}-\d{2}-\d{2})", raw_date)
         clean_date = date_m.group(1) if date_m else ""
-        target_period = str(int(period_str) + 1) if period_str.isdigit() else period_str
+        target_period = str(_np(period_str)) if period_str.isdigit() else period_str
 
         # 方向 B: 五大流派专家终审多维共振联合会诊
         from backend.core.multi_resonance_engine import MultiResonanceConsensusEngine

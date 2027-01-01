@@ -34,6 +34,7 @@ for _p in [_BACKEND_DIR, _PROJ_DIR]:
 PROJ_DIR = _PROJ_DIR
 
 from backend.utils.paths import get_outputs_dir
+from backend.utils.periods import next_period as _np
 
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -83,7 +84,7 @@ def run_suppression_pipeline(n_review: int = 30, verbose: bool = True) -> dict:
 
     m = len(draws)
     latest_draw = draws[-1]
-    target_period = latest_draw["period"] + 1
+    target_period = _np(latest_draw["period"])
 
     # 1. 挖掘历史特征与模式 (弹簧压制分布、能量外溢率、影子替身伴生矩阵)
     analyzer = PointSuppressionAnalyzer(draws)

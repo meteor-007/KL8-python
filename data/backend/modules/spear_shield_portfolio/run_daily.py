@@ -60,7 +60,8 @@ def main() -> None:
     draws_asc = [d["numbers"] for d in reversed(history)]
     latest_record = history[0]
     latest_period = int(latest_record["issue"])
-    target_period = args.period if args.period > 0 else (latest_period + 1)
+    from backend.utils.periods import next_period as _np
+    target_period = args.period if args.period > 0 else _np(latest_period)
 
     pts_dict = load_daily_points()
     pts_entry = pts_dict.get(str(target_period)) or {}

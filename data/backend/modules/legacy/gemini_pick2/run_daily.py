@@ -21,6 +21,7 @@ Gemini 选2预测 (K8-Quant 智能选2与金银铜胆量化推演) - 每日全�
   python run_geminixuan2_daily.py [N_REVIEW=30]
 """
 import os
+from backend.utils.periods import next_period as _np
 import sys
 from pathlib import Path
 
@@ -103,7 +104,7 @@ def main():
     by = {d["period"]: d for d in draws}
     m = len(draws)
     latest = draws[-1]
-    target = latest["period"] + 1
+    target = _np(latest["period"])
 
     print(f"  📁 历史总库: {C_BOLD}{m}{C_RESET} 期 | 最新开奖: {C_CYAN}{latest['period']}{C_RESET} ({latest['date']}) | 🎯 目标研判: {C_GOLD}{target}{C_RESET}")
     print(f"  🧮 5大底层算子: 空间张力 0.28 / 尾数熵 0.22 / 马尔可夫扩散 0.24 / 共现社区 0.16 / 动量延续 0.10")

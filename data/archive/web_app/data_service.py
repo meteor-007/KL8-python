@@ -14,6 +14,7 @@ from datetime import datetime
 from typing import Dict, List, Any, Optional
 
 from backend.utils.paths import get_project_root, data_path, get_storage_dir, _ensure_project_path
+from backend.utils.periods import next_period as _np
 _ensure_project_path()
 
 PROJ_DIR = get_project_root()
@@ -756,7 +757,7 @@ class QuantDataService:
             
             m = len(draws)
             latest_draw = draws[-1]
-            target_period = latest_draw["period"] + 1
+            target_period = _np(latest_draw["period"])
 
             pts_data = calculate_spatial_point_features(draws, cutoff_idx=m)
             picks = rank_spatial_picks(pts_data)
@@ -947,7 +948,7 @@ class QuantDataService:
             
             m = len(draws)
             latest_draw = draws[-1]
-            target_period = latest_draw["period"] + 1
+            target_period = _np(latest_draw["period"])
 
             analyzer = PointSuppressionAnalyzer(draws)
             patterns = analyzer.analyze_historical_patterns(train_len=m)

@@ -361,7 +361,8 @@ class ResidualCorrectionEngine:
         latest = self.history_data[0]
         latest_issue = str(latest.get("issue", latest.get("period", "")))
         try:
-            target_issue = str(int(latest_issue) + 1)
+            from backend.utils.periods import next_period as _np
+            target_issue = str(_np(latest_issue))
         except (TypeError, ValueError):
             target_issue = str(latest_issue)
         latest_numbers = latest.get("numbers", [])

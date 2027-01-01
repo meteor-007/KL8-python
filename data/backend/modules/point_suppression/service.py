@@ -14,6 +14,7 @@ from datetime import datetime
 from typing import Dict, List, Any, Optional
 
 from backend.utils.paths import (
+from backend.utils.periods import next_period as _np
     get_cache_dir, get_outputs_dir, get_reports_dir, get_reviews_dir,
     get_project_root, data_path, get_storage_dir, _ensure_project_path,
 )
@@ -38,7 +39,7 @@ class SuppressionServiceMixin:
             
             m = len(draws)
             latest_draw = draws[-1]
-            target_period = latest_draw["period"] + 1
+            target_period = _np(latest_draw["period"])
 
             analyzer = PointSuppressionAnalyzer(draws)
             patterns = analyzer.analyze_historical_patterns(train_len=m)

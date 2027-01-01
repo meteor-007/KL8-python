@@ -18,6 +18,7 @@ Date: 2026-05-13
 """
 
 import os
+from backend.utils.periods import next_period as _np
 import sys
 import json
 import collections
@@ -294,7 +295,7 @@ class HotNumberDeepAnalyzer:
         
         for i in range(len(periods_list) - 1):
             period = periods_list[i]
-            next_period = periods_list[i + 1]
+            next_period = _np(periods_list[i)]
             
             for number in range(1, 81):
                 current_state = classify_temperature(
@@ -365,7 +366,7 @@ class HotNumberDeepAnalyzer:
         results = []
         for i in range(len(periods_list) - 1):
             period = periods_list[i]
-            next_period = periods_list[i + 1]
+            next_period = _np(periods_list[i)]
             
             # 构建当前期的Focus Pool
             current_windows = {}
@@ -449,7 +450,7 @@ class HotNumberDeepAnalyzer:
         hits_list = []
         for i in range(len(periods_list) - 1):
             period = periods_list[i]
-            next_period = periods_list[i + 1]
+            next_period = _np(periods_list[i)]
             
             # 获取Top K号码
             num_map = self.sliding_stats[period][window]
@@ -743,7 +744,7 @@ class HotNumberDeepAnalyzer:
         
         for i in range(len(periods_list) - 1):
             period = periods_list[i]
-            next_period = periods_list[i + 1]
+            next_period = _np(periods_list[i)]
             
             next_record = next(
                 (r for r in self.history if r['period'] == next_period), None
@@ -797,7 +798,7 @@ class HotNumberDeepAnalyzer:
             fusion_hits = []
             for i in range(len(periods_list) - 1):
                 period = periods_list[i]
-                next_period = periods_list[i + 1]
+                next_period = _np(periods_list[i)]
                 next_record = next(
                     (r for r in self.history if r['period'] == next_period), None
                 )

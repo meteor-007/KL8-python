@@ -13,6 +13,7 @@ consensus_engine.py — 各独立预测模块汇总陈列（独立宪法）
   - WF + BH-FDR 审计结论仍写入报告（评估用，非投票用）。
 """
 from backend.utils.paths import get_outputs_dir, get_reports_dir, data_path
+from backend.utils.periods import next_period as _np
 import os
 import re
 import glob
@@ -483,7 +484,7 @@ class ConsensusEngine:
             return {"error": "历史数据为空"}
 
         latest = draws[-1]
-        target_period = latest["period"] + 1
+        target_period = _np(latest["period"])
         picks = self.collect_subsystem_picks(target_period)
 
         # 退役模块不得入账：这里写的是门禁过滤**之前**的原始票 (_last_raw_picks)，

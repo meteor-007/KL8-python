@@ -9,6 +9,7 @@
 @since 2026-09-13
 """
 from __future__ import annotations
+from backend.utils.periods import next_period as _np
 
 import logging
 import math
@@ -228,7 +229,7 @@ class RandomForestEngine:
         latest = self.history_data[0]
         latest_issue = latest.get("issue", latest.get("period", ""))
         try:
-            target_issue = str(int(latest_issue) + 1)
+            target_issue = _np(str(int(latest_issue)))
         except (TypeError, ValueError):
             target_issue = str(latest_issue)
         latest_numbers = latest.get("numbers", [])

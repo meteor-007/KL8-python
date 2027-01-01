@@ -12,6 +12,7 @@
    - RATIO列 = 加权比率 (开奖+点位加权计算)
 """
 import pandas as pd
+from backend.utils.periods import next_period as _np
 import os
 import sys
 import collections
@@ -352,7 +353,7 @@ def _validate_issue_date_consistency(history, target_issue, target_date):
         return True, ""
 
     latest_issue = int(history[0]['period'])
-    expected_issue = latest_issue + 1
+    expected_issue = _np(latest_issue)
     actual_issue = int(target_issue)
 
     if actual_issue != expected_issue:
@@ -419,7 +420,7 @@ def fill_missing_periods(history, points_map):
     missing = []
     for h in recent_history:
         source_issue = int(h['period'])
-        target_issue = str(source_issue + 1)
+        target_issue = _np(str(source_issue))
         
         # 计算目标日期
         try:
@@ -500,7 +501,7 @@ def main():
     else:
         # 自动推算模式（原始逻辑）
         latest_issue = int(history[0]['period'])
-        target_issue = str(latest_issue + 1)
+        target_issue = _np(str(latest_issue))
         
         last_date_str = history[0]['date']
         last_date = datetime.datetime.strptime(last_date_str, '%Y-%m-%d')

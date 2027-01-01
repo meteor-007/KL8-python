@@ -274,6 +274,7 @@ def generate_thirty_ball_portfolio(
 
 if __name__ == "__main__":
     _hist = load_history_records(limit=250)
-    _target = _hist[-1].period + 1
+    from backend.utils.periods import next_period as _np
+    _target = _np(_hist[-1].period)
     _res = generate_thirty_ball_portfolio(_target)
     print(_res.quick_copy_text)

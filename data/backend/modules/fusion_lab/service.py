@@ -53,7 +53,8 @@ def latest_draw_period() -> Optional[str]:
 
 def target_period() -> Optional[str]:
     latest = latest_draw_period()
-    return str(int(latest) + 1) if latest else None
+    from backend.utils.periods import next_period as _np
+    return str(_np(latest)) if latest else None
 
 
 def _run_script(rel_path: str, *args: str, timeout: int = 180) -> tuple[bool, str]:

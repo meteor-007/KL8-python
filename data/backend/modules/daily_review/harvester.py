@@ -439,7 +439,8 @@ def infer_target_period() -> Tuple[str, str]:
         raise RuntimeError("历史开奖为空, 无法推断目标期")
     latest = str(hist[0]["issue"])
     latest_date = str(hist[0].get("date") or "")
-    target = str(int(latest) + 1)
+    from backend.utils.periods import next_period as _np
+    target = str(_np(latest))
     try:
         d = datetime.strptime(latest_date, "%Y-%m-%d") + timedelta(days=1)
         target_date = d.strftime("%Y-%m-%d")

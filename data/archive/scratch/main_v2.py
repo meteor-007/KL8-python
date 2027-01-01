@@ -7,6 +7,7 @@ Weekly: EF/RW/MK/EO/BAYES/MC 通道 Lift 监控 (--weekly-monitor)
 自学习: WF Lift > 1.0 (learning_gate 单点阈值) 解锁 (当前冻结)
 """
 import os
+from backend.utils.periods import next_period as _np
 import sys
 import re
 import json
@@ -390,7 +391,7 @@ def main():
         try:
             from learning.autonomous_learner import AutonomousLearner
             learner = AutonomousLearner()
-            next_period = str(int(history[0]['issue']) + 1) if history else 'N/A'
+            next_period = _np(str(int(history[0]['issue']))) if history else 'N/A'
             learner.record_prediction(
                 period=next_period,
                 prediction_scores=result.get('final_scores', {}),
@@ -417,7 +418,7 @@ def main():
                            ensure_ascii=False, indent=2))
 
         # V1.0 每日幂等校验: 成功收尾标记 + 环境清理
-        mark_daily_run_done("data", period=str(int(history[0]['issue']) + 1) if history else 'N/A')
+        mark_daily_run_done("data", period=_np(str(int(history[0]['issue']))) if history else 'N/A')
         clean_pycache(os.path.dirname(os.path.abspath(__file__)))
 
 

@@ -17,6 +17,7 @@
    提取重复号 Top 5 与综合推演 Top 6 / 条件跟随 Top 8 的交集号码。
 """
 import os
+from backend.utils.periods import next_period as _np
 import re
 import json
 from collections import Counter, defaultdict
@@ -325,7 +326,7 @@ def daily_follow_picks(draws: List[Dict[str, Any]], cutoff_idx: Optional[int] = 
     inter_nums = sorted(list(inter_set))
     
     latest_draw = hist[-1]
-    target_period = latest_draw["period"] + 1
+    target_period = _np(latest_draw["period"])
     
     return {
         "latest_period": latest_draw["period"],

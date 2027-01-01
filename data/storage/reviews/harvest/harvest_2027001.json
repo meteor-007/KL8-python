@@ -1,0 +1,366 @@
+{
+  "status": "ok",
+  "target_period": "2027001",
+  "target_date": "2027-01-01",
+  "generated_at": "2027-01-01T19:26:29.581704",
+  "recorded_count": 18,
+  "newly_added": 0,
+  "refreshed": 0,
+  "skipped_count": 22,
+  "recorded": [
+    {
+      "id": "sixteen_hot",
+      "name": "16期中热号出窗进窗推演",
+      "lane": "daily",
+      "picks": [
+        64,
+        74,
+        16
+      ],
+      "source": "storage/outputs/reports/sixteen_analysis_report_2027001.md"
+    },
+    {
+      "id": "datasource",
+      "name": "数据源1×2 矩阵联动",
+      "lane": "daily",
+      "picks": [
+        65,
+        68,
+        70
+      ],
+      "source": "storage/outputs/deep_association/深层关联预测_2027001.json"
+    },
+    {
+      "id": "aggregation",
+      "name": "子系统汇总陈列",
+      "lane": "daily",
+      "picks": [
+        64,
+        74,
+        16
+      ],
+      "source": "storage/outputs/aggregation/aggregation_2027001.json"
+    },
+    {
+      "id": "aggregation_stable10",
+      "name": "终审共识 Stable Top 10",
+      "lane": "daily",
+      "picks": [
+        17,
+        4,
+        65,
+        76,
+        31,
+        48,
+        34,
+        57,
+        12,
+        80
+      ],
+      "source": "storage/outputs/aggregation/aggregation_2027001.json"
+    },
+    {
+      "id": "point_suppression",
+      "name": "空间高压反弹与影子追踪",
+      "lane": "daily",
+      "picks": [
+        63
+      ],
+      "source": "storage/outputs/point_suppression/未开点位反弹分析_20270101_T2027001.md"
+    },
+    {
+      "id": "point_omission",
+      "name": "点位与遗漏",
+      "lane": "daily",
+      "picks": [
+        19,
+        5,
+        8,
+        75,
+        16
+      ],
+      "source": "storage/outputs/point_omission/2027-01-01/daily_report.md"
+    },
+    {
+      "id": "tri_high",
+      "name": "三高×点位协同",
+      "lane": "daily",
+      "picks": [
+        32,
+        80,
+        63
+      ],
+      "source": "storage/points/tri_high_analysis.json"
+    },
+    {
+      "id": "prime_composite",
+      "name": "质合数与尾数香农熵推演",
+      "lane": "daily",
+      "picks": [
+        2,
+        19,
+        11
+      ],
+      "source": "storage/stats/prime_tail_entropy_analysis.json"
+    },
+    {
+      "id": "psychological_game",
+      "name": "心理博弈论逆向推演",
+      "lane": "daily",
+      "picks": [
+        2,
+        9,
+        11
+      ],
+      "source": "storage/stats/psychological_game_analysis.json"
+    },
+    {
+      "id": "multi_resonance",
+      "name": "多维共振",
+      "lane": "daily",
+      "picks": [
+        11,
+        47,
+        18,
+        5,
+        31
+      ],
+      "source": "storage/stats/multi_resonance_consensus.json"
+    },
+    {
+      "id": "follow_rank",
+      "name": "跟随统计推演 (1码×70期窗口)",
+      "lane": "daily",
+      "picks": [
+        17,
+        9,
+        5
+      ],
+      "source": "storage/outputs/follow_rank/follow_rank_2027001.json"
+    },
+    {
+      "id": "thirty_ball",
+      "name": "30码黄金实战大底 (成员=被回测算法)",
+      "lane": "daily",
+      "picks": [
+        4,
+        5,
+        9,
+        10,
+        12,
+        13,
+        17,
+        19,
+        22,
+        23,
+        24,
+        26,
+        27,
+        31,
+        32,
+        34,
+        35,
+        42,
+        48,
+        49,
+        56,
+        57,
+        58,
+        59,
+        63,
+        65,
+        67,
+        74,
+        76,
+        80
+      ],
+      "source": "storage/outputs/thirty_ball/thirty_ball_2027001.json"
+    },
+    {
+      "id": "gold_pick2",
+      "name": "黄金定胆选2搭档",
+      "lane": "daily",
+      "picks": [
+        25,
+        69,
+        44,
+        2,
+        9,
+        11
+      ],
+      "source": "storage/outputs/gold_pick2/定金选2预测_2027001.txt"
+    },
+    {
+      "id": "error_correction",
+      "name": "残差改错预测",
+      "lane": "research",
+      "picks": [
+        25,
+        9,
+        75
+      ],
+      "source": "storage/outputs/error_correction_latest.json"
+    },
+    {
+      "id": "spear_shield",
+      "name": "一胆拖三盾 · 选2组合拳",
+      "lane": "daily",
+      "picks": [
+        25,
+        51,
+        9,
+        40
+      ],
+      "source": "storage/outputs/reports/spear_shield_report_2027001.md"
+    },
+    {
+      "id": "point_road_compressor",
+      "name": "点位012偏态压缩",
+      "lane": "daily",
+      "picks": [
+        6,
+        63,
+        75
+      ],
+      "source": "storage/outputs/point_road_compressor/point_road_compressed_2027001.json"
+    },
+    {
+      "id": "table10_shadow",
+      "name": "表10同数值影子观察",
+      "lane": "research",
+      "picks": [
+        1,
+        4,
+        13,
+        21,
+        35,
+        56,
+        57,
+        71,
+        72
+      ],
+      "source": "computed:table10_shadow"
+    },
+    {
+      "id": "table10_resonance",
+      "name": "表10同数值×点位共振",
+      "lane": "research",
+      "picks": [
+        57
+      ],
+      "source": "computed:table10_shadow/chart3.rf_point_resonance"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "formula_jingle",
+      "name": "顺口溜 90 条精英口诀",
+      "reason": "当期产物不存在 (storage/outputs/predictions/顺口溜预测_{period}.txt)"
+    },
+    {
+      "id": "lstm",
+      "name": "双层LSTM时序深度学习",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "unified_brain",
+      "name": "统一决策脑",
+      "reason": "当期产物不存在 (storage/outputs/unified_brain/unified_decision_{period}.json)"
+    },
+    {
+      "id": "genetic",
+      "name": "遗传算法",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "dtw",
+      "name": "DTW 动态时间规整",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "tda",
+      "name": "TDA 拓扑数据分析",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer 时序",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "matrix_profile",
+      "name": "Matrix Profile",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "linear_algebra",
+      "name": "线性代数特征",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "random_forest",
+      "name": "随机森林",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "trinity_top5",
+      "name": "Trinity 三维融合 Top 5",
+      "reason": "当期产物不存在 (daily_report)"
+    },
+    {
+      "id": "trinity_top12",
+      "name": "Trinity 三维融合 Top 12",
+      "reason": "当期产物不存在 (daily_report)"
+    },
+    {
+      "id": "hidden_energy5",
+      "name": "Hidden Energy 5 首席特供",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "optimal_pick2",
+      "name": "极简选2 黄金搭档(全场唯一推荐)",
+      "reason": "自学习状态里没有 2027001 期的记录"
+    },
+    {
+      "id": "traditional_ai_top5",
+      "name": "传统AI置信度 Top 5 (对照组)",
+      "reason": "自学习状态里没有 2027001 期的记录"
+    },
+    {
+      "id": "traditional_ai_top12",
+      "name": "传统AI综合拦截 Top 12 (对照组)",
+      "reason": "自学习状态里没有 2027001 期的记录"
+    },
+    {
+      "id": "mrmr_top12",
+      "name": "熵控优化 mRMR Top 12",
+      "reason": "自学习状态里没有 2027001 期的记录"
+    },
+    {
+      "id": "deep_assoc_blast5",
+      "name": "方案2 精选爆发 Top 5",
+      "reason": "已退役 (注册表 status=retired, 无出号表决权)，停止记账"
+    },
+    {
+      "id": "deep_assoc_consensus",
+      "name": "方案2 跨规则共识",
+      "reason": "自学习状态里没有 2027001 期的记录"
+    },
+    {
+      "id": "consensus_straddle",
+      "name": "三维交集共识定胆与选2冷热对冲",
+      "reason": "当期产物不存在 (storage/outputs/reports/consensus_straddle_report_{period}.md)"
+    },
+    {
+      "id": "road_prime_shrink",
+      "name": "决策树012路质合多梯度缩水",
+      "reason": "当期产物不存在 (storage/outputs/road_prime_shrink/road_prime_shrink_{period}.json)"
+    },
+    {
+      "id": "divergent_forecast",
+      "name": "形态锚点发散推演(重档)",
+      "reason": "号码池为空或目标期已开奖"
+    }
+  ]
+}

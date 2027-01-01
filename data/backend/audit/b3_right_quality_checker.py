@@ -133,7 +133,8 @@ def integrate_quality_check(auto_report_module):
     def enhanced_extract_special_5(self, pipeline_res):
         data2 = self.dc.data2
         latest_issue = self.dc.latest_issue
-        target_issue = str(int(latest_issue) + 1)
+        from backend.utils.periods import next_period as _np
+        target_issue = str(_np(latest_issue))
         points_by_issue = self.dc.points
         checker = B3RightQualityChecker(data2, self.dc.history, points_by_issue)
         quality_report = checker.evaluate_quality(target_issue)

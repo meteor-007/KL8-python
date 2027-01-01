@@ -5,6 +5,7 @@
 迁移至 core/ 子树 — 路径已自动适应
 """
 import openpyxl
+from backend.utils.periods import next_period as _np
 import re
 import os
 import collections
@@ -409,7 +410,7 @@ def plan5_multi_source_points(history, points_by_issue):
     """多源点位融合。修正：精准抓取目标期点位。"""
     print("\n" + "=" * 70 + "\n【方案5】点位信号增强 —— 多源点位融合\n" + "=" * 70)
     latest_issue = int(history[0]['issue']) if history else 0
-    target_issue = str(latest_issue + 1)
+    target_issue = _np(str(latest_issue))
     s1 = points_by_issue.get(target_issue, set())
     src_period = target_issue
     if not s1:

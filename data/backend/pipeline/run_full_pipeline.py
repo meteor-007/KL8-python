@@ -37,6 +37,7 @@ from backend.utils.paths import (
     get_cache_dir, get_outputs_dir, get_reports_dir, find_module_script,
 )
 from utils.paths import data_path, get_python_runner
+from backend.utils.periods import next_period as _np
 
 
 def module_active(mid: str) -> bool:
@@ -280,7 +281,8 @@ def task115_points_import():
                     for _m2 in _re2.finditer(r'(20\d{5})', _ln):
                         if _m2.group(1) > _last:
                             _last = _m2.group(1)
-            _target = str(int(_last) + 1) if _last else ''
+            from backend.utils.periods import next_period as _np
+            _target = str(_np(_last)) if _last else ''
             with open(_pts, encoding='utf-8', errors='replace') as _pf:
                 _ptxt = _pf.read()
             if _target and f'period:{_target}' not in _ptxt:
@@ -899,7 +901,8 @@ def task3951b_thirty_ball_prefetch():
         )
         os.makedirs(os.path.join(get_outputs_dir(), 'thirty_ball'), exist_ok=True)
         hist = load_history_records(limit=250)
-        target = int(hist[-1].period) + 1
+        from backend.utils.periods import next_period as _np
+        target = int(_np(hist[-1].period))
         res = generate_thirty_ball_portfolio(target)
         ok(f"30码大底已落盘 | 目标期 {target} | 30 码 {res.picks} | 策略 {res.source_stats.get('strategy_name')}")
     except Exception as e:
@@ -1174,7 +1177,7 @@ def task3995_fusion_lab():
     if not latest:
         warn('无法读取最新开奖期，跳过选号实验室')
         return
-    target = str(int(latest) + 1)
+    target = str(_np(latest))
     step('3.99.5-a', f'组合打分（点位×重码×马步×边码×连码）→ 第 {target} 期')
     ok_q = _run_quiet('scripts/ops/quality_numbers.py', '--period', target, label='quality_numbers')
     step('3.99.5-b', f'融合选号（多信号加权）→ 第 {target} 期')
@@ -1191,7 +1194,7 @@ def task4b_forecast_report():
     """生成"今日全维度选号研报"（Markdown，入库 storage/reports）。"""
     banner('任务4-B：📄 今日全维度选号研报', 'cyan')
     latest = _latest_draw_period()
-    target = str(int(latest) + 1) if latest else None
+    target = str(_np(latest)) if latest else None
     if not target:
         warn('无法确定目标期，跳过研报生成')
         return None
@@ -1413,7 +1416,7 @@ def print_module_board(target_period=None):
             if m:
                 latest = m.group(1)
                 break
-        target_period = str(int(latest) + 1) if latest else None
+        target_period = _np(str(int(latest))) if latest else None
     if not target_period:
         return
 

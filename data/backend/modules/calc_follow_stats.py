@@ -169,7 +169,8 @@ def calculate_follow_ranking(draws: List[Dict[str, Any]], window_size: int = 70,
     base_nums_list = base_draw["list"]
 
     # 目标预测期（即下一期）
-    next_period = base_period + 1
+    from backend.utils.periods import next_period as _np
+    next_period = _np(base_period)
 
     # 截取样本窗口：在基准期之前 window_size 期的转移对 (t -> t+1)
     # 保证严格无未来函数（只使用基准期及之前的开奖对）

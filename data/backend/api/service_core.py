@@ -357,7 +357,8 @@ class CoreServiceMixin:
         latest = draws[0]
         period = str(latest.get("period", "N/A"))
         date = latest.get("date", datetime.now().strftime("%Y-%m-%d"))
-        target_period = str(int(period) + 1) if period.isdigit() else period
+        from backend.utils.periods import next_period as _np
+        target_period = str(_np(period)) if period.isdigit() else period
 
         # 近 n 期频次 + 遗漏统计
         freq = collections.Counter()

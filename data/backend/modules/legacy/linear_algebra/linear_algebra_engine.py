@@ -14,6 +14,7 @@ V3.1 口径（2026-09-13）:
 @since 2026-09-11
 """
 import logging
+from backend.utils.periods import next_period as _np
 from typing import List, Dict, Any, Tuple, Optional
 import numpy as np
 
@@ -406,7 +407,7 @@ class LinearAlgebraEngine:
 
         latest_issue = self.history_data[0].get("issue", self.history_data[0].get("period", ""))
         try:
-            target_issue = str(int(latest_issue) + 1)
+            target_issue = _np(str(int(latest_issue)))
         except (TypeError, ValueError):
             target_issue = str(latest_issue)
         latest_numbers = self.history_data[0].get("numbers", [])

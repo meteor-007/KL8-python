@@ -25,6 +25,7 @@ BH-FDR 多重校正后【无一显著】。以下仅保留实测值（基线：�
 杀号侧约 1.05x 方向正确但未达显著，均不构成超越随机基线的证据。
 """
 import os
+from backend.utils.periods import next_period as _np
 import sys
 import json
 import collections
@@ -152,7 +153,7 @@ def predict_datasource_deep(target_period: Optional[int] = None) -> Dict[str, An
     prev_excel_iss = common_issues[-2] if len(common_issues) >= 2 else None
 
     if target_period is None:
-        target_period = int(history[0]['issue']) + 1
+        target_period = _np(int(history[0]['issue']))
 
     # 2026-11-10 修复：Excel 里已经含有"目标期"那一行（今天要预测的期），它还没有开奖结果
     # （is_win 全 0）。原实现直接拿它当 prev_iss，导致依赖上期开奖的三条规则

@@ -44,6 +44,7 @@ for _p in [_BACKEND_DIR, _ROOT_DIR]:
         sys.path.insert(0, _p)
 
 from backend.utils.history_loader import load_history
+from backend.utils.periods import next_period as _np
 from backend.utils.paths import get_cache_dir, get_storage_dir
 
 logger = logging.getLogger("k8quant.genetic")
@@ -548,7 +549,7 @@ class GeneticAlgorithmEngine:
 
         latest_issue = str(self.history[0].get("period", self.history[0].get("issue", "0000000")))
         try:
-            target_period = int(latest_issue) + 1
+            target_period = _np(int(latest_issue))
         except Exception:
             target_period = 0
 

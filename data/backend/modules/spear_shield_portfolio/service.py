@@ -59,7 +59,8 @@ def run_spear_shield_prediction(force: bool = False) -> Dict[str, Any]:
     if not history:
         raise ValueError("无法读取历史开奖数据")
     latest_period = int(history[0]["issue"])
-    target_period = latest_period + 1
+    from backend.utils.periods import next_period as _np
+    target_period = _np(latest_period)
 
     if not force and str(target_period) in _latest_cache:
         return _latest_cache[str(target_period)]

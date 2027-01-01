@@ -27,6 +27,7 @@ if str(_DATA_DIR) not in sys.path:
     sys.path.insert(0, str(_DATA_DIR))
 
 from backend.pipeline.data_center import DataCenter
+from backend.utils.periods import next_period as _np
 from backend.pipeline.auto_generate_daily_report import DailyReportOrchestrator
 from backend.modules.wheel_matrix.wheel_engine import WheelEngine, BUILTIN_WHEELS
 from backend.modules.wheel_matrix.models import GameType
@@ -115,7 +116,7 @@ def run_pipeline_complete():
         dc.initialize()
         latest_issue = str(dc.latest_issue)
         try:
-            target_issue = str(int(latest_issue) + 1)
+            target_issue = _np(str(int(latest_issue)))
         except Exception:
             target_issue = "未知"
 

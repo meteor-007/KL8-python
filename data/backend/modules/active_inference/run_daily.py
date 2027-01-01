@@ -62,7 +62,8 @@ def run_single_prediction() -> ActiveInferencePredictionResult:
 
     draws_asc = list(reversed(draws_desc))
     latest_draw = draws_asc[-1]
-    target_period = str(latest_draw.period + 1)
+    from backend.utils.periods import next_period as _np
+    target_period = str(_np(latest_draw.period))
 
     print("\n" + "=" * 60)
     print(f">> [变分神经主动推理系统] 正在为第 {target_period} 期推演盘口...")

@@ -10,6 +10,7 @@ C 的 loader 内部按期号排序，因此可直接读取 A 的倒序历史文�
 vendored 后该 loader 位于 A 的 research/kl8_engine/，行为不变。
 """
 from __future__ import annotations
+from backend.utils.periods import next_period as _np
 
 import json
 import re
@@ -107,7 +108,7 @@ def points_for_period(path: Path, period: int) -> list[int] | None:
 
 def history_for_period(canonical: Path, period: int | None,
                        output_dir: Path) -> Path:
-    """period=None 或 period=latest+1 用完整档案；更早的期裁剪到 < period。"""
+    """period=None 或 period=_np(latest) 用完整档案；更早的期裁剪到 < period。"""
     latest = latest_history_period(canonical)
     if period is None or period > latest:
         return canonical

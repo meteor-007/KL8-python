@@ -355,7 +355,8 @@ class TriHighResonanceEngine:
         # 确定目标期
         history_draws = load_history()
         latest_draw_period = history_draws[0]["issue"] if history_draws else "2026240"
-        target_period = str(int(latest_draw_period) + 1) if latest_draw_period.isdigit() else "2026241"
+        from backend.utils.periods import next_period as _np
+        target_period = str(_np(latest_draw_period)) if latest_draw_period.isdigit() else "2026241"
 
         # 寻找最新可用的三高数据基准 (2026-11-26 整改: 优先精确匹配目标期)
         # 大白话: 三高手账是按"它服务的那一期"存期号的。目标期有记录就必须用目标期那一条；
@@ -458,7 +459,8 @@ class TriHighResonanceEngine:
             suggested_date = datetime.now().strftime("%Y-%m-%d")
             suggested_label = f"第 {suggested_period[-3:]} 期 (今晚预测·已录入)"
         else:
-            suggested_period_int = max_existing_period + 1
+            from backend.utils.periods import next_period as _np
+            suggested_period_int = _np(max_existing_period)
             suggested_period = str(suggested_period_int)
             if suggested_period in draw_map:
                 suggested_date = draw_map[suggested_period].get("date", datetime.now().strftime("%Y-%m-%d"))

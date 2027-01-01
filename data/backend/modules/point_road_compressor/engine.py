@@ -515,7 +515,8 @@ class PointRoadCompressor:
             raise RuntimeError(
                 f"最新开奖记录期号非法 (issue={latest_hist_period!r})，拒绝用编造期号推演。"
             )
-        calc_target = str(int(latest_hist_period) + 1)
+        from backend.utils.periods import next_period as _np
+        calc_target = str(_np(latest_hist_period))
         target_p = str(target_period or calc_target)
 
         # 2026-10-21 P2 前视泄露护栏：外部显式传入**历史期号**做补录时，

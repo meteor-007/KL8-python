@@ -4,6 +4,7 @@
 严格遵循 每日分析脚本.txt SOP 标准协议 (实时接入真实开奖数据与点位)
 """
 import os
+from backend.utils.periods import next_period as _np
 import sys
 import json
 import datetime
@@ -57,7 +58,7 @@ class DailyAnalysisPipeline:
                 self.dm.save_draws(self.spec.game_id, draws)
 
         latest_draw = draws[-1]
-        target_issue = str(int(latest_draw.draw_id) + 1)
+        target_issue = _np(str(int(latest_draw.draw_id)))
         
         # 读取今日点位数据
         points_map = self.dm.load_daily_points()

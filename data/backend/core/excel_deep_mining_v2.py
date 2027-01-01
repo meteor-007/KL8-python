@@ -628,7 +628,8 @@ def mine_number_profile(records, history):
 def final_select(profiles, state_machine, cross_trans, history, records, points):
     """基于全部挖掘结果，精选5个最优号码"""
     latest_issue = history[0]['issue']
-    target_issue = str(int(latest_issue) + 1)
+    from backend.utils.periods import next_period as _np
+    target_issue = str(_np(latest_issue))
     current_points = points.get(target_issue, set())
     
     # 获取当前期Data1的星号和点位标记
@@ -986,7 +987,7 @@ def run():
     points = load_points()
     print(f"  → {len(points)}期")
     
-    target_issue = str(int(history[0]['issue']) + 1)
+    target_issue = _np(str(int(history[0]['issue'])))
     print(f"\n目标期号: {target_issue}")
     
     print("\n" + "=" * 70)
@@ -1091,7 +1092,7 @@ def run_excel_deep_mining():
     history = load_history()
     points = load_points()
     
-    target_issue = str(int(history[0]['issue']) + 1)
+    target_issue = _np(str(int(history[0]['issue'])))
     
     # 9层挖掘
     marker_cross = mine_marker_cross(records)
