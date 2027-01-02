@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01 19:26:21",
-  "base_period": 2026351,
+  "generated_at": "2027-01-02 18:40:40",
+  "base_period": 2027001,
   "n_periods": 1000,
   "baseline": {
     "p_ge10": 0.1432884042238329,
@@ -74,7 +74,7 @@
       "ge12_rate": 1.5,
       "max_hits": 15,
       "min_hits": 2,
-      "lift": 1.0,
+      "lift": 1.01,
       "p_value": 0.848985,
       "bh_q": 0.946831,
       "wilson_lo": 0.0373,
@@ -148,7 +148,7 @@
       "min_hits": 2,
       "lift": 1.0,
       "p_value": 0.045967,
-      "bh_q": 0.413704,
+      "bh_q": 0.269368,
       "wilson_lo": 0.0549,
       "wilson_hi": 0.0864,
       "significant": false
@@ -157,21 +157,21 @@
       "id": "strategy_9_coverage_opt",
       "name": "方案 9: ≥11 码覆盖优化 Top30 大底 (Poisson-Binomial 贪心)",
       "n_periods": 1000,
-      "mean_hits": 7.55,
+      "mean_hits": 7.54,
       "ge10_rate": 14.6,
-      "ge11_count": 66,
-      "ge11_rate": 6.6,
-      "ge12_rate": 1.9,
+      "ge11_count": 68,
+      "ge11_rate": 6.8,
+      "ge12_rate": 2.1,
       "max_hits": 13,
       "min_hits": 2,
       "lift": 1.01,
-      "p_value": 0.09758,
-      "bh_q": 0.43911,
-      "wilson_lo": 0.0522,
-      "wilson_hi": 0.0831,
+      "p_value": 0.05986,
+      "bh_q": 0.269368,
+      "wilson_lo": 0.054,
+      "wilson_hi": 0.0853,
       "significant": false
     }
   ],
   "recommended": "strategy_8_freq_momentum",
-  "decision_note": "按≥11码命中次数最高(69/1000)选出；BH-q=0.414 未通过 0.05 门槛，与随机基线(5.6%)差异不能排除随机波动，仅作覆盖型参考(期望命中≈7.5码)，不构成概率优势证据、不作加注依据。"
+  "decision_note": "按≥11码命中次数最高(69/1000)选出；BH-q=0.269 未通过 0.05 门槛，与随机基线(5.6%)差异不能排除随机波动，仅作覆盖型参考(期望命中≈7.5码)，不构成概率优势证据、不作加注依据。"
 }

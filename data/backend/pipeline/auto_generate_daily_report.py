@@ -7,7 +7,7 @@
 - 附录 A: FO 单通道 baseline + 自学习门控
 """
 from backend.utils.paths import get_cache_dir
-from backend.utils.periods import next_period as _np
+from backend.utils.periods import next_period as _np, next_period_str as _nps
 import os
 import sys
 import json
@@ -67,7 +67,7 @@ class DailyReportOrchestrator:
         """在工业级主报告末尾追加 FO Baseline 附录"""
         latest_issue = self.dc.latest_issue
         try:
-            target_issue = _np(str(int(latest_issue)))
+            target_issue = _nps(int(latest_issue))
         except (ValueError, TypeError):
             target_issue = "未知期号"
         weekly = self._load_weekly_monitor()

@@ -97,11 +97,17 @@ def next_period(latest: int, ref_date: Optional[_date] = None) -> int:
     return p + 1
 
 
+def next_period_str(latest: int, ref_date: Optional[_date] = None) -> str:
+    """`next_period` 的 7 位字符串版本 (字典键统一用 str)，避免 int/str 混用查不到。"""
+    return f"{next_period(latest, ref_date):07d}"
+
+
 def _points_target_period() -> Optional[int]:
     """读 storage/raw/daily_points.txt 首行的 period；失败返回 None。"""
     try:
+        import os as _os
         from backend.utils.paths import get_project_root
-        path = get_project_root() / "storage" / "raw" / "daily_points.txt"
+        path = _os.path.join(str(get_project_root()), "storage", "raw", "daily_points.txt")
         with open(path, encoding="utf-8") as f:
             head = f.readline().strip()
         for kv in head.split(","):

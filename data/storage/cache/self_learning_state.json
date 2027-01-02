@@ -1,6 +1,108 @@
 {
   "history": [
     {
+      "run_time": "2027-01-02 18:46:33",
+      "target_issue": "2027002",
+      "latest_issue": "2027001",
+      "environment": "平衡震荡期",
+      "trinity_weights": {
+        "EF": 0.4,
+        "RW": 0.3,
+        "FO": 0.3
+      },
+      "trinity_weights_source": "env_static_gate_frozen",
+      "trinity_weights_note": "权重来自环境=balanced 自适应权重, 自学习被门控冻结 (WF 95%CI下界<1.0), 这套权重不在学习",
+      "learning_status": "frozen",
+      "top5": [
+        33,
+        37,
+        57,
+        66,
+        80
+      ],
+      "top12": [
+        29,
+        32,
+        33,
+        37,
+        57,
+        65,
+        66,
+        68,
+        74,
+        78,
+        79,
+        80
+      ],
+      "yesterday_feedback": "`Top5 命中 1/5, Top12 命中 4/12 (调参: EF:0.40 RW:0.30 FO:0.30)`",
+      "prediction_suspended": true,
+      "suspend_reason": "零信标 Level 3 降级",
+      "optimal_pick2": [
+        2,
+        13
+      ],
+      "conf_top5": [
+        2,
+        13,
+        14,
+        37,
+        59
+      ],
+      "conf_top12": [
+        2,
+        13,
+        14,
+        37,
+        59,
+        70,
+        76,
+        77,
+        5,
+        1,
+        31,
+        33
+      ],
+      "b3_final5": [
+        2,
+        13,
+        14,
+        37,
+        66
+      ],
+      "mrmr_top12": [
+        9,
+        57,
+        17,
+        63,
+        48,
+        26,
+        62,
+        44,
+        50,
+        11,
+        34,
+        74
+      ],
+      "deep_picks": [
+        57,
+        48,
+        2,
+        65,
+        16
+      ],
+      "deep_kills": [
+        22,
+        8,
+        76
+      ],
+      "deep_consensus": [
+        16,
+        48,
+        57
+      ],
+      "kl_msg": "当前KL散度: 0.0880 (基线: 0.0764 ± 0.0155), Z-Score: 0.75 Sigma"
+    },
+    {
       "run_time": "2027-01-01 19:13:01",
       "target_issue": "2026352",
       "latest_issue": "2026351",
@@ -4907,108 +5009,6 @@
         25
       ],
       "kl_msg": "当前KL散度: 0.0780 (基线: 0.0746 ± 0.0123), Z-Score: 0.28 Sigma"
-    },
-    {
-      "run_time": "2026-10-24 16:11:16",
-      "target_issue": "2026283",
-      "latest_issue": "2026282",
-      "environment": "平衡震荡期",
-      "trinity_weights": {
-        "EF": 0.4,
-        "RW": 0.3,
-        "FO": 0.3
-      },
-      "trinity_weights_source": "env_static_gate_frozen",
-      "trinity_weights_note": "权重来自环境=balanced 自适应权重, 自学习被门控冻结 (WF 95%CI下界<1.0), 这套权重不在学习",
-      "learning_status": "frozen",
-      "top5": [
-        12,
-        34,
-        42,
-        44,
-        72
-      ],
-      "top12": [
-        3,
-        9,
-        11,
-        12,
-        34,
-        42,
-        44,
-        69,
-        70,
-        72,
-        73,
-        80
-      ],
-      "yesterday_feedback": "\n  - **🎯 极简选2实战**：❌ **【未中 (0/2)】** 命中 `0/2` 命中号 `[]` / 推荐 `[57, 69]`\n  - **三维融合**：Top5 命中 `0/5`, Top12 命中 `3/12` (调参: EF:0.40 RW:0.30 FO:0.30)\n  - **传统AI**：Top5 命中 `1/5`, Top12 命中 `4/12`\n  - **熵控优化(mRMR)**：命中 `5/12`\n  - **Hidden Energy 5**：命中 `0/5`\n  - **方案2(深层关联)**：\n    - 爆发Top5：命中 `1/5` Lift=`0.80x` 命中号 `[2]` / 推荐 `[2, 27, 30, 38, 70]`\n    - 防守Top3：成功 `2/3` 回避正确 `[22, 52]` / 误杀入奖 `[13]`\n    - 跨规则共识：命中 `0/5` Lift=`0.00x` 命中号 `[]` / 推荐 `[27, 30, 38, 50, 70]`\n  - **物理熔断(KL)**：`当前KL散度: 0.0730 (基线: 0.0758 ± 0.0117), Z-Score: -0.24 Sigma`",
-      "prediction_suspended": true,
-      "suspend_reason": "零信标 Level 3 降级",
-      "optimal_pick2": [
-        66,
-        72
-      ],
-      "conf_top5": [
-        3,
-        4,
-        10,
-        20,
-        21
-      ],
-      "conf_top12": [
-        3,
-        4,
-        10,
-        20,
-        21,
-        25,
-        43,
-        80,
-        9,
-        16,
-        17,
-        18
-      ],
-      "b3_final5": [
-        9,
-        14,
-        34,
-        72,
-        80
-      ],
-      "mrmr_top12": [
-        42,
-        53,
-        55,
-        31,
-        45,
-        50,
-        8,
-        44,
-        2,
-        19,
-        73,
-        20
-      ],
-      "deep_picks": [
-        30,
-        72,
-        66,
-        3,
-        60
-      ],
-      "deep_kills": [
-        43,
-        35,
-        73
-      ],
-      "deep_consensus": [
-        11,
-        30,
-        50
-      ],
-      "kl_msg": "当前KL散度: 0.0751 (基线: 0.0749 ± 0.0122), Z-Score: 0.01 Sigma"
     }
   ]
 }

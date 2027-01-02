@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:07:05.493506",
+  "generated_at": "2027-01-02T18:40:42.023781",
   "basis": "master_review_ledger.json(100期) + BH-FDR + 前瞻账 + last30 Lift",
   "rules": {
     "new_module_gate": "新模块须预注册+前瞻记账≥200期+BH-FDR(q<0.05)且CI下界>1.0方可投票",
@@ -374,6 +374,81 @@
       "gate_reason": "影子观察舱：只记账不投票，待纯净样本≥15期且Lift≥1.12x再评估转正",
       "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
       "prospective_periods": 200
+    },
+    "table10_resonance": {
+      "id": "table10_resonance",
+      "name": "表10同数值×点位共振",
+      "cohort": "registered",
+      "lane": "daily",
+      "kind": "pick",
+      "status": "observation",
+      "vote_weight": 0.0,
+      "evidence": null,
+      "evidence_source": "audit_20260910_seed(30期,未刷新)",
+      "decree": {
+        "status": "observation",
+        "date": "2026-12-28",
+        "reason": "口径C=同数值∩今日点位：195期回测27.97%/Lift1.12x(前向测试1.10x)，未过多重校正，冻结口径前向验证中，只记账不投票"
+      },
+      "preregistered": null,
+      "aliases": [],
+      "auto_note": null,
+      "lift_30": 1.1613,
+      "n_30": 30,
+      "lift_30_source": "module_ledger_last30",
+      "gate_reason": "口径C=同数值∩今日点位：195期回测27.97%/Lift1.12x(前向测试1.10x)，未过多重校正，冻结口径前向验证中，只记账不投票",
+      "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
+      "prospective_periods": 190
+    },
+    "coverage_design": {
+      "id": "coverage_design",
+      "name": "覆盖设计注单引擎",
+      "cohort": "registered",
+      "lane": "daily",
+      "kind": "pick",
+      "status": "observation",
+      "vote_weight": 0.0,
+      "evidence": null,
+      "evidence_source": "audit_20260910_seed(30期,未刷新)",
+      "decree": {
+        "status": "observation",
+        "date": "2026-12-28",
+        "reason": "不是预测器：按超几何解析确定性优化注单结构(方差/P(≥k))，期望恒=25%；只出注单模板不参与投票"
+      },
+      "preregistered": null,
+      "aliases": [],
+      "auto_note": null,
+      "lift_30": null,
+      "n_30": 0,
+      "lift_30_source": null,
+      "gate_reason": "不是预测器：按超几何解析确定性优化注单结构(方差/P(≥k))，期望恒=25%；只出注单模板不参与投票",
+      "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
+      "prospective_periods": 0
+    },
+    "divergent_forecast": {
+      "id": "divergent_forecast",
+      "name": "形态锚点发散推演",
+      "cohort": "registered",
+      "lane": "daily",
+      "kind": "pick",
+      "status": "observation",
+      "vote_weight": 0.0,
+      "evidence": null,
+      "evidence_source": "audit_20260910_seed(30期,未刷新)",
+      "decree": {
+        "status": "observation",
+        "date": "2026-12-28",
+        "reason": "锚点=上期(和值五分位×奇数个数×连号)，历史同形态→轻/重/同锁三档；36期walk-forward 重档0.81x/同锁1.07x(z=0.63)，无优势，只记账不投票"
+      },
+      "preregistered": null,
+      "aliases": [],
+      "auto_note": null,
+      "lift_30": null,
+      "n_30": 0,
+      "lift_30_source": null,
+      "gate_reason": "锚点=上期(和值五分位×奇数个数×连号)，历史同形态→轻/重/同锁三档；36期walk-forward 重档0.81x/同锁1.07x(z=0.63)，无优势，只记账不投票",
+      "watermark": "⚠️ 注册表未经100期榜刷新, 权重为审计种子值",
+      "prospective_periods": 1
     },
     "kline_pick2": {
       "id": "kline_pick2",
