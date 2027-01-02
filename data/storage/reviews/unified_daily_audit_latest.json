@@ -1,47 +1,47 @@
 {
   "schema_version": 1,
-  "target_period": 2027001,
-  "based_on_period": 2026351,
-  "snapshot_at": "2027-01-01 19:26:23",
+  "target_period": 2027002,
+  "based_on_period": 2027001,
+  "snapshot_at": "2027-01-02 00:07:05",
   "settled": false,
   "settled_at": null,
   "actual_numbers": [],
   "a_tip3": [
+    68,
     64,
-    74,
-    16
+    74
   ],
   "a_top5": [
+    68,
     64,
-    74,
-    16
+    74
   ],
   "a_top12": [
+    68,
     64,
-    74,
-    16
+    74
   ],
   "a_rebound": {
-    "gold": 2,
-    "silver": 66,
-    "bronze": 25
+    "gold": 51,
+    "silver": 25,
+    "bronze": 66
   },
   "a_homology4": [
-    20,
-    25,
+    9,
+    27,
     37
   ],
   "a_scoring_version": "ops_pts_v4",
   "b_vip_top5": [
     2,
-    19,
-    11
+    11,
+    67
   ],
   "b_twin_pair": [
-    5,
-    7
+    71,
+    73
   ],
-  "b_road_ratio": "4:8:8",
+  "b_road_ratio": "2:9:9",
   "tri_high_gold": 32,
   "tri_high_pair": [
     32,
@@ -61,10 +61,10 @@
     10
   ],
   "pick2_golden": 25,
-  "pick2_hot": 69,
+  "pick2_hot": 77,
   "pick2_pair": [
     25,
-    69
+    77
   ],
   "suppression_top1": 63,
   "suppression_top3": [
@@ -87,16 +87,14 @@
   },
   "strategy_flags": {
     "tail0_extinct": false,
-    "freq3_extreme": true,
+    "freq3_extreme": false,
     "homology_ge5": false,
     "homology_evidence_active": false,
     "road_extreme": true,
     "tactical_boost_allowed": true,
-    "stance": "heavy",
-    "heavy_triggers": [
-      "freq3_extreme"
-    ],
-    "note": "加重仓触发: freq3_extreme",
+    "stance": "normal",
+    "heavy_triggers": [],
+    "note": "常态仓：只出分桶/轻仓对照，勿满仓追涨",
     "homology_count": 3
   },
   "hits": {},
